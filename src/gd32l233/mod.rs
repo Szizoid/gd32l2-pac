@@ -35172,10 +35172,92 @@ pub mod rcu {
         pub type LxtaldriR = crate::FieldReader;
         #[doc = "Field `LXTALDRI` writer - LXTAL drive capability"]
         pub type LxtaldriW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        #[doc = "RTC clock entry selection\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Rtcsrc {
+            #[doc = "0: No RTC clock source"]
+            NoClock = 0,
+            #[doc = "1: Low-speed external oscillator"]
+            Lxtal = 1,
+            #[doc = "2: Internal 32 kHz oscillator"]
+            Irc32k = 2,
+            #[doc = "3: High-speed external oscillator divided by 32"]
+            HxtalDiv32 = 3,
+        }
+        impl From<Rtcsrc> for u8 {
+            #[inline(always)]
+            fn from(variant: Rtcsrc) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Rtcsrc {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Rtcsrc {}
         #[doc = "Field `RTCSRC` reader - RTC clock entry selection"]
-        pub type RtcsrcR = crate::FieldReader;
+        pub type RtcsrcR = crate::FieldReader<Rtcsrc>;
+        impl RtcsrcR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Rtcsrc {
+                match self.bits {
+                    0 => Rtcsrc::NoClock,
+                    1 => Rtcsrc::Lxtal,
+                    2 => Rtcsrc::Irc32k,
+                    3 => Rtcsrc::HxtalDiv32,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "No RTC clock source"]
+            #[inline(always)]
+            pub fn is_no_clock(&self) -> bool {
+                *self == Rtcsrc::NoClock
+            }
+            #[doc = "Low-speed external oscillator"]
+            #[inline(always)]
+            pub fn is_lxtal(&self) -> bool {
+                *self == Rtcsrc::Lxtal
+            }
+            #[doc = "Internal 32 kHz oscillator"]
+            #[inline(always)]
+            pub fn is_irc32k(&self) -> bool {
+                *self == Rtcsrc::Irc32k
+            }
+            #[doc = "High-speed external oscillator divided by 32"]
+            #[inline(always)]
+            pub fn is_hxtal_div32(&self) -> bool {
+                *self == Rtcsrc::HxtalDiv32
+            }
+        }
         #[doc = "Field `RTCSRC` writer - RTC clock entry selection"]
-        pub type RtcsrcW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub type RtcsrcW<'a, REG> = crate::FieldWriter<'a, REG, 2, Rtcsrc, crate::Safe>;
+        impl<'a, REG> RtcsrcW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "No RTC clock source"]
+            #[inline(always)]
+            pub fn no_clock(self) -> &'a mut crate::W<REG> {
+                self.variant(Rtcsrc::NoClock)
+            }
+            #[doc = "Low-speed external oscillator"]
+            #[inline(always)]
+            pub fn lxtal(self) -> &'a mut crate::W<REG> {
+                self.variant(Rtcsrc::Lxtal)
+            }
+            #[doc = "Internal 32 kHz oscillator"]
+            #[inline(always)]
+            pub fn irc32k(self) -> &'a mut crate::W<REG> {
+                self.variant(Rtcsrc::Irc32k)
+            }
+            #[doc = "High-speed external oscillator divided by 32"]
+            #[inline(always)]
+            pub fn hxtal_div32(self) -> &'a mut crate::W<REG> {
+                self.variant(Rtcsrc::HxtalDiv32)
+            }
+        }
         #[doc = "Field `RTCEN` reader - RTC clock enable"]
         pub type RtcenR = crate::BitReader;
         #[doc = "Field `RTCEN` writer - RTC clock enable"]
@@ -35543,10 +35625,92 @@ pub mod rcu {
         pub type R = crate::R<Cfg2Spec>;
         #[doc = "Register `CFG2` writer"]
         pub type W = crate::W<Cfg2Spec>;
+        #[doc = "CK_USART0 clock source selection\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Usart0sel {
+            #[doc = "0: APB2 clock"]
+            Ckapb2 = 0,
+            #[doc = "1: System clock"]
+            Cksys = 1,
+            #[doc = "2: Low-speed external oscillator"]
+            Lxtal = 2,
+            #[doc = "3: Divided internal 16 MHz oscillator"]
+            Irc16mdiv = 3,
+        }
+        impl From<Usart0sel> for u8 {
+            #[inline(always)]
+            fn from(variant: Usart0sel) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Usart0sel {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Usart0sel {}
         #[doc = "Field `USART0SEL` reader - CK_USART0 clock source selection"]
-        pub type Usart0selR = crate::FieldReader;
+        pub type Usart0selR = crate::FieldReader<Usart0sel>;
+        impl Usart0selR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Usart0sel {
+                match self.bits {
+                    0 => Usart0sel::Ckapb2,
+                    1 => Usart0sel::Cksys,
+                    2 => Usart0sel::Lxtal,
+                    3 => Usart0sel::Irc16mdiv,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "APB2 clock"]
+            #[inline(always)]
+            pub fn is_ckapb2(&self) -> bool {
+                *self == Usart0sel::Ckapb2
+            }
+            #[doc = "System clock"]
+            #[inline(always)]
+            pub fn is_cksys(&self) -> bool {
+                *self == Usart0sel::Cksys
+            }
+            #[doc = "Low-speed external oscillator"]
+            #[inline(always)]
+            pub fn is_lxtal(&self) -> bool {
+                *self == Usart0sel::Lxtal
+            }
+            #[doc = "Divided internal 16 MHz oscillator"]
+            #[inline(always)]
+            pub fn is_irc16mdiv(&self) -> bool {
+                *self == Usart0sel::Irc16mdiv
+            }
+        }
         #[doc = "Field `USART0SEL` writer - CK_USART0 clock source selection"]
-        pub type Usart0selW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub type Usart0selW<'a, REG> = crate::FieldWriter<'a, REG, 2, Usart0sel, crate::Safe>;
+        impl<'a, REG> Usart0selW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "APB2 clock"]
+            #[inline(always)]
+            pub fn ckapb2(self) -> &'a mut crate::W<REG> {
+                self.variant(Usart0sel::Ckapb2)
+            }
+            #[doc = "System clock"]
+            #[inline(always)]
+            pub fn cksys(self) -> &'a mut crate::W<REG> {
+                self.variant(Usart0sel::Cksys)
+            }
+            #[doc = "Low-speed external oscillator"]
+            #[inline(always)]
+            pub fn lxtal(self) -> &'a mut crate::W<REG> {
+                self.variant(Usart0sel::Lxtal)
+            }
+            #[doc = "Divided internal 16 MHz oscillator"]
+            #[inline(always)]
+            pub fn irc16mdiv(self) -> &'a mut crate::W<REG> {
+                self.variant(Usart0sel::Irc16mdiv)
+            }
+        }
         #[doc = "I2C0 clock source selection\n\nValue on reset: 0"]
         #[derive(Clone, Copy, Debug, PartialEq, Eq)]
         #[repr(u8)]
@@ -35628,26 +35792,288 @@ pub mod rcu {
         pub use I2c0selW as I2c1selW;
         #[doc = "Field `I2C2SEL` writer - I2C2 clock source selection"]
         pub use I2c0selW as I2c2selW;
+        #[doc = "CK_ADC clock source selection\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Adcsel {
+            #[doc = "0: Internal 16 MHz oscillator"]
+            Irc16m = 0,
+            #[doc = "1: AHB or APB2 clock divided according to ADCPSC"]
+            Prescaled = 1,
+        }
+        impl From<Adcsel> for bool {
+            #[inline(always)]
+            fn from(variant: Adcsel) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `ADCSEL` reader - CK_ADC clock source selection"]
-        pub type AdcselR = crate::BitReader;
+        pub type AdcselR = crate::BitReader<Adcsel>;
+        impl AdcselR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Adcsel {
+                match self.bits {
+                    false => Adcsel::Irc16m,
+                    true => Adcsel::Prescaled,
+                }
+            }
+            #[doc = "Internal 16 MHz oscillator"]
+            #[inline(always)]
+            pub fn is_irc16m(&self) -> bool {
+                *self == Adcsel::Irc16m
+            }
+            #[doc = "AHB or APB2 clock divided according to ADCPSC"]
+            #[inline(always)]
+            pub fn is_prescaled(&self) -> bool {
+                *self == Adcsel::Prescaled
+            }
+        }
         #[doc = "Field `ADCSEL` writer - CK_ADC clock source selection"]
-        pub type AdcselW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type AdcselW<'a, REG> = crate::BitWriter<'a, REG, Adcsel>;
+        impl<'a, REG> AdcselW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Internal 16 MHz oscillator"]
+            #[inline(always)]
+            pub fn irc16m(self) -> &'a mut crate::W<REG> {
+                self.variant(Adcsel::Irc16m)
+            }
+            #[doc = "AHB or APB2 clock divided according to ADCPSC"]
+            #[inline(always)]
+            pub fn prescaled(self) -> &'a mut crate::W<REG> {
+                self.variant(Adcsel::Prescaled)
+            }
+        }
+        #[doc = "LPTIMER clock source selection\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Lptimersel {
+            #[doc = "0: APB1 clock"]
+            Ckapb1 = 0,
+            #[doc = "1: Internal 32 kHz oscillator"]
+            Irc32k = 1,
+            #[doc = "2: Low-speed external oscillator"]
+            Lxtal = 2,
+            #[doc = "3: Divided internal 16 MHz oscillator"]
+            Irc16mdiv = 3,
+        }
+        impl From<Lptimersel> for u8 {
+            #[inline(always)]
+            fn from(variant: Lptimersel) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Lptimersel {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Lptimersel {}
         #[doc = "Field `LPTIMERSEL` reader - LPTIMER clock source selection"]
-        pub type LptimerselR = crate::FieldReader;
+        pub type LptimerselR = crate::FieldReader<Lptimersel>;
+        impl LptimerselR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Lptimersel {
+                match self.bits {
+                    0 => Lptimersel::Ckapb1,
+                    1 => Lptimersel::Irc32k,
+                    2 => Lptimersel::Lxtal,
+                    3 => Lptimersel::Irc16mdiv,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "APB1 clock"]
+            #[inline(always)]
+            pub fn is_ckapb1(&self) -> bool {
+                *self == Lptimersel::Ckapb1
+            }
+            #[doc = "Internal 32 kHz oscillator"]
+            #[inline(always)]
+            pub fn is_irc32k(&self) -> bool {
+                *self == Lptimersel::Irc32k
+            }
+            #[doc = "Low-speed external oscillator"]
+            #[inline(always)]
+            pub fn is_lxtal(&self) -> bool {
+                *self == Lptimersel::Lxtal
+            }
+            #[doc = "Divided internal 16 MHz oscillator"]
+            #[inline(always)]
+            pub fn is_irc16mdiv(&self) -> bool {
+                *self == Lptimersel::Irc16mdiv
+            }
+        }
         #[doc = "Field `LPTIMERSEL` writer - LPTIMER clock source selection"]
-        pub type LptimerselW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub type LptimerselW<'a, REG> = crate::FieldWriter<'a, REG, 2, Lptimersel, crate::Safe>;
+        impl<'a, REG> LptimerselW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "APB1 clock"]
+            #[inline(always)]
+            pub fn ckapb1(self) -> &'a mut crate::W<REG> {
+                self.variant(Lptimersel::Ckapb1)
+            }
+            #[doc = "Internal 32 kHz oscillator"]
+            #[inline(always)]
+            pub fn irc32k(self) -> &'a mut crate::W<REG> {
+                self.variant(Lptimersel::Irc32k)
+            }
+            #[doc = "Low-speed external oscillator"]
+            #[inline(always)]
+            pub fn lxtal(self) -> &'a mut crate::W<REG> {
+                self.variant(Lptimersel::Lxtal)
+            }
+            #[doc = "Divided internal 16 MHz oscillator"]
+            #[inline(always)]
+            pub fn irc16mdiv(self) -> &'a mut crate::W<REG> {
+                self.variant(Lptimersel::Irc16mdiv)
+            }
+        }
+        #[doc = "LPUART clock source selection\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Lpuartsel {
+            #[doc = "0: APB1 clock"]
+            Ckapb1 = 0,
+            #[doc = "1: System clock"]
+            Cksys = 1,
+            #[doc = "2: Low-speed external oscillator"]
+            Lxtal = 2,
+            #[doc = "3: Divided internal 16 MHz oscillator"]
+            Irc16mdiv = 3,
+        }
+        impl From<Lpuartsel> for u8 {
+            #[inline(always)]
+            fn from(variant: Lpuartsel) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Lpuartsel {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Lpuartsel {}
         #[doc = "Field `LPUARTSEL` reader - LPUART clock source selection"]
-        pub type LpuartselR = crate::FieldReader;
+        pub type LpuartselR = crate::FieldReader<Lpuartsel>;
+        impl LpuartselR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Lpuartsel {
+                match self.bits {
+                    0 => Lpuartsel::Ckapb1,
+                    1 => Lpuartsel::Cksys,
+                    2 => Lpuartsel::Lxtal,
+                    3 => Lpuartsel::Irc16mdiv,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "APB1 clock"]
+            #[inline(always)]
+            pub fn is_ckapb1(&self) -> bool {
+                *self == Lpuartsel::Ckapb1
+            }
+            #[doc = "System clock"]
+            #[inline(always)]
+            pub fn is_cksys(&self) -> bool {
+                *self == Lpuartsel::Cksys
+            }
+            #[doc = "Low-speed external oscillator"]
+            #[inline(always)]
+            pub fn is_lxtal(&self) -> bool {
+                *self == Lpuartsel::Lxtal
+            }
+            #[doc = "Divided internal 16 MHz oscillator"]
+            #[inline(always)]
+            pub fn is_irc16mdiv(&self) -> bool {
+                *self == Lpuartsel::Irc16mdiv
+            }
+        }
         #[doc = "Field `LPUARTSEL` writer - LPUART clock source selection"]
-        pub type LpuartselW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub type LpuartselW<'a, REG> = crate::FieldWriter<'a, REG, 2, Lpuartsel, crate::Safe>;
+        impl<'a, REG> LpuartselW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "APB1 clock"]
+            #[inline(always)]
+            pub fn ckapb1(self) -> &'a mut crate::W<REG> {
+                self.variant(Lpuartsel::Ckapb1)
+            }
+            #[doc = "System clock"]
+            #[inline(always)]
+            pub fn cksys(self) -> &'a mut crate::W<REG> {
+                self.variant(Lpuartsel::Cksys)
+            }
+            #[doc = "Low-speed external oscillator"]
+            #[inline(always)]
+            pub fn lxtal(self) -> &'a mut crate::W<REG> {
+                self.variant(Lpuartsel::Lxtal)
+            }
+            #[doc = "Divided internal 16 MHz oscillator"]
+            #[inline(always)]
+            pub fn irc16mdiv(self) -> &'a mut crate::W<REG> {
+                self.variant(Lpuartsel::Irc16mdiv)
+            }
+        }
+        #[doc = "USBD clock source selection\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Usbdsel {
+            #[doc = "0: Internal 48 MHz oscillator"]
+            Irc48m = 0,
+            #[doc = "1: PLL clock"]
+            Pll = 1,
+        }
+        impl From<Usbdsel> for bool {
+            #[inline(always)]
+            fn from(variant: Usbdsel) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `USBDSEL` reader - USBD clock source selection"]
-        pub type UsbdselR = crate::BitReader;
+        pub type UsbdselR = crate::BitReader<Usbdsel>;
+        impl UsbdselR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Usbdsel {
+                match self.bits {
+                    false => Usbdsel::Irc48m,
+                    true => Usbdsel::Pll,
+                }
+            }
+            #[doc = "Internal 48 MHz oscillator"]
+            #[inline(always)]
+            pub fn is_irc48m(&self) -> bool {
+                *self == Usbdsel::Irc48m
+            }
+            #[doc = "PLL clock"]
+            #[inline(always)]
+            pub fn is_pll(&self) -> bool {
+                *self == Usbdsel::Pll
+            }
+        }
         #[doc = "Field `USBDSEL` writer - USBD clock source selection"]
-        pub type UsbdselW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type UsbdselW<'a, REG> = crate::BitWriter<'a, REG, Usbdsel>;
+        impl<'a, REG> UsbdselW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Internal 48 MHz oscillator"]
+            #[inline(always)]
+            pub fn irc48m(self) -> &'a mut crate::W<REG> {
+                self.variant(Usbdsel::Irc48m)
+            }
+            #[doc = "PLL clock"]
+            #[inline(always)]
+            pub fn pll(self) -> &'a mut crate::W<REG> {
+                self.variant(Usbdsel::Pll)
+            }
+        }
         #[doc = "Field `USART1SEL` reader - CK_USART1 clock source selection"]
-        pub type Usart1selR = crate::FieldReader;
+        pub use LpuartselR as Usart1selR;
         #[doc = "Field `USART1SEL` writer - CK_USART1 clock source selection"]
-        pub type Usart1selW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use LpuartselW as Usart1selW;
         #[doc = "Field `IRC16MDIVSEL` reader - CK_IRC16M divided clock selection"]
         pub type Irc16mdivselR = crate::FieldReader;
         #[doc = "Field `IRC16MDIVSEL` writer - CK_IRC16M divided clock selection"]

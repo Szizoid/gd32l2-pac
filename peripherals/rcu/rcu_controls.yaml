@@ -63,3 +63,30 @@ RCU:
       Ckapb1: [0, "Ckapb1"]
       Cksys: [1, "Cksys"]
       Irc16mdiv: [2, "Irc16mdiv"]
+    USART0SEL:
+      Ckapb2: [0, "APB2 clock"]
+      Cksys: [1, "System clock"]
+      Lxtal: [2, "Low-speed external oscillator"]
+      Irc16mdiv: [3, "Divided internal 16 MHz oscillator"]
+    "USART1SEL,LPUARTSEL":
+      Ckapb1: [0, "APB1 clock"]
+      Cksys: [1, "System clock"]
+      Lxtal: [2, "Low-speed external oscillator"]
+      Irc16mdiv: [3, "Divided internal 16 MHz oscillator"]
+    LPTIMERSEL:
+      Ckapb1: [0, "APB1 clock"]
+      Irc32k: [1, "Internal 32 kHz oscillator"]
+      Lxtal: [2, "Low-speed external oscillator"]
+      Irc16mdiv: [3, "Divided internal 16 MHz oscillator"]
+    USBDSEL:
+      Irc48m: [0, "Internal 48 MHz oscillator"]
+      Pll: [1, "PLL clock"]
+    ADCSEL:
+      Irc16m: [0, "Internal 16 MHz oscillator"]
+      Prescaled: [1, "AHB or APB2 clock divided according to ADCPSC"]
+  BDCTL:
+    RTCSRC:
+      NoClock: [0, "No RTC clock source"]
+      Lxtal: [1, "Low-speed external oscillator"]
+      Irc32k: [2, "Internal 32 kHz oscillator"]
+      HxtalDiv32: [3, "High-speed external oscillator divided by 32"]
