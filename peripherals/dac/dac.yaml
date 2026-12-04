@@ -1,0 +1,53 @@
+# GD32L23x User Manual Rev2.6, chapter 15.
+DAC:
+  CTL0:
+    DEN:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+    DTEN:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+    DDMAEN:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+    DDUDRIE:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+    DBOFF:
+      Enabled: [0, "Enabled"]
+      Disabled: [1, "Disabled"]
+    DTSEL:
+      Timer1Trgo: [0, "Timer1Trgo"]
+      Timer2Trgo: [1, "Timer2Trgo"]
+      Timer6Trgo: [4, "Timer6Trgo"]
+      Timer5Trgo: [5, "Timer5Trgo"]
+      Exti9: [6, "Exti9"]
+      Software: [7, "Software"]
+    DWM:
+      Disabled: [0, "Disabled"]
+      Lfsr: [1, "Lfsr"]
+      Triangle: [2, "Triangle"]
+    DWBW:
+      Bit1: [0, "Bit1"]
+      Bit2: [1, "Bit2"]
+      Bit3: [2, "Bit3"]
+      Bit4: [3, "Bit4"]
+      Bit5: [4, "Bit5"]
+      Bit6: [5, "Bit6"]
+      Bit7: [6, "Bit7"]
+      Bit8: [7, "Bit8"]
+      Bit9: [8, "Bit9"]
+      Bit10: [9, "Bit10"]
+      Bit11: [10, "Bit11"]
+      Bit12: [11, "Bit12"]
+  SWT:
+    SWTR:
+      _write:
+        Trigger: [1, "Trigger conversion"]
+  DAC_STAT0:
+    DDUDR:
+      _write:
+        Clear: [1, "Clear the flag"]
+    _modify:
+      DDUDR:
+        modifiedWriteValues: "oneToClear"

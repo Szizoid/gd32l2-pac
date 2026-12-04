@@ -5,6 +5,7 @@ _include:
   - ../peripherals/adc/trigger.yaml
   - ../peripherals/crc/crc.yaml
   - ../peripherals/ctc/ctc.yaml
+  - ../peripherals/dac/dac.yaml
   - ../peripherals/dbg/dbg.yaml
   - ../peripherals/dma/dma.yaml
   - ../peripherals/dmamux/dmamux.yaml
