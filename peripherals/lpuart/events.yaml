@@ -1,0 +1,78 @@
+# GD32L23x User Manual Rev2.6, chapter 21.
+LPUART:
+  CMD:
+    RXFCMD:
+      _write:
+        Discard: [1, "Discard receive data"]
+    MMCMD:
+      _write:
+        Mute: [1, "Enter mute mode"]
+  INTC:
+    WUC:
+      _write:
+        Clear: [1, "Clear the corresponding flag"]
+    AMC:
+      _write:
+        Clear: [1, "Clear the corresponding flag"]
+    CTSC:
+      _write:
+        Clear: [1, "Clear the corresponding flag"]
+    TCC:
+      _write:
+        Clear: [1, "Clear the corresponding flag"]
+    IDLEC:
+      _write:
+        Clear: [1, "Clear the corresponding flag"]
+    OREC:
+      _write:
+        Clear: [1, "Clear the corresponding flag"]
+    NEC:
+      _write:
+        Clear: [1, "Clear the corresponding flag"]
+    FEC:
+      _write:
+        Clear: [1, "Clear the corresponding flag"]
+    PEC:
+      _write:
+        Clear: [1, "Clear the corresponding flag"]
+    _modify:
+      WUC:
+        modifiedWriteValues: "oneToClear"
+      AMC:
+        modifiedWriteValues: "oneToClear"
+      CTSC:
+        modifiedWriteValues: "oneToClear"
+      TCC:
+        modifiedWriteValues: "oneToClear"
+      IDLEC:
+        modifiedWriteValues: "oneToClear"
+      OREC:
+        modifiedWriteValues: "oneToClear"
+      NEC:
+        modifiedWriteValues: "oneToClear"
+      FEC:
+        modifiedWriteValues: "oneToClear"
+      PEC:
+        modifiedWriteValues: "oneToClear"
+  STAT:
+    BSY:
+      Idle: [0, "Idle"]
+      Busy: [1, "Busy"]
+    TBE:
+      NotEmpty: [0, "NotEmpty"]
+      Empty: [1, "Empty"]
+    TC:
+      InProgress: [0, "InProgress"]
+      Complete: [1, "Complete"]
+    RBNE:
+      Empty: [0, "Empty"]
+      NotEmpty: [1, "NotEmpty"]
+    IDLEF:
+      Active: [0, "Active"]
+      Idle: [1, "Idle"]
+  CTL0:
+    _modify:
+      WL0:
+        description: "Word length bit 0. WL1:WL0 encodes 00 for 8 bits, 01 for 9 bits, and 1x for 7 bits."
+      WL1:
+        description: "Word length bit 1. WL1:WL0 encodes 00 for 8 bits, 01 for 9 bits, and 1x for 7 bits."

@@ -63951,9 +63951,9 @@ pub mod lpuart {
         pub type WmR = crate::BitReader;
         #[doc = "Field `WM` writer - Receiver wakeup method"]
         pub type WmW<'a, REG> = crate::BitWriter<'a, REG>;
-        #[doc = "Field `WL0` reader - Word length"]
+        #[doc = "Field `WL0` reader - Word length bit 0. WL1:WL0 encodes 00 for 8 bits, 01 for 9 bits, and 1x for 7 bits."]
         pub type Wl0R = crate::BitReader;
-        #[doc = "Field `WL0` writer - Word length"]
+        #[doc = "Field `WL0` writer - Word length bit 0. WL1:WL0 encodes 00 for 8 bits, 01 for 9 bits, and 1x for 7 bits."]
         pub type Wl0W<'a, REG> = crate::BitWriter<'a, REG>;
         #[doc = "Field `MEN` reader - Mute mode enable"]
         pub type MenR = crate::BitReader;
@@ -63971,9 +63971,9 @@ pub mod lpuart {
         pub type DeaR = crate::FieldReader;
         #[doc = "Field `DEA` writer - Driver Enable assertion time"]
         pub type DeaW<'a, REG> = crate::FieldWriter<'a, REG, 5>;
-        #[doc = "Field `WL1` reader - Word length"]
+        #[doc = "Field `WL1` reader - Word length bit 1. WL1:WL0 encodes 00 for 8 bits, 01 for 9 bits, and 1x for 7 bits."]
         pub type Wl1R = crate::BitReader;
-        #[doc = "Field `WL1` writer - Word length"]
+        #[doc = "Field `WL1` writer - Word length bit 1. WL1:WL0 encodes 00 for 8 bits, 01 for 9 bits, and 1x for 7 bits."]
         pub type Wl1W<'a, REG> = crate::BitWriter<'a, REG>;
         impl R {
             #[doc = "Bit 0 - USART enable"]
@@ -64036,7 +64036,7 @@ pub mod lpuart {
             pub fn wm(&self) -> WmR {
                 WmR::new(((self.bits >> 11) & 1) != 0)
             }
-            #[doc = "Bit 12 - Word length"]
+            #[doc = "Bit 12 - Word length bit 0. WL1:WL0 encodes 00 for 8 bits, 01 for 9 bits, and 1x for 7 bits."]
             #[inline(always)]
             pub fn wl0(&self) -> Wl0R {
                 Wl0R::new(((self.bits >> 12) & 1) != 0)
@@ -64061,7 +64061,7 @@ pub mod lpuart {
             pub fn dea(&self) -> DeaR {
                 DeaR::new(((self.bits >> 21) & 0x1f) as u8)
             }
-            #[doc = "Bit 28 - Word length"]
+            #[doc = "Bit 28 - Word length bit 1. WL1:WL0 encodes 00 for 8 bits, 01 for 9 bits, and 1x for 7 bits."]
             #[inline(always)]
             pub fn wl1(&self) -> Wl1R {
                 Wl1R::new(((self.bits >> 28) & 1) != 0)
@@ -64128,7 +64128,7 @@ pub mod lpuart {
             pub fn wm(&mut self) -> WmW<'_, Ctl0Spec> {
                 WmW::new(self, 11)
             }
-            #[doc = "Bit 12 - Word length"]
+            #[doc = "Bit 12 - Word length bit 0. WL1:WL0 encodes 00 for 8 bits, 01 for 9 bits, and 1x for 7 bits."]
             #[inline(always)]
             pub fn wl0(&mut self) -> Wl0W<'_, Ctl0Spec> {
                 Wl0W::new(self, 12)
@@ -64153,7 +64153,7 @@ pub mod lpuart {
             pub fn dea(&mut self) -> DeaW<'_, Ctl0Spec> {
                 DeaW::new(self, 21)
             }
-            #[doc = "Bit 28 - Word length"]
+            #[doc = "Bit 28 - Word length bit 1. WL1:WL0 encodes 00 for 8 bits, 01 for 9 bits, and 1x for 7 bits."]
             #[inline(always)]
             pub fn wl1(&mut self) -> Wl1W<'_, Ctl0Spec> {
                 Wl1W::new(self, 28)
@@ -64947,10 +64947,54 @@ pub mod lpuart {
     pub mod cmd {
         #[doc = "Register `CMD` writer"]
         pub type W = crate::W<CmdSpec>;
+        #[doc = "Mute mode command\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Mmcmdw {
+            #[doc = "1: Enter mute mode"]
+            Mute = 1,
+        }
+        impl From<Mmcmdw> for bool {
+            #[inline(always)]
+            fn from(variant: Mmcmdw) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `MMCMD` writer - Mute mode command"]
-        pub type MmcmdW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type MmcmdW<'a, REG> = crate::BitWriter<'a, REG, Mmcmdw>;
+        impl<'a, REG> MmcmdW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Enter mute mode"]
+            #[inline(always)]
+            pub fn mute(self) -> &'a mut crate::W<REG> {
+                self.variant(Mmcmdw::Mute)
+            }
+        }
+        #[doc = "Receive data flush command\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Rxfcmdw {
+            #[doc = "1: Discard receive data"]
+            Discard = 1,
+        }
+        impl From<Rxfcmdw> for bool {
+            #[inline(always)]
+            fn from(variant: Rxfcmdw) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `RXFCMD` writer - Receive data flush command"]
-        pub type RxfcmdW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type RxfcmdW<'a, REG> = crate::BitWriter<'a, REG, Rxfcmdw>;
+        impl<'a, REG> RxfcmdW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Discard receive data"]
+            #[inline(always)]
+            pub fn discard(self) -> &'a mut crate::W<REG> {
+                self.variant(Rxfcmdw::Discard)
+            }
+        }
         impl W {
             #[doc = "Bit 2 - Mute mode command"]
             #[inline(always)]
@@ -64990,20 +65034,190 @@ pub mod lpuart {
         pub type NerrR = crate::BitReader;
         #[doc = "Field `ORERR` reader - Overrun error"]
         pub type OrerrR = crate::BitReader;
+        #[doc = "IDLE line detected flag\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Idlef {
+            #[doc = "0: Active"]
+            Active = 0,
+            #[doc = "1: Idle"]
+            Idle = 1,
+        }
+        impl From<Idlef> for bool {
+            #[inline(always)]
+            fn from(variant: Idlef) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `IDLEF` reader - IDLE line detected flag"]
-        pub type IdlefR = crate::BitReader;
+        pub type IdlefR = crate::BitReader<Idlef>;
+        impl IdlefR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Idlef {
+                match self.bits {
+                    false => Idlef::Active,
+                    true => Idlef::Idle,
+                }
+            }
+            #[doc = "Active"]
+            #[inline(always)]
+            pub fn is_active(&self) -> bool {
+                *self == Idlef::Active
+            }
+            #[doc = "Idle"]
+            #[inline(always)]
+            pub fn is_idle(&self) -> bool {
+                *self == Idlef::Idle
+            }
+        }
+        #[doc = "Read data buffer not empty\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Rbne {
+            #[doc = "0: Empty"]
+            Empty = 0,
+            #[doc = "1: NotEmpty"]
+            NotEmpty = 1,
+        }
+        impl From<Rbne> for bool {
+            #[inline(always)]
+            fn from(variant: Rbne) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `RBNE` reader - Read data buffer not empty"]
-        pub type RbneR = crate::BitReader;
+        pub type RbneR = crate::BitReader<Rbne>;
+        impl RbneR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Rbne {
+                match self.bits {
+                    false => Rbne::Empty,
+                    true => Rbne::NotEmpty,
+                }
+            }
+            #[doc = "Empty"]
+            #[inline(always)]
+            pub fn is_empty(&self) -> bool {
+                *self == Rbne::Empty
+            }
+            #[doc = "NotEmpty"]
+            #[inline(always)]
+            pub fn is_not_empty(&self) -> bool {
+                *self == Rbne::NotEmpty
+            }
+        }
+        #[doc = "Transmission completed\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Tc {
+            #[doc = "0: InProgress"]
+            InProgress = 0,
+            #[doc = "1: Complete"]
+            Complete = 1,
+        }
+        impl From<Tc> for bool {
+            #[inline(always)]
+            fn from(variant: Tc) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `TC` reader - Transmission completed"]
-        pub type TcR = crate::BitReader;
+        pub type TcR = crate::BitReader<Tc>;
+        impl TcR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Tc {
+                match self.bits {
+                    false => Tc::InProgress,
+                    true => Tc::Complete,
+                }
+            }
+            #[doc = "InProgress"]
+            #[inline(always)]
+            pub fn is_in_progress(&self) -> bool {
+                *self == Tc::InProgress
+            }
+            #[doc = "Complete"]
+            #[inline(always)]
+            pub fn is_complete(&self) -> bool {
+                *self == Tc::Complete
+            }
+        }
+        #[doc = "Transmit data register empty\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Tbe {
+            #[doc = "0: NotEmpty"]
+            NotEmpty = 0,
+            #[doc = "1: Empty"]
+            Empty = 1,
+        }
+        impl From<Tbe> for bool {
+            #[inline(always)]
+            fn from(variant: Tbe) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `TBE` reader - Transmit data register empty"]
-        pub type TbeR = crate::BitReader;
+        pub type TbeR = crate::BitReader<Tbe>;
+        impl TbeR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Tbe {
+                match self.bits {
+                    false => Tbe::NotEmpty,
+                    true => Tbe::Empty,
+                }
+            }
+            #[doc = "NotEmpty"]
+            #[inline(always)]
+            pub fn is_not_empty(&self) -> bool {
+                *self == Tbe::NotEmpty
+            }
+            #[doc = "Empty"]
+            #[inline(always)]
+            pub fn is_empty(&self) -> bool {
+                *self == Tbe::Empty
+            }
+        }
         #[doc = "Field `CTSF` reader - CTS change flag"]
         pub type CtsfR = crate::BitReader;
         #[doc = "Field `CTS` reader - CTS leve"]
         pub type CtsR = crate::BitReader;
+        #[doc = "Busy flag\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Bsy {
+            #[doc = "0: Idle"]
+            Idle = 0,
+            #[doc = "1: Busy"]
+            Busy = 1,
+        }
+        impl From<Bsy> for bool {
+            #[inline(always)]
+            fn from(variant: Bsy) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `BSY` reader - Busy flag"]
-        pub type BsyR = crate::BitReader;
+        pub type BsyR = crate::BitReader<Bsy>;
+        impl BsyR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Bsy {
+                match self.bits {
+                    false => Bsy::Idle,
+                    true => Bsy::Busy,
+                }
+            }
+            #[doc = "Idle"]
+            #[inline(always)]
+            pub fn is_idle(&self) -> bool {
+                *self == Bsy::Idle
+            }
+            #[doc = "Busy"]
+            #[inline(always)]
+            pub fn is_busy(&self) -> bool {
+                *self == Bsy::Busy
+            }
+        }
         #[doc = "Field `AMF` reader - ADDR match flag"]
         pub type AmfR = crate::BitReader;
         #[doc = "Field `SBF` reader - Send break flag"]
@@ -65120,24 +65334,222 @@ pub mod lpuart {
     pub mod intc {
         #[doc = "Register `INTC` writer"]
         pub type W = crate::W<IntcSpec>;
+        #[doc = "Parity error flag clear\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Pecw {
+            #[doc = "1: Clear the corresponding flag"]
+            Clear = 1,
+        }
+        impl From<Pecw> for bool {
+            #[inline(always)]
+            fn from(variant: Pecw) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `PEC` writer - Parity error flag clear"]
-        pub type PecW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type PecW<'a, REG> = crate::BitWriter1C<'a, REG, Pecw>;
+        impl<'a, REG> PecW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Clear the corresponding flag"]
+            #[inline(always)]
+            pub fn clear(self) -> &'a mut crate::W<REG> {
+                self.variant(Pecw::Clear)
+            }
+        }
+        #[doc = "Frame error flag clear\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Fecw {
+            #[doc = "1: Clear the corresponding flag"]
+            Clear = 1,
+        }
+        impl From<Fecw> for bool {
+            #[inline(always)]
+            fn from(variant: Fecw) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `FEC` writer - Frame error flag clear"]
-        pub type FecW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type FecW<'a, REG> = crate::BitWriter1C<'a, REG, Fecw>;
+        impl<'a, REG> FecW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Clear the corresponding flag"]
+            #[inline(always)]
+            pub fn clear(self) -> &'a mut crate::W<REG> {
+                self.variant(Fecw::Clear)
+            }
+        }
+        #[doc = "Noise error flag clear\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Necw {
+            #[doc = "1: Clear the corresponding flag"]
+            Clear = 1,
+        }
+        impl From<Necw> for bool {
+            #[inline(always)]
+            fn from(variant: Necw) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `NEC` writer - Noise error flag clear"]
-        pub type NecW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type NecW<'a, REG> = crate::BitWriter1C<'a, REG, Necw>;
+        impl<'a, REG> NecW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Clear the corresponding flag"]
+            #[inline(always)]
+            pub fn clear(self) -> &'a mut crate::W<REG> {
+                self.variant(Necw::Clear)
+            }
+        }
+        #[doc = "Overrun error clear\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Orecw {
+            #[doc = "1: Clear the corresponding flag"]
+            Clear = 1,
+        }
+        impl From<Orecw> for bool {
+            #[inline(always)]
+            fn from(variant: Orecw) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `OREC` writer - Overrun error clear"]
-        pub type OrecW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type OrecW<'a, REG> = crate::BitWriter1C<'a, REG, Orecw>;
+        impl<'a, REG> OrecW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Clear the corresponding flag"]
+            #[inline(always)]
+            pub fn clear(self) -> &'a mut crate::W<REG> {
+                self.variant(Orecw::Clear)
+            }
+        }
+        #[doc = "IDLE line detected flag clear\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Idlecw {
+            #[doc = "1: Clear the corresponding flag"]
+            Clear = 1,
+        }
+        impl From<Idlecw> for bool {
+            #[inline(always)]
+            fn from(variant: Idlecw) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `IDLEC` writer - IDLE line detected flag clear"]
-        pub type IdlecW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type IdlecW<'a, REG> = crate::BitWriter1C<'a, REG, Idlecw>;
+        impl<'a, REG> IdlecW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Clear the corresponding flag"]
+            #[inline(always)]
+            pub fn clear(self) -> &'a mut crate::W<REG> {
+                self.variant(Idlecw::Clear)
+            }
+        }
+        #[doc = "Transmission completed clear\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Tccw {
+            #[doc = "1: Clear the corresponding flag"]
+            Clear = 1,
+        }
+        impl From<Tccw> for bool {
+            #[inline(always)]
+            fn from(variant: Tccw) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `TCC` writer - Transmission completed clear"]
-        pub type TccW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type TccW<'a, REG> = crate::BitWriter1C<'a, REG, Tccw>;
+        impl<'a, REG> TccW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Clear the corresponding flag"]
+            #[inline(always)]
+            pub fn clear(self) -> &'a mut crate::W<REG> {
+                self.variant(Tccw::Clear)
+            }
+        }
+        #[doc = "CTS change clear\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Ctscw {
+            #[doc = "1: Clear the corresponding flag"]
+            Clear = 1,
+        }
+        impl From<Ctscw> for bool {
+            #[inline(always)]
+            fn from(variant: Ctscw) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `CTSC` writer - CTS change clear"]
-        pub type CtscW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type CtscW<'a, REG> = crate::BitWriter1C<'a, REG, Ctscw>;
+        impl<'a, REG> CtscW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Clear the corresponding flag"]
+            #[inline(always)]
+            pub fn clear(self) -> &'a mut crate::W<REG> {
+                self.variant(Ctscw::Clear)
+            }
+        }
+        #[doc = "ADDR match flag clear\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Amcw {
+            #[doc = "1: Clear the corresponding flag"]
+            Clear = 1,
+        }
+        impl From<Amcw> for bool {
+            #[inline(always)]
+            fn from(variant: Amcw) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `AMC` writer - ADDR match flag clear"]
-        pub type AmcW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type AmcW<'a, REG> = crate::BitWriter1C<'a, REG, Amcw>;
+        impl<'a, REG> AmcW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Clear the corresponding flag"]
+            #[inline(always)]
+            pub fn clear(self) -> &'a mut crate::W<REG> {
+                self.variant(Amcw::Clear)
+            }
+        }
+        #[doc = "Wakeup from Deep-sleep mode flag clear\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Wucw {
+            #[doc = "1: Clear the corresponding flag"]
+            Clear = 1,
+        }
+        impl From<Wucw> for bool {
+            #[inline(always)]
+            fn from(variant: Wucw) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `WUC` writer - Wakeup from Deep-sleep mode flag clear"]
-        pub type WucW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type WucW<'a, REG> = crate::BitWriter1C<'a, REG, Wucw>;
+        impl<'a, REG> WucW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Clear the corresponding flag"]
+            #[inline(always)]
+            pub fn clear(self) -> &'a mut crate::W<REG> {
+                self.variant(Wucw::Clear)
+            }
+        }
         impl W {
             #[doc = "Bit 0 - Parity error flag clear"]
             #[inline(always)]
@@ -65193,6 +65605,7 @@ pub mod lpuart {
         #[doc = "`write(|w| ..)` method takes [`intc::W`](W) writer structure"]
         impl crate::Writable for IntcSpec {
             type Safety = crate::Unsafe;
+            const ONE_TO_MODIFY_FIELDS_BITMAP: u32 = 0x0012_025f;
         }
         #[doc = "`reset()` method sets INTC to value 0"]
         impl crate::Resettable for IntcSpec {}
