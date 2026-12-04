@@ -1,0 +1,78 @@
+# GD32L23x User Manual Rev2.6 and Device Firmware Pack 1.0.3.
+I2C0:
+  CTL0:
+    I2CEN:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+    DENT:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+    DENR:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+    GCEN:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+    PECEN:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+  CTL1:
+    TRDIR:
+      Transmit: [0, "Transmit"]
+      Receive: [1, "Receive"]
+    ADD10EN:
+      Bit7: [0, "Bit7"]
+      Bit10: [1, "Bit10"]
+    AUTOEND:
+      Software: [0, "Software"]
+      Automatic: [1, "Automatic"]
+    RELOAD:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+  STATC:
+    _modify:
+      SMBALTC:
+        modifiedWriteValues: "oneToClear"
+      TIMEOUTC:
+        modifiedWriteValues: "oneToClear"
+      PECERRC:
+        modifiedWriteValues: "oneToClear"
+      OUERRC:
+        modifiedWriteValues: "oneToClear"
+      LOSTARBC:
+        modifiedWriteValues: "oneToClear"
+      BERRC:
+        modifiedWriteValues: "oneToClear"
+      STPDETC:
+        modifiedWriteValues: "oneToClear"
+      NACKC:
+        modifiedWriteValues: "oneToClear"
+      ADDSENDC:
+        modifiedWriteValues: "oneToClear"
+    SMBALTC:
+      _write:
+        Clear: [1, "Clear the flag"]
+    TIMEOUTC:
+      _write:
+        Clear: [1, "Clear the flag"]
+    PECERRC:
+      _write:
+        Clear: [1, "Clear the flag"]
+    OUERRC:
+      _write:
+        Clear: [1, "Clear the flag"]
+    LOSTARBC:
+      _write:
+        Clear: [1, "Clear the flag"]
+    BERRC:
+      _write:
+        Clear: [1, "Clear the flag"]
+    STPDETC:
+      _write:
+        Clear: [1, "Clear the flag"]
+    NACKC:
+      _write:
+        Clear: [1, "Clear the flag"]
+    ADDSENDC:
+      _write:
+        Clear: [1, "Clear the flag"]

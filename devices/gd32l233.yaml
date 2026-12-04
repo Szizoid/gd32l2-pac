@@ -9,6 +9,7 @@ _include:
   - ../peripherals/fmc/fmc_controls.yaml
   - ../peripherals/fwdgt/fwdgt.yaml
   - ../peripherals/gpio/gpio.yaml
+  - ../peripherals/i2c/i2c_controls.yaml
   - ../peripherals/lpuart/lpuart_controls.yaml
   - ../peripherals/pmu/pmu_controls.yaml
   - ../peripherals/rcu/rcu_controls.yaml
