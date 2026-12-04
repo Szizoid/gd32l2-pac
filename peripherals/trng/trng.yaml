@@ -1,0 +1,39 @@
+# GD32L23x User Manual Rev2.6, chapter 9.
+TRNG:
+  _modify:
+    DATA:
+      access: "read-only"
+  CTL:
+    IE:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+    TRNGEN:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+  STAT:
+    SEIF:
+      _write:
+        Clear: [0, "Clear the flag"]
+    CEIF:
+      _write:
+        Clear: [0, "Clear the flag"]
+    _modify:
+      SEIF:
+        modifiedWriteValues: "zeroToClear"
+      CEIF:
+        modifiedWriteValues: "zeroToClear"
+      SECS:
+        access: "read-only"
+      CECS:
+        access: "read-only"
+      DRDY:
+        access: "read-only"
+    SECS:
+      NoError: [0, "NoError"]
+      Error: [1, "Error"]
+    CECS:
+      NoError: [0, "NoError"]
+      Error: [1, "Error"]
+    DRDY:
+      NotReady: [0, "NotReady"]
+      Ready: [1, "Ready"]

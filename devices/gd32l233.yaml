@@ -28,6 +28,7 @@ _include:
   - ../peripherals/timer/channels.yaml
   - ../peripherals/timer/events.yaml
   - ../peripherals/timer/timer_controls.yaml
+  - ../peripherals/trng/trng.yaml
   - ../peripherals/usart/events.yaml
   - ../peripherals/usart/usart_controls.yaml
   - ../peripherals/vref/vref.yaml
