@@ -25,7 +25,7 @@ patch: $(NORMALIZED_SVD)
 generate: patch
 	mkdir -p $(GENERATED) src/gd32l233
 	$(SVD2RUST) --target cortex-m --edition 2024 --make-mod --generic-mod \
-	    --reexport-interrupt --ident-formats-theme legacy \
+	    --reexport-interrupt \
 	    -i $(PATCHED_SVD) -o $(GENERATED)
 	rustfmt --edition 2024 $(GENERATED)/mod.rs $(GENERATED)/generic.rs
 	cp $(GENERATED)/mod.rs $(GENERATED)/device.x src/gd32l233/
