@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Set up Rust
+        run: |
+          rustup toolchain install stable --profile minimal --component rustfmt --target thumbv8m.base-none-eabi
+          rustup default stable
+      - name: Install PAC generators
+        run: |
+          cargo install svdtools --version 0.5.0 --locked
+          cargo install svd2rust --version 0.37.1 --locked
+      - name: Regenerate and check PAC
+        run: |
+          make check
+          git diff --exit-code -- src/
+      - name: Check formatting and feature combinations
+        run: |
+          cargo fmt --check
+          cargo check --no-default-features
+          cargo check --target thumbv8m.base-none-eabi --features gd32l233

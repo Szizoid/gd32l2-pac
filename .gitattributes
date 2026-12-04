@@ -1,0 +1,2 @@
+/svd/vendor/*.svd -text whitespace=-trailing-space
+/src/*/device.x whitespace=-blank-at-eof

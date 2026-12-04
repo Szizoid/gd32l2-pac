@@ -1,0 +1,8 @@
+_svd: ../target/generate/GD32L23x.svd
+
+_modify:
+  cpu:
+    # GD32L233RC has no FPU (Keil device description).
+    fpuPresent: false
+    # __NVIC_PRIO_BITS in Device/Include/gd32l23x.h from GD32L23x_DFP 1.0.3.
+    nvicPrioBits: 2
