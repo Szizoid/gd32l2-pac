@@ -1,0 +1,215 @@
+# GD32L23x User Manual Rev2.6, chapter 18.
+TIMER1:
+  INTF:
+    CH3OF:
+      _write:
+        Clear: [0, "Clear the flag"]
+    CH2OF:
+      _write:
+        Clear: [0, "Clear the flag"]
+    CH1OF:
+      _write:
+        Clear: [0, "Clear the flag"]
+    CH0OF:
+      _write:
+        Clear: [0, "Clear the flag"]
+    TRGIF:
+      _write:
+        Clear: [0, "Clear the flag"]
+    CH3IF:
+      _write:
+        Clear: [0, "Clear the flag"]
+    CH2IF:
+      _write:
+        Clear: [0, "Clear the flag"]
+    CH1IF:
+      _write:
+        Clear: [0, "Clear the flag"]
+    CH0IF:
+      _write:
+        Clear: [0, "Clear the flag"]
+    UPIF:
+      _write:
+        Clear: [0, "Clear the flag"]
+    _modify:
+      CH3OF:
+        modifiedWriteValues: "zeroToClear"
+      CH2OF:
+        modifiedWriteValues: "zeroToClear"
+      CH1OF:
+        modifiedWriteValues: "zeroToClear"
+      CH0OF:
+        modifiedWriteValues: "zeroToClear"
+      TRGIF:
+        modifiedWriteValues: "zeroToClear"
+      CH3IF:
+        modifiedWriteValues: "zeroToClear"
+      CH2IF:
+        modifiedWriteValues: "zeroToClear"
+      CH1IF:
+        modifiedWriteValues: "zeroToClear"
+      CH0IF:
+        modifiedWriteValues: "zeroToClear"
+      UPIF:
+        modifiedWriteValues: "zeroToClear"
+  SWEVG:
+    TRGG:
+      _write:
+        Trigger: [1, "Generate the software event"]
+    CH3G:
+      _write:
+        Trigger: [1, "Generate the software event"]
+    CH2G:
+      _write:
+        Trigger: [1, "Generate the software event"]
+    CH1G:
+      _write:
+        Trigger: [1, "Generate the software event"]
+    CH0G:
+      _write:
+        Trigger: [1, "Generate the software event"]
+    UPG:
+      _write:
+        Trigger: [1, "Generate the software event"]
+TIMER2:
+  INTF:
+    CH3OF:
+      _write:
+        Clear: [0, "Clear the flag"]
+    CH2OF:
+      _write:
+        Clear: [0, "Clear the flag"]
+    CH1OF:
+      _write:
+        Clear: [0, "Clear the flag"]
+    CH0OF:
+      _write:
+        Clear: [0, "Clear the flag"]
+    TRGIF:
+      _write:
+        Clear: [0, "Clear the flag"]
+    CH3IF:
+      _write:
+        Clear: [0, "Clear the flag"]
+    CH2IF:
+      _write:
+        Clear: [0, "Clear the flag"]
+    CH1IF:
+      _write:
+        Clear: [0, "Clear the flag"]
+    CH0IF:
+      _write:
+        Clear: [0, "Clear the flag"]
+    UPIF:
+      _write:
+        Clear: [0, "Clear the flag"]
+    _modify:
+      CH3OF:
+        modifiedWriteValues: "zeroToClear"
+      CH2OF:
+        modifiedWriteValues: "zeroToClear"
+      CH1OF:
+        modifiedWriteValues: "zeroToClear"
+      CH0OF:
+        modifiedWriteValues: "zeroToClear"
+      TRGIF:
+        modifiedWriteValues: "zeroToClear"
+      CH3IF:
+        modifiedWriteValues: "zeroToClear"
+      CH2IF:
+        modifiedWriteValues: "zeroToClear"
+      CH1IF:
+        modifiedWriteValues: "zeroToClear"
+      CH0IF:
+        modifiedWriteValues: "zeroToClear"
+      UPIF:
+        modifiedWriteValues: "zeroToClear"
+  SWEVG:
+    TRGG:
+      _write:
+        Trigger: [1, "Generate the software event"]
+    CH3G:
+      _write:
+        Trigger: [1, "Generate the software event"]
+    CH2G:
+      _write:
+        Trigger: [1, "Generate the software event"]
+    CH1G:
+      _write:
+        Trigger: [1, "Generate the software event"]
+    CH0G:
+      _write:
+        Trigger: [1, "Generate the software event"]
+    UPG:
+      _write:
+        Trigger: [1, "Generate the software event"]
+TIMER5:
+  INTF:
+    UPIF:
+      _write:
+        Clear: [0, "Clear the flag"]
+    _modify:
+      UPIF:
+        modifiedWriteValues: "zeroToClear"
+  SWEVG:
+    UPG:
+      _write:
+        Trigger: [1, "Generate the software event"]
+TIMER6:
+  INTF:
+    UPIF:
+      _write:
+        Clear: [0, "Clear the flag"]
+    _modify:
+      UPIF:
+        modifiedWriteValues: "zeroToClear"
+  SWEVG:
+    UPG:
+      _write:
+        Trigger: [1, "Generate the software event"]
+TIMER8:
+  INTF:
+    CH1OF:
+      _write:
+        Clear: [0, "Clear the flag"]
+    CH0OF:
+      _write:
+        Clear: [0, "Clear the flag"]
+    TRGIF:
+      _write:
+        Clear: [0, "Clear the flag"]
+    CH1IF:
+      _write:
+        Clear: [0, "Clear the flag"]
+    CH0IF:
+      _write:
+        Clear: [0, "Clear the flag"]
+    UPIF:
+      _write:
+        Clear: [0, "Clear the flag"]
+    _modify:
+      CH1OF:
+        modifiedWriteValues: "zeroToClear"
+      CH0OF:
+        modifiedWriteValues: "zeroToClear"
+      TRGIF:
+        modifiedWriteValues: "zeroToClear"
+      CH1IF:
+        modifiedWriteValues: "zeroToClear"
+      CH0IF:
+        modifiedWriteValues: "zeroToClear"
+      UPIF:
+        modifiedWriteValues: "zeroToClear"
+  SWEVG:
+    TRGG:
+      _write:
+        Trigger: [1, "Generate the software event"]
+    CH1G:
+      _write:
+        Trigger: [1, "Generate the software event"]
+    CH0G:
+      _write:
+        Trigger: [1, "Generate the software event"]
+    UPG:
+      _write:
+        Trigger: [1, "Generate the software event"]
