@@ -8745,22 +8745,153 @@ pub mod dmamux {
         pub type MuxinidR = crate::FieldReader;
         #[doc = "Field `MUXINID` writer - Multiplexer input identification"]
         pub type MuxinidW<'a, REG> = crate::FieldWriter<'a, REG, 6>;
+        #[doc = "Synchronization overrun interrupt enable\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Soie {
+            #[doc = "0: Disabled"]
+            Disabled = 0,
+            #[doc = "1: Enabled"]
+            Enabled = 1,
+        }
+        impl From<Soie> for bool {
+            #[inline(always)]
+            fn from(variant: Soie) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `SOIE` reader - Synchronization overrun interrupt enable"]
-        pub type SoieR = crate::BitReader;
+        pub type SoieR = crate::BitReader<Soie>;
+        impl SoieR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Soie {
+                match self.bits {
+                    false => Soie::Disabled,
+                    true => Soie::Enabled,
+                }
+            }
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn is_disabled(&self) -> bool {
+                *self == Soie::Disabled
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn is_enabled(&self) -> bool {
+                *self == Soie::Enabled
+            }
+        }
         #[doc = "Field `SOIE` writer - Synchronization overrun interrupt enable"]
-        pub type SoieW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type SoieW<'a, REG> = crate::BitWriter<'a, REG, Soie>;
+        impl<'a, REG> SoieW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn disabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Soie::Disabled)
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn enabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Soie::Enabled)
+            }
+        }
         #[doc = "Field `EVGEN` reader - Event generation enable"]
-        pub type EvgenR = crate::BitReader;
-        #[doc = "Field `EVGEN` writer - Event generation enable"]
-        pub type EvgenW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use SoieR as EvgenR;
         #[doc = "Field `SYNCEN` reader - Synchronization enable"]
-        pub type SyncenR = crate::BitReader;
+        pub use SoieR as SyncenR;
+        #[doc = "Field `EVGEN` writer - Event generation enable"]
+        pub use SoieW as EvgenW;
         #[doc = "Field `SYNCEN` writer - Synchronization enable"]
-        pub type SyncenW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use SoieW as SyncenW;
+        #[doc = "Synchronization input polarity\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Syncp {
+            #[doc = "0: No edge detection"]
+            Disabled = 0,
+            #[doc = "1: Rising edge"]
+            Rising = 1,
+            #[doc = "2: Falling edge"]
+            Falling = 2,
+            #[doc = "3: Both edges"]
+            Both = 3,
+        }
+        impl From<Syncp> for u8 {
+            #[inline(always)]
+            fn from(variant: Syncp) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Syncp {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Syncp {}
         #[doc = "Field `SYNCP` reader - Synchronization input polarity"]
-        pub type SyncpR = crate::FieldReader;
+        pub type SyncpR = crate::FieldReader<Syncp>;
+        impl SyncpR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Syncp {
+                match self.bits {
+                    0 => Syncp::Disabled,
+                    1 => Syncp::Rising,
+                    2 => Syncp::Falling,
+                    3 => Syncp::Both,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "No edge detection"]
+            #[inline(always)]
+            pub fn is_disabled(&self) -> bool {
+                *self == Syncp::Disabled
+            }
+            #[doc = "Rising edge"]
+            #[inline(always)]
+            pub fn is_rising(&self) -> bool {
+                *self == Syncp::Rising
+            }
+            #[doc = "Falling edge"]
+            #[inline(always)]
+            pub fn is_falling(&self) -> bool {
+                *self == Syncp::Falling
+            }
+            #[doc = "Both edges"]
+            #[inline(always)]
+            pub fn is_both(&self) -> bool {
+                *self == Syncp::Both
+            }
+        }
         #[doc = "Field `SYNCP` writer - Synchronization input polarity"]
-        pub type SyncpW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub type SyncpW<'a, REG> = crate::FieldWriter<'a, REG, 2, Syncp, crate::Safe>;
+        impl<'a, REG> SyncpW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "No edge detection"]
+            #[inline(always)]
+            pub fn disabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Syncp::Disabled)
+            }
+            #[doc = "Rising edge"]
+            #[inline(always)]
+            pub fn rising(self) -> &'a mut crate::W<REG> {
+                self.variant(Syncp::Rising)
+            }
+            #[doc = "Falling edge"]
+            #[inline(always)]
+            pub fn falling(self) -> &'a mut crate::W<REG> {
+                self.variant(Syncp::Falling)
+            }
+            #[doc = "Both edges"]
+            #[inline(always)]
+            pub fn both(self) -> &'a mut crate::W<REG> {
+                self.variant(Syncp::Both)
+            }
+        }
         #[doc = "Field `NBR` reader - Number of DMA requests to forward"]
         pub type NbrR = crate::FieldReader;
         #[doc = "Field `NBR` writer - Number of DMA requests to forward"]
@@ -8870,22 +9001,153 @@ pub mod dmamux {
         pub type MuxinidR = crate::FieldReader;
         #[doc = "Field `MUXINID` writer - Multiplexer input identification"]
         pub type MuxinidW<'a, REG> = crate::FieldWriter<'a, REG, 6>;
+        #[doc = "Synchronization overrun interrupt enable\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Soie {
+            #[doc = "0: Disabled"]
+            Disabled = 0,
+            #[doc = "1: Enabled"]
+            Enabled = 1,
+        }
+        impl From<Soie> for bool {
+            #[inline(always)]
+            fn from(variant: Soie) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `SOIE` reader - Synchronization overrun interrupt enable"]
-        pub type SoieR = crate::BitReader;
+        pub type SoieR = crate::BitReader<Soie>;
+        impl SoieR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Soie {
+                match self.bits {
+                    false => Soie::Disabled,
+                    true => Soie::Enabled,
+                }
+            }
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn is_disabled(&self) -> bool {
+                *self == Soie::Disabled
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn is_enabled(&self) -> bool {
+                *self == Soie::Enabled
+            }
+        }
         #[doc = "Field `SOIE` writer - Synchronization overrun interrupt enable"]
-        pub type SoieW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type SoieW<'a, REG> = crate::BitWriter<'a, REG, Soie>;
+        impl<'a, REG> SoieW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn disabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Soie::Disabled)
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn enabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Soie::Enabled)
+            }
+        }
         #[doc = "Field `EVGEN` reader - Event generation enable"]
-        pub type EvgenR = crate::BitReader;
-        #[doc = "Field `EVGEN` writer - Event generation enable"]
-        pub type EvgenW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use SoieR as EvgenR;
         #[doc = "Field `SYNCEN` reader - Synchronization enable"]
-        pub type SyncenR = crate::BitReader;
+        pub use SoieR as SyncenR;
+        #[doc = "Field `EVGEN` writer - Event generation enable"]
+        pub use SoieW as EvgenW;
         #[doc = "Field `SYNCEN` writer - Synchronization enable"]
-        pub type SyncenW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use SoieW as SyncenW;
+        #[doc = "Synchronization input polarity\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Syncp {
+            #[doc = "0: No edge detection"]
+            Disabled = 0,
+            #[doc = "1: Rising edge"]
+            Rising = 1,
+            #[doc = "2: Falling edge"]
+            Falling = 2,
+            #[doc = "3: Both edges"]
+            Both = 3,
+        }
+        impl From<Syncp> for u8 {
+            #[inline(always)]
+            fn from(variant: Syncp) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Syncp {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Syncp {}
         #[doc = "Field `SYNCP` reader - Synchronization input polarity"]
-        pub type SyncpR = crate::FieldReader;
+        pub type SyncpR = crate::FieldReader<Syncp>;
+        impl SyncpR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Syncp {
+                match self.bits {
+                    0 => Syncp::Disabled,
+                    1 => Syncp::Rising,
+                    2 => Syncp::Falling,
+                    3 => Syncp::Both,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "No edge detection"]
+            #[inline(always)]
+            pub fn is_disabled(&self) -> bool {
+                *self == Syncp::Disabled
+            }
+            #[doc = "Rising edge"]
+            #[inline(always)]
+            pub fn is_rising(&self) -> bool {
+                *self == Syncp::Rising
+            }
+            #[doc = "Falling edge"]
+            #[inline(always)]
+            pub fn is_falling(&self) -> bool {
+                *self == Syncp::Falling
+            }
+            #[doc = "Both edges"]
+            #[inline(always)]
+            pub fn is_both(&self) -> bool {
+                *self == Syncp::Both
+            }
+        }
         #[doc = "Field `SYNCP` writer - Synchronization input polarity"]
-        pub type SyncpW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub type SyncpW<'a, REG> = crate::FieldWriter<'a, REG, 2, Syncp, crate::Safe>;
+        impl<'a, REG> SyncpW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "No edge detection"]
+            #[inline(always)]
+            pub fn disabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Syncp::Disabled)
+            }
+            #[doc = "Rising edge"]
+            #[inline(always)]
+            pub fn rising(self) -> &'a mut crate::W<REG> {
+                self.variant(Syncp::Rising)
+            }
+            #[doc = "Falling edge"]
+            #[inline(always)]
+            pub fn falling(self) -> &'a mut crate::W<REG> {
+                self.variant(Syncp::Falling)
+            }
+            #[doc = "Both edges"]
+            #[inline(always)]
+            pub fn both(self) -> &'a mut crate::W<REG> {
+                self.variant(Syncp::Both)
+            }
+        }
         #[doc = "Field `NBR` reader - Number of DMA requests to forward"]
         pub type NbrR = crate::FieldReader;
         #[doc = "Field `NBR` writer - Number of DMA requests to forward"]
@@ -8995,22 +9257,153 @@ pub mod dmamux {
         pub type MuxinidR = crate::FieldReader;
         #[doc = "Field `MUXINID` writer - Multiplexer input identification"]
         pub type MuxinidW<'a, REG> = crate::FieldWriter<'a, REG, 6>;
+        #[doc = "Synchronization overrun interrupt enable\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Soie {
+            #[doc = "0: Disabled"]
+            Disabled = 0,
+            #[doc = "1: Enabled"]
+            Enabled = 1,
+        }
+        impl From<Soie> for bool {
+            #[inline(always)]
+            fn from(variant: Soie) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `SOIE` reader - Synchronization overrun interrupt enable"]
-        pub type SoieR = crate::BitReader;
+        pub type SoieR = crate::BitReader<Soie>;
+        impl SoieR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Soie {
+                match self.bits {
+                    false => Soie::Disabled,
+                    true => Soie::Enabled,
+                }
+            }
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn is_disabled(&self) -> bool {
+                *self == Soie::Disabled
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn is_enabled(&self) -> bool {
+                *self == Soie::Enabled
+            }
+        }
         #[doc = "Field `SOIE` writer - Synchronization overrun interrupt enable"]
-        pub type SoieW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type SoieW<'a, REG> = crate::BitWriter<'a, REG, Soie>;
+        impl<'a, REG> SoieW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn disabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Soie::Disabled)
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn enabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Soie::Enabled)
+            }
+        }
         #[doc = "Field `EVGEN` reader - Event generation enable"]
-        pub type EvgenR = crate::BitReader;
-        #[doc = "Field `EVGEN` writer - Event generation enable"]
-        pub type EvgenW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use SoieR as EvgenR;
         #[doc = "Field `SYNCEN` reader - Synchronization enable"]
-        pub type SyncenR = crate::BitReader;
+        pub use SoieR as SyncenR;
+        #[doc = "Field `EVGEN` writer - Event generation enable"]
+        pub use SoieW as EvgenW;
         #[doc = "Field `SYNCEN` writer - Synchronization enable"]
-        pub type SyncenW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use SoieW as SyncenW;
+        #[doc = "Synchronization input polarity\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Syncp {
+            #[doc = "0: No edge detection"]
+            Disabled = 0,
+            #[doc = "1: Rising edge"]
+            Rising = 1,
+            #[doc = "2: Falling edge"]
+            Falling = 2,
+            #[doc = "3: Both edges"]
+            Both = 3,
+        }
+        impl From<Syncp> for u8 {
+            #[inline(always)]
+            fn from(variant: Syncp) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Syncp {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Syncp {}
         #[doc = "Field `SYNCP` reader - Synchronization input polarity"]
-        pub type SyncpR = crate::FieldReader;
+        pub type SyncpR = crate::FieldReader<Syncp>;
+        impl SyncpR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Syncp {
+                match self.bits {
+                    0 => Syncp::Disabled,
+                    1 => Syncp::Rising,
+                    2 => Syncp::Falling,
+                    3 => Syncp::Both,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "No edge detection"]
+            #[inline(always)]
+            pub fn is_disabled(&self) -> bool {
+                *self == Syncp::Disabled
+            }
+            #[doc = "Rising edge"]
+            #[inline(always)]
+            pub fn is_rising(&self) -> bool {
+                *self == Syncp::Rising
+            }
+            #[doc = "Falling edge"]
+            #[inline(always)]
+            pub fn is_falling(&self) -> bool {
+                *self == Syncp::Falling
+            }
+            #[doc = "Both edges"]
+            #[inline(always)]
+            pub fn is_both(&self) -> bool {
+                *self == Syncp::Both
+            }
+        }
         #[doc = "Field `SYNCP` writer - Synchronization input polarity"]
-        pub type SyncpW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub type SyncpW<'a, REG> = crate::FieldWriter<'a, REG, 2, Syncp, crate::Safe>;
+        impl<'a, REG> SyncpW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "No edge detection"]
+            #[inline(always)]
+            pub fn disabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Syncp::Disabled)
+            }
+            #[doc = "Rising edge"]
+            #[inline(always)]
+            pub fn rising(self) -> &'a mut crate::W<REG> {
+                self.variant(Syncp::Rising)
+            }
+            #[doc = "Falling edge"]
+            #[inline(always)]
+            pub fn falling(self) -> &'a mut crate::W<REG> {
+                self.variant(Syncp::Falling)
+            }
+            #[doc = "Both edges"]
+            #[inline(always)]
+            pub fn both(self) -> &'a mut crate::W<REG> {
+                self.variant(Syncp::Both)
+            }
+        }
         #[doc = "Field `NBR` reader - Number of DMA requests to forward"]
         pub type NbrR = crate::FieldReader;
         #[doc = "Field `NBR` writer - Number of DMA requests to forward"]
@@ -9120,22 +9513,153 @@ pub mod dmamux {
         pub type MuxinidR = crate::FieldReader;
         #[doc = "Field `MUXINID` writer - Multiplexer input identification"]
         pub type MuxinidW<'a, REG> = crate::FieldWriter<'a, REG, 6>;
+        #[doc = "Synchronization overrun interrupt enable\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Soie {
+            #[doc = "0: Disabled"]
+            Disabled = 0,
+            #[doc = "1: Enabled"]
+            Enabled = 1,
+        }
+        impl From<Soie> for bool {
+            #[inline(always)]
+            fn from(variant: Soie) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `SOIE` reader - Synchronization overrun interrupt enable"]
-        pub type SoieR = crate::BitReader;
+        pub type SoieR = crate::BitReader<Soie>;
+        impl SoieR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Soie {
+                match self.bits {
+                    false => Soie::Disabled,
+                    true => Soie::Enabled,
+                }
+            }
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn is_disabled(&self) -> bool {
+                *self == Soie::Disabled
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn is_enabled(&self) -> bool {
+                *self == Soie::Enabled
+            }
+        }
         #[doc = "Field `SOIE` writer - Synchronization overrun interrupt enable"]
-        pub type SoieW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type SoieW<'a, REG> = crate::BitWriter<'a, REG, Soie>;
+        impl<'a, REG> SoieW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn disabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Soie::Disabled)
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn enabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Soie::Enabled)
+            }
+        }
         #[doc = "Field `EVGEN` reader - Event generation enable"]
-        pub type EvgenR = crate::BitReader;
-        #[doc = "Field `EVGEN` writer - Event generation enable"]
-        pub type EvgenW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use SoieR as EvgenR;
         #[doc = "Field `SYNCEN` reader - Synchronization enable"]
-        pub type SyncenR = crate::BitReader;
+        pub use SoieR as SyncenR;
+        #[doc = "Field `EVGEN` writer - Event generation enable"]
+        pub use SoieW as EvgenW;
         #[doc = "Field `SYNCEN` writer - Synchronization enable"]
-        pub type SyncenW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use SoieW as SyncenW;
+        #[doc = "Synchronization input polarity\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Syncp {
+            #[doc = "0: No edge detection"]
+            Disabled = 0,
+            #[doc = "1: Rising edge"]
+            Rising = 1,
+            #[doc = "2: Falling edge"]
+            Falling = 2,
+            #[doc = "3: Both edges"]
+            Both = 3,
+        }
+        impl From<Syncp> for u8 {
+            #[inline(always)]
+            fn from(variant: Syncp) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Syncp {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Syncp {}
         #[doc = "Field `SYNCP` reader - Synchronization input polarity"]
-        pub type SyncpR = crate::FieldReader;
+        pub type SyncpR = crate::FieldReader<Syncp>;
+        impl SyncpR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Syncp {
+                match self.bits {
+                    0 => Syncp::Disabled,
+                    1 => Syncp::Rising,
+                    2 => Syncp::Falling,
+                    3 => Syncp::Both,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "No edge detection"]
+            #[inline(always)]
+            pub fn is_disabled(&self) -> bool {
+                *self == Syncp::Disabled
+            }
+            #[doc = "Rising edge"]
+            #[inline(always)]
+            pub fn is_rising(&self) -> bool {
+                *self == Syncp::Rising
+            }
+            #[doc = "Falling edge"]
+            #[inline(always)]
+            pub fn is_falling(&self) -> bool {
+                *self == Syncp::Falling
+            }
+            #[doc = "Both edges"]
+            #[inline(always)]
+            pub fn is_both(&self) -> bool {
+                *self == Syncp::Both
+            }
+        }
         #[doc = "Field `SYNCP` writer - Synchronization input polarity"]
-        pub type SyncpW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub type SyncpW<'a, REG> = crate::FieldWriter<'a, REG, 2, Syncp, crate::Safe>;
+        impl<'a, REG> SyncpW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "No edge detection"]
+            #[inline(always)]
+            pub fn disabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Syncp::Disabled)
+            }
+            #[doc = "Rising edge"]
+            #[inline(always)]
+            pub fn rising(self) -> &'a mut crate::W<REG> {
+                self.variant(Syncp::Rising)
+            }
+            #[doc = "Falling edge"]
+            #[inline(always)]
+            pub fn falling(self) -> &'a mut crate::W<REG> {
+                self.variant(Syncp::Falling)
+            }
+            #[doc = "Both edges"]
+            #[inline(always)]
+            pub fn both(self) -> &'a mut crate::W<REG> {
+                self.variant(Syncp::Both)
+            }
+        }
         #[doc = "Field `NBR` reader - Number of DMA requests to forward"]
         pub type NbrR = crate::FieldReader;
         #[doc = "Field `NBR` writer - Number of DMA requests to forward"]
@@ -9245,22 +9769,153 @@ pub mod dmamux {
         pub type MuxinidR = crate::FieldReader;
         #[doc = "Field `MUXINID` writer - Multiplexer input identification"]
         pub type MuxinidW<'a, REG> = crate::FieldWriter<'a, REG, 6>;
+        #[doc = "Synchronization overrun interrupt enable\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Soie {
+            #[doc = "0: Disabled"]
+            Disabled = 0,
+            #[doc = "1: Enabled"]
+            Enabled = 1,
+        }
+        impl From<Soie> for bool {
+            #[inline(always)]
+            fn from(variant: Soie) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `SOIE` reader - Synchronization overrun interrupt enable"]
-        pub type SoieR = crate::BitReader;
+        pub type SoieR = crate::BitReader<Soie>;
+        impl SoieR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Soie {
+                match self.bits {
+                    false => Soie::Disabled,
+                    true => Soie::Enabled,
+                }
+            }
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn is_disabled(&self) -> bool {
+                *self == Soie::Disabled
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn is_enabled(&self) -> bool {
+                *self == Soie::Enabled
+            }
+        }
         #[doc = "Field `SOIE` writer - Synchronization overrun interrupt enable"]
-        pub type SoieW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type SoieW<'a, REG> = crate::BitWriter<'a, REG, Soie>;
+        impl<'a, REG> SoieW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn disabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Soie::Disabled)
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn enabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Soie::Enabled)
+            }
+        }
         #[doc = "Field `EVGEN` reader - Event generation enable"]
-        pub type EvgenR = crate::BitReader;
-        #[doc = "Field `EVGEN` writer - Event generation enable"]
-        pub type EvgenW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use SoieR as EvgenR;
         #[doc = "Field `SYNCEN` reader - Synchronization enable"]
-        pub type SyncenR = crate::BitReader;
+        pub use SoieR as SyncenR;
+        #[doc = "Field `EVGEN` writer - Event generation enable"]
+        pub use SoieW as EvgenW;
         #[doc = "Field `SYNCEN` writer - Synchronization enable"]
-        pub type SyncenW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use SoieW as SyncenW;
+        #[doc = "Synchronization input polarity\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Syncp {
+            #[doc = "0: No edge detection"]
+            Disabled = 0,
+            #[doc = "1: Rising edge"]
+            Rising = 1,
+            #[doc = "2: Falling edge"]
+            Falling = 2,
+            #[doc = "3: Both edges"]
+            Both = 3,
+        }
+        impl From<Syncp> for u8 {
+            #[inline(always)]
+            fn from(variant: Syncp) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Syncp {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Syncp {}
         #[doc = "Field `SYNCP` reader - Synchronization input polarity"]
-        pub type SyncpR = crate::FieldReader;
+        pub type SyncpR = crate::FieldReader<Syncp>;
+        impl SyncpR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Syncp {
+                match self.bits {
+                    0 => Syncp::Disabled,
+                    1 => Syncp::Rising,
+                    2 => Syncp::Falling,
+                    3 => Syncp::Both,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "No edge detection"]
+            #[inline(always)]
+            pub fn is_disabled(&self) -> bool {
+                *self == Syncp::Disabled
+            }
+            #[doc = "Rising edge"]
+            #[inline(always)]
+            pub fn is_rising(&self) -> bool {
+                *self == Syncp::Rising
+            }
+            #[doc = "Falling edge"]
+            #[inline(always)]
+            pub fn is_falling(&self) -> bool {
+                *self == Syncp::Falling
+            }
+            #[doc = "Both edges"]
+            #[inline(always)]
+            pub fn is_both(&self) -> bool {
+                *self == Syncp::Both
+            }
+        }
         #[doc = "Field `SYNCP` writer - Synchronization input polarity"]
-        pub type SyncpW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub type SyncpW<'a, REG> = crate::FieldWriter<'a, REG, 2, Syncp, crate::Safe>;
+        impl<'a, REG> SyncpW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "No edge detection"]
+            #[inline(always)]
+            pub fn disabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Syncp::Disabled)
+            }
+            #[doc = "Rising edge"]
+            #[inline(always)]
+            pub fn rising(self) -> &'a mut crate::W<REG> {
+                self.variant(Syncp::Rising)
+            }
+            #[doc = "Falling edge"]
+            #[inline(always)]
+            pub fn falling(self) -> &'a mut crate::W<REG> {
+                self.variant(Syncp::Falling)
+            }
+            #[doc = "Both edges"]
+            #[inline(always)]
+            pub fn both(self) -> &'a mut crate::W<REG> {
+                self.variant(Syncp::Both)
+            }
+        }
         #[doc = "Field `NBR` reader - Number of DMA requests to forward"]
         pub type NbrR = crate::FieldReader;
         #[doc = "Field `NBR` writer - Number of DMA requests to forward"]
@@ -9370,22 +10025,153 @@ pub mod dmamux {
         pub type MuxinidR = crate::FieldReader;
         #[doc = "Field `MUXINID` writer - Multiplexer input identification"]
         pub type MuxinidW<'a, REG> = crate::FieldWriter<'a, REG, 6>;
+        #[doc = "Synchronization overrun interrupt enable\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Soie {
+            #[doc = "0: Disabled"]
+            Disabled = 0,
+            #[doc = "1: Enabled"]
+            Enabled = 1,
+        }
+        impl From<Soie> for bool {
+            #[inline(always)]
+            fn from(variant: Soie) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `SOIE` reader - Synchronization overrun interrupt enable"]
-        pub type SoieR = crate::BitReader;
+        pub type SoieR = crate::BitReader<Soie>;
+        impl SoieR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Soie {
+                match self.bits {
+                    false => Soie::Disabled,
+                    true => Soie::Enabled,
+                }
+            }
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn is_disabled(&self) -> bool {
+                *self == Soie::Disabled
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn is_enabled(&self) -> bool {
+                *self == Soie::Enabled
+            }
+        }
         #[doc = "Field `SOIE` writer - Synchronization overrun interrupt enable"]
-        pub type SoieW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type SoieW<'a, REG> = crate::BitWriter<'a, REG, Soie>;
+        impl<'a, REG> SoieW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn disabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Soie::Disabled)
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn enabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Soie::Enabled)
+            }
+        }
         #[doc = "Field `EVGEN` reader - Event generation enable"]
-        pub type EvgenR = crate::BitReader;
-        #[doc = "Field `EVGEN` writer - Event generation enable"]
-        pub type EvgenW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use SoieR as EvgenR;
         #[doc = "Field `SYNCEN` reader - Synchronization enable"]
-        pub type SyncenR = crate::BitReader;
+        pub use SoieR as SyncenR;
+        #[doc = "Field `EVGEN` writer - Event generation enable"]
+        pub use SoieW as EvgenW;
         #[doc = "Field `SYNCEN` writer - Synchronization enable"]
-        pub type SyncenW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use SoieW as SyncenW;
+        #[doc = "Synchronization input polarity\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Syncp {
+            #[doc = "0: No edge detection"]
+            Disabled = 0,
+            #[doc = "1: Rising edge"]
+            Rising = 1,
+            #[doc = "2: Falling edge"]
+            Falling = 2,
+            #[doc = "3: Both edges"]
+            Both = 3,
+        }
+        impl From<Syncp> for u8 {
+            #[inline(always)]
+            fn from(variant: Syncp) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Syncp {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Syncp {}
         #[doc = "Field `SYNCP` reader - Synchronization input polarity"]
-        pub type SyncpR = crate::FieldReader;
+        pub type SyncpR = crate::FieldReader<Syncp>;
+        impl SyncpR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Syncp {
+                match self.bits {
+                    0 => Syncp::Disabled,
+                    1 => Syncp::Rising,
+                    2 => Syncp::Falling,
+                    3 => Syncp::Both,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "No edge detection"]
+            #[inline(always)]
+            pub fn is_disabled(&self) -> bool {
+                *self == Syncp::Disabled
+            }
+            #[doc = "Rising edge"]
+            #[inline(always)]
+            pub fn is_rising(&self) -> bool {
+                *self == Syncp::Rising
+            }
+            #[doc = "Falling edge"]
+            #[inline(always)]
+            pub fn is_falling(&self) -> bool {
+                *self == Syncp::Falling
+            }
+            #[doc = "Both edges"]
+            #[inline(always)]
+            pub fn is_both(&self) -> bool {
+                *self == Syncp::Both
+            }
+        }
         #[doc = "Field `SYNCP` writer - Synchronization input polarity"]
-        pub type SyncpW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub type SyncpW<'a, REG> = crate::FieldWriter<'a, REG, 2, Syncp, crate::Safe>;
+        impl<'a, REG> SyncpW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "No edge detection"]
+            #[inline(always)]
+            pub fn disabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Syncp::Disabled)
+            }
+            #[doc = "Rising edge"]
+            #[inline(always)]
+            pub fn rising(self) -> &'a mut crate::W<REG> {
+                self.variant(Syncp::Rising)
+            }
+            #[doc = "Falling edge"]
+            #[inline(always)]
+            pub fn falling(self) -> &'a mut crate::W<REG> {
+                self.variant(Syncp::Falling)
+            }
+            #[doc = "Both edges"]
+            #[inline(always)]
+            pub fn both(self) -> &'a mut crate::W<REG> {
+                self.variant(Syncp::Both)
+            }
+        }
         #[doc = "Field `NBR` reader - Number of DMA requests to forward"]
         pub type NbrR = crate::FieldReader;
         #[doc = "Field `NBR` writer - Number of DMA requests to forward"]
@@ -9495,22 +10281,153 @@ pub mod dmamux {
         pub type MuxinidR = crate::FieldReader;
         #[doc = "Field `MUXINID` writer - Multiplexer input identification"]
         pub type MuxinidW<'a, REG> = crate::FieldWriter<'a, REG, 6>;
+        #[doc = "Synchronization overrun interrupt enable\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Soie {
+            #[doc = "0: Disabled"]
+            Disabled = 0,
+            #[doc = "1: Enabled"]
+            Enabled = 1,
+        }
+        impl From<Soie> for bool {
+            #[inline(always)]
+            fn from(variant: Soie) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `SOIE` reader - Synchronization overrun interrupt enable"]
-        pub type SoieR = crate::BitReader;
+        pub type SoieR = crate::BitReader<Soie>;
+        impl SoieR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Soie {
+                match self.bits {
+                    false => Soie::Disabled,
+                    true => Soie::Enabled,
+                }
+            }
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn is_disabled(&self) -> bool {
+                *self == Soie::Disabled
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn is_enabled(&self) -> bool {
+                *self == Soie::Enabled
+            }
+        }
         #[doc = "Field `SOIE` writer - Synchronization overrun interrupt enable"]
-        pub type SoieW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type SoieW<'a, REG> = crate::BitWriter<'a, REG, Soie>;
+        impl<'a, REG> SoieW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn disabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Soie::Disabled)
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn enabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Soie::Enabled)
+            }
+        }
         #[doc = "Field `EVGEN` reader - Event generation enable"]
-        pub type EvgenR = crate::BitReader;
-        #[doc = "Field `EVGEN` writer - Event generation enable"]
-        pub type EvgenW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use SoieR as EvgenR;
         #[doc = "Field `SYNCEN` reader - Synchronization enable"]
-        pub type SyncenR = crate::BitReader;
+        pub use SoieR as SyncenR;
+        #[doc = "Field `EVGEN` writer - Event generation enable"]
+        pub use SoieW as EvgenW;
         #[doc = "Field `SYNCEN` writer - Synchronization enable"]
-        pub type SyncenW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use SoieW as SyncenW;
+        #[doc = "Synchronization input polarity\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Syncp {
+            #[doc = "0: No edge detection"]
+            Disabled = 0,
+            #[doc = "1: Rising edge"]
+            Rising = 1,
+            #[doc = "2: Falling edge"]
+            Falling = 2,
+            #[doc = "3: Both edges"]
+            Both = 3,
+        }
+        impl From<Syncp> for u8 {
+            #[inline(always)]
+            fn from(variant: Syncp) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Syncp {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Syncp {}
         #[doc = "Field `SYNCP` reader - Synchronization input polarity"]
-        pub type SyncpR = crate::FieldReader;
+        pub type SyncpR = crate::FieldReader<Syncp>;
+        impl SyncpR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Syncp {
+                match self.bits {
+                    0 => Syncp::Disabled,
+                    1 => Syncp::Rising,
+                    2 => Syncp::Falling,
+                    3 => Syncp::Both,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "No edge detection"]
+            #[inline(always)]
+            pub fn is_disabled(&self) -> bool {
+                *self == Syncp::Disabled
+            }
+            #[doc = "Rising edge"]
+            #[inline(always)]
+            pub fn is_rising(&self) -> bool {
+                *self == Syncp::Rising
+            }
+            #[doc = "Falling edge"]
+            #[inline(always)]
+            pub fn is_falling(&self) -> bool {
+                *self == Syncp::Falling
+            }
+            #[doc = "Both edges"]
+            #[inline(always)]
+            pub fn is_both(&self) -> bool {
+                *self == Syncp::Both
+            }
+        }
         #[doc = "Field `SYNCP` writer - Synchronization input polarity"]
-        pub type SyncpW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub type SyncpW<'a, REG> = crate::FieldWriter<'a, REG, 2, Syncp, crate::Safe>;
+        impl<'a, REG> SyncpW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "No edge detection"]
+            #[inline(always)]
+            pub fn disabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Syncp::Disabled)
+            }
+            #[doc = "Rising edge"]
+            #[inline(always)]
+            pub fn rising(self) -> &'a mut crate::W<REG> {
+                self.variant(Syncp::Rising)
+            }
+            #[doc = "Falling edge"]
+            #[inline(always)]
+            pub fn falling(self) -> &'a mut crate::W<REG> {
+                self.variant(Syncp::Falling)
+            }
+            #[doc = "Both edges"]
+            #[inline(always)]
+            pub fn both(self) -> &'a mut crate::W<REG> {
+                self.variant(Syncp::Both)
+            }
+        }
         #[doc = "Field `NBR` reader - Number of DMA requests to forward"]
         pub type NbrR = crate::FieldReader;
         #[doc = "Field `NBR` writer - Number of DMA requests to forward"]
@@ -9682,20 +10599,42 @@ pub mod dmamux {
     pub mod rm_intc {
         #[doc = "Register `RM_INTC` writer"]
         pub type W = crate::W<RmIntcSpec>;
+        #[doc = "Clear bit for synchronization overrun event flag of request multiplexer channel 0\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Soifc0w {
+            #[doc = "1: Clear the synchronization overrun flag"]
+            Clear = 1,
+        }
+        impl From<Soifc0w> for bool {
+            #[inline(always)]
+            fn from(variant: Soifc0w) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `SOIFC0` writer - Clear bit for synchronization overrun event flag of request multiplexer channel 0"]
-        pub type Soifc0W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type Soifc0W<'a, REG> = crate::BitWriter<'a, REG, Soifc0w>;
+        impl<'a, REG> Soifc0W<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Clear the synchronization overrun flag"]
+            #[inline(always)]
+            pub fn clear(self) -> &'a mut crate::W<REG> {
+                self.variant(Soifc0w::Clear)
+            }
+        }
         #[doc = "Field `SOIFC1` writer - Clear bit for synchronization overrun event flag of request multiplexer channel 1"]
-        pub type Soifc1W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Soifc0W as Soifc1W;
         #[doc = "Field `SOIFC2` writer - Clear bit for synchronization overrun event flag of request multiplexer channel 2"]
-        pub type Soifc2W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Soifc0W as Soifc2W;
         #[doc = "Field `SOIFC3` writer - Clear bit for synchronization overrun event flag of request multiplexer channel 3"]
-        pub type Soifc3W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Soifc0W as Soifc3W;
         #[doc = "Field `SOIFC4` writer - Clear bit for synchronization overrun event flag of request multiplexer channel 4"]
-        pub type Soifc4W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Soifc0W as Soifc4W;
         #[doc = "Field `SOIFC5` writer - Clear bit for synchronization overrun event flag of request multiplexer channel 5"]
-        pub type Soifc5W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Soifc0W as Soifc5W;
         #[doc = "Field `SOIFC6` writer - Clear bit for synchronization overrun event flag of request multiplexer channel 6"]
-        pub type Soifc6W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Soifc0W as Soifc6W;
         impl W {
             #[doc = "Bit 0 - Clear bit for synchronization overrun event flag of request multiplexer channel 0"]
             #[inline(always)]
@@ -9758,18 +10697,149 @@ pub mod dmamux {
         pub type TidR = crate::FieldReader;
         #[doc = "Field `TID` writer - Trigger input identification"]
         pub type TidW<'a, REG> = crate::FieldWriter<'a, REG, 5>;
+        #[doc = "Trigger overrun interrupt enable\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Toie {
+            #[doc = "0: Disabled"]
+            Disabled = 0,
+            #[doc = "1: Enabled"]
+            Enabled = 1,
+        }
+        impl From<Toie> for bool {
+            #[inline(always)]
+            fn from(variant: Toie) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `TOIE` reader - Trigger overrun interrupt enable"]
-        pub type ToieR = crate::BitReader;
+        pub type ToieR = crate::BitReader<Toie>;
+        impl ToieR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Toie {
+                match self.bits {
+                    false => Toie::Disabled,
+                    true => Toie::Enabled,
+                }
+            }
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn is_disabled(&self) -> bool {
+                *self == Toie::Disabled
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn is_enabled(&self) -> bool {
+                *self == Toie::Enabled
+            }
+        }
         #[doc = "Field `TOIE` writer - Trigger overrun interrupt enable"]
-        pub type ToieW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type ToieW<'a, REG> = crate::BitWriter<'a, REG, Toie>;
+        impl<'a, REG> ToieW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn disabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Toie::Disabled)
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn enabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Toie::Enabled)
+            }
+        }
         #[doc = "Field `RGEN` reader - DMAMUX request generator channel x enable"]
-        pub type RgenR = crate::BitReader;
+        pub use ToieR as RgenR;
         #[doc = "Field `RGEN` writer - DMAMUX request generator channel x enable"]
-        pub type RgenW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use ToieW as RgenW;
+        #[doc = "DMA request generator trigger polarity\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Rgtp {
+            #[doc = "0: No edge detection"]
+            Disabled = 0,
+            #[doc = "1: Rising edge"]
+            Rising = 1,
+            #[doc = "2: Falling edge"]
+            Falling = 2,
+            #[doc = "3: Both edges"]
+            Both = 3,
+        }
+        impl From<Rgtp> for u8 {
+            #[inline(always)]
+            fn from(variant: Rgtp) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Rgtp {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Rgtp {}
         #[doc = "Field `RGTP` reader - DMA request generator trigger polarity"]
-        pub type RgtpR = crate::FieldReader;
+        pub type RgtpR = crate::FieldReader<Rgtp>;
+        impl RgtpR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Rgtp {
+                match self.bits {
+                    0 => Rgtp::Disabled,
+                    1 => Rgtp::Rising,
+                    2 => Rgtp::Falling,
+                    3 => Rgtp::Both,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "No edge detection"]
+            #[inline(always)]
+            pub fn is_disabled(&self) -> bool {
+                *self == Rgtp::Disabled
+            }
+            #[doc = "Rising edge"]
+            #[inline(always)]
+            pub fn is_rising(&self) -> bool {
+                *self == Rgtp::Rising
+            }
+            #[doc = "Falling edge"]
+            #[inline(always)]
+            pub fn is_falling(&self) -> bool {
+                *self == Rgtp::Falling
+            }
+            #[doc = "Both edges"]
+            #[inline(always)]
+            pub fn is_both(&self) -> bool {
+                *self == Rgtp::Both
+            }
+        }
         #[doc = "Field `RGTP` writer - DMA request generator trigger polarity"]
-        pub type RgtpW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub type RgtpW<'a, REG> = crate::FieldWriter<'a, REG, 2, Rgtp, crate::Safe>;
+        impl<'a, REG> RgtpW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "No edge detection"]
+            #[inline(always)]
+            pub fn disabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Rgtp::Disabled)
+            }
+            #[doc = "Rising edge"]
+            #[inline(always)]
+            pub fn rising(self) -> &'a mut crate::W<REG> {
+                self.variant(Rgtp::Rising)
+            }
+            #[doc = "Falling edge"]
+            #[inline(always)]
+            pub fn falling(self) -> &'a mut crate::W<REG> {
+                self.variant(Rgtp::Falling)
+            }
+            #[doc = "Both edges"]
+            #[inline(always)]
+            pub fn both(self) -> &'a mut crate::W<REG> {
+                self.variant(Rgtp::Both)
+            }
+        }
         #[doc = "Field `NBRG` reader - Number of DMA requests to be generated"]
         pub type NbrgR = crate::FieldReader;
         #[doc = "Field `NBRG` writer - Number of DMA requests to be generated"]
@@ -9855,14 +10925,149 @@ pub mod dmamux {
         pub type TidR = crate::FieldReader;
         #[doc = "Field `TID` writer - Trigger input identification"]
         pub type TidW<'a, REG> = crate::FieldWriter<'a, REG, 5>;
+        #[doc = "Trigger overrun interrupt enable\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Toie {
+            #[doc = "0: Disabled"]
+            Disabled = 0,
+            #[doc = "1: Enabled"]
+            Enabled = 1,
+        }
+        impl From<Toie> for bool {
+            #[inline(always)]
+            fn from(variant: Toie) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `TOIE` reader - Trigger overrun interrupt enable"]
-        pub type ToieR = crate::BitReader;
+        pub type ToieR = crate::BitReader<Toie>;
+        impl ToieR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Toie {
+                match self.bits {
+                    false => Toie::Disabled,
+                    true => Toie::Enabled,
+                }
+            }
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn is_disabled(&self) -> bool {
+                *self == Toie::Disabled
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn is_enabled(&self) -> bool {
+                *self == Toie::Enabled
+            }
+        }
         #[doc = "Field `TOIE` writer - Trigger overrun interrupt enable"]
-        pub type ToieW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type ToieW<'a, REG> = crate::BitWriter<'a, REG, Toie>;
+        impl<'a, REG> ToieW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn disabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Toie::Disabled)
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn enabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Toie::Enabled)
+            }
+        }
+        #[doc = "Field `RGEN` reader - Request generator channel enable"]
+        pub use ToieR as RgenR;
+        #[doc = "Field `RGEN` writer - Request generator channel enable"]
+        pub use ToieW as RgenW;
+        #[doc = "DMA request generator trigger polarity\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Rgtp {
+            #[doc = "0: No edge detection"]
+            Disabled = 0,
+            #[doc = "1: Rising edge"]
+            Rising = 1,
+            #[doc = "2: Falling edge"]
+            Falling = 2,
+            #[doc = "3: Both edges"]
+            Both = 3,
+        }
+        impl From<Rgtp> for u8 {
+            #[inline(always)]
+            fn from(variant: Rgtp) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Rgtp {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Rgtp {}
         #[doc = "Field `RGTP` reader - DMA request generator trigger polarity"]
-        pub type RgtpR = crate::FieldReader;
+        pub type RgtpR = crate::FieldReader<Rgtp>;
+        impl RgtpR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Rgtp {
+                match self.bits {
+                    0 => Rgtp::Disabled,
+                    1 => Rgtp::Rising,
+                    2 => Rgtp::Falling,
+                    3 => Rgtp::Both,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "No edge detection"]
+            #[inline(always)]
+            pub fn is_disabled(&self) -> bool {
+                *self == Rgtp::Disabled
+            }
+            #[doc = "Rising edge"]
+            #[inline(always)]
+            pub fn is_rising(&self) -> bool {
+                *self == Rgtp::Rising
+            }
+            #[doc = "Falling edge"]
+            #[inline(always)]
+            pub fn is_falling(&self) -> bool {
+                *self == Rgtp::Falling
+            }
+            #[doc = "Both edges"]
+            #[inline(always)]
+            pub fn is_both(&self) -> bool {
+                *self == Rgtp::Both
+            }
+        }
         #[doc = "Field `RGTP` writer - DMA request generator trigger polarity"]
-        pub type RgtpW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub type RgtpW<'a, REG> = crate::FieldWriter<'a, REG, 2, Rgtp, crate::Safe>;
+        impl<'a, REG> RgtpW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "No edge detection"]
+            #[inline(always)]
+            pub fn disabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Rgtp::Disabled)
+            }
+            #[doc = "Rising edge"]
+            #[inline(always)]
+            pub fn rising(self) -> &'a mut crate::W<REG> {
+                self.variant(Rgtp::Rising)
+            }
+            #[doc = "Falling edge"]
+            #[inline(always)]
+            pub fn falling(self) -> &'a mut crate::W<REG> {
+                self.variant(Rgtp::Falling)
+            }
+            #[doc = "Both edges"]
+            #[inline(always)]
+            pub fn both(self) -> &'a mut crate::W<REG> {
+                self.variant(Rgtp::Both)
+            }
+        }
         #[doc = "Field `NBRG` reader - Number of DMA requests to be generated"]
         pub type NbrgR = crate::FieldReader;
         #[doc = "Field `NBRG` writer - Number of DMA requests to be generated"]
@@ -9878,10 +11083,15 @@ pub mod dmamux {
             pub fn toie(&self) -> ToieR {
                 ToieR::new(((self.bits >> 8) & 1) != 0)
             }
-            #[doc = "Bits 16:17 - DMA request generator trigger polarity"]
+            #[doc = "Bit 16 - Request generator channel enable"]
+            #[inline(always)]
+            pub fn rgen(&self) -> RgenR {
+                RgenR::new(((self.bits >> 16) & 1) != 0)
+            }
+            #[doc = "Bits 17:18 - DMA request generator trigger polarity"]
             #[inline(always)]
             pub fn rgtp(&self) -> RgtpR {
-                RgtpR::new(((self.bits >> 16) & 3) as u8)
+                RgtpR::new(((self.bits >> 17) & 3) as u8)
             }
             #[doc = "Bits 19:23 - Number of DMA requests to be generated"]
             #[inline(always)]
@@ -9900,10 +11110,15 @@ pub mod dmamux {
             pub fn toie(&mut self) -> ToieW<'_, RgCh1cfgSpec> {
                 ToieW::new(self, 8)
             }
-            #[doc = "Bits 16:17 - DMA request generator trigger polarity"]
+            #[doc = "Bit 16 - Request generator channel enable"]
+            #[inline(always)]
+            pub fn rgen(&mut self) -> RgenW<'_, RgCh1cfgSpec> {
+                RgenW::new(self, 16)
+            }
+            #[doc = "Bits 17:18 - DMA request generator trigger polarity"]
             #[inline(always)]
             pub fn rgtp(&mut self) -> RgtpW<'_, RgCh1cfgSpec> {
-                RgtpW::new(self, 16)
+                RgtpW::new(self, 17)
             }
             #[doc = "Bits 19:23 - Number of DMA requests to be generated"]
             #[inline(always)]
@@ -9938,14 +11153,149 @@ pub mod dmamux {
         pub type TidR = crate::FieldReader;
         #[doc = "Field `TID` writer - Trigger input identification"]
         pub type TidW<'a, REG> = crate::FieldWriter<'a, REG, 5>;
+        #[doc = "Trigger overrun interrupt enable\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Toie {
+            #[doc = "0: Disabled"]
+            Disabled = 0,
+            #[doc = "1: Enabled"]
+            Enabled = 1,
+        }
+        impl From<Toie> for bool {
+            #[inline(always)]
+            fn from(variant: Toie) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `TOIE` reader - Trigger overrun interrupt enable"]
-        pub type ToieR = crate::BitReader;
+        pub type ToieR = crate::BitReader<Toie>;
+        impl ToieR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Toie {
+                match self.bits {
+                    false => Toie::Disabled,
+                    true => Toie::Enabled,
+                }
+            }
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn is_disabled(&self) -> bool {
+                *self == Toie::Disabled
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn is_enabled(&self) -> bool {
+                *self == Toie::Enabled
+            }
+        }
         #[doc = "Field `TOIE` writer - Trigger overrun interrupt enable"]
-        pub type ToieW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type ToieW<'a, REG> = crate::BitWriter<'a, REG, Toie>;
+        impl<'a, REG> ToieW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn disabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Toie::Disabled)
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn enabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Toie::Enabled)
+            }
+        }
+        #[doc = "Field `RGEN` reader - Request generator channel enable"]
+        pub use ToieR as RgenR;
+        #[doc = "Field `RGEN` writer - Request generator channel enable"]
+        pub use ToieW as RgenW;
+        #[doc = "DMA request generator trigger polarity\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Rgtp {
+            #[doc = "0: No edge detection"]
+            Disabled = 0,
+            #[doc = "1: Rising edge"]
+            Rising = 1,
+            #[doc = "2: Falling edge"]
+            Falling = 2,
+            #[doc = "3: Both edges"]
+            Both = 3,
+        }
+        impl From<Rgtp> for u8 {
+            #[inline(always)]
+            fn from(variant: Rgtp) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Rgtp {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Rgtp {}
         #[doc = "Field `RGTP` reader - DMA request generator trigger polarity"]
-        pub type RgtpR = crate::FieldReader;
+        pub type RgtpR = crate::FieldReader<Rgtp>;
+        impl RgtpR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Rgtp {
+                match self.bits {
+                    0 => Rgtp::Disabled,
+                    1 => Rgtp::Rising,
+                    2 => Rgtp::Falling,
+                    3 => Rgtp::Both,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "No edge detection"]
+            #[inline(always)]
+            pub fn is_disabled(&self) -> bool {
+                *self == Rgtp::Disabled
+            }
+            #[doc = "Rising edge"]
+            #[inline(always)]
+            pub fn is_rising(&self) -> bool {
+                *self == Rgtp::Rising
+            }
+            #[doc = "Falling edge"]
+            #[inline(always)]
+            pub fn is_falling(&self) -> bool {
+                *self == Rgtp::Falling
+            }
+            #[doc = "Both edges"]
+            #[inline(always)]
+            pub fn is_both(&self) -> bool {
+                *self == Rgtp::Both
+            }
+        }
         #[doc = "Field `RGTP` writer - DMA request generator trigger polarity"]
-        pub type RgtpW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub type RgtpW<'a, REG> = crate::FieldWriter<'a, REG, 2, Rgtp, crate::Safe>;
+        impl<'a, REG> RgtpW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "No edge detection"]
+            #[inline(always)]
+            pub fn disabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Rgtp::Disabled)
+            }
+            #[doc = "Rising edge"]
+            #[inline(always)]
+            pub fn rising(self) -> &'a mut crate::W<REG> {
+                self.variant(Rgtp::Rising)
+            }
+            #[doc = "Falling edge"]
+            #[inline(always)]
+            pub fn falling(self) -> &'a mut crate::W<REG> {
+                self.variant(Rgtp::Falling)
+            }
+            #[doc = "Both edges"]
+            #[inline(always)]
+            pub fn both(self) -> &'a mut crate::W<REG> {
+                self.variant(Rgtp::Both)
+            }
+        }
         #[doc = "Field `NBRG` reader - Number of DMA requests to be generated"]
         pub type NbrgR = crate::FieldReader;
         #[doc = "Field `NBRG` writer - Number of DMA requests to be generated"]
@@ -9961,10 +11311,15 @@ pub mod dmamux {
             pub fn toie(&self) -> ToieR {
                 ToieR::new(((self.bits >> 8) & 1) != 0)
             }
-            #[doc = "Bits 16:17 - DMA request generator trigger polarity"]
+            #[doc = "Bit 16 - Request generator channel enable"]
+            #[inline(always)]
+            pub fn rgen(&self) -> RgenR {
+                RgenR::new(((self.bits >> 16) & 1) != 0)
+            }
+            #[doc = "Bits 17:18 - DMA request generator trigger polarity"]
             #[inline(always)]
             pub fn rgtp(&self) -> RgtpR {
-                RgtpR::new(((self.bits >> 16) & 3) as u8)
+                RgtpR::new(((self.bits >> 17) & 3) as u8)
             }
             #[doc = "Bits 19:23 - Number of DMA requests to be generated"]
             #[inline(always)]
@@ -9983,10 +11338,15 @@ pub mod dmamux {
             pub fn toie(&mut self) -> ToieW<'_, RgCh2cfgSpec> {
                 ToieW::new(self, 8)
             }
-            #[doc = "Bits 16:17 - DMA request generator trigger polarity"]
+            #[doc = "Bit 16 - Request generator channel enable"]
+            #[inline(always)]
+            pub fn rgen(&mut self) -> RgenW<'_, RgCh2cfgSpec> {
+                RgenW::new(self, 16)
+            }
+            #[doc = "Bits 17:18 - DMA request generator trigger polarity"]
             #[inline(always)]
             pub fn rgtp(&mut self) -> RgtpW<'_, RgCh2cfgSpec> {
-                RgtpW::new(self, 16)
+                RgtpW::new(self, 17)
             }
             #[doc = "Bits 19:23 - Number of DMA requests to be generated"]
             #[inline(always)]
@@ -10021,14 +11381,149 @@ pub mod dmamux {
         pub type TidR = crate::FieldReader;
         #[doc = "Field `TID` writer - Trigger input identification"]
         pub type TidW<'a, REG> = crate::FieldWriter<'a, REG, 5>;
+        #[doc = "Trigger overrun interrupt enable\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Toie {
+            #[doc = "0: Disabled"]
+            Disabled = 0,
+            #[doc = "1: Enabled"]
+            Enabled = 1,
+        }
+        impl From<Toie> for bool {
+            #[inline(always)]
+            fn from(variant: Toie) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `TOIE` reader - Trigger overrun interrupt enable"]
-        pub type ToieR = crate::BitReader;
+        pub type ToieR = crate::BitReader<Toie>;
+        impl ToieR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Toie {
+                match self.bits {
+                    false => Toie::Disabled,
+                    true => Toie::Enabled,
+                }
+            }
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn is_disabled(&self) -> bool {
+                *self == Toie::Disabled
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn is_enabled(&self) -> bool {
+                *self == Toie::Enabled
+            }
+        }
         #[doc = "Field `TOIE` writer - Trigger overrun interrupt enable"]
-        pub type ToieW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type ToieW<'a, REG> = crate::BitWriter<'a, REG, Toie>;
+        impl<'a, REG> ToieW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn disabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Toie::Disabled)
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn enabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Toie::Enabled)
+            }
+        }
+        #[doc = "Field `RGEN` reader - Request generator channel enable"]
+        pub use ToieR as RgenR;
+        #[doc = "Field `RGEN` writer - Request generator channel enable"]
+        pub use ToieW as RgenW;
+        #[doc = "DMA request generator trigger polarity\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Rgtp {
+            #[doc = "0: No edge detection"]
+            Disabled = 0,
+            #[doc = "1: Rising edge"]
+            Rising = 1,
+            #[doc = "2: Falling edge"]
+            Falling = 2,
+            #[doc = "3: Both edges"]
+            Both = 3,
+        }
+        impl From<Rgtp> for u8 {
+            #[inline(always)]
+            fn from(variant: Rgtp) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Rgtp {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Rgtp {}
         #[doc = "Field `RGTP` reader - DMA request generator trigger polarity"]
-        pub type RgtpR = crate::FieldReader;
+        pub type RgtpR = crate::FieldReader<Rgtp>;
+        impl RgtpR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Rgtp {
+                match self.bits {
+                    0 => Rgtp::Disabled,
+                    1 => Rgtp::Rising,
+                    2 => Rgtp::Falling,
+                    3 => Rgtp::Both,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "No edge detection"]
+            #[inline(always)]
+            pub fn is_disabled(&self) -> bool {
+                *self == Rgtp::Disabled
+            }
+            #[doc = "Rising edge"]
+            #[inline(always)]
+            pub fn is_rising(&self) -> bool {
+                *self == Rgtp::Rising
+            }
+            #[doc = "Falling edge"]
+            #[inline(always)]
+            pub fn is_falling(&self) -> bool {
+                *self == Rgtp::Falling
+            }
+            #[doc = "Both edges"]
+            #[inline(always)]
+            pub fn is_both(&self) -> bool {
+                *self == Rgtp::Both
+            }
+        }
         #[doc = "Field `RGTP` writer - DMA request generator trigger polarity"]
-        pub type RgtpW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub type RgtpW<'a, REG> = crate::FieldWriter<'a, REG, 2, Rgtp, crate::Safe>;
+        impl<'a, REG> RgtpW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "No edge detection"]
+            #[inline(always)]
+            pub fn disabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Rgtp::Disabled)
+            }
+            #[doc = "Rising edge"]
+            #[inline(always)]
+            pub fn rising(self) -> &'a mut crate::W<REG> {
+                self.variant(Rgtp::Rising)
+            }
+            #[doc = "Falling edge"]
+            #[inline(always)]
+            pub fn falling(self) -> &'a mut crate::W<REG> {
+                self.variant(Rgtp::Falling)
+            }
+            #[doc = "Both edges"]
+            #[inline(always)]
+            pub fn both(self) -> &'a mut crate::W<REG> {
+                self.variant(Rgtp::Both)
+            }
+        }
         #[doc = "Field `NBRG` reader - Number of DMA requests to be generated"]
         pub type NbrgR = crate::FieldReader;
         #[doc = "Field `NBRG` writer - Number of DMA requests to be generated"]
@@ -10044,10 +11539,15 @@ pub mod dmamux {
             pub fn toie(&self) -> ToieR {
                 ToieR::new(((self.bits >> 8) & 1) != 0)
             }
-            #[doc = "Bits 16:17 - DMA request generator trigger polarity"]
+            #[doc = "Bit 16 - Request generator channel enable"]
+            #[inline(always)]
+            pub fn rgen(&self) -> RgenR {
+                RgenR::new(((self.bits >> 16) & 1) != 0)
+            }
+            #[doc = "Bits 17:18 - DMA request generator trigger polarity"]
             #[inline(always)]
             pub fn rgtp(&self) -> RgtpR {
-                RgtpR::new(((self.bits >> 16) & 3) as u8)
+                RgtpR::new(((self.bits >> 17) & 3) as u8)
             }
             #[doc = "Bits 19:23 - Number of DMA requests to be generated"]
             #[inline(always)]
@@ -10066,10 +11566,15 @@ pub mod dmamux {
             pub fn toie(&mut self) -> ToieW<'_, RgCh3cfgSpec> {
                 ToieW::new(self, 8)
             }
-            #[doc = "Bits 16:17 - DMA request generator trigger polarity"]
+            #[doc = "Bit 16 - Request generator channel enable"]
+            #[inline(always)]
+            pub fn rgen(&mut self) -> RgenW<'_, RgCh3cfgSpec> {
+                RgenW::new(self, 16)
+            }
+            #[doc = "Bits 17:18 - DMA request generator trigger polarity"]
             #[inline(always)]
             pub fn rgtp(&mut self) -> RgtpW<'_, RgCh3cfgSpec> {
-                RgtpW::new(self, 16)
+                RgtpW::new(self, 17)
             }
             #[doc = "Bits 19:23 - Number of DMA requests to be generated"]
             #[inline(always)]
@@ -10138,50 +11643,74 @@ pub mod dmamux {
         #[doc = "`reset()` method sets RG_INTF to value 0"]
         impl crate::Resettable for RgIntfSpec {}
     }
-    #[doc = "RG_INTC (r) register accessor: Rquest generator interrupt flag clear register\n\nYou can [`read`](crate::Reg::read) this register and get [`rg_intc::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@rg_intc`] module"]
+    #[doc = "RG_INTC (w) register accessor: Rquest generator interrupt flag clear register\n\nYou can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`rg_intc::W`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@rg_intc`] module"]
     #[doc(alias = "RG_INTC")]
     pub type RgIntc = crate::Reg<rg_intc::RgIntcSpec>;
     #[doc = "Rquest generator interrupt flag clear register"]
     pub mod rg_intc {
-        #[doc = "Register `RG_INTC` reader"]
-        pub type R = crate::R<RgIntcSpec>;
-        #[doc = "Field `TOIFC0` reader - Clear bit for trigger overrun event flag of request generator channel 0"]
-        pub type Toifc0R = crate::BitReader;
-        #[doc = "Field `TOIFC1` reader - Clear bit for trigger overrun event flag of request generator channel 1"]
-        pub type Toifc1R = crate::BitReader;
-        #[doc = "Field `TOIFC2` reader - Clear bit for trigger overrun event flag of request generator channel 2"]
-        pub type Toifc2R = crate::BitReader;
-        #[doc = "Field `TOIFC3` reader - Clear bit for trigger overrun event flag of request generator channel 3"]
-        pub type Toifc3R = crate::BitReader;
-        impl R {
+        #[doc = "Register `RG_INTC` writer"]
+        pub type W = crate::W<RgIntcSpec>;
+        #[doc = "Clear bit for trigger overrun event flag of request generator channel 0\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Toifc0w {
+            #[doc = "1: Clear the trigger overrun flag"]
+            Clear = 1,
+        }
+        impl From<Toifc0w> for bool {
+            #[inline(always)]
+            fn from(variant: Toifc0w) -> Self {
+                variant as u8 != 0
+            }
+        }
+        #[doc = "Field `TOIFC0` writer - Clear bit for trigger overrun event flag of request generator channel 0"]
+        pub type Toifc0W<'a, REG> = crate::BitWriter<'a, REG, Toifc0w>;
+        impl<'a, REG> Toifc0W<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Clear the trigger overrun flag"]
+            #[inline(always)]
+            pub fn clear(self) -> &'a mut crate::W<REG> {
+                self.variant(Toifc0w::Clear)
+            }
+        }
+        #[doc = "Field `TOIFC1` writer - Clear bit for trigger overrun event flag of request generator channel 1"]
+        pub use Toifc0W as Toifc1W;
+        #[doc = "Field `TOIFC2` writer - Clear bit for trigger overrun event flag of request generator channel 2"]
+        pub use Toifc0W as Toifc2W;
+        #[doc = "Field `TOIFC3` writer - Clear bit for trigger overrun event flag of request generator channel 3"]
+        pub use Toifc0W as Toifc3W;
+        impl W {
             #[doc = "Bit 0 - Clear bit for trigger overrun event flag of request generator channel 0"]
             #[inline(always)]
-            pub fn toifc0(&self) -> Toifc0R {
-                Toifc0R::new((self.bits & 1) != 0)
+            pub fn toifc0(&mut self) -> Toifc0W<'_, RgIntcSpec> {
+                Toifc0W::new(self, 0)
             }
             #[doc = "Bit 1 - Clear bit for trigger overrun event flag of request generator channel 1"]
             #[inline(always)]
-            pub fn toifc1(&self) -> Toifc1R {
-                Toifc1R::new(((self.bits >> 1) & 1) != 0)
+            pub fn toifc1(&mut self) -> Toifc1W<'_, RgIntcSpec> {
+                Toifc1W::new(self, 1)
             }
             #[doc = "Bit 2 - Clear bit for trigger overrun event flag of request generator channel 2"]
             #[inline(always)]
-            pub fn toifc2(&self) -> Toifc2R {
-                Toifc2R::new(((self.bits >> 2) & 1) != 0)
+            pub fn toifc2(&mut self) -> Toifc2W<'_, RgIntcSpec> {
+                Toifc2W::new(self, 2)
             }
             #[doc = "Bit 3 - Clear bit for trigger overrun event flag of request generator channel 3"]
             #[inline(always)]
-            pub fn toifc3(&self) -> Toifc3R {
-                Toifc3R::new(((self.bits >> 3) & 1) != 0)
+            pub fn toifc3(&mut self) -> Toifc3W<'_, RgIntcSpec> {
+                Toifc3W::new(self, 3)
             }
         }
-        #[doc = "Rquest generator interrupt flag clear register\n\nYou can [`read`](crate::Reg::read) this register and get [`rg_intc::R`](R). See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+        #[doc = "Rquest generator interrupt flag clear register\n\nYou can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`rg_intc::W`](W). See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
         pub struct RgIntcSpec;
         impl crate::RegisterSpec for RgIntcSpec {
             type Ux = u32;
         }
-        #[doc = "`read()` method returns [`rg_intc::R`](R) reader structure"]
-        impl crate::Readable for RgIntcSpec {}
+        #[doc = "`write(|w| ..)` method takes [`rg_intc::W`](W) writer structure"]
+        impl crate::Writable for RgIntcSpec {
+            type Safety = crate::Unsafe;
+        }
         #[doc = "`reset()` method sets RG_INTC to value 0"]
         impl crate::Resettable for RgIntcSpec {}
     }

@@ -1,0 +1,40 @@
+# GD32L23x User Manual Rev2.6, section 12.6, and gd32l23x_dma.h.
+DMAMUX:
+  _modify:
+    RG_INTC:
+      access: write-only
+  "RM_CH[0-6]CFG":
+    "SYNCEN,EVGEN,SOIE":
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+    SYNCP:
+      Disabled: [0, "No edge detection"]
+      Rising: [1, "Rising edge"]
+      Falling: [2, "Falling edge"]
+      Both: [3, "Both edges"]
+  "RG_CH[1-3]CFG":
+    _modify:
+      RGTP:
+        bitOffset: 17
+    _add:
+      RGEN:
+        description: Request generator channel enable
+        bitOffset: 16
+        bitWidth: 1
+  "RG_CH[0-3]CFG":
+    "RGEN,TOIE":
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+    RGTP:
+      Disabled: [0, "No edge detection"]
+      Rising: [1, "Rising edge"]
+      Falling: [2, "Falling edge"]
+      Both: [3, "Both edges"]
+  RM_INTC:
+    "SOIFC*":
+      _write:
+        Clear: [1, "Clear the synchronization overrun flag"]
+  RG_INTC:
+    "TOIFC*":
+      _write:
+        Clear: [1, "Clear the trigger overrun flag"]
