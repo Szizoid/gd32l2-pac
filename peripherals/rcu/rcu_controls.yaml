@@ -1,0 +1,65 @@
+# GD32L23x User Manual Rev2.6 and Device Firmware Pack 1.0.3.
+RCU:
+  CTL:
+    IRC16MEN:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+    HXTALEN:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+    PLLEN:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+    IRC48MEN:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+  CFG0:
+    SCS:
+      Irc16m: [0, "Irc16m"]
+      Hxtal: [1, "Hxtal"]
+      Pll: [2, "Pll"]
+      Irc48m: [3, "Irc48m"]
+    SCSS:
+      Irc16m: [0, "Irc16m"]
+      Hxtal: [1, "Hxtal"]
+      Pll: [2, "Pll"]
+      Irc48m: [3, "Irc48m"]
+    AHBPSC:
+      Div1: [0, "Divide by 1"]
+      Div2: [8, "Divide by 2"]
+      Div4: [9, "Divide by 4"]
+      Div8: [10, "Divide by 8"]
+      Div16: [11, "Divide by 16"]
+      Div64: [12, "Divide by 64"]
+      Div128: [13, "Divide by 128"]
+      Div256: [14, "Divide by 256"]
+      Div512: [15, "Divide by 512"]
+    APB1PSC:
+      Div1: [0, "Divide by 1"]
+      Div2: [4, "Divide by 2"]
+      Div4: [5, "Divide by 4"]
+      Div8: [6, "Divide by 8"]
+      Div16: [7, "Divide by 16"]
+    APB2PSC:
+      Div1: [0, "Divide by 1"]
+      Div2: [4, "Divide by 2"]
+      Div4: [5, "Divide by 4"]
+      Div8: [6, "Divide by 8"]
+      Div16: [7, "Divide by 16"]
+  APB1EN:
+    "*EN":
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+  APB2EN:
+    "*EN":
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+  AHB2EN:
+    "*EN":
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+  CFG2:
+    "I2C[012]SEL":
+      Ckapb1: [0, "Ckapb1"]
+      Cksys: [1, "Cksys"]
+      Irc16mdiv: [2, "Irc16mdiv"]

@@ -30484,10 +30484,59 @@ pub mod rcu {
         pub type R = crate::R<CtlSpec>;
         #[doc = "Register `CTL` writer"]
         pub type W = crate::W<CtlSpec>;
+        #[doc = "Internal High Speed oscillator Enable\n\nValue on reset: 1"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Irc16men {
+            #[doc = "0: Disabled"]
+            Disabled = 0,
+            #[doc = "1: Enabled"]
+            Enabled = 1,
+        }
+        impl From<Irc16men> for bool {
+            #[inline(always)]
+            fn from(variant: Irc16men) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `IRC16MEN` reader - Internal High Speed oscillator Enable"]
-        pub type Irc16menR = crate::BitReader;
+        pub type Irc16menR = crate::BitReader<Irc16men>;
+        impl Irc16menR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Irc16men {
+                match self.bits {
+                    false => Irc16men::Disabled,
+                    true => Irc16men::Enabled,
+                }
+            }
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn is_disabled(&self) -> bool {
+                *self == Irc16men::Disabled
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn is_enabled(&self) -> bool {
+                *self == Irc16men::Enabled
+            }
+        }
         #[doc = "Field `IRC16MEN` writer - Internal High Speed oscillator Enable"]
-        pub type Irc16menW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type Irc16menW<'a, REG> = crate::BitWriter<'a, REG, Irc16men>;
+        impl<'a, REG> Irc16menW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn disabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Irc16men::Disabled)
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn enabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Irc16men::Enabled)
+            }
+        }
         #[doc = "Field `IRC16MSTB` reader - IRC8M High Speed Internal Oscillator stabilization Flag"]
         pub type Irc16mstbR = crate::BitReader;
         #[doc = "Field `IRC16MADJ` reader - High Speed Internal Oscillator clock trim adjust value"]
@@ -30496,10 +30545,59 @@ pub mod rcu {
         pub type Irc16madjW<'a, REG> = crate::FieldWriter<'a, REG, 5>;
         #[doc = "Field `IRC16MCALIB` reader - High Speed Internal Oscillator calibration value register"]
         pub type Irc16mcalibR = crate::FieldReader;
+        #[doc = "External High Speed oscillator Enable\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Hxtalen {
+            #[doc = "0: Disabled"]
+            Disabled = 0,
+            #[doc = "1: Enabled"]
+            Enabled = 1,
+        }
+        impl From<Hxtalen> for bool {
+            #[inline(always)]
+            fn from(variant: Hxtalen) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `HXTALEN` reader - External High Speed oscillator Enable"]
-        pub type HxtalenR = crate::BitReader;
+        pub type HxtalenR = crate::BitReader<Hxtalen>;
+        impl HxtalenR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Hxtalen {
+                match self.bits {
+                    false => Hxtalen::Disabled,
+                    true => Hxtalen::Enabled,
+                }
+            }
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn is_disabled(&self) -> bool {
+                *self == Hxtalen::Disabled
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn is_enabled(&self) -> bool {
+                *self == Hxtalen::Enabled
+            }
+        }
         #[doc = "Field `HXTALEN` writer - External High Speed oscillator Enable"]
-        pub type HxtalenW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type HxtalenW<'a, REG> = crate::BitWriter<'a, REG, Hxtalen>;
+        impl<'a, REG> HxtalenW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn disabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Hxtalen::Disabled)
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn enabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Hxtalen::Enabled)
+            }
+        }
         #[doc = "Field `HXTALSTB` reader - External crystal oscillator (HXTAL) clock stabilization flag"]
         pub type HxtalstbR = crate::BitReader;
         #[doc = "Field `HXTALBPS` reader - External crystal oscillator (HXTAL) clock bypass mode enable"]
@@ -30510,10 +30608,59 @@ pub mod rcu {
         pub type CkmenR = crate::BitReader;
         #[doc = "Field `CKMEN` writer - HXTAL Clock Monitor Enable"]
         pub type CkmenW<'a, REG> = crate::BitWriter<'a, REG>;
+        #[doc = "Internal high speed oscillator enable\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Irc48men {
+            #[doc = "0: Disabled"]
+            Disabled = 0,
+            #[doc = "1: Enabled"]
+            Enabled = 1,
+        }
+        impl From<Irc48men> for bool {
+            #[inline(always)]
+            fn from(variant: Irc48men) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `IRC48MEN` reader - Internal high speed oscillator enable"]
-        pub type Irc48menR = crate::BitReader;
+        pub type Irc48menR = crate::BitReader<Irc48men>;
+        impl Irc48menR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Irc48men {
+                match self.bits {
+                    false => Irc48men::Disabled,
+                    true => Irc48men::Enabled,
+                }
+            }
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn is_disabled(&self) -> bool {
+                *self == Irc48men::Disabled
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn is_enabled(&self) -> bool {
+                *self == Irc48men::Enabled
+            }
+        }
         #[doc = "Field `IRC48MEN` writer - Internal high speed oscillator enable"]
-        pub type Irc48menW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type Irc48menW<'a, REG> = crate::BitWriter<'a, REG, Irc48men>;
+        impl<'a, REG> Irc48menW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn disabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Irc48men::Disabled)
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn enabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Irc48men::Enabled)
+            }
+        }
         #[doc = "Field `IRC48MSTB` reader - IRC48M oscillator stabilization flag"]
         pub type Irc48mstbR = crate::BitReader;
         #[doc = "Field `IRC48MSTB` writer - IRC48M oscillator stabilization flag"]
@@ -30526,10 +30673,59 @@ pub mod rcu {
         pub type LxtalckmdR = crate::BitReader;
         #[doc = "Field `LXTALCKMD` writer - LXTAL clock failure detection"]
         pub type LxtalckmdW<'a, REG> = crate::BitWriter<'a, REG>;
+        #[doc = "PLL enable\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Pllen {
+            #[doc = "0: Disabled"]
+            Disabled = 0,
+            #[doc = "1: Enabled"]
+            Enabled = 1,
+        }
+        impl From<Pllen> for bool {
+            #[inline(always)]
+            fn from(variant: Pllen) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `PLLEN` reader - PLL enable"]
-        pub type PllenR = crate::BitReader;
+        pub type PllenR = crate::BitReader<Pllen>;
+        impl PllenR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Pllen {
+                match self.bits {
+                    false => Pllen::Disabled,
+                    true => Pllen::Enabled,
+                }
+            }
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn is_disabled(&self) -> bool {
+                *self == Pllen::Disabled
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn is_enabled(&self) -> bool {
+                *self == Pllen::Enabled
+            }
+        }
         #[doc = "Field `PLLEN` writer - PLL enable"]
-        pub type PllenW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type PllenW<'a, REG> = crate::BitWriter<'a, REG, Pllen>;
+        impl<'a, REG> PllenW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn disabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Pllen::Disabled)
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn enabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Pllen::Enabled)
+            }
+        }
         #[doc = "Field `PLLSTB` reader - PLL Clock Stabilization Flag"]
         pub type PllstbR = crate::BitReader;
         impl R {
@@ -30681,24 +30877,499 @@ pub mod rcu {
         pub type R = crate::R<Cfg0Spec>;
         #[doc = "Register `CFG0` writer"]
         pub type W = crate::W<Cfg0Spec>;
+        #[doc = "System clock switch\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Scs {
+            #[doc = "0: Irc16m"]
+            Irc16m = 0,
+            #[doc = "1: Hxtal"]
+            Hxtal = 1,
+            #[doc = "2: Pll"]
+            Pll = 2,
+            #[doc = "3: Irc48m"]
+            Irc48m = 3,
+        }
+        impl From<Scs> for u8 {
+            #[inline(always)]
+            fn from(variant: Scs) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Scs {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Scs {}
         #[doc = "Field `SCS` reader - System clock switch"]
-        pub type ScsR = crate::FieldReader;
+        pub type ScsR = crate::FieldReader<Scs>;
+        impl ScsR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Scs {
+                match self.bits {
+                    0 => Scs::Irc16m,
+                    1 => Scs::Hxtal,
+                    2 => Scs::Pll,
+                    3 => Scs::Irc48m,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "Irc16m"]
+            #[inline(always)]
+            pub fn is_irc16m(&self) -> bool {
+                *self == Scs::Irc16m
+            }
+            #[doc = "Hxtal"]
+            #[inline(always)]
+            pub fn is_hxtal(&self) -> bool {
+                *self == Scs::Hxtal
+            }
+            #[doc = "Pll"]
+            #[inline(always)]
+            pub fn is_pll(&self) -> bool {
+                *self == Scs::Pll
+            }
+            #[doc = "Irc48m"]
+            #[inline(always)]
+            pub fn is_irc48m(&self) -> bool {
+                *self == Scs::Irc48m
+            }
+        }
         #[doc = "Field `SCS` writer - System clock switch"]
-        pub type ScsW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub type ScsW<'a, REG> = crate::FieldWriter<'a, REG, 2, Scs, crate::Safe>;
+        impl<'a, REG> ScsW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "Irc16m"]
+            #[inline(always)]
+            pub fn irc16m(self) -> &'a mut crate::W<REG> {
+                self.variant(Scs::Irc16m)
+            }
+            #[doc = "Hxtal"]
+            #[inline(always)]
+            pub fn hxtal(self) -> &'a mut crate::W<REG> {
+                self.variant(Scs::Hxtal)
+            }
+            #[doc = "Pll"]
+            #[inline(always)]
+            pub fn pll(self) -> &'a mut crate::W<REG> {
+                self.variant(Scs::Pll)
+            }
+            #[doc = "Irc48m"]
+            #[inline(always)]
+            pub fn irc48m(self) -> &'a mut crate::W<REG> {
+                self.variant(Scs::Irc48m)
+            }
+        }
+        #[doc = "System clock switch status\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Scss {
+            #[doc = "0: Irc16m"]
+            Irc16m = 0,
+            #[doc = "1: Hxtal"]
+            Hxtal = 1,
+            #[doc = "2: Pll"]
+            Pll = 2,
+            #[doc = "3: Irc48m"]
+            Irc48m = 3,
+        }
+        impl From<Scss> for u8 {
+            #[inline(always)]
+            fn from(variant: Scss) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Scss {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Scss {}
         #[doc = "Field `SCSS` reader - System clock switch status"]
-        pub type ScssR = crate::FieldReader;
+        pub type ScssR = crate::FieldReader<Scss>;
+        impl ScssR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Scss {
+                match self.bits {
+                    0 => Scss::Irc16m,
+                    1 => Scss::Hxtal,
+                    2 => Scss::Pll,
+                    3 => Scss::Irc48m,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "Irc16m"]
+            #[inline(always)]
+            pub fn is_irc16m(&self) -> bool {
+                *self == Scss::Irc16m
+            }
+            #[doc = "Hxtal"]
+            #[inline(always)]
+            pub fn is_hxtal(&self) -> bool {
+                *self == Scss::Hxtal
+            }
+            #[doc = "Pll"]
+            #[inline(always)]
+            pub fn is_pll(&self) -> bool {
+                *self == Scss::Pll
+            }
+            #[doc = "Irc48m"]
+            #[inline(always)]
+            pub fn is_irc48m(&self) -> bool {
+                *self == Scss::Irc48m
+            }
+        }
+        #[doc = "AHB prescaler selection\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Ahbpsc {
+            #[doc = "0: Divide by 1"]
+            Div1 = 0,
+            #[doc = "8: Divide by 2"]
+            Div2 = 8,
+            #[doc = "9: Divide by 4"]
+            Div4 = 9,
+            #[doc = "10: Divide by 8"]
+            Div8 = 10,
+            #[doc = "11: Divide by 16"]
+            Div16 = 11,
+            #[doc = "12: Divide by 64"]
+            Div64 = 12,
+            #[doc = "13: Divide by 128"]
+            Div128 = 13,
+            #[doc = "14: Divide by 256"]
+            Div256 = 14,
+            #[doc = "15: Divide by 512"]
+            Div512 = 15,
+        }
+        impl From<Ahbpsc> for u8 {
+            #[inline(always)]
+            fn from(variant: Ahbpsc) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Ahbpsc {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Ahbpsc {}
         #[doc = "Field `AHBPSC` reader - AHB prescaler selection"]
-        pub type AhbpscR = crate::FieldReader;
+        pub type AhbpscR = crate::FieldReader<Ahbpsc>;
+        impl AhbpscR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Option<Ahbpsc> {
+                match self.bits {
+                    0 => Some(Ahbpsc::Div1),
+                    8 => Some(Ahbpsc::Div2),
+                    9 => Some(Ahbpsc::Div4),
+                    10 => Some(Ahbpsc::Div8),
+                    11 => Some(Ahbpsc::Div16),
+                    12 => Some(Ahbpsc::Div64),
+                    13 => Some(Ahbpsc::Div128),
+                    14 => Some(Ahbpsc::Div256),
+                    15 => Some(Ahbpsc::Div512),
+                    _ => None,
+                }
+            }
+            #[doc = "Divide by 1"]
+            #[inline(always)]
+            pub fn is_div1(&self) -> bool {
+                *self == Ahbpsc::Div1
+            }
+            #[doc = "Divide by 2"]
+            #[inline(always)]
+            pub fn is_div2(&self) -> bool {
+                *self == Ahbpsc::Div2
+            }
+            #[doc = "Divide by 4"]
+            #[inline(always)]
+            pub fn is_div4(&self) -> bool {
+                *self == Ahbpsc::Div4
+            }
+            #[doc = "Divide by 8"]
+            #[inline(always)]
+            pub fn is_div8(&self) -> bool {
+                *self == Ahbpsc::Div8
+            }
+            #[doc = "Divide by 16"]
+            #[inline(always)]
+            pub fn is_div16(&self) -> bool {
+                *self == Ahbpsc::Div16
+            }
+            #[doc = "Divide by 64"]
+            #[inline(always)]
+            pub fn is_div64(&self) -> bool {
+                *self == Ahbpsc::Div64
+            }
+            #[doc = "Divide by 128"]
+            #[inline(always)]
+            pub fn is_div128(&self) -> bool {
+                *self == Ahbpsc::Div128
+            }
+            #[doc = "Divide by 256"]
+            #[inline(always)]
+            pub fn is_div256(&self) -> bool {
+                *self == Ahbpsc::Div256
+            }
+            #[doc = "Divide by 512"]
+            #[inline(always)]
+            pub fn is_div512(&self) -> bool {
+                *self == Ahbpsc::Div512
+            }
+        }
         #[doc = "Field `AHBPSC` writer - AHB prescaler selection"]
-        pub type AhbpscW<'a, REG> = crate::FieldWriter<'a, REG, 4>;
+        pub type AhbpscW<'a, REG> = crate::FieldWriter<'a, REG, 4, Ahbpsc>;
+        impl<'a, REG> AhbpscW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "Divide by 1"]
+            #[inline(always)]
+            pub fn div1(self) -> &'a mut crate::W<REG> {
+                self.variant(Ahbpsc::Div1)
+            }
+            #[doc = "Divide by 2"]
+            #[inline(always)]
+            pub fn div2(self) -> &'a mut crate::W<REG> {
+                self.variant(Ahbpsc::Div2)
+            }
+            #[doc = "Divide by 4"]
+            #[inline(always)]
+            pub fn div4(self) -> &'a mut crate::W<REG> {
+                self.variant(Ahbpsc::Div4)
+            }
+            #[doc = "Divide by 8"]
+            #[inline(always)]
+            pub fn div8(self) -> &'a mut crate::W<REG> {
+                self.variant(Ahbpsc::Div8)
+            }
+            #[doc = "Divide by 16"]
+            #[inline(always)]
+            pub fn div16(self) -> &'a mut crate::W<REG> {
+                self.variant(Ahbpsc::Div16)
+            }
+            #[doc = "Divide by 64"]
+            #[inline(always)]
+            pub fn div64(self) -> &'a mut crate::W<REG> {
+                self.variant(Ahbpsc::Div64)
+            }
+            #[doc = "Divide by 128"]
+            #[inline(always)]
+            pub fn div128(self) -> &'a mut crate::W<REG> {
+                self.variant(Ahbpsc::Div128)
+            }
+            #[doc = "Divide by 256"]
+            #[inline(always)]
+            pub fn div256(self) -> &'a mut crate::W<REG> {
+                self.variant(Ahbpsc::Div256)
+            }
+            #[doc = "Divide by 512"]
+            #[inline(always)]
+            pub fn div512(self) -> &'a mut crate::W<REG> {
+                self.variant(Ahbpsc::Div512)
+            }
+        }
+        #[doc = "APB1 prescaler selection\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Apb1psc {
+            #[doc = "0: Divide by 1"]
+            Div1 = 0,
+            #[doc = "4: Divide by 2"]
+            Div2 = 4,
+            #[doc = "5: Divide by 4"]
+            Div4 = 5,
+            #[doc = "6: Divide by 8"]
+            Div8 = 6,
+            #[doc = "7: Divide by 16"]
+            Div16 = 7,
+        }
+        impl From<Apb1psc> for u8 {
+            #[inline(always)]
+            fn from(variant: Apb1psc) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Apb1psc {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Apb1psc {}
         #[doc = "Field `APB1PSC` reader - APB1 prescaler selection"]
-        pub type Apb1pscR = crate::FieldReader;
+        pub type Apb1pscR = crate::FieldReader<Apb1psc>;
+        impl Apb1pscR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Option<Apb1psc> {
+                match self.bits {
+                    0 => Some(Apb1psc::Div1),
+                    4 => Some(Apb1psc::Div2),
+                    5 => Some(Apb1psc::Div4),
+                    6 => Some(Apb1psc::Div8),
+                    7 => Some(Apb1psc::Div16),
+                    _ => None,
+                }
+            }
+            #[doc = "Divide by 1"]
+            #[inline(always)]
+            pub fn is_div1(&self) -> bool {
+                *self == Apb1psc::Div1
+            }
+            #[doc = "Divide by 2"]
+            #[inline(always)]
+            pub fn is_div2(&self) -> bool {
+                *self == Apb1psc::Div2
+            }
+            #[doc = "Divide by 4"]
+            #[inline(always)]
+            pub fn is_div4(&self) -> bool {
+                *self == Apb1psc::Div4
+            }
+            #[doc = "Divide by 8"]
+            #[inline(always)]
+            pub fn is_div8(&self) -> bool {
+                *self == Apb1psc::Div8
+            }
+            #[doc = "Divide by 16"]
+            #[inline(always)]
+            pub fn is_div16(&self) -> bool {
+                *self == Apb1psc::Div16
+            }
+        }
         #[doc = "Field `APB1PSC` writer - APB1 prescaler selection"]
-        pub type Apb1pscW<'a, REG> = crate::FieldWriter<'a, REG, 3>;
+        pub type Apb1pscW<'a, REG> = crate::FieldWriter<'a, REG, 3, Apb1psc>;
+        impl<'a, REG> Apb1pscW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "Divide by 1"]
+            #[inline(always)]
+            pub fn div1(self) -> &'a mut crate::W<REG> {
+                self.variant(Apb1psc::Div1)
+            }
+            #[doc = "Divide by 2"]
+            #[inline(always)]
+            pub fn div2(self) -> &'a mut crate::W<REG> {
+                self.variant(Apb1psc::Div2)
+            }
+            #[doc = "Divide by 4"]
+            #[inline(always)]
+            pub fn div4(self) -> &'a mut crate::W<REG> {
+                self.variant(Apb1psc::Div4)
+            }
+            #[doc = "Divide by 8"]
+            #[inline(always)]
+            pub fn div8(self) -> &'a mut crate::W<REG> {
+                self.variant(Apb1psc::Div8)
+            }
+            #[doc = "Divide by 16"]
+            #[inline(always)]
+            pub fn div16(self) -> &'a mut crate::W<REG> {
+                self.variant(Apb1psc::Div16)
+            }
+        }
+        #[doc = "APB2 prescaler selection\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Apb2psc {
+            #[doc = "0: Divide by 1"]
+            Div1 = 0,
+            #[doc = "4: Divide by 2"]
+            Div2 = 4,
+            #[doc = "5: Divide by 4"]
+            Div4 = 5,
+            #[doc = "6: Divide by 8"]
+            Div8 = 6,
+            #[doc = "7: Divide by 16"]
+            Div16 = 7,
+        }
+        impl From<Apb2psc> for u8 {
+            #[inline(always)]
+            fn from(variant: Apb2psc) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Apb2psc {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Apb2psc {}
         #[doc = "Field `APB2PSC` reader - APB2 prescaler selection"]
-        pub type Apb2pscR = crate::FieldReader;
+        pub type Apb2pscR = crate::FieldReader<Apb2psc>;
+        impl Apb2pscR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Option<Apb2psc> {
+                match self.bits {
+                    0 => Some(Apb2psc::Div1),
+                    4 => Some(Apb2psc::Div2),
+                    5 => Some(Apb2psc::Div4),
+                    6 => Some(Apb2psc::Div8),
+                    7 => Some(Apb2psc::Div16),
+                    _ => None,
+                }
+            }
+            #[doc = "Divide by 1"]
+            #[inline(always)]
+            pub fn is_div1(&self) -> bool {
+                *self == Apb2psc::Div1
+            }
+            #[doc = "Divide by 2"]
+            #[inline(always)]
+            pub fn is_div2(&self) -> bool {
+                *self == Apb2psc::Div2
+            }
+            #[doc = "Divide by 4"]
+            #[inline(always)]
+            pub fn is_div4(&self) -> bool {
+                *self == Apb2psc::Div4
+            }
+            #[doc = "Divide by 8"]
+            #[inline(always)]
+            pub fn is_div8(&self) -> bool {
+                *self == Apb2psc::Div8
+            }
+            #[doc = "Divide by 16"]
+            #[inline(always)]
+            pub fn is_div16(&self) -> bool {
+                *self == Apb2psc::Div16
+            }
+        }
         #[doc = "Field `APB2PSC` writer - APB2 prescaler selection"]
-        pub type Apb2pscW<'a, REG> = crate::FieldWriter<'a, REG, 3>;
+        pub type Apb2pscW<'a, REG> = crate::FieldWriter<'a, REG, 3, Apb2psc>;
+        impl<'a, REG> Apb2pscW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "Divide by 1"]
+            #[inline(always)]
+            pub fn div1(self) -> &'a mut crate::W<REG> {
+                self.variant(Apb2psc::Div1)
+            }
+            #[doc = "Divide by 2"]
+            #[inline(always)]
+            pub fn div2(self) -> &'a mut crate::W<REG> {
+                self.variant(Apb2psc::Div2)
+            }
+            #[doc = "Divide by 4"]
+            #[inline(always)]
+            pub fn div4(self) -> &'a mut crate::W<REG> {
+                self.variant(Apb2psc::Div4)
+            }
+            #[doc = "Divide by 8"]
+            #[inline(always)]
+            pub fn div8(self) -> &'a mut crate::W<REG> {
+                self.variant(Apb2psc::Div8)
+            }
+            #[doc = "Divide by 16"]
+            #[inline(always)]
+            pub fn div16(self) -> &'a mut crate::W<REG> {
+                self.variant(Apb2psc::Div16)
+            }
+        }
         #[doc = "Field `ADCPSC` reader - ADC clock prescaler selection"]
         pub type AdcpscR = crate::FieldReader;
         #[doc = "Field `ADCPSC` writer - ADC clock prescaler selection"]
@@ -31735,34 +32406,83 @@ pub mod rcu {
         pub type R = crate::R<Apb2enSpec>;
         #[doc = "Register `APB2EN` writer"]
         pub type W = crate::W<Apb2enSpec>;
+        #[doc = "System configuration clock enable\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Syscfgen {
+            #[doc = "0: Disabled"]
+            Disabled = 0,
+            #[doc = "1: Enabled"]
+            Enabled = 1,
+        }
+        impl From<Syscfgen> for bool {
+            #[inline(always)]
+            fn from(variant: Syscfgen) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `SYSCFGEN` reader - System configuration clock enable"]
-        pub type SyscfgenR = crate::BitReader;
+        pub type SyscfgenR = crate::BitReader<Syscfgen>;
+        impl SyscfgenR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Syscfgen {
+                match self.bits {
+                    false => Syscfgen::Disabled,
+                    true => Syscfgen::Enabled,
+                }
+            }
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn is_disabled(&self) -> bool {
+                *self == Syscfgen::Disabled
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn is_enabled(&self) -> bool {
+                *self == Syscfgen::Enabled
+            }
+        }
         #[doc = "Field `SYSCFGEN` writer - System configuration clock enable"]
-        pub type SyscfgenW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type SyscfgenW<'a, REG> = crate::BitWriter<'a, REG, Syscfgen>;
+        impl<'a, REG> SyscfgenW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn disabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Syscfgen::Disabled)
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn enabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Syscfgen::Enabled)
+            }
+        }
         #[doc = "Field `CMPEN` reader - Comparator clock enable"]
-        pub type CmpenR = crate::BitReader;
-        #[doc = "Field `CMPEN` writer - Comparator clock enable"]
-        pub type CmpenW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use SyscfgenR as CmpenR;
         #[doc = "Field `ADCEN` reader - ADC interface clock enable"]
-        pub type AdcenR = crate::BitReader;
-        #[doc = "Field `ADCEN` writer - ADC interface clock enable"]
-        pub type AdcenW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use SyscfgenR as AdcenR;
         #[doc = "Field `TIMER8EN` reader - TIMER8 timer clock enable"]
-        pub type Timer8enR = crate::BitReader;
-        #[doc = "Field `TIMER8EN` writer - TIMER8 timer clock enable"]
-        pub type Timer8enW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use SyscfgenR as Timer8enR;
         #[doc = "Field `SPI0EN` reader - SPI0 clock enable"]
-        pub type Spi0enR = crate::BitReader;
-        #[doc = "Field `SPI0EN` writer - SPI0 clock enable"]
-        pub type Spi0enW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use SyscfgenR as Spi0enR;
         #[doc = "Field `USART0EN` reader - USART0 clock enable"]
-        pub type Usart0enR = crate::BitReader;
-        #[doc = "Field `USART0EN` writer - USART0 clock enable"]
-        pub type Usart0enW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use SyscfgenR as Usart0enR;
         #[doc = "Field `DBGMCUEN` reader - DBGMCU clock enable"]
-        pub type DbgmcuenR = crate::BitReader;
+        pub use SyscfgenR as DbgmcuenR;
+        #[doc = "Field `CMPEN` writer - Comparator clock enable"]
+        pub use SyscfgenW as CmpenW;
+        #[doc = "Field `ADCEN` writer - ADC interface clock enable"]
+        pub use SyscfgenW as AdcenW;
+        #[doc = "Field `TIMER8EN` writer - TIMER8 timer clock enable"]
+        pub use SyscfgenW as Timer8enW;
+        #[doc = "Field `SPI0EN` writer - SPI0 clock enable"]
+        pub use SyscfgenW as Spi0enW;
+        #[doc = "Field `USART0EN` writer - USART0 clock enable"]
+        pub use SyscfgenW as Usart0enW;
         #[doc = "Field `DBGMCUEN` writer - DBGMCU clock enable"]
-        pub type DbgmcuenW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use SyscfgenW as DbgmcuenW;
         impl R {
             #[doc = "Bit 0 - System configuration clock enable"]
             #[inline(always)]
@@ -31860,90 +32580,139 @@ pub mod rcu {
         pub type R = crate::R<Apb1enSpec>;
         #[doc = "Register `APB1EN` writer"]
         pub type W = crate::W<Apb1enSpec>;
+        #[doc = "TIMER1 timer clock enable\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Timer1en {
+            #[doc = "0: Disabled"]
+            Disabled = 0,
+            #[doc = "1: Enabled"]
+            Enabled = 1,
+        }
+        impl From<Timer1en> for bool {
+            #[inline(always)]
+            fn from(variant: Timer1en) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `TIMER1EN` reader - TIMER1 timer clock enable"]
-        pub type Timer1enR = crate::BitReader;
+        pub type Timer1enR = crate::BitReader<Timer1en>;
+        impl Timer1enR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Timer1en {
+                match self.bits {
+                    false => Timer1en::Disabled,
+                    true => Timer1en::Enabled,
+                }
+            }
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn is_disabled(&self) -> bool {
+                *self == Timer1en::Disabled
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn is_enabled(&self) -> bool {
+                *self == Timer1en::Enabled
+            }
+        }
         #[doc = "Field `TIMER1EN` writer - TIMER1 timer clock enable"]
-        pub type Timer1enW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type Timer1enW<'a, REG> = crate::BitWriter<'a, REG, Timer1en>;
+        impl<'a, REG> Timer1enW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn disabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Timer1en::Disabled)
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn enabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Timer1en::Enabled)
+            }
+        }
         #[doc = "Field `TIMER2EN` reader - TIMER2 timer clock enable"]
-        pub type Timer2enR = crate::BitReader;
-        #[doc = "Field `TIMER2EN` writer - TIMER2 timer clock enable"]
-        pub type Timer2enW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Timer1enR as Timer2enR;
         #[doc = "Field `TIMER5EN` reader - TIMER5 timer clock enable"]
-        pub type Timer5enR = crate::BitReader;
-        #[doc = "Field `TIMER5EN` writer - TIMER5 timer clock enable"]
-        pub type Timer5enW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Timer1enR as Timer5enR;
         #[doc = "Field `TIMER6EN` reader - TIMER6EN clock enable"]
-        pub type Timer6enR = crate::BitReader;
-        #[doc = "Field `TIMER6EN` writer - TIMER6EN clock enable"]
-        pub type Timer6enW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Timer1enR as Timer6enR;
         #[doc = "Field `TIMER11EN` reader - TIMER11EN clock enable"]
-        pub type Timer11enR = crate::BitReader;
-        #[doc = "Field `TIMER11EN` writer - TIMER11EN clock enable"]
-        pub type Timer11enW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Timer1enR as Timer11enR;
         #[doc = "Field `LPTIMEREN` reader - LPTIMEREN clock enable"]
-        pub type LptimerenR = crate::BitReader;
-        #[doc = "Field `LPTIMEREN` writer - LPTIMEREN clock enable"]
-        pub type LptimerenW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Timer1enR as LptimerenR;
         #[doc = "Field `SLCDEN` reader - SLCD clock enable"]
-        pub type SlcdenR = crate::BitReader;
-        #[doc = "Field `SLCDEN` writer - SLCD clock enable"]
-        pub type SlcdenW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Timer1enR as SlcdenR;
         #[doc = "Field `WWDGTEN` reader - Window watchdog timer clock enable"]
-        pub type WwdgtenR = crate::BitReader;
-        #[doc = "Field `WWDGTEN` writer - Window watchdog timer clock enable"]
-        pub type WwdgtenW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Timer1enR as WwdgtenR;
         #[doc = "Field `SPI1EN` reader - SPI1 clock enable"]
-        pub type Spi1enR = crate::BitReader;
-        #[doc = "Field `SPI1EN` writer - SPI1 clock enable"]
-        pub type Spi1enW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Timer1enR as Spi1enR;
         #[doc = "Field `USART1EN` reader - USART1 clock enable"]
-        pub type Usart1enR = crate::BitReader;
-        #[doc = "Field `USART1EN` writer - USART1 clock enable"]
-        pub type Usart1enW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Timer1enR as Usart1enR;
         #[doc = "Field `LPUARTEN` reader - LPUARTEN clock enable"]
-        pub type LpuartenR = crate::BitReader;
-        #[doc = "Field `LPUARTEN` writer - LPUARTEN clock enable"]
-        pub type LpuartenW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Timer1enR as LpuartenR;
         #[doc = "Field `UART3EN` reader - UART3 clock enable"]
-        pub type Uart3enR = crate::BitReader;
-        #[doc = "Field `UART3EN` writer - UART3 clock enable"]
-        pub type Uart3enW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Timer1enR as Uart3enR;
         #[doc = "Field `UART4EN` reader - UART4 clock enable"]
-        pub type Uart4enR = crate::BitReader;
-        #[doc = "Field `UART4EN` writer - UART4 clock enable"]
-        pub type Uart4enW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Timer1enR as Uart4enR;
         #[doc = "Field `I2C0EN` reader - I2C0 clock enable"]
-        pub type I2c0enR = crate::BitReader;
-        #[doc = "Field `I2C0EN` writer - I2C0 clock enable"]
-        pub type I2c0enW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Timer1enR as I2c0enR;
         #[doc = "Field `I2C1EN` reader - I2C1 clock enable"]
-        pub type I2c1enR = crate::BitReader;
-        #[doc = "Field `I2C1EN` writer - I2C1 clock enable"]
-        pub type I2c1enW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Timer1enR as I2c1enR;
         #[doc = "Field `USBDEN` reader - USBDclock enable"]
-        pub type UsbdenR = crate::BitReader;
-        #[doc = "Field `USBDEN` writer - USBDclock enable"]
-        pub type UsbdenW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Timer1enR as UsbdenR;
         #[doc = "Field `I2C2EN` reader - I2C2 clock enable"]
-        pub type I2c2enR = crate::BitReader;
-        #[doc = "Field `I2C2EN` writer - I2C2 clock enable"]
-        pub type I2c2enW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Timer1enR as I2c2enR;
         #[doc = "Field `PMUEN` reader - Power interface clock enable"]
-        pub type PmuenR = crate::BitReader;
-        #[doc = "Field `PMUEN` writer - Power interface clock enable"]
-        pub type PmuenW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Timer1enR as PmuenR;
         #[doc = "Field `DACEN` reader - DAC clock enable"]
-        pub type DacenR = crate::BitReader;
-        #[doc = "Field `DACEN` writer - DAC clock enable"]
-        pub type DacenW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Timer1enR as DacenR;
         #[doc = "Field `CTCEN` reader - CTC clock enable"]
-        pub type CtcenR = crate::BitReader;
-        #[doc = "Field `CTCEN` writer - CTC clock enable"]
-        pub type CtcenW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Timer1enR as CtcenR;
         #[doc = "Field `BKPEN` reader - BKP (RTC) clock enable"]
-        pub type BkpenR = crate::BitReader;
+        pub use Timer1enR as BkpenR;
+        #[doc = "Field `TIMER2EN` writer - TIMER2 timer clock enable"]
+        pub use Timer1enW as Timer2enW;
+        #[doc = "Field `TIMER5EN` writer - TIMER5 timer clock enable"]
+        pub use Timer1enW as Timer5enW;
+        #[doc = "Field `TIMER6EN` writer - TIMER6EN clock enable"]
+        pub use Timer1enW as Timer6enW;
+        #[doc = "Field `TIMER11EN` writer - TIMER11EN clock enable"]
+        pub use Timer1enW as Timer11enW;
+        #[doc = "Field `LPTIMEREN` writer - LPTIMEREN clock enable"]
+        pub use Timer1enW as LptimerenW;
+        #[doc = "Field `SLCDEN` writer - SLCD clock enable"]
+        pub use Timer1enW as SlcdenW;
+        #[doc = "Field `WWDGTEN` writer - Window watchdog timer clock enable"]
+        pub use Timer1enW as WwdgtenW;
+        #[doc = "Field `SPI1EN` writer - SPI1 clock enable"]
+        pub use Timer1enW as Spi1enW;
+        #[doc = "Field `USART1EN` writer - USART1 clock enable"]
+        pub use Timer1enW as Usart1enW;
+        #[doc = "Field `LPUARTEN` writer - LPUARTEN clock enable"]
+        pub use Timer1enW as LpuartenW;
+        #[doc = "Field `UART3EN` writer - UART3 clock enable"]
+        pub use Timer1enW as Uart3enW;
+        #[doc = "Field `UART4EN` writer - UART4 clock enable"]
+        pub use Timer1enW as Uart4enW;
+        #[doc = "Field `I2C0EN` writer - I2C0 clock enable"]
+        pub use Timer1enW as I2c0enW;
+        #[doc = "Field `I2C1EN` writer - I2C1 clock enable"]
+        pub use Timer1enW as I2c1enW;
+        #[doc = "Field `USBDEN` writer - USBDclock enable"]
+        pub use Timer1enW as UsbdenW;
+        #[doc = "Field `I2C2EN` writer - I2C2 clock enable"]
+        pub use Timer1enW as I2c2enW;
+        #[doc = "Field `PMUEN` writer - Power interface clock enable"]
+        pub use Timer1enW as PmuenW;
+        #[doc = "Field `DACEN` writer - DAC clock enable"]
+        pub use Timer1enW as DacenW;
+        #[doc = "Field `CTCEN` writer - CTC clock enable"]
+        pub use Timer1enW as CtcenW;
         #[doc = "Field `BKPEN` writer - BKP (RTC) clock enable"]
-        pub type BkpenW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Timer1enW as BkpenW;
         impl R {
             #[doc = "Bit 0 - TIMER1 timer clock enable"]
             #[inline(always)]
@@ -32570,18 +33339,87 @@ pub mod rcu {
         pub type Usart0selR = crate::FieldReader;
         #[doc = "Field `USART0SEL` writer - CK_USART0 clock source selection"]
         pub type Usart0selW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        #[doc = "I2C0 clock source selection\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum I2c0sel {
+            #[doc = "0: Ckapb1"]
+            Ckapb1 = 0,
+            #[doc = "1: Cksys"]
+            Cksys = 1,
+            #[doc = "2: Irc16mdiv"]
+            Irc16mdiv = 2,
+        }
+        impl From<I2c0sel> for u8 {
+            #[inline(always)]
+            fn from(variant: I2c0sel) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for I2c0sel {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for I2c0sel {}
         #[doc = "Field `I2C0SEL` reader - I2C0 clock source selection"]
-        pub type I2c0selR = crate::FieldReader;
+        pub type I2c0selR = crate::FieldReader<I2c0sel>;
+        impl I2c0selR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Option<I2c0sel> {
+                match self.bits {
+                    0 => Some(I2c0sel::Ckapb1),
+                    1 => Some(I2c0sel::Cksys),
+                    2 => Some(I2c0sel::Irc16mdiv),
+                    _ => None,
+                }
+            }
+            #[doc = "Ckapb1"]
+            #[inline(always)]
+            pub fn is_ckapb1(&self) -> bool {
+                *self == I2c0sel::Ckapb1
+            }
+            #[doc = "Cksys"]
+            #[inline(always)]
+            pub fn is_cksys(&self) -> bool {
+                *self == I2c0sel::Cksys
+            }
+            #[doc = "Irc16mdiv"]
+            #[inline(always)]
+            pub fn is_irc16mdiv(&self) -> bool {
+                *self == I2c0sel::Irc16mdiv
+            }
+        }
         #[doc = "Field `I2C0SEL` writer - I2C0 clock source selection"]
-        pub type I2c0selW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub type I2c0selW<'a, REG> = crate::FieldWriter<'a, REG, 2, I2c0sel>;
+        impl<'a, REG> I2c0selW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "Ckapb1"]
+            #[inline(always)]
+            pub fn ckapb1(self) -> &'a mut crate::W<REG> {
+                self.variant(I2c0sel::Ckapb1)
+            }
+            #[doc = "Cksys"]
+            #[inline(always)]
+            pub fn cksys(self) -> &'a mut crate::W<REG> {
+                self.variant(I2c0sel::Cksys)
+            }
+            #[doc = "Irc16mdiv"]
+            #[inline(always)]
+            pub fn irc16mdiv(self) -> &'a mut crate::W<REG> {
+                self.variant(I2c0sel::Irc16mdiv)
+            }
+        }
         #[doc = "Field `I2C1SEL` reader - I2C1 clock source selection"]
-        pub type I2c1selR = crate::FieldReader;
-        #[doc = "Field `I2C1SEL` writer - I2C1 clock source selection"]
-        pub type I2c1selW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use I2c0selR as I2c1selR;
         #[doc = "Field `I2C2SEL` reader - I2C2 clock source selection"]
-        pub type I2c2selR = crate::FieldReader;
+        pub use I2c0selR as I2c2selR;
+        #[doc = "Field `I2C1SEL` writer - I2C1 clock source selection"]
+        pub use I2c0selW as I2c1selW;
         #[doc = "Field `I2C2SEL` writer - I2C2 clock source selection"]
-        pub type I2c2selW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use I2c0selW as I2c2selW;
         #[doc = "Field `ADCSEL` reader - CK_ADC clock source selection"]
         pub type AdcselR = crate::BitReader;
         #[doc = "Field `ADCSEL` writer - CK_ADC clock source selection"]
@@ -32747,14 +33585,63 @@ pub mod rcu {
         pub type R = crate::R<Ahb2enSpec>;
         #[doc = "Register `AHB2EN` writer"]
         pub type W = crate::W<Ahb2enSpec>;
+        #[doc = "CAU clock enable\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Cauen {
+            #[doc = "0: Disabled"]
+            Disabled = 0,
+            #[doc = "1: Enabled"]
+            Enabled = 1,
+        }
+        impl From<Cauen> for bool {
+            #[inline(always)]
+            fn from(variant: Cauen) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `CAUEN` reader - CAU clock enable"]
-        pub type CauenR = crate::BitReader;
+        pub type CauenR = crate::BitReader<Cauen>;
+        impl CauenR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Cauen {
+                match self.bits {
+                    false => Cauen::Disabled,
+                    true => Cauen::Enabled,
+                }
+            }
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn is_disabled(&self) -> bool {
+                *self == Cauen::Disabled
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn is_enabled(&self) -> bool {
+                *self == Cauen::Enabled
+            }
+        }
         #[doc = "Field `CAUEN` writer - CAU clock enable"]
-        pub type CauenW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type CauenW<'a, REG> = crate::BitWriter<'a, REG, Cauen>;
+        impl<'a, REG> CauenW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn disabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Cauen::Disabled)
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn enabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Cauen::Enabled)
+            }
+        }
         #[doc = "Field `TRNGEN` reader - TRNG clock enable"]
-        pub type TrngenR = crate::BitReader;
+        pub use CauenR as TrngenR;
         #[doc = "Field `TRNGEN` writer - TRNG clock enable"]
-        pub type TrngenW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use CauenW as TrngenW;
         impl R {
             #[doc = "Bit 1 - CAU clock enable"]
             #[inline(always)]
