@@ -1,0 +1,96 @@
+# GD32L23x User Manual Rev2.6, chapter 25.
+SLCD:
+  _modify:
+    STATC:
+      access: "write-only"
+  CTL:
+    SLCDON:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+    VODEN:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+    VSRC:
+      Internal: [0, "Internal"]
+      External: [1, "External"]
+    DUTY:
+      Static: [0, "Static"]
+      Half: [1, "Half"]
+      Third: [2, "Third"]
+      Quarter: [3, "Quarter"]
+      Eighth: [4, "Eighth"]
+      Sixth: [5, "Sixth"]
+    BIAS:
+      Quarter: [0, "Quarter"]
+      Half: [1, "Half"]
+      Third: [2, "Third"]
+  CFG:
+    HDEN:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+    SOFIE:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+    UPDIE:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+    PSC:
+      Div1: [0, "Divide by 1"]
+      Div2: [1, "Divide by 2"]
+      Div4: [2, "Divide by 4"]
+      Div8: [3, "Divide by 8"]
+      Div16: [4, "Divide by 16"]
+      Div32: [5, "Divide by 32"]
+      Div64: [6, "Divide by 64"]
+      Div128: [7, "Divide by 128"]
+      Div256: [8, "Divide by 256"]
+      Div512: [9, "Divide by 512"]
+      Div1024: [10, "Divide by 1024"]
+      Div2048: [11, "Divide by 2048"]
+      Div4096: [12, "Divide by 4096"]
+      Div8192: [13, "Divide by 8192"]
+      Div16384: [14, "Divide by 16384"]
+      Div32768: [15, "Divide by 32768"]
+    BLKDIV:
+      Div8: [0, "Divide by 8"]
+      Div16: [1, "Divide by 16"]
+      Div32: [2, "Divide by 32"]
+      Div64: [3, "Divide by 64"]
+      Div128: [4, "Divide by 128"]
+      Div256: [5, "Divide by 256"]
+      Div512: [6, "Divide by 512"]
+      Div1024: [7, "Divide by 1024"]
+    BLKMOD:
+      Off: [0, "Off"]
+      Seg0Com0: [1, "Seg0Com0"]
+      Seg0AllCom: [2, "Seg0AllCom"]
+      AllSegmentsAllCom: [3, "AllSegmentsAllCom"]
+  STAT:
+    _modify:
+      ONF:
+        access: "read-only"
+      SOF:
+        access: "read-only"
+      UPDF:
+        access: "read-only"
+      VRDYF:
+        access: "read-only"
+      SYNF:
+        access: "read-only"
+    UPRF:
+      _write:
+        Request: [1, "Request a display update"]
+  STATC:
+    SOFC:
+      _write:
+        Clear: [1, "Clear the flag"]
+    UPDC:
+      _write:
+        Clear: [1, "Clear the flag"]
+    _modify:
+      SOFC:
+        modifiedWriteValues: "oneToClear"
+        access: "write-only"
+      UPDC:
+        modifiedWriteValues: "oneToClear"
+        access: "write-only"
