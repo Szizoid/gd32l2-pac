@@ -1,0 +1,20 @@
+# GD32L23x User Manual Rev2.6, sections 8.4.1–8.4.4.
+CRC:
+  DATA:
+    DATA: [0, 0xFFFFFFFF]
+  FDATA:
+    FDATA: [0, 0xFF]
+  CTL:
+    RST:
+      _write:
+        Reset: [1, "Reload the CRC result from IDATA"]
+    REV_I:
+      Normal: [0, "Keep the input bit order"]
+      Byte: [1, "Reverse the bits within each byte"]
+      HalfWord: [2, "Reverse the bits within each half-word"]
+      Word: [3, "Reverse the bits within the entire word"]
+    REV_O:
+      Normal: [0, "Keep the output bit order"]
+      Reversed: [1, "Reverse the output bit order"]
+  IDATA:
+    IDATA: [0, 0xFFFFFFFF]

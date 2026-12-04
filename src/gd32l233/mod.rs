@@ -2339,7 +2339,7 @@ pub mod crc {
         #[doc = "Field `DATA` reader - CRC calculation result bits"]
         pub type DataR = crate::FieldReader<u32>;
         #[doc = "Field `DATA` writer - CRC calculation result bits"]
-        pub type DataW<'a, REG> = crate::FieldWriter<'a, REG, 32, u32>;
+        pub type DataW<'a, REG> = crate::FieldWriter<'a, REG, 32, u32, crate::Safe>;
         impl R {
             #[doc = "Bits 0:31 - CRC calculation result bits"]
             #[inline(always)]
@@ -2363,7 +2363,7 @@ pub mod crc {
         impl crate::Readable for DataSpec {}
         #[doc = "`write(|w| ..)` method takes [`data::W`](W) writer structure"]
         impl crate::Writable for DataSpec {
-            type Safety = crate::Unsafe;
+            type Safety = crate::Safe;
         }
         #[doc = "`reset()` method sets DATA to value 0xffff_ffff"]
         impl crate::Resettable for DataSpec {
@@ -2382,7 +2382,7 @@ pub mod crc {
         #[doc = "Field `FDATA` reader - General-purpose 8-bit data register bits"]
         pub type FdataR = crate::FieldReader;
         #[doc = "Field `FDATA` writer - General-purpose 8-bit data register bits"]
-        pub type FdataW<'a, REG> = crate::FieldWriter<'a, REG, 8>;
+        pub type FdataW<'a, REG> = crate::FieldWriter<'a, REG, 8, u8, crate::Safe>;
         impl R {
             #[doc = "Bits 0:7 - General-purpose 8-bit data register bits"]
             #[inline(always)]
@@ -2420,22 +2420,190 @@ pub mod crc {
         pub type R = crate::R<CtlSpec>;
         #[doc = "Register `CTL` writer"]
         pub type W = crate::W<CtlSpec>;
+        #[doc = "reset bit\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Rstw {
+            #[doc = "1: Reload the CRC result from IDATA"]
+            Reset = 1,
+        }
+        impl From<Rstw> for bool {
+            #[inline(always)]
+            fn from(variant: Rstw) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `RST` reader - reset bit"]
-        pub type RstR = crate::BitReader;
+        pub type RstR = crate::BitReader<Rstw>;
+        impl RstR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Option<Rstw> {
+                match self.bits {
+                    true => Some(Rstw::Reset),
+                    _ => None,
+                }
+            }
+            #[doc = "Reload the CRC result from IDATA"]
+            #[inline(always)]
+            pub fn is_reset(&self) -> bool {
+                *self == Rstw::Reset
+            }
+        }
         #[doc = "Field `RST` writer - reset bit"]
-        pub type RstW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type RstW<'a, REG> = crate::BitWriter<'a, REG, Rstw>;
+        impl<'a, REG> RstW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Reload the CRC result from IDATA"]
+            #[inline(always)]
+            pub fn reset(self) -> &'a mut crate::W<REG> {
+                self.variant(Rstw::Reset)
+            }
+        }
         #[doc = "Field `PS` reader - Size of polynomial"]
         pub type PsR = crate::FieldReader;
         #[doc = "Field `PS` writer - Size of polynomial"]
         pub type PsW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        #[doc = "Reverse type for input data\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum RevI {
+            #[doc = "0: Keep the input bit order"]
+            Normal = 0,
+            #[doc = "1: Reverse the bits within each byte"]
+            Byte = 1,
+            #[doc = "2: Reverse the bits within each half-word"]
+            HalfWord = 2,
+            #[doc = "3: Reverse the bits within the entire word"]
+            Word = 3,
+        }
+        impl From<RevI> for u8 {
+            #[inline(always)]
+            fn from(variant: RevI) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for RevI {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for RevI {}
         #[doc = "Field `REV_I` reader - Reverse type for input data"]
-        pub type RevIR = crate::FieldReader;
+        pub type RevIR = crate::FieldReader<RevI>;
+        impl RevIR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> RevI {
+                match self.bits {
+                    0 => RevI::Normal,
+                    1 => RevI::Byte,
+                    2 => RevI::HalfWord,
+                    3 => RevI::Word,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "Keep the input bit order"]
+            #[inline(always)]
+            pub fn is_normal(&self) -> bool {
+                *self == RevI::Normal
+            }
+            #[doc = "Reverse the bits within each byte"]
+            #[inline(always)]
+            pub fn is_byte(&self) -> bool {
+                *self == RevI::Byte
+            }
+            #[doc = "Reverse the bits within each half-word"]
+            #[inline(always)]
+            pub fn is_half_word(&self) -> bool {
+                *self == RevI::HalfWord
+            }
+            #[doc = "Reverse the bits within the entire word"]
+            #[inline(always)]
+            pub fn is_word(&self) -> bool {
+                *self == RevI::Word
+            }
+        }
         #[doc = "Field `REV_I` writer - Reverse type for input data"]
-        pub type RevIW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub type RevIW<'a, REG> = crate::FieldWriter<'a, REG, 2, RevI, crate::Safe>;
+        impl<'a, REG> RevIW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "Keep the input bit order"]
+            #[inline(always)]
+            pub fn normal(self) -> &'a mut crate::W<REG> {
+                self.variant(RevI::Normal)
+            }
+            #[doc = "Reverse the bits within each byte"]
+            #[inline(always)]
+            pub fn byte(self) -> &'a mut crate::W<REG> {
+                self.variant(RevI::Byte)
+            }
+            #[doc = "Reverse the bits within each half-word"]
+            #[inline(always)]
+            pub fn half_word(self) -> &'a mut crate::W<REG> {
+                self.variant(RevI::HalfWord)
+            }
+            #[doc = "Reverse the bits within the entire word"]
+            #[inline(always)]
+            pub fn word(self) -> &'a mut crate::W<REG> {
+                self.variant(RevI::Word)
+            }
+        }
+        #[doc = "Reverse output data value in bit order\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum RevO {
+            #[doc = "0: Keep the output bit order"]
+            Normal = 0,
+            #[doc = "1: Reverse the output bit order"]
+            Reversed = 1,
+        }
+        impl From<RevO> for bool {
+            #[inline(always)]
+            fn from(variant: RevO) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `REV_O` reader - Reverse output data value in bit order"]
-        pub type RevOR = crate::BitReader;
+        pub type RevOR = crate::BitReader<RevO>;
+        impl RevOR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> RevO {
+                match self.bits {
+                    false => RevO::Normal,
+                    true => RevO::Reversed,
+                }
+            }
+            #[doc = "Keep the output bit order"]
+            #[inline(always)]
+            pub fn is_normal(&self) -> bool {
+                *self == RevO::Normal
+            }
+            #[doc = "Reverse the output bit order"]
+            #[inline(always)]
+            pub fn is_reversed(&self) -> bool {
+                *self == RevO::Reversed
+            }
+        }
         #[doc = "Field `REV_O` writer - Reverse output data value in bit order"]
-        pub type RevOW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type RevOW<'a, REG> = crate::BitWriter<'a, REG, RevO>;
+        impl<'a, REG> RevOW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Keep the output bit order"]
+            #[inline(always)]
+            pub fn normal(self) -> &'a mut crate::W<REG> {
+                self.variant(RevO::Normal)
+            }
+            #[doc = "Reverse the output bit order"]
+            #[inline(always)]
+            pub fn reversed(self) -> &'a mut crate::W<REG> {
+                self.variant(RevO::Reversed)
+            }
+        }
         impl R {
             #[doc = "Bit 0 - reset bit"]
             #[inline(always)]
@@ -2506,7 +2674,7 @@ pub mod crc {
         #[doc = "Field `IDATA` reader - Configurable initial CRC data value"]
         pub type IdataR = crate::FieldReader<u32>;
         #[doc = "Field `IDATA` writer - Configurable initial CRC data value"]
-        pub type IdataW<'a, REG> = crate::FieldWriter<'a, REG, 32, u32>;
+        pub type IdataW<'a, REG> = crate::FieldWriter<'a, REG, 32, u32, crate::Safe>;
         impl R {
             #[doc = "Bits 0:31 - Configurable initial CRC data value"]
             #[inline(always)]
@@ -2530,7 +2698,7 @@ pub mod crc {
         impl crate::Readable for IdataSpec {}
         #[doc = "`write(|w| ..)` method takes [`idata::W`](W) writer structure"]
         impl crate::Writable for IdataSpec {
-            type Safety = crate::Unsafe;
+            type Safety = crate::Safe;
         }
         #[doc = "`reset()` method sets IDATA to value 0xffff_ffff"]
         impl crate::Resettable for IdataSpec {
