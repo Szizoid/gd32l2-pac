@@ -8,6 +8,7 @@ _include:
   - ../peripherals/exti/exti.yaml
   - ../peripherals/fwdgt/fwdgt.yaml
   - ../peripherals/gpio/gpio.yaml
+  - ../peripherals/pmu/pmu_controls.yaml
   - ../peripherals/rcu/rcu_controls.yaml
   - ../peripherals/rcu/rcu_l2.yaml
   - ../peripherals/syscfg/syscfg.yaml

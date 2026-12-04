@@ -1,0 +1,25 @@
+# GD32L23x User Manual Rev2.6 and Device Firmware Pack 1.0.3.
+PMU:
+  CTL0:
+    LVDEN:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+    BKPWEN:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+    LDOVS:
+      Low: [0, "Low"]
+      High: [2, "High"]
+    LVDT:
+      V2p1: [0, "V2p1"]
+      V2p3: [1, "V2p3"]
+      V2p4: [2, "V2p4"]
+      V2p6: [3, "V2p6"]
+      V2p7: [4, "V2p7"]
+      V2p9: [5, "V2p9"]
+      V3p0: [6, "V3p0"]
+      Pb7: [7, "Pb7"]
+  CS:
+    "WUPEN[0-4]":
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]

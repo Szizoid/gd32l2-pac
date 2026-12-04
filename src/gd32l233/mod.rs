@@ -29704,18 +29704,250 @@ pub mod pmu {
         pub type StbrstR = crate::BitReader;
         #[doc = "Field `STBRST` writer - Standby Flag Reset"]
         pub type StbrstW<'a, REG> = crate::BitWriter<'a, REG>;
+        #[doc = "Low Voltage Detector Enable\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Lvden {
+            #[doc = "0: Disabled"]
+            Disabled = 0,
+            #[doc = "1: Enabled"]
+            Enabled = 1,
+        }
+        impl From<Lvden> for bool {
+            #[inline(always)]
+            fn from(variant: Lvden) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `LVDEN` reader - Low Voltage Detector Enable"]
-        pub type LvdenR = crate::BitReader;
+        pub type LvdenR = crate::BitReader<Lvden>;
+        impl LvdenR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Lvden {
+                match self.bits {
+                    false => Lvden::Disabled,
+                    true => Lvden::Enabled,
+                }
+            }
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn is_disabled(&self) -> bool {
+                *self == Lvden::Disabled
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn is_enabled(&self) -> bool {
+                *self == Lvden::Enabled
+            }
+        }
         #[doc = "Field `LVDEN` writer - Low Voltage Detector Enable"]
-        pub type LvdenW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type LvdenW<'a, REG> = crate::BitWriter<'a, REG, Lvden>;
+        impl<'a, REG> LvdenW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn disabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Lvden::Disabled)
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn enabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Lvden::Enabled)
+            }
+        }
+        #[doc = "Low Voltage Detector Threshold\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Lvdt {
+            #[doc = "0: V2p1"]
+            V2p1 = 0,
+            #[doc = "1: V2p3"]
+            V2p3 = 1,
+            #[doc = "2: V2p4"]
+            V2p4 = 2,
+            #[doc = "3: V2p6"]
+            V2p6 = 3,
+            #[doc = "4: V2p7"]
+            V2p7 = 4,
+            #[doc = "5: V2p9"]
+            V2p9 = 5,
+            #[doc = "6: V3p0"]
+            V3p0 = 6,
+            #[doc = "7: Pb7"]
+            Pb7 = 7,
+        }
+        impl From<Lvdt> for u8 {
+            #[inline(always)]
+            fn from(variant: Lvdt) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Lvdt {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Lvdt {}
         #[doc = "Field `LVDT` reader - Low Voltage Detector Threshold"]
-        pub type LvdtR = crate::FieldReader;
+        pub type LvdtR = crate::FieldReader<Lvdt>;
+        impl LvdtR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Lvdt {
+                match self.bits {
+                    0 => Lvdt::V2p1,
+                    1 => Lvdt::V2p3,
+                    2 => Lvdt::V2p4,
+                    3 => Lvdt::V2p6,
+                    4 => Lvdt::V2p7,
+                    5 => Lvdt::V2p9,
+                    6 => Lvdt::V3p0,
+                    7 => Lvdt::Pb7,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "V2p1"]
+            #[inline(always)]
+            pub fn is_v2p1(&self) -> bool {
+                *self == Lvdt::V2p1
+            }
+            #[doc = "V2p3"]
+            #[inline(always)]
+            pub fn is_v2p3(&self) -> bool {
+                *self == Lvdt::V2p3
+            }
+            #[doc = "V2p4"]
+            #[inline(always)]
+            pub fn is_v2p4(&self) -> bool {
+                *self == Lvdt::V2p4
+            }
+            #[doc = "V2p6"]
+            #[inline(always)]
+            pub fn is_v2p6(&self) -> bool {
+                *self == Lvdt::V2p6
+            }
+            #[doc = "V2p7"]
+            #[inline(always)]
+            pub fn is_v2p7(&self) -> bool {
+                *self == Lvdt::V2p7
+            }
+            #[doc = "V2p9"]
+            #[inline(always)]
+            pub fn is_v2p9(&self) -> bool {
+                *self == Lvdt::V2p9
+            }
+            #[doc = "V3p0"]
+            #[inline(always)]
+            pub fn is_v3p0(&self) -> bool {
+                *self == Lvdt::V3p0
+            }
+            #[doc = "Pb7"]
+            #[inline(always)]
+            pub fn is_pb7(&self) -> bool {
+                *self == Lvdt::Pb7
+            }
+        }
         #[doc = "Field `LVDT` writer - Low Voltage Detector Threshold"]
-        pub type LvdtW<'a, REG> = crate::FieldWriter<'a, REG, 3>;
+        pub type LvdtW<'a, REG> = crate::FieldWriter<'a, REG, 3, Lvdt, crate::Safe>;
+        impl<'a, REG> LvdtW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "V2p1"]
+            #[inline(always)]
+            pub fn v2p1(self) -> &'a mut crate::W<REG> {
+                self.variant(Lvdt::V2p1)
+            }
+            #[doc = "V2p3"]
+            #[inline(always)]
+            pub fn v2p3(self) -> &'a mut crate::W<REG> {
+                self.variant(Lvdt::V2p3)
+            }
+            #[doc = "V2p4"]
+            #[inline(always)]
+            pub fn v2p4(self) -> &'a mut crate::W<REG> {
+                self.variant(Lvdt::V2p4)
+            }
+            #[doc = "V2p6"]
+            #[inline(always)]
+            pub fn v2p6(self) -> &'a mut crate::W<REG> {
+                self.variant(Lvdt::V2p6)
+            }
+            #[doc = "V2p7"]
+            #[inline(always)]
+            pub fn v2p7(self) -> &'a mut crate::W<REG> {
+                self.variant(Lvdt::V2p7)
+            }
+            #[doc = "V2p9"]
+            #[inline(always)]
+            pub fn v2p9(self) -> &'a mut crate::W<REG> {
+                self.variant(Lvdt::V2p9)
+            }
+            #[doc = "V3p0"]
+            #[inline(always)]
+            pub fn v3p0(self) -> &'a mut crate::W<REG> {
+                self.variant(Lvdt::V3p0)
+            }
+            #[doc = "Pb7"]
+            #[inline(always)]
+            pub fn pb7(self) -> &'a mut crate::W<REG> {
+                self.variant(Lvdt::Pb7)
+            }
+        }
+        #[doc = "Backup Domain Write Enable\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Bkpwen {
+            #[doc = "0: Disabled"]
+            Disabled = 0,
+            #[doc = "1: Enabled"]
+            Enabled = 1,
+        }
+        impl From<Bkpwen> for bool {
+            #[inline(always)]
+            fn from(variant: Bkpwen) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `BKPWEN` reader - Backup Domain Write Enable"]
-        pub type BkpwenR = crate::BitReader;
+        pub type BkpwenR = crate::BitReader<Bkpwen>;
+        impl BkpwenR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Bkpwen {
+                match self.bits {
+                    false => Bkpwen::Disabled,
+                    true => Bkpwen::Enabled,
+                }
+            }
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn is_disabled(&self) -> bool {
+                *self == Bkpwen::Disabled
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn is_enabled(&self) -> bool {
+                *self == Bkpwen::Enabled
+            }
+        }
         #[doc = "Field `BKPWEN` writer - Backup Domain Write Enable"]
-        pub type BkpwenW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type BkpwenW<'a, REG> = crate::BitWriter<'a, REG, Bkpwen>;
+        impl<'a, REG> BkpwenW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn disabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Bkpwen::Disabled)
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn enabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Bkpwen::Enabled)
+            }
+        }
         #[doc = "Field `LDNPDSP` reader - Low-driver mode when use normal power LDO in Deep-sleep mode"]
         pub type LdnpdspR = crate::BitReader;
         #[doc = "Field `LDNPDSP` writer - Low-driver mode when use normal power LDO in Deep-sleep mode"]
@@ -29732,10 +29964,66 @@ pub mod pmu {
         pub type VcrselR = crate::BitReader;
         #[doc = "Field `VCRSEL` writer - VBAT battery charging resistor selection"]
         pub type VcrselW<'a, REG> = crate::BitWriter<'a, REG>;
+        #[doc = "LDO output voltage select\n\nValue on reset: 3"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Ldovs {
+            #[doc = "0: Low"]
+            Low = 0,
+            #[doc = "2: High"]
+            High = 2,
+        }
+        impl From<Ldovs> for u8 {
+            #[inline(always)]
+            fn from(variant: Ldovs) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Ldovs {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Ldovs {}
         #[doc = "Field `LDOVS` reader - LDO output voltage select"]
-        pub type LdovsR = crate::FieldReader;
+        pub type LdovsR = crate::FieldReader<Ldovs>;
+        impl LdovsR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Option<Ldovs> {
+                match self.bits {
+                    0 => Some(Ldovs::Low),
+                    2 => Some(Ldovs::High),
+                    _ => None,
+                }
+            }
+            #[doc = "Low"]
+            #[inline(always)]
+            pub fn is_low(&self) -> bool {
+                *self == Ldovs::Low
+            }
+            #[doc = "High"]
+            #[inline(always)]
+            pub fn is_high(&self) -> bool {
+                *self == Ldovs::High
+            }
+        }
         #[doc = "Field `LDOVS` writer - LDO output voltage select"]
-        pub type LdovsW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub type LdovsW<'a, REG> = crate::FieldWriter<'a, REG, 2, Ldovs>;
+        impl<'a, REG> LdovsW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "Low"]
+            #[inline(always)]
+            pub fn low(self) -> &'a mut crate::W<REG> {
+                self.variant(Ldovs::Low)
+            }
+            #[doc = "High"]
+            #[inline(always)]
+            pub fn high(self) -> &'a mut crate::W<REG> {
+                self.variant(Ldovs::High)
+            }
+        }
         impl R {
             #[doc = "Bits 0:1 - Select the lowpower mode to enter"]
             #[inline(always)]
@@ -29881,26 +30169,75 @@ pub mod pmu {
         pub type StbfR = crate::BitReader;
         #[doc = "Field `LVDF` reader - Low Voltage Detector Status Flag"]
         pub type LvdfR = crate::BitReader;
+        #[doc = "WKUP pin0 Enable\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Wupen0 {
+            #[doc = "0: Disabled"]
+            Disabled = 0,
+            #[doc = "1: Enabled"]
+            Enabled = 1,
+        }
+        impl From<Wupen0> for bool {
+            #[inline(always)]
+            fn from(variant: Wupen0) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `WUPEN0` reader - WKUP pin0 Enable"]
-        pub type Wupen0R = crate::BitReader;
+        pub type Wupen0R = crate::BitReader<Wupen0>;
+        impl Wupen0R {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Wupen0 {
+                match self.bits {
+                    false => Wupen0::Disabled,
+                    true => Wupen0::Enabled,
+                }
+            }
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn is_disabled(&self) -> bool {
+                *self == Wupen0::Disabled
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn is_enabled(&self) -> bool {
+                *self == Wupen0::Enabled
+            }
+        }
         #[doc = "Field `WUPEN0` writer - WKUP pin0 Enable"]
-        pub type Wupen0W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type Wupen0W<'a, REG> = crate::BitWriter<'a, REG, Wupen0>;
+        impl<'a, REG> Wupen0W<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn disabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Wupen0::Disabled)
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn enabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Wupen0::Enabled)
+            }
+        }
         #[doc = "Field `WUPEN1` reader - WKUP pin1 Enable"]
-        pub type Wupen1R = crate::BitReader;
-        #[doc = "Field `WUPEN1` writer - WKUP pin1 Enable"]
-        pub type Wupen1W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Wupen0R as Wupen1R;
         #[doc = "Field `WUPEN2` reader - WKUP pin2 Enable"]
-        pub type Wupen2R = crate::BitReader;
-        #[doc = "Field `WUPEN2` writer - WKUP pin2 Enable"]
-        pub type Wupen2W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Wupen0R as Wupen2R;
         #[doc = "Field `WUPEN3` reader - WKUP pin3 Enable"]
-        pub type Wupen3R = crate::BitReader;
-        #[doc = "Field `WUPEN3` writer - WKUP pin3 Enable"]
-        pub type Wupen3W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Wupen0R as Wupen3R;
         #[doc = "Field `WUPEN4` reader - WKUP pin4 Enable"]
-        pub type Wupen4R = crate::BitReader;
+        pub use Wupen0R as Wupen4R;
+        #[doc = "Field `WUPEN1` writer - WKUP pin1 Enable"]
+        pub use Wupen0W as Wupen1W;
+        #[doc = "Field `WUPEN2` writer - WKUP pin2 Enable"]
+        pub use Wupen0W as Wupen2W;
+        #[doc = "Field `WUPEN3` writer - WKUP pin3 Enable"]
+        pub use Wupen0W as Wupen3W;
         #[doc = "Field `WUPEN4` writer - WKUP pin4 Enable"]
-        pub type Wupen4W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Wupen0W as Wupen4W;
         #[doc = "Field `LDOVSRF` reader - LDO voltage select ready flag"]
         pub type LdovsrfR = crate::BitReader;
         #[doc = "Field `LDOVSRF` writer - LDO voltage select ready flag"]
