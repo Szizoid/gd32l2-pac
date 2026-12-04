@@ -9,7 +9,7 @@ repository = "https://github.com/Szizoid/gd32l2-pac"
 readme = "README.md"
 keywords = ["gd32", "gd32l233", "cortex-m", "pac", "svd2rust"]
 categories = ["embedded", "hardware-support", "no-std", "no-std::no-alloc"]
-exclude = ["/AGENTS.md", "/.github", "/Makefile", "/devices", "/svd"]
+exclude = ["/AGENTS.md", "/.github", "/Makefile", "/devices", "/peripherals", "/svd"]
 
 [package.metadata.docs.rs]
 default-target = "thumbv8m.base-none-eabi"

@@ -1,0 +1,66 @@
+# Use the interrupt names from GD32L23x_DFP 1.0.3 (gd32l23x.h).
+# Vector assignments: GD32L23x User Manual Rev2.6, Table 6-2.
+DMAMUX:
+  _modify:
+    _interrupts:
+      DMA_MUX:
+        name: DMAMUX
+EXTI:
+  _modify:
+    _interrupts:
+      EXTI01:
+        name: EXTI1
+I2C0:
+  _modify:
+    _interrupts:
+      I2C0_WAKE:
+        name: I2C0_WKUP
+I2C1:
+  _modify:
+    _interrupts:
+      I2C1_WAKE:
+        name: I2C1_WKUP
+I2C2:
+  _modify:
+    _interrupts:
+      I2C2_WAKE:
+        name: I2C2_WKUP
+RTC:
+  _modify:
+    _interrupts:
+      RTC_Tamper_Timestamp:
+        name: TAMPER_STAMP
+      RTC_WAKE:
+        name: RTC_WKUP
+TIMER8:
+  _modify:
+    _interrupts:
+      TIMER0_BRK_TIMER8:
+        name: TIMER8
+        description: TIMER8 global interrupt
+TIMER11:
+  _modify:
+    _interrupts:
+      TIMER8:
+        name: TIMER11
+        description: TIMER11 global interrupt
+USART0:
+  _modify:
+    _interrupts:
+      USART0_WAKE:
+        name: USART0_WKUP
+USART1:
+  _modify:
+    _interrupts:
+      USART1_WAKE:
+        name: USART1_WKUP
+UART3:
+  _modify:
+    _interrupts:
+      USART3:
+        name: UART3
+LPUART:
+  _modify:
+    _interrupts:
+      LPUART_WAKE:
+        name: LPUART_WKUP

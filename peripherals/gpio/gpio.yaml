@@ -1,0 +1,45 @@
+# GD32L23x User Manual Rev2.6, Table 7-1 and section 7.4.
+"GPIO[ABCDF]":
+  CTL:
+    "CTL*":
+      Input: [0, "Input mode"]
+      Output: [1, "General-purpose output mode"]
+      Alternate: [2, "Alternate function mode"]
+      Analog: [3, "Analog mode"]
+  OMODE:
+    "OM*":
+      PushPull: [0, "Push-pull output"]
+      OpenDrain: [1, "Open-drain output"]
+  OSPD:
+    "OSPD*":
+      Speed2M: [0, "Maximum output speed 2 MHz"]
+      Speed10M: [1, "Maximum output speed 10 MHz"]
+      Speed50M: [3, "Maximum output speed 50 MHz"]
+  PUD:
+    "PUD*":
+      Floating: [0, "No pull-up or pull-down"]
+      PullUp: [1, "Pull-up enabled"]
+      PullDown: [2, "Pull-down enabled"]
+  ISTAT:
+    "ISTAT*":
+      Low: [0, "Input level low"]
+      High: [1, "Input level high"]
+  OCTL:
+    "OCTL*":
+      Low: [0, "Output level low"]
+      High: [1, "Output level high"]
+  BOP:
+    "BOP*":
+      _write:
+        Set: [1, "Set the corresponding output bit"]
+    "CR*":
+      _write:
+        Reset: [1, "Clear the corresponding output bit"]
+  BC:
+    "CR*":
+      _write:
+        Reset: [1, "Clear the corresponding output bit"]
+  TG:
+    "TG*":
+      _write:
+        Toggle: [1, "Toggle the corresponding output bit"]

@@ -1,0 +1,6 @@
+# GD32L23x User Manual Rev2.6, section 4.3.6.
+RCU:
+  AHBEN:
+    "P[ABCDF]EN":
+      Disabled: [0, "GPIO port clock disabled"]
+      Enabled: [1, "GPIO port clock enabled"]

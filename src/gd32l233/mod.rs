@@ -9,12 +9,12 @@ pub use cortex_m_rt::interrupt;
 unsafe extern "C" {
     fn WWDGT();
     fn LVD();
-    fn RTC_Tamper_Timestamp();
-    fn RTC_WAKE();
+    fn TAMPER_STAMP();
+    fn RTC_WKUP();
     fn FMC();
     fn RCU_CTC();
     fn EXTI0();
-    fn EXTI01();
+    fn EXTI1();
     fn EXTI2();
     fn EXTI3();
     fn EXTI4();
@@ -30,13 +30,13 @@ unsafe extern "C" {
     fn USBD_LP();
     fn TIMER1();
     fn TIMER2();
-    fn TIMER0_BRK_TIMER8();
     fn TIMER8();
+    fn TIMER11();
     fn TIMER5();
     fn TIMER6();
     fn USART0();
     fn USART1();
-    fn USART3();
+    fn UART3();
     fn UART4();
     fn I2C0_EV();
     fn I2C0_ER();
@@ -51,19 +51,19 @@ unsafe extern "C" {
     fn USBD_WKUP();
     fn EXTI5_9();
     fn EXTI10_15();
-    fn DMA_MUX();
+    fn DMAMUX();
     fn CMP0();
     fn CMP1();
-    fn I2C0_WAKE();
-    fn I2C2_WAKE();
-    fn USART0_WAKE();
+    fn I2C0_WKUP();
+    fn I2C2_WKUP();
+    fn USART0_WKUP();
     fn LPUART();
     fn CAU();
     fn TRNG();
     fn SLCD();
-    fn USART1_WAKE();
-    fn I2C1_WAKE();
-    fn LPUART_WAKE();
+    fn USART1_WKUP();
+    fn I2C1_WKUP();
+    fn LPUART_WKUP();
     fn LPTIMER();
 }
 #[doc(hidden)]
@@ -80,13 +80,13 @@ pub static __INTERRUPTS: [Vector; 69] = [
     Vector { _handler: WWDGT },
     Vector { _handler: LVD },
     Vector {
-        _handler: RTC_Tamper_Timestamp,
+        _handler: TAMPER_STAMP,
     },
-    Vector { _handler: RTC_WAKE },
+    Vector { _handler: RTC_WKUP },
     Vector { _handler: FMC },
     Vector { _handler: RCU_CTC },
     Vector { _handler: EXTI0 },
-    Vector { _handler: EXTI01 },
+    Vector { _handler: EXTI1 },
     Vector { _handler: EXTI2 },
     Vector { _handler: EXTI3 },
     Vector { _handler: EXTI4 },
@@ -116,15 +116,13 @@ pub static __INTERRUPTS: [Vector; 69] = [
     Vector { _handler: USBD_LP },
     Vector { _handler: TIMER1 },
     Vector { _handler: TIMER2 },
-    Vector {
-        _handler: TIMER0_BRK_TIMER8,
-    },
     Vector { _handler: TIMER8 },
+    Vector { _handler: TIMER11 },
     Vector { _handler: TIMER5 },
     Vector { _handler: TIMER6 },
     Vector { _handler: USART0 },
     Vector { _handler: USART1 },
-    Vector { _handler: USART3 },
+    Vector { _handler: UART3 },
     Vector { _handler: UART4 },
     Vector { _handler: I2C0_EV },
     Vector { _handler: I2C0_ER },
@@ -156,30 +154,30 @@ pub static __INTERRUPTS: [Vector; 69] = [
     Vector { _reserved: 0 },
     Vector { _reserved: 0 },
     Vector { _reserved: 0 },
-    Vector { _handler: DMA_MUX },
+    Vector { _handler: DMAMUX },
     Vector { _handler: CMP0 },
     Vector { _handler: CMP1 },
     Vector {
-        _handler: I2C0_WAKE,
+        _handler: I2C0_WKUP,
     },
     Vector {
-        _handler: I2C2_WAKE,
+        _handler: I2C2_WKUP,
     },
     Vector {
-        _handler: USART0_WAKE,
+        _handler: USART0_WKUP,
     },
     Vector { _handler: LPUART },
     Vector { _handler: CAU },
     Vector { _handler: TRNG },
     Vector { _handler: SLCD },
     Vector {
-        _handler: USART1_WAKE,
+        _handler: USART1_WKUP,
     },
     Vector {
-        _handler: I2C1_WAKE,
+        _handler: I2C1_WKUP,
     },
     Vector {
-        _handler: LPUART_WAKE,
+        _handler: LPUART_WKUP,
     },
     Vector { _handler: LPTIMER },
 ];
@@ -191,18 +189,18 @@ pub enum Interrupt {
     WWDGT = 0,
     #[doc = "1 - LVD"]
     LVD = 1,
-    #[doc = "2 - RTC_Tamper_Timestamp"]
-    RTC_Tamper_Timestamp = 2,
-    #[doc = "3 - RTC_WAKE"]
-    RTC_WAKE = 3,
+    #[doc = "2 - TAMPER_STAMP"]
+    TAMPER_STAMP = 2,
+    #[doc = "3 - RTC_WKUP"]
+    RTC_WKUP = 3,
     #[doc = "4 - FMC"]
     FMC = 4,
     #[doc = "5 - RCU_CTC"]
     RCU_CTC = 5,
     #[doc = "6 - EXTI0"]
     EXTI0 = 6,
-    #[doc = "7 - EXTI01"]
-    EXTI01 = 7,
+    #[doc = "7 - EXTI1"]
+    EXTI1 = 7,
     #[doc = "8 - EXTI2"]
     EXTI2 = 8,
     #[doc = "9 - EXTI3"]
@@ -233,10 +231,10 @@ pub enum Interrupt {
     TIMER1 = 21,
     #[doc = "22 - TIMER2"]
     TIMER2 = 22,
-    #[doc = "23 - TIMER0_BRK_TIMER8"]
-    TIMER0_BRK_TIMER8 = 23,
-    #[doc = "24 - TIMER8"]
-    TIMER8 = 24,
+    #[doc = "23 - TIMER8 global interrupt"]
+    TIMER8 = 23,
+    #[doc = "24 - TIMER11 global interrupt"]
+    TIMER11 = 24,
     #[doc = "25 - TIMER5"]
     TIMER5 = 25,
     #[doc = "26 - TIMER6"]
@@ -245,8 +243,8 @@ pub enum Interrupt {
     USART0 = 27,
     #[doc = "28 - USART1"]
     USART1 = 28,
-    #[doc = "29 - USART3"]
-    USART3 = 29,
+    #[doc = "29 - UART3"]
+    UART3 = 29,
     #[doc = "30 - UART4"]
     UART4 = 30,
     #[doc = "31 - I2C0_EV"]
@@ -275,18 +273,18 @@ pub enum Interrupt {
     EXTI5_9 = 43,
     #[doc = "47 - EXTI10_15"]
     EXTI10_15 = 47,
-    #[doc = "55 - DMA_MUX"]
-    DMA_MUX = 55,
+    #[doc = "55 - DMAMUX"]
+    DMAMUX = 55,
     #[doc = "56 - CMP0"]
     CMP0 = 56,
     #[doc = "57 - CMP1"]
     CMP1 = 57,
-    #[doc = "58 - I2C0_WAKE"]
-    I2C0_WAKE = 58,
-    #[doc = "59 - I2C2_WAKE"]
-    I2C2_WAKE = 59,
-    #[doc = "60 - USART0_WAKE"]
-    USART0_WAKE = 60,
+    #[doc = "58 - I2C0_WKUP"]
+    I2C0_WKUP = 58,
+    #[doc = "59 - I2C2_WKUP"]
+    I2C2_WKUP = 59,
+    #[doc = "60 - USART0_WKUP"]
+    USART0_WKUP = 60,
     #[doc = "61 - LPUART"]
     LPUART = 61,
     #[doc = "62 - CAU"]
@@ -295,12 +293,12 @@ pub enum Interrupt {
     TRNG = 63,
     #[doc = "64 - SLCD"]
     SLCD = 64,
-    #[doc = "65 - USART1_WAKE"]
-    USART1_WAKE = 65,
-    #[doc = "66 - I2C1_WAKE"]
-    I2C1_WAKE = 66,
-    #[doc = "67 - LPUART_WAKE"]
-    LPUART_WAKE = 67,
+    #[doc = "65 - USART1_WKUP"]
+    USART1_WKUP = 65,
+    #[doc = "66 - I2C1_WKUP"]
+    I2C1_WKUP = 66,
+    #[doc = "67 - LPUART_WKUP"]
+    LPUART_WKUP = 67,
     #[doc = "68 - LPTIMER"]
     LPTIMER = 68,
 }
@@ -11429,70 +11427,152 @@ pub mod gpioa {
         pub type R = crate::R<CtlSpec>;
         #[doc = "Register `CTL` writer"]
         pub type W = crate::W<CtlSpec>;
+        #[doc = "Port x configuration bits (y = 0..15)\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Ctl0 {
+            #[doc = "0: Input mode"]
+            Input = 0,
+            #[doc = "1: General-purpose output mode"]
+            Output = 1,
+            #[doc = "2: Alternate function mode"]
+            Alternate = 2,
+            #[doc = "3: Analog mode"]
+            Analog = 3,
+        }
+        impl From<Ctl0> for u8 {
+            #[inline(always)]
+            fn from(variant: Ctl0) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Ctl0 {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Ctl0 {}
         #[doc = "Field `CTL0` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ctl0R = crate::FieldReader;
+        pub type Ctl0R = crate::FieldReader<Ctl0>;
+        impl Ctl0R {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Ctl0 {
+                match self.bits {
+                    0 => Ctl0::Input,
+                    1 => Ctl0::Output,
+                    2 => Ctl0::Alternate,
+                    3 => Ctl0::Analog,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "Input mode"]
+            #[inline(always)]
+            pub fn is_input(&self) -> bool {
+                *self == Ctl0::Input
+            }
+            #[doc = "General-purpose output mode"]
+            #[inline(always)]
+            pub fn is_output(&self) -> bool {
+                *self == Ctl0::Output
+            }
+            #[doc = "Alternate function mode"]
+            #[inline(always)]
+            pub fn is_alternate(&self) -> bool {
+                *self == Ctl0::Alternate
+            }
+            #[doc = "Analog mode"]
+            #[inline(always)]
+            pub fn is_analog(&self) -> bool {
+                *self == Ctl0::Analog
+            }
+        }
         #[doc = "Field `CTL0` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ctl0W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub type Ctl0W<'a, REG> = crate::FieldWriter<'a, REG, 2, Ctl0, crate::Safe>;
+        impl<'a, REG> Ctl0W<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "Input mode"]
+            #[inline(always)]
+            pub fn input(self) -> &'a mut crate::W<REG> {
+                self.variant(Ctl0::Input)
+            }
+            #[doc = "General-purpose output mode"]
+            #[inline(always)]
+            pub fn output(self) -> &'a mut crate::W<REG> {
+                self.variant(Ctl0::Output)
+            }
+            #[doc = "Alternate function mode"]
+            #[inline(always)]
+            pub fn alternate(self) -> &'a mut crate::W<REG> {
+                self.variant(Ctl0::Alternate)
+            }
+            #[doc = "Analog mode"]
+            #[inline(always)]
+            pub fn analog(self) -> &'a mut crate::W<REG> {
+                self.variant(Ctl0::Analog)
+            }
+        }
         #[doc = "Field `CTL1` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ctl1R = crate::FieldReader;
-        #[doc = "Field `CTL1` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ctl1W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ctl0R as Ctl1R;
         #[doc = "Field `CTL2` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ctl2R = crate::FieldReader;
-        #[doc = "Field `CTL2` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ctl2W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ctl0R as Ctl2R;
         #[doc = "Field `CTL3` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ctl3R = crate::FieldReader;
-        #[doc = "Field `CTL3` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ctl3W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ctl0R as Ctl3R;
         #[doc = "Field `CTL4` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ctl4R = crate::FieldReader;
-        #[doc = "Field `CTL4` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ctl4W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ctl0R as Ctl4R;
         #[doc = "Field `CTL5` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ctl5R = crate::FieldReader;
-        #[doc = "Field `CTL5` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ctl5W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ctl0R as Ctl5R;
         #[doc = "Field `CTL6` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ctl6R = crate::FieldReader;
-        #[doc = "Field `CTL6` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ctl6W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ctl0R as Ctl6R;
         #[doc = "Field `CTL7` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ctl7R = crate::FieldReader;
-        #[doc = "Field `CTL7` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ctl7W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ctl0R as Ctl7R;
         #[doc = "Field `CTL8` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ctl8R = crate::FieldReader;
-        #[doc = "Field `CTL8` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ctl8W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ctl0R as Ctl8R;
         #[doc = "Field `CTL9` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ctl9R = crate::FieldReader;
-        #[doc = "Field `CTL9` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ctl9W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ctl0R as Ctl9R;
         #[doc = "Field `CTL10` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ctl10R = crate::FieldReader;
-        #[doc = "Field `CTL10` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ctl10W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ctl0R as Ctl10R;
         #[doc = "Field `CTL11` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ctl11R = crate::FieldReader;
-        #[doc = "Field `CTL11` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ctl11W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ctl0R as Ctl11R;
         #[doc = "Field `CTL12` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ctl12R = crate::FieldReader;
-        #[doc = "Field `CTL12` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ctl12W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ctl0R as Ctl12R;
         #[doc = "Field `CTL13` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ctl13R = crate::FieldReader;
-        #[doc = "Field `CTL13` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ctl13W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ctl0R as Ctl13R;
         #[doc = "Field `CTL14` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ctl14R = crate::FieldReader;
-        #[doc = "Field `CTL14` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ctl14W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ctl0R as Ctl14R;
         #[doc = "Field `CTL15` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ctl15R = crate::FieldReader;
+        pub use Ctl0R as Ctl15R;
+        #[doc = "Field `CTL1` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ctl0W as Ctl1W;
+        #[doc = "Field `CTL2` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ctl0W as Ctl2W;
+        #[doc = "Field `CTL3` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ctl0W as Ctl3W;
+        #[doc = "Field `CTL4` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ctl0W as Ctl4W;
+        #[doc = "Field `CTL5` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ctl0W as Ctl5W;
+        #[doc = "Field `CTL6` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ctl0W as Ctl6W;
+        #[doc = "Field `CTL7` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ctl0W as Ctl7W;
+        #[doc = "Field `CTL8` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ctl0W as Ctl8W;
+        #[doc = "Field `CTL9` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ctl0W as Ctl9W;
+        #[doc = "Field `CTL10` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ctl0W as Ctl10W;
+        #[doc = "Field `CTL11` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ctl0W as Ctl11W;
+        #[doc = "Field `CTL12` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ctl0W as Ctl12W;
+        #[doc = "Field `CTL13` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ctl0W as Ctl13W;
+        #[doc = "Field `CTL14` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ctl0W as Ctl14W;
         #[doc = "Field `CTL15` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ctl15W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ctl0W as Ctl15W;
         impl R {
             #[doc = "Bits 0:1 - Port x configuration bits (y = 0..15)"]
             #[inline(always)]
@@ -11682,70 +11762,119 @@ pub mod gpioa {
         pub type R = crate::R<OmodeSpec>;
         #[doc = "Register `OMODE` writer"]
         pub type W = crate::W<OmodeSpec>;
+        #[doc = "Port x configuration bit 0\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Om0 {
+            #[doc = "0: Push-pull output"]
+            PushPull = 0,
+            #[doc = "1: Open-drain output"]
+            OpenDrain = 1,
+        }
+        impl From<Om0> for bool {
+            #[inline(always)]
+            fn from(variant: Om0) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `OM0` reader - Port x configuration bit 0"]
-        pub type Om0R = crate::BitReader;
+        pub type Om0R = crate::BitReader<Om0>;
+        impl Om0R {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Om0 {
+                match self.bits {
+                    false => Om0::PushPull,
+                    true => Om0::OpenDrain,
+                }
+            }
+            #[doc = "Push-pull output"]
+            #[inline(always)]
+            pub fn is_push_pull(&self) -> bool {
+                *self == Om0::PushPull
+            }
+            #[doc = "Open-drain output"]
+            #[inline(always)]
+            pub fn is_open_drain(&self) -> bool {
+                *self == Om0::OpenDrain
+            }
+        }
         #[doc = "Field `OM0` writer - Port x configuration bit 0"]
-        pub type Om0W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type Om0W<'a, REG> = crate::BitWriter<'a, REG, Om0>;
+        impl<'a, REG> Om0W<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Push-pull output"]
+            #[inline(always)]
+            pub fn push_pull(self) -> &'a mut crate::W<REG> {
+                self.variant(Om0::PushPull)
+            }
+            #[doc = "Open-drain output"]
+            #[inline(always)]
+            pub fn open_drain(self) -> &'a mut crate::W<REG> {
+                self.variant(Om0::OpenDrain)
+            }
+        }
         #[doc = "Field `OM1` reader - Port x configuration bit 1"]
-        pub type Om1R = crate::BitReader;
-        #[doc = "Field `OM1` writer - Port x configuration bit 1"]
-        pub type Om1W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Om0R as Om1R;
         #[doc = "Field `OM2` reader - Port x configuration bit 2"]
-        pub type Om2R = crate::BitReader;
-        #[doc = "Field `OM2` writer - Port x configuration bit 2"]
-        pub type Om2W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Om0R as Om2R;
         #[doc = "Field `OM3` reader - Port x configuration bit 3"]
-        pub type Om3R = crate::BitReader;
-        #[doc = "Field `OM3` writer - Port x configuration bit 3"]
-        pub type Om3W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Om0R as Om3R;
         #[doc = "Field `OM4` reader - Port x configuration bit 4"]
-        pub type Om4R = crate::BitReader;
-        #[doc = "Field `OM4` writer - Port x configuration bit 4"]
-        pub type Om4W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Om0R as Om4R;
         #[doc = "Field `OM5` reader - Port x configuration bit 5"]
-        pub type Om5R = crate::BitReader;
-        #[doc = "Field `OM5` writer - Port x configuration bit 5"]
-        pub type Om5W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Om0R as Om5R;
         #[doc = "Field `OM6` reader - Port x configuration bit 6"]
-        pub type Om6R = crate::BitReader;
-        #[doc = "Field `OM6` writer - Port x configuration bit 6"]
-        pub type Om6W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Om0R as Om6R;
         #[doc = "Field `OM7` reader - Port x configuration bit 7"]
-        pub type Om7R = crate::BitReader;
-        #[doc = "Field `OM7` writer - Port x configuration bit 7"]
-        pub type Om7W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Om0R as Om7R;
         #[doc = "Field `OM8` reader - Port x configuration bit 8"]
-        pub type Om8R = crate::BitReader;
-        #[doc = "Field `OM8` writer - Port x configuration bit 8"]
-        pub type Om8W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Om0R as Om8R;
         #[doc = "Field `OM9` reader - Port x configuration bit 9"]
-        pub type Om9R = crate::BitReader;
-        #[doc = "Field `OM9` writer - Port x configuration bit 9"]
-        pub type Om9W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Om0R as Om9R;
         #[doc = "Field `OM10` reader - Port x configuration bit 10"]
-        pub type Om10R = crate::BitReader;
-        #[doc = "Field `OM10` writer - Port x configuration bit 10"]
-        pub type Om10W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Om0R as Om10R;
         #[doc = "Field `OM11` reader - Port x configuration bit 11"]
-        pub type Om11R = crate::BitReader;
-        #[doc = "Field `OM11` writer - Port x configuration bit 11"]
-        pub type Om11W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Om0R as Om11R;
         #[doc = "Field `OM12` reader - Port x configuration bit 12"]
-        pub type Om12R = crate::BitReader;
-        #[doc = "Field `OM12` writer - Port x configuration bit 12"]
-        pub type Om12W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Om0R as Om12R;
         #[doc = "Field `OM13` reader - Port x configuration bit 13"]
-        pub type Om13R = crate::BitReader;
-        #[doc = "Field `OM13` writer - Port x configuration bit 13"]
-        pub type Om13W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Om0R as Om13R;
         #[doc = "Field `OM14` reader - Port x configuration bit 14"]
-        pub type Om14R = crate::BitReader;
-        #[doc = "Field `OM14` writer - Port x configuration bit 14"]
-        pub type Om14W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Om0R as Om14R;
         #[doc = "Field `OM15` reader - Port x configuration bit 15"]
-        pub type Om15R = crate::BitReader;
+        pub use Om0R as Om15R;
+        #[doc = "Field `OM1` writer - Port x configuration bit 1"]
+        pub use Om0W as Om1W;
+        #[doc = "Field `OM2` writer - Port x configuration bit 2"]
+        pub use Om0W as Om2W;
+        #[doc = "Field `OM3` writer - Port x configuration bit 3"]
+        pub use Om0W as Om3W;
+        #[doc = "Field `OM4` writer - Port x configuration bit 4"]
+        pub use Om0W as Om4W;
+        #[doc = "Field `OM5` writer - Port x configuration bit 5"]
+        pub use Om0W as Om5W;
+        #[doc = "Field `OM6` writer - Port x configuration bit 6"]
+        pub use Om0W as Om6W;
+        #[doc = "Field `OM7` writer - Port x configuration bit 7"]
+        pub use Om0W as Om7W;
+        #[doc = "Field `OM8` writer - Port x configuration bit 8"]
+        pub use Om0W as Om8W;
+        #[doc = "Field `OM9` writer - Port x configuration bit 9"]
+        pub use Om0W as Om9W;
+        #[doc = "Field `OM10` writer - Port x configuration bit 10"]
+        pub use Om0W as Om10W;
+        #[doc = "Field `OM11` writer - Port x configuration bit 11"]
+        pub use Om0W as Om11W;
+        #[doc = "Field `OM12` writer - Port x configuration bit 12"]
+        pub use Om0W as Om12W;
+        #[doc = "Field `OM13` writer - Port x configuration bit 13"]
+        pub use Om0W as Om13W;
+        #[doc = "Field `OM14` writer - Port x configuration bit 14"]
+        pub use Om0W as Om14W;
         #[doc = "Field `OM15` writer - Port x configuration bit 15"]
-        pub type Om15W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Om0W as Om15W;
         impl R {
             #[doc = "Bit 0 - Port x configuration bit 0"]
             #[inline(always)]
@@ -11933,70 +12062,139 @@ pub mod gpioa {
         pub type R = crate::R<OspdSpec>;
         #[doc = "Register `OSPD` writer"]
         pub type W = crate::W<OspdSpec>;
+        #[doc = "Port x configuration bits (y = 0..15)\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Ospd0 {
+            #[doc = "0: Maximum output speed 2 MHz"]
+            Speed2m = 0,
+            #[doc = "1: Maximum output speed 10 MHz"]
+            Speed10m = 1,
+            #[doc = "3: Maximum output speed 50 MHz"]
+            Speed50m = 3,
+        }
+        impl From<Ospd0> for u8 {
+            #[inline(always)]
+            fn from(variant: Ospd0) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Ospd0 {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Ospd0 {}
         #[doc = "Field `OSPD0` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ospd0R = crate::FieldReader;
+        pub type Ospd0R = crate::FieldReader<Ospd0>;
+        impl Ospd0R {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Option<Ospd0> {
+                match self.bits {
+                    0 => Some(Ospd0::Speed2m),
+                    1 => Some(Ospd0::Speed10m),
+                    3 => Some(Ospd0::Speed50m),
+                    _ => None,
+                }
+            }
+            #[doc = "Maximum output speed 2 MHz"]
+            #[inline(always)]
+            pub fn is_speed2m(&self) -> bool {
+                *self == Ospd0::Speed2m
+            }
+            #[doc = "Maximum output speed 10 MHz"]
+            #[inline(always)]
+            pub fn is_speed10m(&self) -> bool {
+                *self == Ospd0::Speed10m
+            }
+            #[doc = "Maximum output speed 50 MHz"]
+            #[inline(always)]
+            pub fn is_speed50m(&self) -> bool {
+                *self == Ospd0::Speed50m
+            }
+        }
         #[doc = "Field `OSPD0` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ospd0W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub type Ospd0W<'a, REG> = crate::FieldWriter<'a, REG, 2, Ospd0>;
+        impl<'a, REG> Ospd0W<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "Maximum output speed 2 MHz"]
+            #[inline(always)]
+            pub fn speed2m(self) -> &'a mut crate::W<REG> {
+                self.variant(Ospd0::Speed2m)
+            }
+            #[doc = "Maximum output speed 10 MHz"]
+            #[inline(always)]
+            pub fn speed10m(self) -> &'a mut crate::W<REG> {
+                self.variant(Ospd0::Speed10m)
+            }
+            #[doc = "Maximum output speed 50 MHz"]
+            #[inline(always)]
+            pub fn speed50m(self) -> &'a mut crate::W<REG> {
+                self.variant(Ospd0::Speed50m)
+            }
+        }
         #[doc = "Field `OSPD1` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ospd1R = crate::FieldReader;
-        #[doc = "Field `OSPD1` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ospd1W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ospd0R as Ospd1R;
         #[doc = "Field `OSPD2` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ospd2R = crate::FieldReader;
-        #[doc = "Field `OSPD2` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ospd2W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ospd0R as Ospd2R;
         #[doc = "Field `OSPD3` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ospd3R = crate::FieldReader;
-        #[doc = "Field `OSPD3` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ospd3W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ospd0R as Ospd3R;
         #[doc = "Field `OSPD4` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ospd4R = crate::FieldReader;
-        #[doc = "Field `OSPD4` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ospd4W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ospd0R as Ospd4R;
         #[doc = "Field `OSPD5` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ospd5R = crate::FieldReader;
-        #[doc = "Field `OSPD5` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ospd5W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ospd0R as Ospd5R;
         #[doc = "Field `OSPD6` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ospd6R = crate::FieldReader;
-        #[doc = "Field `OSPD6` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ospd6W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ospd0R as Ospd6R;
         #[doc = "Field `OSPD7` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ospd7R = crate::FieldReader;
-        #[doc = "Field `OSPD7` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ospd7W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ospd0R as Ospd7R;
         #[doc = "Field `OSPD8` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ospd8R = crate::FieldReader;
-        #[doc = "Field `OSPD8` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ospd8W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ospd0R as Ospd8R;
         #[doc = "Field `OSPD9` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ospd9R = crate::FieldReader;
-        #[doc = "Field `OSPD9` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ospd9W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ospd0R as Ospd9R;
         #[doc = "Field `OSPD10` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ospd10R = crate::FieldReader;
-        #[doc = "Field `OSPD10` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ospd10W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ospd0R as Ospd10R;
         #[doc = "Field `OSPD11` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ospd11R = crate::FieldReader;
-        #[doc = "Field `OSPD11` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ospd11W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ospd0R as Ospd11R;
         #[doc = "Field `OSPD12` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ospd12R = crate::FieldReader;
-        #[doc = "Field `OSPD12` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ospd12W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ospd0R as Ospd12R;
         #[doc = "Field `OSPD13` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ospd13R = crate::FieldReader;
-        #[doc = "Field `OSPD13` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ospd13W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ospd0R as Ospd13R;
         #[doc = "Field `OSPD14` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ospd14R = crate::FieldReader;
-        #[doc = "Field `OSPD14` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ospd14W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ospd0R as Ospd14R;
         #[doc = "Field `OSPD15` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ospd15R = crate::FieldReader;
+        pub use Ospd0R as Ospd15R;
+        #[doc = "Field `OSPD1` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ospd0W as Ospd1W;
+        #[doc = "Field `OSPD2` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ospd0W as Ospd2W;
+        #[doc = "Field `OSPD3` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ospd0W as Ospd3W;
+        #[doc = "Field `OSPD4` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ospd0W as Ospd4W;
+        #[doc = "Field `OSPD5` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ospd0W as Ospd5W;
+        #[doc = "Field `OSPD6` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ospd0W as Ospd6W;
+        #[doc = "Field `OSPD7` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ospd0W as Ospd7W;
+        #[doc = "Field `OSPD8` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ospd0W as Ospd8W;
+        #[doc = "Field `OSPD9` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ospd0W as Ospd9W;
+        #[doc = "Field `OSPD10` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ospd0W as Ospd10W;
+        #[doc = "Field `OSPD11` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ospd0W as Ospd11W;
+        #[doc = "Field `OSPD12` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ospd0W as Ospd12W;
+        #[doc = "Field `OSPD13` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ospd0W as Ospd13W;
+        #[doc = "Field `OSPD14` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ospd0W as Ospd14W;
         #[doc = "Field `OSPD15` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ospd15W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ospd0W as Ospd15W;
         impl R {
             #[doc = "Bits 0:1 - Port x configuration bits (y = 0..15)"]
             #[inline(always)]
@@ -12186,70 +12384,139 @@ pub mod gpioa {
         pub type R = crate::R<PudSpec>;
         #[doc = "Register `PUD` writer"]
         pub type W = crate::W<PudSpec>;
+        #[doc = "Port x configuration bits (y = 0..15)\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Pud0 {
+            #[doc = "0: No pull-up or pull-down"]
+            Floating = 0,
+            #[doc = "1: Pull-up enabled"]
+            PullUp = 1,
+            #[doc = "2: Pull-down enabled"]
+            PullDown = 2,
+        }
+        impl From<Pud0> for u8 {
+            #[inline(always)]
+            fn from(variant: Pud0) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Pud0 {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Pud0 {}
         #[doc = "Field `PUD0` reader - Port x configuration bits (y = 0..15)"]
-        pub type Pud0R = crate::FieldReader;
+        pub type Pud0R = crate::FieldReader<Pud0>;
+        impl Pud0R {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Option<Pud0> {
+                match self.bits {
+                    0 => Some(Pud0::Floating),
+                    1 => Some(Pud0::PullUp),
+                    2 => Some(Pud0::PullDown),
+                    _ => None,
+                }
+            }
+            #[doc = "No pull-up or pull-down"]
+            #[inline(always)]
+            pub fn is_floating(&self) -> bool {
+                *self == Pud0::Floating
+            }
+            #[doc = "Pull-up enabled"]
+            #[inline(always)]
+            pub fn is_pull_up(&self) -> bool {
+                *self == Pud0::PullUp
+            }
+            #[doc = "Pull-down enabled"]
+            #[inline(always)]
+            pub fn is_pull_down(&self) -> bool {
+                *self == Pud0::PullDown
+            }
+        }
         #[doc = "Field `PUD0` writer - Port x configuration bits (y = 0..15)"]
-        pub type Pud0W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub type Pud0W<'a, REG> = crate::FieldWriter<'a, REG, 2, Pud0>;
+        impl<'a, REG> Pud0W<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "No pull-up or pull-down"]
+            #[inline(always)]
+            pub fn floating(self) -> &'a mut crate::W<REG> {
+                self.variant(Pud0::Floating)
+            }
+            #[doc = "Pull-up enabled"]
+            #[inline(always)]
+            pub fn pull_up(self) -> &'a mut crate::W<REG> {
+                self.variant(Pud0::PullUp)
+            }
+            #[doc = "Pull-down enabled"]
+            #[inline(always)]
+            pub fn pull_down(self) -> &'a mut crate::W<REG> {
+                self.variant(Pud0::PullDown)
+            }
+        }
         #[doc = "Field `PUD1` reader - Port x configuration bits (y = 0..15)"]
-        pub type Pud1R = crate::FieldReader;
-        #[doc = "Field `PUD1` writer - Port x configuration bits (y = 0..15)"]
-        pub type Pud1W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Pud0R as Pud1R;
         #[doc = "Field `PUD2` reader - Port x configuration bits (y = 0..15)"]
-        pub type Pud2R = crate::FieldReader;
-        #[doc = "Field `PUD2` writer - Port x configuration bits (y = 0..15)"]
-        pub type Pud2W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Pud0R as Pud2R;
         #[doc = "Field `PUD3` reader - Port x configuration bits (y = 0..15)"]
-        pub type Pud3R = crate::FieldReader;
-        #[doc = "Field `PUD3` writer - Port x configuration bits (y = 0..15)"]
-        pub type Pud3W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Pud0R as Pud3R;
         #[doc = "Field `PUD4` reader - Port x configuration bits (y = 0..15)"]
-        pub type Pud4R = crate::FieldReader;
-        #[doc = "Field `PUD4` writer - Port x configuration bits (y = 0..15)"]
-        pub type Pud4W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Pud0R as Pud4R;
         #[doc = "Field `PUD5` reader - Port x configuration bits (y = 0..15)"]
-        pub type Pud5R = crate::FieldReader;
-        #[doc = "Field `PUD5` writer - Port x configuration bits (y = 0..15)"]
-        pub type Pud5W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Pud0R as Pud5R;
         #[doc = "Field `PUD6` reader - Port x configuration bits (y = 0..15)"]
-        pub type Pud6R = crate::FieldReader;
-        #[doc = "Field `PUD6` writer - Port x configuration bits (y = 0..15)"]
-        pub type Pud6W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Pud0R as Pud6R;
         #[doc = "Field `PUD7` reader - Port x configuration bits (y = 0..15)"]
-        pub type Pud7R = crate::FieldReader;
-        #[doc = "Field `PUD7` writer - Port x configuration bits (y = 0..15)"]
-        pub type Pud7W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Pud0R as Pud7R;
         #[doc = "Field `PUD8` reader - Port x configuration bits (y = 0..15)"]
-        pub type Pud8R = crate::FieldReader;
-        #[doc = "Field `PUD8` writer - Port x configuration bits (y = 0..15)"]
-        pub type Pud8W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Pud0R as Pud8R;
         #[doc = "Field `PUD9` reader - Port x configuration bits (y = 0..15)"]
-        pub type Pud9R = crate::FieldReader;
-        #[doc = "Field `PUD9` writer - Port x configuration bits (y = 0..15)"]
-        pub type Pud9W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Pud0R as Pud9R;
         #[doc = "Field `PUD10` reader - Port x configuration bits (y = 0..15)"]
-        pub type Pud10R = crate::FieldReader;
-        #[doc = "Field `PUD10` writer - Port x configuration bits (y = 0..15)"]
-        pub type Pud10W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Pud0R as Pud10R;
         #[doc = "Field `PUD11` reader - Port x configuration bits (y = 0..15)"]
-        pub type Pud11R = crate::FieldReader;
-        #[doc = "Field `PUD11` writer - Port x configuration bits (y = 0..15)"]
-        pub type Pud11W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Pud0R as Pud11R;
         #[doc = "Field `PUD12` reader - Port x configuration bits (y = 0..15)"]
-        pub type Pud12R = crate::FieldReader;
-        #[doc = "Field `PUD12` writer - Port x configuration bits (y = 0..15)"]
-        pub type Pud12W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Pud0R as Pud12R;
         #[doc = "Field `PUD13` reader - Port x configuration bits (y = 0..15)"]
-        pub type Pud13R = crate::FieldReader;
-        #[doc = "Field `PUD13` writer - Port x configuration bits (y = 0..15)"]
-        pub type Pud13W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Pud0R as Pud13R;
         #[doc = "Field `PUD14` reader - Port x configuration bits (y = 0..15)"]
-        pub type Pud14R = crate::FieldReader;
-        #[doc = "Field `PUD14` writer - Port x configuration bits (y = 0..15)"]
-        pub type Pud14W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Pud0R as Pud14R;
         #[doc = "Field `PUD15` reader - Port x configuration bits (y = 0..15)"]
-        pub type Pud15R = crate::FieldReader;
+        pub use Pud0R as Pud15R;
+        #[doc = "Field `PUD1` writer - Port x configuration bits (y = 0..15)"]
+        pub use Pud0W as Pud1W;
+        #[doc = "Field `PUD2` writer - Port x configuration bits (y = 0..15)"]
+        pub use Pud0W as Pud2W;
+        #[doc = "Field `PUD3` writer - Port x configuration bits (y = 0..15)"]
+        pub use Pud0W as Pud3W;
+        #[doc = "Field `PUD4` writer - Port x configuration bits (y = 0..15)"]
+        pub use Pud0W as Pud4W;
+        #[doc = "Field `PUD5` writer - Port x configuration bits (y = 0..15)"]
+        pub use Pud0W as Pud5W;
+        #[doc = "Field `PUD6` writer - Port x configuration bits (y = 0..15)"]
+        pub use Pud0W as Pud6W;
+        #[doc = "Field `PUD7` writer - Port x configuration bits (y = 0..15)"]
+        pub use Pud0W as Pud7W;
+        #[doc = "Field `PUD8` writer - Port x configuration bits (y = 0..15)"]
+        pub use Pud0W as Pud8W;
+        #[doc = "Field `PUD9` writer - Port x configuration bits (y = 0..15)"]
+        pub use Pud0W as Pud9W;
+        #[doc = "Field `PUD10` writer - Port x configuration bits (y = 0..15)"]
+        pub use Pud0W as Pud10W;
+        #[doc = "Field `PUD11` writer - Port x configuration bits (y = 0..15)"]
+        pub use Pud0W as Pud11W;
+        #[doc = "Field `PUD12` writer - Port x configuration bits (y = 0..15)"]
+        pub use Pud0W as Pud12W;
+        #[doc = "Field `PUD13` writer - Port x configuration bits (y = 0..15)"]
+        pub use Pud0W as Pud13W;
+        #[doc = "Field `PUD14` writer - Port x configuration bits (y = 0..15)"]
+        pub use Pud0W as Pud14W;
         #[doc = "Field `PUD15` writer - Port x configuration bits (y = 0..15)"]
-        pub type Pud15W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Pud0W as Pud15W;
         impl R {
             #[doc = "Bits 0:1 - Port x configuration bits (y = 0..15)"]
             #[inline(always)]
@@ -12437,38 +12704,72 @@ pub mod gpioa {
     pub mod istat {
         #[doc = "Register `ISTAT` reader"]
         pub type R = crate::R<IstatSpec>;
+        #[doc = "Port input data (y = 0..15)\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Istat0 {
+            #[doc = "0: Input level low"]
+            Low = 0,
+            #[doc = "1: Input level high"]
+            High = 1,
+        }
+        impl From<Istat0> for bool {
+            #[inline(always)]
+            fn from(variant: Istat0) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `ISTAT0` reader - Port input data (y = 0..15)"]
-        pub type Istat0R = crate::BitReader;
+        pub type Istat0R = crate::BitReader<Istat0>;
+        impl Istat0R {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Istat0 {
+                match self.bits {
+                    false => Istat0::Low,
+                    true => Istat0::High,
+                }
+            }
+            #[doc = "Input level low"]
+            #[inline(always)]
+            pub fn is_low(&self) -> bool {
+                *self == Istat0::Low
+            }
+            #[doc = "Input level high"]
+            #[inline(always)]
+            pub fn is_high(&self) -> bool {
+                *self == Istat0::High
+            }
+        }
         #[doc = "Field `ISTAT1` reader - Port input data (y = 0..15)"]
-        pub type Istat1R = crate::BitReader;
+        pub use Istat0R as Istat1R;
         #[doc = "Field `ISTAT2` reader - Port input data (y = 0..15)"]
-        pub type Istat2R = crate::BitReader;
+        pub use Istat0R as Istat2R;
         #[doc = "Field `ISTAT3` reader - Port input data (y = 0..15)"]
-        pub type Istat3R = crate::BitReader;
+        pub use Istat0R as Istat3R;
         #[doc = "Field `ISTAT4` reader - Port input data (y = 0..15)"]
-        pub type Istat4R = crate::BitReader;
+        pub use Istat0R as Istat4R;
         #[doc = "Field `ISTAT5` reader - Port input data (y = 0..15)"]
-        pub type Istat5R = crate::BitReader;
+        pub use Istat0R as Istat5R;
         #[doc = "Field `ISTAT6` reader - Port input data (y = 0..15)"]
-        pub type Istat6R = crate::BitReader;
+        pub use Istat0R as Istat6R;
         #[doc = "Field `ISTAT7` reader - Port input data (y = 0..15)"]
-        pub type Istat7R = crate::BitReader;
+        pub use Istat0R as Istat7R;
         #[doc = "Field `ISTAT8` reader - Port input data (y = 0..15)"]
-        pub type Istat8R = crate::BitReader;
+        pub use Istat0R as Istat8R;
         #[doc = "Field `ISTAT9` reader - Port input data (y = 0..15)"]
-        pub type Istat9R = crate::BitReader;
+        pub use Istat0R as Istat9R;
         #[doc = "Field `ISTAT10` reader - Port input data (y = 0..15)"]
-        pub type Istat10R = crate::BitReader;
+        pub use Istat0R as Istat10R;
         #[doc = "Field `ISTAT11` reader - Port input data (y = 0..15)"]
-        pub type Istat11R = crate::BitReader;
+        pub use Istat0R as Istat11R;
         #[doc = "Field `ISTAT12` reader - Port input data (y = 0..15)"]
-        pub type Istat12R = crate::BitReader;
+        pub use Istat0R as Istat12R;
         #[doc = "Field `ISTAT13` reader - Port input data (y = 0..15)"]
-        pub type Istat13R = crate::BitReader;
+        pub use Istat0R as Istat13R;
         #[doc = "Field `ISTAT14` reader - Port input data (y = 0..15)"]
-        pub type Istat14R = crate::BitReader;
+        pub use Istat0R as Istat14R;
         #[doc = "Field `ISTAT15` reader - Port input data (y = 0..15)"]
-        pub type Istat15R = crate::BitReader;
+        pub use Istat0R as Istat15R;
         impl R {
             #[doc = "Bit 0 - Port input data (y = 0..15)"]
             #[inline(always)]
@@ -12570,70 +12871,119 @@ pub mod gpioa {
         pub type R = crate::R<OctlSpec>;
         #[doc = "Register `OCTL` writer"]
         pub type W = crate::W<OctlSpec>;
+        #[doc = "Port output data (y = 0..15)\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Octl0 {
+            #[doc = "0: Output level low"]
+            Low = 0,
+            #[doc = "1: Output level high"]
+            High = 1,
+        }
+        impl From<Octl0> for bool {
+            #[inline(always)]
+            fn from(variant: Octl0) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `OCTL0` reader - Port output data (y = 0..15)"]
-        pub type Octl0R = crate::BitReader;
+        pub type Octl0R = crate::BitReader<Octl0>;
+        impl Octl0R {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Octl0 {
+                match self.bits {
+                    false => Octl0::Low,
+                    true => Octl0::High,
+                }
+            }
+            #[doc = "Output level low"]
+            #[inline(always)]
+            pub fn is_low(&self) -> bool {
+                *self == Octl0::Low
+            }
+            #[doc = "Output level high"]
+            #[inline(always)]
+            pub fn is_high(&self) -> bool {
+                *self == Octl0::High
+            }
+        }
         #[doc = "Field `OCTL0` writer - Port output data (y = 0..15)"]
-        pub type Octl0W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type Octl0W<'a, REG> = crate::BitWriter<'a, REG, Octl0>;
+        impl<'a, REG> Octl0W<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Output level low"]
+            #[inline(always)]
+            pub fn low(self) -> &'a mut crate::W<REG> {
+                self.variant(Octl0::Low)
+            }
+            #[doc = "Output level high"]
+            #[inline(always)]
+            pub fn high(self) -> &'a mut crate::W<REG> {
+                self.variant(Octl0::High)
+            }
+        }
         #[doc = "Field `OCTL1` reader - Port output data (y = 0..15)"]
-        pub type Octl1R = crate::BitReader;
-        #[doc = "Field `OCTL1` writer - Port output data (y = 0..15)"]
-        pub type Octl1W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Octl0R as Octl1R;
         #[doc = "Field `OCTL2` reader - Port output data (y = 0..15)"]
-        pub type Octl2R = crate::BitReader;
-        #[doc = "Field `OCTL2` writer - Port output data (y = 0..15)"]
-        pub type Octl2W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Octl0R as Octl2R;
         #[doc = "Field `OCTL3` reader - Port output data (y = 0..15)"]
-        pub type Octl3R = crate::BitReader;
-        #[doc = "Field `OCTL3` writer - Port output data (y = 0..15)"]
-        pub type Octl3W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Octl0R as Octl3R;
         #[doc = "Field `OCTL4` reader - Port output data (y = 0..15)"]
-        pub type Octl4R = crate::BitReader;
-        #[doc = "Field `OCTL4` writer - Port output data (y = 0..15)"]
-        pub type Octl4W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Octl0R as Octl4R;
         #[doc = "Field `OCTL5` reader - Port output data (y = 0..15)"]
-        pub type Octl5R = crate::BitReader;
-        #[doc = "Field `OCTL5` writer - Port output data (y = 0..15)"]
-        pub type Octl5W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Octl0R as Octl5R;
         #[doc = "Field `OCTL6` reader - Port output data (y = 0..15)"]
-        pub type Octl6R = crate::BitReader;
-        #[doc = "Field `OCTL6` writer - Port output data (y = 0..15)"]
-        pub type Octl6W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Octl0R as Octl6R;
         #[doc = "Field `OCTL7` reader - Port output data (y = 0..15)"]
-        pub type Octl7R = crate::BitReader;
-        #[doc = "Field `OCTL7` writer - Port output data (y = 0..15)"]
-        pub type Octl7W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Octl0R as Octl7R;
         #[doc = "Field `OCTL8` reader - Port output data (y = 0..15)"]
-        pub type Octl8R = crate::BitReader;
-        #[doc = "Field `OCTL8` writer - Port output data (y = 0..15)"]
-        pub type Octl8W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Octl0R as Octl8R;
         #[doc = "Field `OCTL9` reader - Port output data (y = 0..15)"]
-        pub type Octl9R = crate::BitReader;
-        #[doc = "Field `OCTL9` writer - Port output data (y = 0..15)"]
-        pub type Octl9W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Octl0R as Octl9R;
         #[doc = "Field `OCTL10` reader - Port output data (y = 0..15)"]
-        pub type Octl10R = crate::BitReader;
-        #[doc = "Field `OCTL10` writer - Port output data (y = 0..15)"]
-        pub type Octl10W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Octl0R as Octl10R;
         #[doc = "Field `OCTL11` reader - Port output data (y = 0..15)"]
-        pub type Octl11R = crate::BitReader;
-        #[doc = "Field `OCTL11` writer - Port output data (y = 0..15)"]
-        pub type Octl11W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Octl0R as Octl11R;
         #[doc = "Field `OCTL12` reader - Port output data (y = 0..15)"]
-        pub type Octl12R = crate::BitReader;
-        #[doc = "Field `OCTL12` writer - Port output data (y = 0..15)"]
-        pub type Octl12W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Octl0R as Octl12R;
         #[doc = "Field `OCTL13` reader - Port output data (y = 0..15)"]
-        pub type Octl13R = crate::BitReader;
-        #[doc = "Field `OCTL13` writer - Port output data (y = 0..15)"]
-        pub type Octl13W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Octl0R as Octl13R;
         #[doc = "Field `OCTL14` reader - Port output data (y = 0..15)"]
-        pub type Octl14R = crate::BitReader;
-        #[doc = "Field `OCTL14` writer - Port output data (y = 0..15)"]
-        pub type Octl14W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Octl0R as Octl14R;
         #[doc = "Field `OCTL15` reader - Port output data (y = 0..15)"]
-        pub type Octl15R = crate::BitReader;
+        pub use Octl0R as Octl15R;
+        #[doc = "Field `OCTL1` writer - Port output data (y = 0..15)"]
+        pub use Octl0W as Octl1W;
+        #[doc = "Field `OCTL2` writer - Port output data (y = 0..15)"]
+        pub use Octl0W as Octl2W;
+        #[doc = "Field `OCTL3` writer - Port output data (y = 0..15)"]
+        pub use Octl0W as Octl3W;
+        #[doc = "Field `OCTL4` writer - Port output data (y = 0..15)"]
+        pub use Octl0W as Octl4W;
+        #[doc = "Field `OCTL5` writer - Port output data (y = 0..15)"]
+        pub use Octl0W as Octl5W;
+        #[doc = "Field `OCTL6` writer - Port output data (y = 0..15)"]
+        pub use Octl0W as Octl6W;
+        #[doc = "Field `OCTL7` writer - Port output data (y = 0..15)"]
+        pub use Octl0W as Octl7W;
+        #[doc = "Field `OCTL8` writer - Port output data (y = 0..15)"]
+        pub use Octl0W as Octl8W;
+        #[doc = "Field `OCTL9` writer - Port output data (y = 0..15)"]
+        pub use Octl0W as Octl9W;
+        #[doc = "Field `OCTL10` writer - Port output data (y = 0..15)"]
+        pub use Octl0W as Octl10W;
+        #[doc = "Field `OCTL11` writer - Port output data (y = 0..15)"]
+        pub use Octl0W as Octl11W;
+        #[doc = "Field `OCTL12` writer - Port output data (y = 0..15)"]
+        pub use Octl0W as Octl12W;
+        #[doc = "Field `OCTL13` writer - Port output data (y = 0..15)"]
+        pub use Octl0W as Octl13W;
+        #[doc = "Field `OCTL14` writer - Port output data (y = 0..15)"]
+        pub use Octl0W as Octl14W;
         #[doc = "Field `OCTL15` writer - Port output data (y = 0..15)"]
-        pub type Octl15W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Octl0W as Octl15W;
         impl R {
             #[doc = "Bit 0 - Port output data (y = 0..15)"]
             #[inline(always)]
@@ -12819,70 +13169,114 @@ pub mod gpioa {
     pub mod bop {
         #[doc = "Register `BOP` writer"]
         pub type W = crate::W<BopSpec>;
+        #[doc = "Port x set bit y (y= 0..15)\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Bop0w {
+            #[doc = "1: Set the corresponding output bit"]
+            Set = 1,
+        }
+        impl From<Bop0w> for bool {
+            #[inline(always)]
+            fn from(variant: Bop0w) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `BOP0` writer - Port x set bit y (y= 0..15)"]
-        pub type Bop0W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type Bop0W<'a, REG> = crate::BitWriter<'a, REG, Bop0w>;
+        impl<'a, REG> Bop0W<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Set the corresponding output bit"]
+            #[inline(always)]
+            pub fn set_(self) -> &'a mut crate::W<REG> {
+                self.variant(Bop0w::Set)
+            }
+        }
         #[doc = "Field `BOP1` writer - Port x set bit y (y= 0..15)"]
-        pub type Bop1W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Bop0W as Bop1W;
         #[doc = "Field `BOP2` writer - Port x set bit y (y= 0..15)"]
-        pub type Bop2W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Bop0W as Bop2W;
         #[doc = "Field `BOP3` writer - Port x set bit y (y= 0..15)"]
-        pub type Bop3W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Bop0W as Bop3W;
         #[doc = "Field `BOP4` writer - Port x set bit y (y= 0..15)"]
-        pub type Bop4W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Bop0W as Bop4W;
         #[doc = "Field `BOP5` writer - Port x set bit y (y= 0..15)"]
-        pub type Bop5W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Bop0W as Bop5W;
         #[doc = "Field `BOP6` writer - Port x set bit y (y= 0..15)"]
-        pub type Bop6W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Bop0W as Bop6W;
         #[doc = "Field `BOP7` writer - Port x set bit y (y= 0..15)"]
-        pub type Bop7W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Bop0W as Bop7W;
         #[doc = "Field `BOP8` writer - Port x set bit y (y= 0..15)"]
-        pub type Bop8W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Bop0W as Bop8W;
         #[doc = "Field `BOP9` writer - Port x set bit y (y= 0..15)"]
-        pub type Bop9W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Bop0W as Bop9W;
         #[doc = "Field `BOP10` writer - Port x set bit y (y= 0..15)"]
-        pub type Bop10W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Bop0W as Bop10W;
         #[doc = "Field `BOP11` writer - Port x set bit y (y= 0..15)"]
-        pub type Bop11W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Bop0W as Bop11W;
         #[doc = "Field `BOP12` writer - Port x set bit y (y= 0..15)"]
-        pub type Bop12W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Bop0W as Bop12W;
         #[doc = "Field `BOP13` writer - Port x set bit y (y= 0..15)"]
-        pub type Bop13W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Bop0W as Bop13W;
         #[doc = "Field `BOP14` writer - Port x set bit y (y= 0..15)"]
-        pub type Bop14W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Bop0W as Bop14W;
         #[doc = "Field `BOP15` writer - Port x set bit y (y= 0..15)"]
-        pub type Bop15W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Bop0W as Bop15W;
+        #[doc = "Port x reset bit y (y= 0..15)\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Cr0w {
+            #[doc = "1: Clear the corresponding output bit"]
+            Reset = 1,
+        }
+        impl From<Cr0w> for bool {
+            #[inline(always)]
+            fn from(variant: Cr0w) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `CR0` writer - Port x reset bit y (y= 0..15)"]
-        pub type Cr0W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type Cr0W<'a, REG> = crate::BitWriter<'a, REG, Cr0w>;
+        impl<'a, REG> Cr0W<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Clear the corresponding output bit"]
+            #[inline(always)]
+            pub fn reset(self) -> &'a mut crate::W<REG> {
+                self.variant(Cr0w::Reset)
+            }
+        }
         #[doc = "Field `CR1` writer - Port x reset bit y (y = 0..15)"]
-        pub type Cr1W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr1W;
         #[doc = "Field `CR2` writer - Port x reset bit y (y = 0..15)"]
-        pub type Cr2W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr2W;
         #[doc = "Field `CR3` writer - Port x reset bit y (y = 0..15)"]
-        pub type Cr3W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr3W;
         #[doc = "Field `CR4` writer - Port x reset bit y (y = 0..15)"]
-        pub type Cr4W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr4W;
         #[doc = "Field `CR5` writer - Port x reset bit y (y = 0..15)"]
-        pub type Cr5W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr5W;
         #[doc = "Field `CR6` writer - Port x reset bit y (y = 0..15)"]
-        pub type Cr6W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr6W;
         #[doc = "Field `CR7` writer - Port x reset bit y (y = 0..15)"]
-        pub type Cr7W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr7W;
         #[doc = "Field `CR8` writer - Port x reset bit y (y = 0..15)"]
-        pub type Cr8W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr8W;
         #[doc = "Field `CR9` writer - Port x reset bit y (y = 0..15)"]
-        pub type Cr9W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr9W;
         #[doc = "Field `CR10` writer - Port x reset bit y (y = 0..15)"]
-        pub type Cr10W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr10W;
         #[doc = "Field `CR11` writer - Port x reset bit y (y = 0..15)"]
-        pub type Cr11W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr11W;
         #[doc = "Field `CR12` writer - Port x reset bit y (y = 0..15)"]
-        pub type Cr12W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr12W;
         #[doc = "Field `CR13` writer - Port x reset bit y (y = 0..15)"]
-        pub type Cr13W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr13W;
         #[doc = "Field `CR14` writer - Port x reset bit y (y = 0..15)"]
-        pub type Cr14W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr14W;
         #[doc = "Field `CR15` writer - Port x reset bit y (y = 0..15)"]
-        pub type Cr15W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr15W;
         impl W {
             #[doc = "Bit 0 - Port x set bit y (y= 0..15)"]
             #[inline(always)]
@@ -13607,38 +14001,60 @@ pub mod gpioa {
     pub mod bc {
         #[doc = "Register `BC` writer"]
         pub type W = crate::W<BcSpec>;
+        #[doc = "Port cleat bit\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Cr0w {
+            #[doc = "1: Clear the corresponding output bit"]
+            Reset = 1,
+        }
+        impl From<Cr0w> for bool {
+            #[inline(always)]
+            fn from(variant: Cr0w) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `CR0` writer - Port cleat bit"]
-        pub type Cr0W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type Cr0W<'a, REG> = crate::BitWriter<'a, REG, Cr0w>;
+        impl<'a, REG> Cr0W<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Clear the corresponding output bit"]
+            #[inline(always)]
+            pub fn reset(self) -> &'a mut crate::W<REG> {
+                self.variant(Cr0w::Reset)
+            }
+        }
         #[doc = "Field `CR1` writer - Port cleat bit"]
-        pub type Cr1W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr1W;
         #[doc = "Field `CR2` writer - Port cleat bit"]
-        pub type Cr2W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr2W;
         #[doc = "Field `CR3` writer - Port cleat bit"]
-        pub type Cr3W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr3W;
         #[doc = "Field `CR4` writer - Port cleat bit"]
-        pub type Cr4W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr4W;
         #[doc = "Field `CR5` writer - Port cleat bit"]
-        pub type Cr5W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr5W;
         #[doc = "Field `CR6` writer - Port cleat bit"]
-        pub type Cr6W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr6W;
         #[doc = "Field `CR7` writer - Port cleat bit"]
-        pub type Cr7W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr7W;
         #[doc = "Field `CR8` writer - Port cleat bit"]
-        pub type Cr8W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr8W;
         #[doc = "Field `CR9` writer - Port cleat bit"]
-        pub type Cr9W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr9W;
         #[doc = "Field `CR10` writer - Port cleat bit"]
-        pub type Cr10W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr10W;
         #[doc = "Field `CR11` writer - Port cleat bit"]
-        pub type Cr11W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr11W;
         #[doc = "Field `CR12` writer - Port cleat bit"]
-        pub type Cr12W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr12W;
         #[doc = "Field `CR13` writer - Port cleat bit"]
-        pub type Cr13W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr13W;
         #[doc = "Field `CR14` writer - Port cleat bit"]
-        pub type Cr14W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr14W;
         #[doc = "Field `CR15` writer - Port cleat bit"]
-        pub type Cr15W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr15W;
         impl W {
             #[doc = "Bit 0 - Port cleat bit"]
             #[inline(always)]
@@ -13740,38 +14156,60 @@ pub mod gpioa {
     pub mod tg {
         #[doc = "Register `TG` writer"]
         pub type W = crate::W<TgSpec>;
+        #[doc = "Port toggle bit\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Tg0w {
+            #[doc = "1: Toggle the corresponding output bit"]
+            Toggle = 1,
+        }
+        impl From<Tg0w> for bool {
+            #[inline(always)]
+            fn from(variant: Tg0w) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `TG0` writer - Port toggle bit"]
-        pub type Tg0W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type Tg0W<'a, REG> = crate::BitWriter<'a, REG, Tg0w>;
+        impl<'a, REG> Tg0W<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Toggle the corresponding output bit"]
+            #[inline(always)]
+            pub fn toggle(self) -> &'a mut crate::W<REG> {
+                self.variant(Tg0w::Toggle)
+            }
+        }
         #[doc = "Field `TG1` writer - Port toggle bit"]
-        pub type Tg1W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Tg0W as Tg1W;
         #[doc = "Field `TG2` writer - Port toggle bit"]
-        pub type Tg2W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Tg0W as Tg2W;
         #[doc = "Field `TG3` writer - Port toggle bit"]
-        pub type Tg3W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Tg0W as Tg3W;
         #[doc = "Field `TG4` writer - Port toggle bit"]
-        pub type Tg4W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Tg0W as Tg4W;
         #[doc = "Field `TG5` writer - Port toggle bit"]
-        pub type Tg5W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Tg0W as Tg5W;
         #[doc = "Field `TG6` writer - Port toggle bit"]
-        pub type Tg6W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Tg0W as Tg6W;
         #[doc = "Field `TG7` writer - Port toggle bit"]
-        pub type Tg7W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Tg0W as Tg7W;
         #[doc = "Field `TG8` writer - Port toggle bit"]
-        pub type Tg8W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Tg0W as Tg8W;
         #[doc = "Field `TG9` writer - Port toggle bit"]
-        pub type Tg9W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Tg0W as Tg9W;
         #[doc = "Field `TG10` writer - Port toggle bit"]
-        pub type Tg10W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Tg0W as Tg10W;
         #[doc = "Field `TG11` writer - Port toggle bit"]
-        pub type Tg11W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Tg0W as Tg11W;
         #[doc = "Field `TG12` writer - Port toggle bit"]
-        pub type Tg12W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Tg0W as Tg12W;
         #[doc = "Field `TG13` writer - Port toggle bit"]
-        pub type Tg13W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Tg0W as Tg13W;
         #[doc = "Field `TG14` writer - Port toggle bit"]
-        pub type Tg14W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Tg0W as Tg14W;
         #[doc = "Field `TG15` writer - Port toggle bit"]
-        pub type Tg15W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Tg0W as Tg15W;
         impl W {
             #[doc = "Bit 0 - Port toggle bit"]
             #[inline(always)]
@@ -13963,70 +14401,152 @@ pub mod gpiob {
         pub type R = crate::R<CtlSpec>;
         #[doc = "Register `CTL` writer"]
         pub type W = crate::W<CtlSpec>;
+        #[doc = "Port x configuration bits (y = 0..15)\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Ctl0 {
+            #[doc = "0: Input mode"]
+            Input = 0,
+            #[doc = "1: General-purpose output mode"]
+            Output = 1,
+            #[doc = "2: Alternate function mode"]
+            Alternate = 2,
+            #[doc = "3: Analog mode"]
+            Analog = 3,
+        }
+        impl From<Ctl0> for u8 {
+            #[inline(always)]
+            fn from(variant: Ctl0) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Ctl0 {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Ctl0 {}
         #[doc = "Field `CTL0` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ctl0R = crate::FieldReader;
+        pub type Ctl0R = crate::FieldReader<Ctl0>;
+        impl Ctl0R {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Ctl0 {
+                match self.bits {
+                    0 => Ctl0::Input,
+                    1 => Ctl0::Output,
+                    2 => Ctl0::Alternate,
+                    3 => Ctl0::Analog,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "Input mode"]
+            #[inline(always)]
+            pub fn is_input(&self) -> bool {
+                *self == Ctl0::Input
+            }
+            #[doc = "General-purpose output mode"]
+            #[inline(always)]
+            pub fn is_output(&self) -> bool {
+                *self == Ctl0::Output
+            }
+            #[doc = "Alternate function mode"]
+            #[inline(always)]
+            pub fn is_alternate(&self) -> bool {
+                *self == Ctl0::Alternate
+            }
+            #[doc = "Analog mode"]
+            #[inline(always)]
+            pub fn is_analog(&self) -> bool {
+                *self == Ctl0::Analog
+            }
+        }
         #[doc = "Field `CTL0` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ctl0W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub type Ctl0W<'a, REG> = crate::FieldWriter<'a, REG, 2, Ctl0, crate::Safe>;
+        impl<'a, REG> Ctl0W<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "Input mode"]
+            #[inline(always)]
+            pub fn input(self) -> &'a mut crate::W<REG> {
+                self.variant(Ctl0::Input)
+            }
+            #[doc = "General-purpose output mode"]
+            #[inline(always)]
+            pub fn output(self) -> &'a mut crate::W<REG> {
+                self.variant(Ctl0::Output)
+            }
+            #[doc = "Alternate function mode"]
+            #[inline(always)]
+            pub fn alternate(self) -> &'a mut crate::W<REG> {
+                self.variant(Ctl0::Alternate)
+            }
+            #[doc = "Analog mode"]
+            #[inline(always)]
+            pub fn analog(self) -> &'a mut crate::W<REG> {
+                self.variant(Ctl0::Analog)
+            }
+        }
         #[doc = "Field `CTL1` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ctl1R = crate::FieldReader;
-        #[doc = "Field `CTL1` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ctl1W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ctl0R as Ctl1R;
         #[doc = "Field `CTL2` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ctl2R = crate::FieldReader;
-        #[doc = "Field `CTL2` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ctl2W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ctl0R as Ctl2R;
         #[doc = "Field `CTL3` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ctl3R = crate::FieldReader;
-        #[doc = "Field `CTL3` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ctl3W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ctl0R as Ctl3R;
         #[doc = "Field `CTL4` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ctl4R = crate::FieldReader;
-        #[doc = "Field `CTL4` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ctl4W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ctl0R as Ctl4R;
         #[doc = "Field `CTL5` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ctl5R = crate::FieldReader;
-        #[doc = "Field `CTL5` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ctl5W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ctl0R as Ctl5R;
         #[doc = "Field `CTL6` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ctl6R = crate::FieldReader;
-        #[doc = "Field `CTL6` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ctl6W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ctl0R as Ctl6R;
         #[doc = "Field `CTL7` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ctl7R = crate::FieldReader;
-        #[doc = "Field `CTL7` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ctl7W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ctl0R as Ctl7R;
         #[doc = "Field `CTL8` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ctl8R = crate::FieldReader;
-        #[doc = "Field `CTL8` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ctl8W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ctl0R as Ctl8R;
         #[doc = "Field `CTL9` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ctl9R = crate::FieldReader;
-        #[doc = "Field `CTL9` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ctl9W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ctl0R as Ctl9R;
         #[doc = "Field `CTL10` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ctl10R = crate::FieldReader;
-        #[doc = "Field `CTL10` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ctl10W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ctl0R as Ctl10R;
         #[doc = "Field `CTL11` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ctl11R = crate::FieldReader;
-        #[doc = "Field `CTL11` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ctl11W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ctl0R as Ctl11R;
         #[doc = "Field `CTL12` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ctl12R = crate::FieldReader;
-        #[doc = "Field `CTL12` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ctl12W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ctl0R as Ctl12R;
         #[doc = "Field `CTL13` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ctl13R = crate::FieldReader;
-        #[doc = "Field `CTL13` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ctl13W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ctl0R as Ctl13R;
         #[doc = "Field `CTL14` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ctl14R = crate::FieldReader;
-        #[doc = "Field `CTL14` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ctl14W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ctl0R as Ctl14R;
         #[doc = "Field `CTL15` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ctl15R = crate::FieldReader;
+        pub use Ctl0R as Ctl15R;
+        #[doc = "Field `CTL1` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ctl0W as Ctl1W;
+        #[doc = "Field `CTL2` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ctl0W as Ctl2W;
+        #[doc = "Field `CTL3` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ctl0W as Ctl3W;
+        #[doc = "Field `CTL4` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ctl0W as Ctl4W;
+        #[doc = "Field `CTL5` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ctl0W as Ctl5W;
+        #[doc = "Field `CTL6` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ctl0W as Ctl6W;
+        #[doc = "Field `CTL7` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ctl0W as Ctl7W;
+        #[doc = "Field `CTL8` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ctl0W as Ctl8W;
+        #[doc = "Field `CTL9` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ctl0W as Ctl9W;
+        #[doc = "Field `CTL10` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ctl0W as Ctl10W;
+        #[doc = "Field `CTL11` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ctl0W as Ctl11W;
+        #[doc = "Field `CTL12` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ctl0W as Ctl12W;
+        #[doc = "Field `CTL13` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ctl0W as Ctl13W;
+        #[doc = "Field `CTL14` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ctl0W as Ctl14W;
         #[doc = "Field `CTL15` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ctl15W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ctl0W as Ctl15W;
         impl R {
             #[doc = "Bits 0:1 - Port x configuration bits (y = 0..15)"]
             #[inline(always)]
@@ -14214,70 +14734,119 @@ pub mod gpiob {
         pub type R = crate::R<OmodeSpec>;
         #[doc = "Register `OMODE` writer"]
         pub type W = crate::W<OmodeSpec>;
+        #[doc = "Port x configuration bit 0\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Om0 {
+            #[doc = "0: Push-pull output"]
+            PushPull = 0,
+            #[doc = "1: Open-drain output"]
+            OpenDrain = 1,
+        }
+        impl From<Om0> for bool {
+            #[inline(always)]
+            fn from(variant: Om0) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `OM0` reader - Port x configuration bit 0"]
-        pub type Om0R = crate::BitReader;
+        pub type Om0R = crate::BitReader<Om0>;
+        impl Om0R {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Om0 {
+                match self.bits {
+                    false => Om0::PushPull,
+                    true => Om0::OpenDrain,
+                }
+            }
+            #[doc = "Push-pull output"]
+            #[inline(always)]
+            pub fn is_push_pull(&self) -> bool {
+                *self == Om0::PushPull
+            }
+            #[doc = "Open-drain output"]
+            #[inline(always)]
+            pub fn is_open_drain(&self) -> bool {
+                *self == Om0::OpenDrain
+            }
+        }
         #[doc = "Field `OM0` writer - Port x configuration bit 0"]
-        pub type Om0W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type Om0W<'a, REG> = crate::BitWriter<'a, REG, Om0>;
+        impl<'a, REG> Om0W<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Push-pull output"]
+            #[inline(always)]
+            pub fn push_pull(self) -> &'a mut crate::W<REG> {
+                self.variant(Om0::PushPull)
+            }
+            #[doc = "Open-drain output"]
+            #[inline(always)]
+            pub fn open_drain(self) -> &'a mut crate::W<REG> {
+                self.variant(Om0::OpenDrain)
+            }
+        }
         #[doc = "Field `OM1` reader - Port x configuration bit 1"]
-        pub type Om1R = crate::BitReader;
-        #[doc = "Field `OM1` writer - Port x configuration bit 1"]
-        pub type Om1W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Om0R as Om1R;
         #[doc = "Field `OM2` reader - Port x configuration bit 2"]
-        pub type Om2R = crate::BitReader;
-        #[doc = "Field `OM2` writer - Port x configuration bit 2"]
-        pub type Om2W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Om0R as Om2R;
         #[doc = "Field `OM3` reader - Port x configuration bit 3"]
-        pub type Om3R = crate::BitReader;
-        #[doc = "Field `OM3` writer - Port x configuration bit 3"]
-        pub type Om3W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Om0R as Om3R;
         #[doc = "Field `OM4` reader - Port x configuration bit 4"]
-        pub type Om4R = crate::BitReader;
-        #[doc = "Field `OM4` writer - Port x configuration bit 4"]
-        pub type Om4W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Om0R as Om4R;
         #[doc = "Field `OM5` reader - Port x configuration bit 5"]
-        pub type Om5R = crate::BitReader;
-        #[doc = "Field `OM5` writer - Port x configuration bit 5"]
-        pub type Om5W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Om0R as Om5R;
         #[doc = "Field `OM6` reader - Port x configuration bit 6"]
-        pub type Om6R = crate::BitReader;
-        #[doc = "Field `OM6` writer - Port x configuration bit 6"]
-        pub type Om6W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Om0R as Om6R;
         #[doc = "Field `OM7` reader - Port x configuration bit 7"]
-        pub type Om7R = crate::BitReader;
-        #[doc = "Field `OM7` writer - Port x configuration bit 7"]
-        pub type Om7W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Om0R as Om7R;
         #[doc = "Field `OM8` reader - Port x configuration bit 8"]
-        pub type Om8R = crate::BitReader;
-        #[doc = "Field `OM8` writer - Port x configuration bit 8"]
-        pub type Om8W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Om0R as Om8R;
         #[doc = "Field `OM9` reader - Port x configuration bit 9"]
-        pub type Om9R = crate::BitReader;
-        #[doc = "Field `OM9` writer - Port x configuration bit 9"]
-        pub type Om9W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Om0R as Om9R;
         #[doc = "Field `OM10` reader - Port x configuration bit 10"]
-        pub type Om10R = crate::BitReader;
-        #[doc = "Field `OM10` writer - Port x configuration bit 10"]
-        pub type Om10W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Om0R as Om10R;
         #[doc = "Field `OM11` reader - Port x configuration bit 11"]
-        pub type Om11R = crate::BitReader;
-        #[doc = "Field `OM11` writer - Port x configuration bit 11"]
-        pub type Om11W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Om0R as Om11R;
         #[doc = "Field `OM12` reader - Port x configuration bit 12"]
-        pub type Om12R = crate::BitReader;
-        #[doc = "Field `OM12` writer - Port x configuration bit 12"]
-        pub type Om12W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Om0R as Om12R;
         #[doc = "Field `OM13` reader - Port x configuration bit 13"]
-        pub type Om13R = crate::BitReader;
-        #[doc = "Field `OM13` writer - Port x configuration bit 13"]
-        pub type Om13W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Om0R as Om13R;
         #[doc = "Field `OM14` reader - Port x configuration bit 14"]
-        pub type Om14R = crate::BitReader;
-        #[doc = "Field `OM14` writer - Port x configuration bit 14"]
-        pub type Om14W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Om0R as Om14R;
         #[doc = "Field `OM15` reader - Port x configuration bit 15"]
-        pub type Om15R = crate::BitReader;
+        pub use Om0R as Om15R;
+        #[doc = "Field `OM1` writer - Port x configuration bit 1"]
+        pub use Om0W as Om1W;
+        #[doc = "Field `OM2` writer - Port x configuration bit 2"]
+        pub use Om0W as Om2W;
+        #[doc = "Field `OM3` writer - Port x configuration bit 3"]
+        pub use Om0W as Om3W;
+        #[doc = "Field `OM4` writer - Port x configuration bit 4"]
+        pub use Om0W as Om4W;
+        #[doc = "Field `OM5` writer - Port x configuration bit 5"]
+        pub use Om0W as Om5W;
+        #[doc = "Field `OM6` writer - Port x configuration bit 6"]
+        pub use Om0W as Om6W;
+        #[doc = "Field `OM7` writer - Port x configuration bit 7"]
+        pub use Om0W as Om7W;
+        #[doc = "Field `OM8` writer - Port x configuration bit 8"]
+        pub use Om0W as Om8W;
+        #[doc = "Field `OM9` writer - Port x configuration bit 9"]
+        pub use Om0W as Om9W;
+        #[doc = "Field `OM10` writer - Port x configuration bit 10"]
+        pub use Om0W as Om10W;
+        #[doc = "Field `OM11` writer - Port x configuration bit 11"]
+        pub use Om0W as Om11W;
+        #[doc = "Field `OM12` writer - Port x configuration bit 12"]
+        pub use Om0W as Om12W;
+        #[doc = "Field `OM13` writer - Port x configuration bit 13"]
+        pub use Om0W as Om13W;
+        #[doc = "Field `OM14` writer - Port x configuration bit 14"]
+        pub use Om0W as Om14W;
         #[doc = "Field `OM15` writer - Port x configuration bit 15"]
-        pub type Om15W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Om0W as Om15W;
         impl R {
             #[doc = "Bit 0 - Port x configuration bit 0"]
             #[inline(always)]
@@ -14465,70 +15034,139 @@ pub mod gpiob {
         pub type R = crate::R<OspdSpec>;
         #[doc = "Register `OSPD` writer"]
         pub type W = crate::W<OspdSpec>;
+        #[doc = "Port x configuration bits (y = 0..15)\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Ospd0 {
+            #[doc = "0: Maximum output speed 2 MHz"]
+            Speed2m = 0,
+            #[doc = "1: Maximum output speed 10 MHz"]
+            Speed10m = 1,
+            #[doc = "3: Maximum output speed 50 MHz"]
+            Speed50m = 3,
+        }
+        impl From<Ospd0> for u8 {
+            #[inline(always)]
+            fn from(variant: Ospd0) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Ospd0 {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Ospd0 {}
         #[doc = "Field `OSPD0` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ospd0R = crate::FieldReader;
+        pub type Ospd0R = crate::FieldReader<Ospd0>;
+        impl Ospd0R {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Option<Ospd0> {
+                match self.bits {
+                    0 => Some(Ospd0::Speed2m),
+                    1 => Some(Ospd0::Speed10m),
+                    3 => Some(Ospd0::Speed50m),
+                    _ => None,
+                }
+            }
+            #[doc = "Maximum output speed 2 MHz"]
+            #[inline(always)]
+            pub fn is_speed2m(&self) -> bool {
+                *self == Ospd0::Speed2m
+            }
+            #[doc = "Maximum output speed 10 MHz"]
+            #[inline(always)]
+            pub fn is_speed10m(&self) -> bool {
+                *self == Ospd0::Speed10m
+            }
+            #[doc = "Maximum output speed 50 MHz"]
+            #[inline(always)]
+            pub fn is_speed50m(&self) -> bool {
+                *self == Ospd0::Speed50m
+            }
+        }
         #[doc = "Field `OSPD0` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ospd0W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub type Ospd0W<'a, REG> = crate::FieldWriter<'a, REG, 2, Ospd0>;
+        impl<'a, REG> Ospd0W<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "Maximum output speed 2 MHz"]
+            #[inline(always)]
+            pub fn speed2m(self) -> &'a mut crate::W<REG> {
+                self.variant(Ospd0::Speed2m)
+            }
+            #[doc = "Maximum output speed 10 MHz"]
+            #[inline(always)]
+            pub fn speed10m(self) -> &'a mut crate::W<REG> {
+                self.variant(Ospd0::Speed10m)
+            }
+            #[doc = "Maximum output speed 50 MHz"]
+            #[inline(always)]
+            pub fn speed50m(self) -> &'a mut crate::W<REG> {
+                self.variant(Ospd0::Speed50m)
+            }
+        }
         #[doc = "Field `OSPD1` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ospd1R = crate::FieldReader;
-        #[doc = "Field `OSPD1` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ospd1W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ospd0R as Ospd1R;
         #[doc = "Field `OSPD2` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ospd2R = crate::FieldReader;
-        #[doc = "Field `OSPD2` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ospd2W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ospd0R as Ospd2R;
         #[doc = "Field `OSPD3` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ospd3R = crate::FieldReader;
-        #[doc = "Field `OSPD3` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ospd3W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ospd0R as Ospd3R;
         #[doc = "Field `OSPD4` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ospd4R = crate::FieldReader;
-        #[doc = "Field `OSPD4` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ospd4W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ospd0R as Ospd4R;
         #[doc = "Field `OSPD5` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ospd5R = crate::FieldReader;
-        #[doc = "Field `OSPD5` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ospd5W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ospd0R as Ospd5R;
         #[doc = "Field `OSPD6` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ospd6R = crate::FieldReader;
-        #[doc = "Field `OSPD6` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ospd6W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ospd0R as Ospd6R;
         #[doc = "Field `OSPD7` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ospd7R = crate::FieldReader;
-        #[doc = "Field `OSPD7` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ospd7W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ospd0R as Ospd7R;
         #[doc = "Field `OSPD8` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ospd8R = crate::FieldReader;
-        #[doc = "Field `OSPD8` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ospd8W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ospd0R as Ospd8R;
         #[doc = "Field `OSPD9` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ospd9R = crate::FieldReader;
-        #[doc = "Field `OSPD9` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ospd9W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ospd0R as Ospd9R;
         #[doc = "Field `OSPD10` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ospd10R = crate::FieldReader;
-        #[doc = "Field `OSPD10` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ospd10W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ospd0R as Ospd10R;
         #[doc = "Field `OSPD11` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ospd11R = crate::FieldReader;
-        #[doc = "Field `OSPD11` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ospd11W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ospd0R as Ospd11R;
         #[doc = "Field `OSPD12` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ospd12R = crate::FieldReader;
-        #[doc = "Field `OSPD12` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ospd12W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ospd0R as Ospd12R;
         #[doc = "Field `OSPD13` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ospd13R = crate::FieldReader;
-        #[doc = "Field `OSPD13` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ospd13W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ospd0R as Ospd13R;
         #[doc = "Field `OSPD14` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ospd14R = crate::FieldReader;
-        #[doc = "Field `OSPD14` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ospd14W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ospd0R as Ospd14R;
         #[doc = "Field `OSPD15` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ospd15R = crate::FieldReader;
+        pub use Ospd0R as Ospd15R;
+        #[doc = "Field `OSPD1` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ospd0W as Ospd1W;
+        #[doc = "Field `OSPD2` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ospd0W as Ospd2W;
+        #[doc = "Field `OSPD3` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ospd0W as Ospd3W;
+        #[doc = "Field `OSPD4` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ospd0W as Ospd4W;
+        #[doc = "Field `OSPD5` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ospd0W as Ospd5W;
+        #[doc = "Field `OSPD6` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ospd0W as Ospd6W;
+        #[doc = "Field `OSPD7` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ospd0W as Ospd7W;
+        #[doc = "Field `OSPD8` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ospd0W as Ospd8W;
+        #[doc = "Field `OSPD9` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ospd0W as Ospd9W;
+        #[doc = "Field `OSPD10` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ospd0W as Ospd10W;
+        #[doc = "Field `OSPD11` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ospd0W as Ospd11W;
+        #[doc = "Field `OSPD12` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ospd0W as Ospd12W;
+        #[doc = "Field `OSPD13` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ospd0W as Ospd13W;
+        #[doc = "Field `OSPD14` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ospd0W as Ospd14W;
         #[doc = "Field `OSPD15` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ospd15W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ospd0W as Ospd15W;
         impl R {
             #[doc = "Bits 0:1 - Port x configuration bits (y = 0..15)"]
             #[inline(always)]
@@ -14716,70 +15354,139 @@ pub mod gpiob {
         pub type R = crate::R<PudSpec>;
         #[doc = "Register `PUD` writer"]
         pub type W = crate::W<PudSpec>;
+        #[doc = "Port x configuration bits (y = 0..15)\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Pud0 {
+            #[doc = "0: No pull-up or pull-down"]
+            Floating = 0,
+            #[doc = "1: Pull-up enabled"]
+            PullUp = 1,
+            #[doc = "2: Pull-down enabled"]
+            PullDown = 2,
+        }
+        impl From<Pud0> for u8 {
+            #[inline(always)]
+            fn from(variant: Pud0) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Pud0 {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Pud0 {}
         #[doc = "Field `PUD0` reader - Port x configuration bits (y = 0..15)"]
-        pub type Pud0R = crate::FieldReader;
+        pub type Pud0R = crate::FieldReader<Pud0>;
+        impl Pud0R {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Option<Pud0> {
+                match self.bits {
+                    0 => Some(Pud0::Floating),
+                    1 => Some(Pud0::PullUp),
+                    2 => Some(Pud0::PullDown),
+                    _ => None,
+                }
+            }
+            #[doc = "No pull-up or pull-down"]
+            #[inline(always)]
+            pub fn is_floating(&self) -> bool {
+                *self == Pud0::Floating
+            }
+            #[doc = "Pull-up enabled"]
+            #[inline(always)]
+            pub fn is_pull_up(&self) -> bool {
+                *self == Pud0::PullUp
+            }
+            #[doc = "Pull-down enabled"]
+            #[inline(always)]
+            pub fn is_pull_down(&self) -> bool {
+                *self == Pud0::PullDown
+            }
+        }
         #[doc = "Field `PUD0` writer - Port x configuration bits (y = 0..15)"]
-        pub type Pud0W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub type Pud0W<'a, REG> = crate::FieldWriter<'a, REG, 2, Pud0>;
+        impl<'a, REG> Pud0W<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "No pull-up or pull-down"]
+            #[inline(always)]
+            pub fn floating(self) -> &'a mut crate::W<REG> {
+                self.variant(Pud0::Floating)
+            }
+            #[doc = "Pull-up enabled"]
+            #[inline(always)]
+            pub fn pull_up(self) -> &'a mut crate::W<REG> {
+                self.variant(Pud0::PullUp)
+            }
+            #[doc = "Pull-down enabled"]
+            #[inline(always)]
+            pub fn pull_down(self) -> &'a mut crate::W<REG> {
+                self.variant(Pud0::PullDown)
+            }
+        }
         #[doc = "Field `PUD1` reader - Port x configuration bits (y = 0..15)"]
-        pub type Pud1R = crate::FieldReader;
-        #[doc = "Field `PUD1` writer - Port x configuration bits (y = 0..15)"]
-        pub type Pud1W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Pud0R as Pud1R;
         #[doc = "Field `PUD2` reader - Port x configuration bits (y = 0..15)"]
-        pub type Pud2R = crate::FieldReader;
-        #[doc = "Field `PUD2` writer - Port x configuration bits (y = 0..15)"]
-        pub type Pud2W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Pud0R as Pud2R;
         #[doc = "Field `PUD3` reader - Port x configuration bits (y = 0..15)"]
-        pub type Pud3R = crate::FieldReader;
-        #[doc = "Field `PUD3` writer - Port x configuration bits (y = 0..15)"]
-        pub type Pud3W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Pud0R as Pud3R;
         #[doc = "Field `PUD4` reader - Port x configuration bits (y = 0..15)"]
-        pub type Pud4R = crate::FieldReader;
-        #[doc = "Field `PUD4` writer - Port x configuration bits (y = 0..15)"]
-        pub type Pud4W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Pud0R as Pud4R;
         #[doc = "Field `PUD5` reader - Port x configuration bits (y = 0..15)"]
-        pub type Pud5R = crate::FieldReader;
-        #[doc = "Field `PUD5` writer - Port x configuration bits (y = 0..15)"]
-        pub type Pud5W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Pud0R as Pud5R;
         #[doc = "Field `PUD6` reader - Port x configuration bits (y = 0..15)"]
-        pub type Pud6R = crate::FieldReader;
-        #[doc = "Field `PUD6` writer - Port x configuration bits (y = 0..15)"]
-        pub type Pud6W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Pud0R as Pud6R;
         #[doc = "Field `PUD7` reader - Port x configuration bits (y = 0..15)"]
-        pub type Pud7R = crate::FieldReader;
-        #[doc = "Field `PUD7` writer - Port x configuration bits (y = 0..15)"]
-        pub type Pud7W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Pud0R as Pud7R;
         #[doc = "Field `PUD8` reader - Port x configuration bits (y = 0..15)"]
-        pub type Pud8R = crate::FieldReader;
-        #[doc = "Field `PUD8` writer - Port x configuration bits (y = 0..15)"]
-        pub type Pud8W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Pud0R as Pud8R;
         #[doc = "Field `PUD9` reader - Port x configuration bits (y = 0..15)"]
-        pub type Pud9R = crate::FieldReader;
-        #[doc = "Field `PUD9` writer - Port x configuration bits (y = 0..15)"]
-        pub type Pud9W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Pud0R as Pud9R;
         #[doc = "Field `PUD10` reader - Port x configuration bits (y = 0..15)"]
-        pub type Pud10R = crate::FieldReader;
-        #[doc = "Field `PUD10` writer - Port x configuration bits (y = 0..15)"]
-        pub type Pud10W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Pud0R as Pud10R;
         #[doc = "Field `PUD11` reader - Port x configuration bits (y = 0..15)"]
-        pub type Pud11R = crate::FieldReader;
-        #[doc = "Field `PUD11` writer - Port x configuration bits (y = 0..15)"]
-        pub type Pud11W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Pud0R as Pud11R;
         #[doc = "Field `PUD12` reader - Port x configuration bits (y = 0..15)"]
-        pub type Pud12R = crate::FieldReader;
-        #[doc = "Field `PUD12` writer - Port x configuration bits (y = 0..15)"]
-        pub type Pud12W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Pud0R as Pud12R;
         #[doc = "Field `PUD13` reader - Port x configuration bits (y = 0..15)"]
-        pub type Pud13R = crate::FieldReader;
-        #[doc = "Field `PUD13` writer - Port x configuration bits (y = 0..15)"]
-        pub type Pud13W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Pud0R as Pud13R;
         #[doc = "Field `PUD14` reader - Port x configuration bits (y = 0..15)"]
-        pub type Pud14R = crate::FieldReader;
-        #[doc = "Field `PUD14` writer - Port x configuration bits (y = 0..15)"]
-        pub type Pud14W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Pud0R as Pud14R;
         #[doc = "Field `PUD15` reader - Port x configuration bits (y = 0..15)"]
-        pub type Pud15R = crate::FieldReader;
+        pub use Pud0R as Pud15R;
+        #[doc = "Field `PUD1` writer - Port x configuration bits (y = 0..15)"]
+        pub use Pud0W as Pud1W;
+        #[doc = "Field `PUD2` writer - Port x configuration bits (y = 0..15)"]
+        pub use Pud0W as Pud2W;
+        #[doc = "Field `PUD3` writer - Port x configuration bits (y = 0..15)"]
+        pub use Pud0W as Pud3W;
+        #[doc = "Field `PUD4` writer - Port x configuration bits (y = 0..15)"]
+        pub use Pud0W as Pud4W;
+        #[doc = "Field `PUD5` writer - Port x configuration bits (y = 0..15)"]
+        pub use Pud0W as Pud5W;
+        #[doc = "Field `PUD6` writer - Port x configuration bits (y = 0..15)"]
+        pub use Pud0W as Pud6W;
+        #[doc = "Field `PUD7` writer - Port x configuration bits (y = 0..15)"]
+        pub use Pud0W as Pud7W;
+        #[doc = "Field `PUD8` writer - Port x configuration bits (y = 0..15)"]
+        pub use Pud0W as Pud8W;
+        #[doc = "Field `PUD9` writer - Port x configuration bits (y = 0..15)"]
+        pub use Pud0W as Pud9W;
+        #[doc = "Field `PUD10` writer - Port x configuration bits (y = 0..15)"]
+        pub use Pud0W as Pud10W;
+        #[doc = "Field `PUD11` writer - Port x configuration bits (y = 0..15)"]
+        pub use Pud0W as Pud11W;
+        #[doc = "Field `PUD12` writer - Port x configuration bits (y = 0..15)"]
+        pub use Pud0W as Pud12W;
+        #[doc = "Field `PUD13` writer - Port x configuration bits (y = 0..15)"]
+        pub use Pud0W as Pud13W;
+        #[doc = "Field `PUD14` writer - Port x configuration bits (y = 0..15)"]
+        pub use Pud0W as Pud14W;
         #[doc = "Field `PUD15` writer - Port x configuration bits (y = 0..15)"]
-        pub type Pud15W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Pud0W as Pud15W;
         impl R {
             #[doc = "Bits 0:1 - Port x configuration bits (y = 0..15)"]
             #[inline(always)]
@@ -14965,38 +15672,72 @@ pub mod gpiob {
     pub mod istat {
         #[doc = "Register `ISTAT` reader"]
         pub type R = crate::R<IstatSpec>;
+        #[doc = "Port input data (y = 0..15)\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Istat0 {
+            #[doc = "0: Input level low"]
+            Low = 0,
+            #[doc = "1: Input level high"]
+            High = 1,
+        }
+        impl From<Istat0> for bool {
+            #[inline(always)]
+            fn from(variant: Istat0) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `ISTAT0` reader - Port input data (y = 0..15)"]
-        pub type Istat0R = crate::BitReader;
+        pub type Istat0R = crate::BitReader<Istat0>;
+        impl Istat0R {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Istat0 {
+                match self.bits {
+                    false => Istat0::Low,
+                    true => Istat0::High,
+                }
+            }
+            #[doc = "Input level low"]
+            #[inline(always)]
+            pub fn is_low(&self) -> bool {
+                *self == Istat0::Low
+            }
+            #[doc = "Input level high"]
+            #[inline(always)]
+            pub fn is_high(&self) -> bool {
+                *self == Istat0::High
+            }
+        }
         #[doc = "Field `ISTAT1` reader - Port input data (y = 0..15)"]
-        pub type Istat1R = crate::BitReader;
+        pub use Istat0R as Istat1R;
         #[doc = "Field `ISTAT2` reader - Port input data (y = 0..15)"]
-        pub type Istat2R = crate::BitReader;
+        pub use Istat0R as Istat2R;
         #[doc = "Field `ISTAT3` reader - Port input data (y = 0..15)"]
-        pub type Istat3R = crate::BitReader;
+        pub use Istat0R as Istat3R;
         #[doc = "Field `ISTAT4` reader - Port input data (y = 0..15)"]
-        pub type Istat4R = crate::BitReader;
+        pub use Istat0R as Istat4R;
         #[doc = "Field `ISTAT5` reader - Port input data (y = 0..15)"]
-        pub type Istat5R = crate::BitReader;
+        pub use Istat0R as Istat5R;
         #[doc = "Field `ISTAT6` reader - Port input data (y = 0..15)"]
-        pub type Istat6R = crate::BitReader;
+        pub use Istat0R as Istat6R;
         #[doc = "Field `ISTAT7` reader - Port input data (y = 0..15)"]
-        pub type Istat7R = crate::BitReader;
+        pub use Istat0R as Istat7R;
         #[doc = "Field `ISTAT8` reader - Port input data (y = 0..15)"]
-        pub type Istat8R = crate::BitReader;
+        pub use Istat0R as Istat8R;
         #[doc = "Field `ISTAT9` reader - Port input data (y = 0..15)"]
-        pub type Istat9R = crate::BitReader;
+        pub use Istat0R as Istat9R;
         #[doc = "Field `ISTAT10` reader - Port input data (y = 0..15)"]
-        pub type Istat10R = crate::BitReader;
+        pub use Istat0R as Istat10R;
         #[doc = "Field `ISTAT11` reader - Port input data (y = 0..15)"]
-        pub type Istat11R = crate::BitReader;
+        pub use Istat0R as Istat11R;
         #[doc = "Field `ISTAT12` reader - Port input data (y = 0..15)"]
-        pub type Istat12R = crate::BitReader;
+        pub use Istat0R as Istat12R;
         #[doc = "Field `ISTAT13` reader - Port input data (y = 0..15)"]
-        pub type Istat13R = crate::BitReader;
+        pub use Istat0R as Istat13R;
         #[doc = "Field `ISTAT14` reader - Port input data (y = 0..15)"]
-        pub type Istat14R = crate::BitReader;
+        pub use Istat0R as Istat14R;
         #[doc = "Field `ISTAT15` reader - Port input data (y = 0..15)"]
-        pub type Istat15R = crate::BitReader;
+        pub use Istat0R as Istat15R;
         impl R {
             #[doc = "Bit 0 - Port input data (y = 0..15)"]
             #[inline(always)]
@@ -15098,70 +15839,119 @@ pub mod gpiob {
         pub type R = crate::R<OctlSpec>;
         #[doc = "Register `OCTL` writer"]
         pub type W = crate::W<OctlSpec>;
+        #[doc = "Port output data (y = 0..15)\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Octl0 {
+            #[doc = "0: Output level low"]
+            Low = 0,
+            #[doc = "1: Output level high"]
+            High = 1,
+        }
+        impl From<Octl0> for bool {
+            #[inline(always)]
+            fn from(variant: Octl0) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `OCTL0` reader - Port output data (y = 0..15)"]
-        pub type Octl0R = crate::BitReader;
+        pub type Octl0R = crate::BitReader<Octl0>;
+        impl Octl0R {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Octl0 {
+                match self.bits {
+                    false => Octl0::Low,
+                    true => Octl0::High,
+                }
+            }
+            #[doc = "Output level low"]
+            #[inline(always)]
+            pub fn is_low(&self) -> bool {
+                *self == Octl0::Low
+            }
+            #[doc = "Output level high"]
+            #[inline(always)]
+            pub fn is_high(&self) -> bool {
+                *self == Octl0::High
+            }
+        }
         #[doc = "Field `OCTL0` writer - Port output data (y = 0..15)"]
-        pub type Octl0W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type Octl0W<'a, REG> = crate::BitWriter<'a, REG, Octl0>;
+        impl<'a, REG> Octl0W<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Output level low"]
+            #[inline(always)]
+            pub fn low(self) -> &'a mut crate::W<REG> {
+                self.variant(Octl0::Low)
+            }
+            #[doc = "Output level high"]
+            #[inline(always)]
+            pub fn high(self) -> &'a mut crate::W<REG> {
+                self.variant(Octl0::High)
+            }
+        }
         #[doc = "Field `OCTL1` reader - Port output data (y = 0..15)"]
-        pub type Octl1R = crate::BitReader;
-        #[doc = "Field `OCTL1` writer - Port output data (y = 0..15)"]
-        pub type Octl1W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Octl0R as Octl1R;
         #[doc = "Field `OCTL2` reader - Port output data (y = 0..15)"]
-        pub type Octl2R = crate::BitReader;
-        #[doc = "Field `OCTL2` writer - Port output data (y = 0..15)"]
-        pub type Octl2W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Octl0R as Octl2R;
         #[doc = "Field `OCTL3` reader - Port output data (y = 0..15)"]
-        pub type Octl3R = crate::BitReader;
-        #[doc = "Field `OCTL3` writer - Port output data (y = 0..15)"]
-        pub type Octl3W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Octl0R as Octl3R;
         #[doc = "Field `OCTL4` reader - Port output data (y = 0..15)"]
-        pub type Octl4R = crate::BitReader;
-        #[doc = "Field `OCTL4` writer - Port output data (y = 0..15)"]
-        pub type Octl4W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Octl0R as Octl4R;
         #[doc = "Field `OCTL5` reader - Port output data (y = 0..15)"]
-        pub type Octl5R = crate::BitReader;
-        #[doc = "Field `OCTL5` writer - Port output data (y = 0..15)"]
-        pub type Octl5W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Octl0R as Octl5R;
         #[doc = "Field `OCTL6` reader - Port output data (y = 0..15)"]
-        pub type Octl6R = crate::BitReader;
-        #[doc = "Field `OCTL6` writer - Port output data (y = 0..15)"]
-        pub type Octl6W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Octl0R as Octl6R;
         #[doc = "Field `OCTL7` reader - Port output data (y = 0..15)"]
-        pub type Octl7R = crate::BitReader;
-        #[doc = "Field `OCTL7` writer - Port output data (y = 0..15)"]
-        pub type Octl7W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Octl0R as Octl7R;
         #[doc = "Field `OCTL8` reader - Port output data (y = 0..15)"]
-        pub type Octl8R = crate::BitReader;
-        #[doc = "Field `OCTL8` writer - Port output data (y = 0..15)"]
-        pub type Octl8W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Octl0R as Octl8R;
         #[doc = "Field `OCTL9` reader - Port output data (y = 0..15)"]
-        pub type Octl9R = crate::BitReader;
-        #[doc = "Field `OCTL9` writer - Port output data (y = 0..15)"]
-        pub type Octl9W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Octl0R as Octl9R;
         #[doc = "Field `OCTL10` reader - Port output data (y = 0..15)"]
-        pub type Octl10R = crate::BitReader;
-        #[doc = "Field `OCTL10` writer - Port output data (y = 0..15)"]
-        pub type Octl10W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Octl0R as Octl10R;
         #[doc = "Field `OCTL11` reader - Port output data (y = 0..15)"]
-        pub type Octl11R = crate::BitReader;
-        #[doc = "Field `OCTL11` writer - Port output data (y = 0..15)"]
-        pub type Octl11W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Octl0R as Octl11R;
         #[doc = "Field `OCTL12` reader - Port output data (y = 0..15)"]
-        pub type Octl12R = crate::BitReader;
-        #[doc = "Field `OCTL12` writer - Port output data (y = 0..15)"]
-        pub type Octl12W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Octl0R as Octl12R;
         #[doc = "Field `OCTL13` reader - Port output data (y = 0..15)"]
-        pub type Octl13R = crate::BitReader;
-        #[doc = "Field `OCTL13` writer - Port output data (y = 0..15)"]
-        pub type Octl13W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Octl0R as Octl13R;
         #[doc = "Field `OCTL14` reader - Port output data (y = 0..15)"]
-        pub type Octl14R = crate::BitReader;
-        #[doc = "Field `OCTL14` writer - Port output data (y = 0..15)"]
-        pub type Octl14W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Octl0R as Octl14R;
         #[doc = "Field `OCTL15` reader - Port output data (y = 0..15)"]
-        pub type Octl15R = crate::BitReader;
+        pub use Octl0R as Octl15R;
+        #[doc = "Field `OCTL1` writer - Port output data (y = 0..15)"]
+        pub use Octl0W as Octl1W;
+        #[doc = "Field `OCTL2` writer - Port output data (y = 0..15)"]
+        pub use Octl0W as Octl2W;
+        #[doc = "Field `OCTL3` writer - Port output data (y = 0..15)"]
+        pub use Octl0W as Octl3W;
+        #[doc = "Field `OCTL4` writer - Port output data (y = 0..15)"]
+        pub use Octl0W as Octl4W;
+        #[doc = "Field `OCTL5` writer - Port output data (y = 0..15)"]
+        pub use Octl0W as Octl5W;
+        #[doc = "Field `OCTL6` writer - Port output data (y = 0..15)"]
+        pub use Octl0W as Octl6W;
+        #[doc = "Field `OCTL7` writer - Port output data (y = 0..15)"]
+        pub use Octl0W as Octl7W;
+        #[doc = "Field `OCTL8` writer - Port output data (y = 0..15)"]
+        pub use Octl0W as Octl8W;
+        #[doc = "Field `OCTL9` writer - Port output data (y = 0..15)"]
+        pub use Octl0W as Octl9W;
+        #[doc = "Field `OCTL10` writer - Port output data (y = 0..15)"]
+        pub use Octl0W as Octl10W;
+        #[doc = "Field `OCTL11` writer - Port output data (y = 0..15)"]
+        pub use Octl0W as Octl11W;
+        #[doc = "Field `OCTL12` writer - Port output data (y = 0..15)"]
+        pub use Octl0W as Octl12W;
+        #[doc = "Field `OCTL13` writer - Port output data (y = 0..15)"]
+        pub use Octl0W as Octl13W;
+        #[doc = "Field `OCTL14` writer - Port output data (y = 0..15)"]
+        pub use Octl0W as Octl14W;
         #[doc = "Field `OCTL15` writer - Port output data (y = 0..15)"]
-        pub type Octl15W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Octl0W as Octl15W;
         impl R {
             #[doc = "Bit 0 - Port output data (y = 0..15)"]
             #[inline(always)]
@@ -15347,70 +16137,114 @@ pub mod gpiob {
     pub mod bop {
         #[doc = "Register `BOP` writer"]
         pub type W = crate::W<BopSpec>;
+        #[doc = "Port x set bit y (y= 0..15)\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Bop0w {
+            #[doc = "1: Set the corresponding output bit"]
+            Set = 1,
+        }
+        impl From<Bop0w> for bool {
+            #[inline(always)]
+            fn from(variant: Bop0w) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `BOP0` writer - Port x set bit y (y= 0..15)"]
-        pub type Bop0W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type Bop0W<'a, REG> = crate::BitWriter<'a, REG, Bop0w>;
+        impl<'a, REG> Bop0W<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Set the corresponding output bit"]
+            #[inline(always)]
+            pub fn set_(self) -> &'a mut crate::W<REG> {
+                self.variant(Bop0w::Set)
+            }
+        }
         #[doc = "Field `BOP1` writer - Port x set bit y (y= 0..15)"]
-        pub type Bop1W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Bop0W as Bop1W;
         #[doc = "Field `BOP2` writer - Port x set bit y (y= 0..15)"]
-        pub type Bop2W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Bop0W as Bop2W;
         #[doc = "Field `BOP3` writer - Port x set bit y (y= 0..15)"]
-        pub type Bop3W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Bop0W as Bop3W;
         #[doc = "Field `BOP4` writer - Port x set bit y (y= 0..15)"]
-        pub type Bop4W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Bop0W as Bop4W;
         #[doc = "Field `BOP5` writer - Port x set bit y (y= 0..15)"]
-        pub type Bop5W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Bop0W as Bop5W;
         #[doc = "Field `BOP6` writer - Port x set bit y (y= 0..15)"]
-        pub type Bop6W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Bop0W as Bop6W;
         #[doc = "Field `BOP7` writer - Port x set bit y (y= 0..15)"]
-        pub type Bop7W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Bop0W as Bop7W;
         #[doc = "Field `BOP8` writer - Port x set bit y (y= 0..15)"]
-        pub type Bop8W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Bop0W as Bop8W;
         #[doc = "Field `BOP9` writer - Port x set bit y (y= 0..15)"]
-        pub type Bop9W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Bop0W as Bop9W;
         #[doc = "Field `BOP10` writer - Port x set bit y (y= 0..15)"]
-        pub type Bop10W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Bop0W as Bop10W;
         #[doc = "Field `BOP11` writer - Port x set bit y (y= 0..15)"]
-        pub type Bop11W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Bop0W as Bop11W;
         #[doc = "Field `BOP12` writer - Port x set bit y (y= 0..15)"]
-        pub type Bop12W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Bop0W as Bop12W;
         #[doc = "Field `BOP13` writer - Port x set bit y (y= 0..15)"]
-        pub type Bop13W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Bop0W as Bop13W;
         #[doc = "Field `BOP14` writer - Port x set bit y (y= 0..15)"]
-        pub type Bop14W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Bop0W as Bop14W;
         #[doc = "Field `BOP15` writer - Port x set bit y (y= 0..15)"]
-        pub type Bop15W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Bop0W as Bop15W;
+        #[doc = "Port x reset bit y (y= 0..15)\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Cr0w {
+            #[doc = "1: Clear the corresponding output bit"]
+            Reset = 1,
+        }
+        impl From<Cr0w> for bool {
+            #[inline(always)]
+            fn from(variant: Cr0w) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `CR0` writer - Port x reset bit y (y= 0..15)"]
-        pub type Cr0W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type Cr0W<'a, REG> = crate::BitWriter<'a, REG, Cr0w>;
+        impl<'a, REG> Cr0W<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Clear the corresponding output bit"]
+            #[inline(always)]
+            pub fn reset(self) -> &'a mut crate::W<REG> {
+                self.variant(Cr0w::Reset)
+            }
+        }
         #[doc = "Field `CR1` writer - Port x reset bit y (y = 0..15)"]
-        pub type Cr1W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr1W;
         #[doc = "Field `CR2` writer - Port x reset bit y (y = 0..15)"]
-        pub type Cr2W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr2W;
         #[doc = "Field `CR3` writer - Port x reset bit y (y = 0..15)"]
-        pub type Cr3W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr3W;
         #[doc = "Field `CR4` writer - Port x reset bit y (y = 0..15)"]
-        pub type Cr4W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr4W;
         #[doc = "Field `CR5` writer - Port x reset bit y (y = 0..15)"]
-        pub type Cr5W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr5W;
         #[doc = "Field `CR6` writer - Port x reset bit y (y = 0..15)"]
-        pub type Cr6W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr6W;
         #[doc = "Field `CR7` writer - Port x reset bit y (y = 0..15)"]
-        pub type Cr7W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr7W;
         #[doc = "Field `CR8` writer - Port x reset bit y (y = 0..15)"]
-        pub type Cr8W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr8W;
         #[doc = "Field `CR9` writer - Port x reset bit y (y = 0..15)"]
-        pub type Cr9W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr9W;
         #[doc = "Field `CR10` writer - Port x reset bit y (y = 0..15)"]
-        pub type Cr10W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr10W;
         #[doc = "Field `CR11` writer - Port x reset bit y (y = 0..15)"]
-        pub type Cr11W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr11W;
         #[doc = "Field `CR12` writer - Port x reset bit y (y = 0..15)"]
-        pub type Cr12W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr12W;
         #[doc = "Field `CR13` writer - Port x reset bit y (y = 0..15)"]
-        pub type Cr13W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr13W;
         #[doc = "Field `CR14` writer - Port x reset bit y (y = 0..15)"]
-        pub type Cr14W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr14W;
         #[doc = "Field `CR15` writer - Port x reset bit y (y = 0..15)"]
-        pub type Cr15W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr15W;
         impl W {
             #[doc = "Bit 0 - Port x set bit y (y= 0..15)"]
             #[inline(always)]
@@ -16135,38 +16969,60 @@ pub mod gpiob {
     pub mod bc {
         #[doc = "Register `BC` writer"]
         pub type W = crate::W<BcSpec>;
+        #[doc = "Port cleat bit\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Cr0w {
+            #[doc = "1: Clear the corresponding output bit"]
+            Reset = 1,
+        }
+        impl From<Cr0w> for bool {
+            #[inline(always)]
+            fn from(variant: Cr0w) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `CR0` writer - Port cleat bit"]
-        pub type Cr0W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type Cr0W<'a, REG> = crate::BitWriter<'a, REG, Cr0w>;
+        impl<'a, REG> Cr0W<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Clear the corresponding output bit"]
+            #[inline(always)]
+            pub fn reset(self) -> &'a mut crate::W<REG> {
+                self.variant(Cr0w::Reset)
+            }
+        }
         #[doc = "Field `CR1` writer - Port cleat bit"]
-        pub type Cr1W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr1W;
         #[doc = "Field `CR2` writer - Port cleat bit"]
-        pub type Cr2W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr2W;
         #[doc = "Field `CR3` writer - Port cleat bit"]
-        pub type Cr3W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr3W;
         #[doc = "Field `CR4` writer - Port cleat bit"]
-        pub type Cr4W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr4W;
         #[doc = "Field `CR5` writer - Port cleat bit"]
-        pub type Cr5W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr5W;
         #[doc = "Field `CR6` writer - Port cleat bit"]
-        pub type Cr6W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr6W;
         #[doc = "Field `CR7` writer - Port cleat bit"]
-        pub type Cr7W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr7W;
         #[doc = "Field `CR8` writer - Port cleat bit"]
-        pub type Cr8W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr8W;
         #[doc = "Field `CR9` writer - Port cleat bit"]
-        pub type Cr9W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr9W;
         #[doc = "Field `CR10` writer - Port cleat bit"]
-        pub type Cr10W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr10W;
         #[doc = "Field `CR11` writer - Port cleat bit"]
-        pub type Cr11W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr11W;
         #[doc = "Field `CR12` writer - Port cleat bit"]
-        pub type Cr12W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr12W;
         #[doc = "Field `CR13` writer - Port cleat bit"]
-        pub type Cr13W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr13W;
         #[doc = "Field `CR14` writer - Port cleat bit"]
-        pub type Cr14W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr14W;
         #[doc = "Field `CR15` writer - Port cleat bit"]
-        pub type Cr15W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr15W;
         impl W {
             #[doc = "Bit 0 - Port cleat bit"]
             #[inline(always)]
@@ -16268,38 +17124,60 @@ pub mod gpiob {
     pub mod tg {
         #[doc = "Register `TG` writer"]
         pub type W = crate::W<TgSpec>;
+        #[doc = "Port toggle bit\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Tg0w {
+            #[doc = "1: Toggle the corresponding output bit"]
+            Toggle = 1,
+        }
+        impl From<Tg0w> for bool {
+            #[inline(always)]
+            fn from(variant: Tg0w) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `TG0` writer - Port toggle bit"]
-        pub type Tg0W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type Tg0W<'a, REG> = crate::BitWriter<'a, REG, Tg0w>;
+        impl<'a, REG> Tg0W<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Toggle the corresponding output bit"]
+            #[inline(always)]
+            pub fn toggle(self) -> &'a mut crate::W<REG> {
+                self.variant(Tg0w::Toggle)
+            }
+        }
         #[doc = "Field `TG1` writer - Port toggle bit"]
-        pub type Tg1W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Tg0W as Tg1W;
         #[doc = "Field `TG2` writer - Port toggle bit"]
-        pub type Tg2W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Tg0W as Tg2W;
         #[doc = "Field `TG3` writer - Port toggle bit"]
-        pub type Tg3W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Tg0W as Tg3W;
         #[doc = "Field `TG4` writer - Port toggle bit"]
-        pub type Tg4W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Tg0W as Tg4W;
         #[doc = "Field `TG5` writer - Port toggle bit"]
-        pub type Tg5W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Tg0W as Tg5W;
         #[doc = "Field `TG6` writer - Port toggle bit"]
-        pub type Tg6W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Tg0W as Tg6W;
         #[doc = "Field `TG7` writer - Port toggle bit"]
-        pub type Tg7W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Tg0W as Tg7W;
         #[doc = "Field `TG8` writer - Port toggle bit"]
-        pub type Tg8W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Tg0W as Tg8W;
         #[doc = "Field `TG9` writer - Port toggle bit"]
-        pub type Tg9W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Tg0W as Tg9W;
         #[doc = "Field `TG10` writer - Port toggle bit"]
-        pub type Tg10W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Tg0W as Tg10W;
         #[doc = "Field `TG11` writer - Port toggle bit"]
-        pub type Tg11W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Tg0W as Tg11W;
         #[doc = "Field `TG12` writer - Port toggle bit"]
-        pub type Tg12W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Tg0W as Tg12W;
         #[doc = "Field `TG13` writer - Port toggle bit"]
-        pub type Tg13W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Tg0W as Tg13W;
         #[doc = "Field `TG14` writer - Port toggle bit"]
-        pub type Tg14W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Tg0W as Tg14W;
         #[doc = "Field `TG15` writer - Port toggle bit"]
-        pub type Tg15W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Tg0W as Tg15W;
         impl W {
             #[doc = "Bit 0 - Port toggle bit"]
             #[inline(always)]
@@ -16486,70 +17364,152 @@ pub mod gpioc {
         pub type R = crate::R<CtlSpec>;
         #[doc = "Register `CTL` writer"]
         pub type W = crate::W<CtlSpec>;
+        #[doc = "Port x configuration bits (y = 0..15)\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Ctl0 {
+            #[doc = "0: Input mode"]
+            Input = 0,
+            #[doc = "1: General-purpose output mode"]
+            Output = 1,
+            #[doc = "2: Alternate function mode"]
+            Alternate = 2,
+            #[doc = "3: Analog mode"]
+            Analog = 3,
+        }
+        impl From<Ctl0> for u8 {
+            #[inline(always)]
+            fn from(variant: Ctl0) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Ctl0 {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Ctl0 {}
         #[doc = "Field `CTL0` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ctl0R = crate::FieldReader;
+        pub type Ctl0R = crate::FieldReader<Ctl0>;
+        impl Ctl0R {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Ctl0 {
+                match self.bits {
+                    0 => Ctl0::Input,
+                    1 => Ctl0::Output,
+                    2 => Ctl0::Alternate,
+                    3 => Ctl0::Analog,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "Input mode"]
+            #[inline(always)]
+            pub fn is_input(&self) -> bool {
+                *self == Ctl0::Input
+            }
+            #[doc = "General-purpose output mode"]
+            #[inline(always)]
+            pub fn is_output(&self) -> bool {
+                *self == Ctl0::Output
+            }
+            #[doc = "Alternate function mode"]
+            #[inline(always)]
+            pub fn is_alternate(&self) -> bool {
+                *self == Ctl0::Alternate
+            }
+            #[doc = "Analog mode"]
+            #[inline(always)]
+            pub fn is_analog(&self) -> bool {
+                *self == Ctl0::Analog
+            }
+        }
         #[doc = "Field `CTL0` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ctl0W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub type Ctl0W<'a, REG> = crate::FieldWriter<'a, REG, 2, Ctl0, crate::Safe>;
+        impl<'a, REG> Ctl0W<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "Input mode"]
+            #[inline(always)]
+            pub fn input(self) -> &'a mut crate::W<REG> {
+                self.variant(Ctl0::Input)
+            }
+            #[doc = "General-purpose output mode"]
+            #[inline(always)]
+            pub fn output(self) -> &'a mut crate::W<REG> {
+                self.variant(Ctl0::Output)
+            }
+            #[doc = "Alternate function mode"]
+            #[inline(always)]
+            pub fn alternate(self) -> &'a mut crate::W<REG> {
+                self.variant(Ctl0::Alternate)
+            }
+            #[doc = "Analog mode"]
+            #[inline(always)]
+            pub fn analog(self) -> &'a mut crate::W<REG> {
+                self.variant(Ctl0::Analog)
+            }
+        }
         #[doc = "Field `CTL1` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ctl1R = crate::FieldReader;
-        #[doc = "Field `CTL1` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ctl1W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ctl0R as Ctl1R;
         #[doc = "Field `CTL2` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ctl2R = crate::FieldReader;
-        #[doc = "Field `CTL2` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ctl2W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ctl0R as Ctl2R;
         #[doc = "Field `CTL3` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ctl3R = crate::FieldReader;
-        #[doc = "Field `CTL3` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ctl3W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ctl0R as Ctl3R;
         #[doc = "Field `CTL4` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ctl4R = crate::FieldReader;
-        #[doc = "Field `CTL4` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ctl4W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ctl0R as Ctl4R;
         #[doc = "Field `CTL5` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ctl5R = crate::FieldReader;
-        #[doc = "Field `CTL5` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ctl5W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ctl0R as Ctl5R;
         #[doc = "Field `CTL6` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ctl6R = crate::FieldReader;
-        #[doc = "Field `CTL6` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ctl6W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ctl0R as Ctl6R;
         #[doc = "Field `CTL7` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ctl7R = crate::FieldReader;
-        #[doc = "Field `CTL7` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ctl7W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ctl0R as Ctl7R;
         #[doc = "Field `CTL8` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ctl8R = crate::FieldReader;
-        #[doc = "Field `CTL8` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ctl8W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ctl0R as Ctl8R;
         #[doc = "Field `CTL9` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ctl9R = crate::FieldReader;
-        #[doc = "Field `CTL9` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ctl9W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ctl0R as Ctl9R;
         #[doc = "Field `CTL10` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ctl10R = crate::FieldReader;
-        #[doc = "Field `CTL10` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ctl10W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ctl0R as Ctl10R;
         #[doc = "Field `CTL11` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ctl11R = crate::FieldReader;
-        #[doc = "Field `CTL11` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ctl11W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ctl0R as Ctl11R;
         #[doc = "Field `CTL12` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ctl12R = crate::FieldReader;
-        #[doc = "Field `CTL12` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ctl12W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ctl0R as Ctl12R;
         #[doc = "Field `CTL13` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ctl13R = crate::FieldReader;
-        #[doc = "Field `CTL13` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ctl13W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ctl0R as Ctl13R;
         #[doc = "Field `CTL14` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ctl14R = crate::FieldReader;
-        #[doc = "Field `CTL14` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ctl14W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ctl0R as Ctl14R;
         #[doc = "Field `CTL15` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ctl15R = crate::FieldReader;
+        pub use Ctl0R as Ctl15R;
+        #[doc = "Field `CTL1` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ctl0W as Ctl1W;
+        #[doc = "Field `CTL2` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ctl0W as Ctl2W;
+        #[doc = "Field `CTL3` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ctl0W as Ctl3W;
+        #[doc = "Field `CTL4` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ctl0W as Ctl4W;
+        #[doc = "Field `CTL5` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ctl0W as Ctl5W;
+        #[doc = "Field `CTL6` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ctl0W as Ctl6W;
+        #[doc = "Field `CTL7` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ctl0W as Ctl7W;
+        #[doc = "Field `CTL8` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ctl0W as Ctl8W;
+        #[doc = "Field `CTL9` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ctl0W as Ctl9W;
+        #[doc = "Field `CTL10` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ctl0W as Ctl10W;
+        #[doc = "Field `CTL11` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ctl0W as Ctl11W;
+        #[doc = "Field `CTL12` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ctl0W as Ctl12W;
+        #[doc = "Field `CTL13` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ctl0W as Ctl13W;
+        #[doc = "Field `CTL14` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ctl0W as Ctl14W;
         #[doc = "Field `CTL15` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ctl15W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ctl0W as Ctl15W;
         impl R {
             #[doc = "Bits 0:1 - Port x configuration bits (y = 0..15)"]
             #[inline(always)]
@@ -16737,70 +17697,119 @@ pub mod gpioc {
         pub type R = crate::R<OmodeSpec>;
         #[doc = "Register `OMODE` writer"]
         pub type W = crate::W<OmodeSpec>;
+        #[doc = "Port x configuration bit 0\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Om0 {
+            #[doc = "0: Push-pull output"]
+            PushPull = 0,
+            #[doc = "1: Open-drain output"]
+            OpenDrain = 1,
+        }
+        impl From<Om0> for bool {
+            #[inline(always)]
+            fn from(variant: Om0) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `OM0` reader - Port x configuration bit 0"]
-        pub type Om0R = crate::BitReader;
+        pub type Om0R = crate::BitReader<Om0>;
+        impl Om0R {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Om0 {
+                match self.bits {
+                    false => Om0::PushPull,
+                    true => Om0::OpenDrain,
+                }
+            }
+            #[doc = "Push-pull output"]
+            #[inline(always)]
+            pub fn is_push_pull(&self) -> bool {
+                *self == Om0::PushPull
+            }
+            #[doc = "Open-drain output"]
+            #[inline(always)]
+            pub fn is_open_drain(&self) -> bool {
+                *self == Om0::OpenDrain
+            }
+        }
         #[doc = "Field `OM0` writer - Port x configuration bit 0"]
-        pub type Om0W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type Om0W<'a, REG> = crate::BitWriter<'a, REG, Om0>;
+        impl<'a, REG> Om0W<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Push-pull output"]
+            #[inline(always)]
+            pub fn push_pull(self) -> &'a mut crate::W<REG> {
+                self.variant(Om0::PushPull)
+            }
+            #[doc = "Open-drain output"]
+            #[inline(always)]
+            pub fn open_drain(self) -> &'a mut crate::W<REG> {
+                self.variant(Om0::OpenDrain)
+            }
+        }
         #[doc = "Field `OM1` reader - Port x configuration bit 1"]
-        pub type Om1R = crate::BitReader;
-        #[doc = "Field `OM1` writer - Port x configuration bit 1"]
-        pub type Om1W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Om0R as Om1R;
         #[doc = "Field `OM2` reader - Port x configuration bit 2"]
-        pub type Om2R = crate::BitReader;
-        #[doc = "Field `OM2` writer - Port x configuration bit 2"]
-        pub type Om2W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Om0R as Om2R;
         #[doc = "Field `OM3` reader - Port x configuration bit 3"]
-        pub type Om3R = crate::BitReader;
-        #[doc = "Field `OM3` writer - Port x configuration bit 3"]
-        pub type Om3W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Om0R as Om3R;
         #[doc = "Field `OM4` reader - Port x configuration bit 4"]
-        pub type Om4R = crate::BitReader;
-        #[doc = "Field `OM4` writer - Port x configuration bit 4"]
-        pub type Om4W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Om0R as Om4R;
         #[doc = "Field `OM5` reader - Port x configuration bit 5"]
-        pub type Om5R = crate::BitReader;
-        #[doc = "Field `OM5` writer - Port x configuration bit 5"]
-        pub type Om5W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Om0R as Om5R;
         #[doc = "Field `OM6` reader - Port x configuration bit 6"]
-        pub type Om6R = crate::BitReader;
-        #[doc = "Field `OM6` writer - Port x configuration bit 6"]
-        pub type Om6W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Om0R as Om6R;
         #[doc = "Field `OM7` reader - Port x configuration bit 7"]
-        pub type Om7R = crate::BitReader;
-        #[doc = "Field `OM7` writer - Port x configuration bit 7"]
-        pub type Om7W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Om0R as Om7R;
         #[doc = "Field `OM8` reader - Port x configuration bit 8"]
-        pub type Om8R = crate::BitReader;
-        #[doc = "Field `OM8` writer - Port x configuration bit 8"]
-        pub type Om8W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Om0R as Om8R;
         #[doc = "Field `OM9` reader - Port x configuration bit 9"]
-        pub type Om9R = crate::BitReader;
-        #[doc = "Field `OM9` writer - Port x configuration bit 9"]
-        pub type Om9W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Om0R as Om9R;
         #[doc = "Field `OM10` reader - Port x configuration bit 10"]
-        pub type Om10R = crate::BitReader;
-        #[doc = "Field `OM10` writer - Port x configuration bit 10"]
-        pub type Om10W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Om0R as Om10R;
         #[doc = "Field `OM11` reader - Port x configuration bit 11"]
-        pub type Om11R = crate::BitReader;
-        #[doc = "Field `OM11` writer - Port x configuration bit 11"]
-        pub type Om11W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Om0R as Om11R;
         #[doc = "Field `OM12` reader - Port x configuration bit 12"]
-        pub type Om12R = crate::BitReader;
-        #[doc = "Field `OM12` writer - Port x configuration bit 12"]
-        pub type Om12W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Om0R as Om12R;
         #[doc = "Field `OM13` reader - Port x configuration bit 13"]
-        pub type Om13R = crate::BitReader;
-        #[doc = "Field `OM13` writer - Port x configuration bit 13"]
-        pub type Om13W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Om0R as Om13R;
         #[doc = "Field `OM14` reader - Port x configuration bit 14"]
-        pub type Om14R = crate::BitReader;
-        #[doc = "Field `OM14` writer - Port x configuration bit 14"]
-        pub type Om14W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Om0R as Om14R;
         #[doc = "Field `OM15` reader - Port x configuration bit 15"]
-        pub type Om15R = crate::BitReader;
+        pub use Om0R as Om15R;
+        #[doc = "Field `OM1` writer - Port x configuration bit 1"]
+        pub use Om0W as Om1W;
+        #[doc = "Field `OM2` writer - Port x configuration bit 2"]
+        pub use Om0W as Om2W;
+        #[doc = "Field `OM3` writer - Port x configuration bit 3"]
+        pub use Om0W as Om3W;
+        #[doc = "Field `OM4` writer - Port x configuration bit 4"]
+        pub use Om0W as Om4W;
+        #[doc = "Field `OM5` writer - Port x configuration bit 5"]
+        pub use Om0W as Om5W;
+        #[doc = "Field `OM6` writer - Port x configuration bit 6"]
+        pub use Om0W as Om6W;
+        #[doc = "Field `OM7` writer - Port x configuration bit 7"]
+        pub use Om0W as Om7W;
+        #[doc = "Field `OM8` writer - Port x configuration bit 8"]
+        pub use Om0W as Om8W;
+        #[doc = "Field `OM9` writer - Port x configuration bit 9"]
+        pub use Om0W as Om9W;
+        #[doc = "Field `OM10` writer - Port x configuration bit 10"]
+        pub use Om0W as Om10W;
+        #[doc = "Field `OM11` writer - Port x configuration bit 11"]
+        pub use Om0W as Om11W;
+        #[doc = "Field `OM12` writer - Port x configuration bit 12"]
+        pub use Om0W as Om12W;
+        #[doc = "Field `OM13` writer - Port x configuration bit 13"]
+        pub use Om0W as Om13W;
+        #[doc = "Field `OM14` writer - Port x configuration bit 14"]
+        pub use Om0W as Om14W;
         #[doc = "Field `OM15` writer - Port x configuration bit 15"]
-        pub type Om15W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Om0W as Om15W;
         impl R {
             #[doc = "Bit 0 - Port x configuration bit 0"]
             #[inline(always)]
@@ -16988,70 +17997,139 @@ pub mod gpioc {
         pub type R = crate::R<OspdSpec>;
         #[doc = "Register `OSPD` writer"]
         pub type W = crate::W<OspdSpec>;
+        #[doc = "Port x configuration bits (y = 0..15)\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Ospd0 {
+            #[doc = "0: Maximum output speed 2 MHz"]
+            Speed2m = 0,
+            #[doc = "1: Maximum output speed 10 MHz"]
+            Speed10m = 1,
+            #[doc = "3: Maximum output speed 50 MHz"]
+            Speed50m = 3,
+        }
+        impl From<Ospd0> for u8 {
+            #[inline(always)]
+            fn from(variant: Ospd0) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Ospd0 {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Ospd0 {}
         #[doc = "Field `OSPD0` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ospd0R = crate::FieldReader;
+        pub type Ospd0R = crate::FieldReader<Ospd0>;
+        impl Ospd0R {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Option<Ospd0> {
+                match self.bits {
+                    0 => Some(Ospd0::Speed2m),
+                    1 => Some(Ospd0::Speed10m),
+                    3 => Some(Ospd0::Speed50m),
+                    _ => None,
+                }
+            }
+            #[doc = "Maximum output speed 2 MHz"]
+            #[inline(always)]
+            pub fn is_speed2m(&self) -> bool {
+                *self == Ospd0::Speed2m
+            }
+            #[doc = "Maximum output speed 10 MHz"]
+            #[inline(always)]
+            pub fn is_speed10m(&self) -> bool {
+                *self == Ospd0::Speed10m
+            }
+            #[doc = "Maximum output speed 50 MHz"]
+            #[inline(always)]
+            pub fn is_speed50m(&self) -> bool {
+                *self == Ospd0::Speed50m
+            }
+        }
         #[doc = "Field `OSPD0` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ospd0W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub type Ospd0W<'a, REG> = crate::FieldWriter<'a, REG, 2, Ospd0>;
+        impl<'a, REG> Ospd0W<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "Maximum output speed 2 MHz"]
+            #[inline(always)]
+            pub fn speed2m(self) -> &'a mut crate::W<REG> {
+                self.variant(Ospd0::Speed2m)
+            }
+            #[doc = "Maximum output speed 10 MHz"]
+            #[inline(always)]
+            pub fn speed10m(self) -> &'a mut crate::W<REG> {
+                self.variant(Ospd0::Speed10m)
+            }
+            #[doc = "Maximum output speed 50 MHz"]
+            #[inline(always)]
+            pub fn speed50m(self) -> &'a mut crate::W<REG> {
+                self.variant(Ospd0::Speed50m)
+            }
+        }
         #[doc = "Field `OSPD1` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ospd1R = crate::FieldReader;
-        #[doc = "Field `OSPD1` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ospd1W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ospd0R as Ospd1R;
         #[doc = "Field `OSPD2` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ospd2R = crate::FieldReader;
-        #[doc = "Field `OSPD2` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ospd2W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ospd0R as Ospd2R;
         #[doc = "Field `OSPD3` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ospd3R = crate::FieldReader;
-        #[doc = "Field `OSPD3` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ospd3W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ospd0R as Ospd3R;
         #[doc = "Field `OSPD4` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ospd4R = crate::FieldReader;
-        #[doc = "Field `OSPD4` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ospd4W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ospd0R as Ospd4R;
         #[doc = "Field `OSPD5` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ospd5R = crate::FieldReader;
-        #[doc = "Field `OSPD5` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ospd5W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ospd0R as Ospd5R;
         #[doc = "Field `OSPD6` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ospd6R = crate::FieldReader;
-        #[doc = "Field `OSPD6` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ospd6W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ospd0R as Ospd6R;
         #[doc = "Field `OSPD7` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ospd7R = crate::FieldReader;
-        #[doc = "Field `OSPD7` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ospd7W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ospd0R as Ospd7R;
         #[doc = "Field `OSPD8` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ospd8R = crate::FieldReader;
-        #[doc = "Field `OSPD8` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ospd8W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ospd0R as Ospd8R;
         #[doc = "Field `OSPD9` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ospd9R = crate::FieldReader;
-        #[doc = "Field `OSPD9` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ospd9W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ospd0R as Ospd9R;
         #[doc = "Field `OSPD10` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ospd10R = crate::FieldReader;
-        #[doc = "Field `OSPD10` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ospd10W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ospd0R as Ospd10R;
         #[doc = "Field `OSPD11` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ospd11R = crate::FieldReader;
-        #[doc = "Field `OSPD11` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ospd11W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ospd0R as Ospd11R;
         #[doc = "Field `OSPD12` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ospd12R = crate::FieldReader;
-        #[doc = "Field `OSPD12` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ospd12W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ospd0R as Ospd12R;
         #[doc = "Field `OSPD13` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ospd13R = crate::FieldReader;
-        #[doc = "Field `OSPD13` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ospd13W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ospd0R as Ospd13R;
         #[doc = "Field `OSPD14` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ospd14R = crate::FieldReader;
-        #[doc = "Field `OSPD14` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ospd14W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ospd0R as Ospd14R;
         #[doc = "Field `OSPD15` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ospd15R = crate::FieldReader;
+        pub use Ospd0R as Ospd15R;
+        #[doc = "Field `OSPD1` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ospd0W as Ospd1W;
+        #[doc = "Field `OSPD2` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ospd0W as Ospd2W;
+        #[doc = "Field `OSPD3` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ospd0W as Ospd3W;
+        #[doc = "Field `OSPD4` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ospd0W as Ospd4W;
+        #[doc = "Field `OSPD5` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ospd0W as Ospd5W;
+        #[doc = "Field `OSPD6` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ospd0W as Ospd6W;
+        #[doc = "Field `OSPD7` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ospd0W as Ospd7W;
+        #[doc = "Field `OSPD8` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ospd0W as Ospd8W;
+        #[doc = "Field `OSPD9` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ospd0W as Ospd9W;
+        #[doc = "Field `OSPD10` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ospd0W as Ospd10W;
+        #[doc = "Field `OSPD11` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ospd0W as Ospd11W;
+        #[doc = "Field `OSPD12` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ospd0W as Ospd12W;
+        #[doc = "Field `OSPD13` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ospd0W as Ospd13W;
+        #[doc = "Field `OSPD14` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ospd0W as Ospd14W;
         #[doc = "Field `OSPD15` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ospd15W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ospd0W as Ospd15W;
         impl R {
             #[doc = "Bits 0:1 - Port x configuration bits (y = 0..15)"]
             #[inline(always)]
@@ -17239,70 +18317,139 @@ pub mod gpioc {
         pub type R = crate::R<PudSpec>;
         #[doc = "Register `PUD` writer"]
         pub type W = crate::W<PudSpec>;
+        #[doc = "Port x configuration bits (y = 0..15)\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Pud0 {
+            #[doc = "0: No pull-up or pull-down"]
+            Floating = 0,
+            #[doc = "1: Pull-up enabled"]
+            PullUp = 1,
+            #[doc = "2: Pull-down enabled"]
+            PullDown = 2,
+        }
+        impl From<Pud0> for u8 {
+            #[inline(always)]
+            fn from(variant: Pud0) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Pud0 {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Pud0 {}
         #[doc = "Field `PUD0` reader - Port x configuration bits (y = 0..15)"]
-        pub type Pud0R = crate::FieldReader;
+        pub type Pud0R = crate::FieldReader<Pud0>;
+        impl Pud0R {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Option<Pud0> {
+                match self.bits {
+                    0 => Some(Pud0::Floating),
+                    1 => Some(Pud0::PullUp),
+                    2 => Some(Pud0::PullDown),
+                    _ => None,
+                }
+            }
+            #[doc = "No pull-up or pull-down"]
+            #[inline(always)]
+            pub fn is_floating(&self) -> bool {
+                *self == Pud0::Floating
+            }
+            #[doc = "Pull-up enabled"]
+            #[inline(always)]
+            pub fn is_pull_up(&self) -> bool {
+                *self == Pud0::PullUp
+            }
+            #[doc = "Pull-down enabled"]
+            #[inline(always)]
+            pub fn is_pull_down(&self) -> bool {
+                *self == Pud0::PullDown
+            }
+        }
         #[doc = "Field `PUD0` writer - Port x configuration bits (y = 0..15)"]
-        pub type Pud0W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub type Pud0W<'a, REG> = crate::FieldWriter<'a, REG, 2, Pud0>;
+        impl<'a, REG> Pud0W<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "No pull-up or pull-down"]
+            #[inline(always)]
+            pub fn floating(self) -> &'a mut crate::W<REG> {
+                self.variant(Pud0::Floating)
+            }
+            #[doc = "Pull-up enabled"]
+            #[inline(always)]
+            pub fn pull_up(self) -> &'a mut crate::W<REG> {
+                self.variant(Pud0::PullUp)
+            }
+            #[doc = "Pull-down enabled"]
+            #[inline(always)]
+            pub fn pull_down(self) -> &'a mut crate::W<REG> {
+                self.variant(Pud0::PullDown)
+            }
+        }
         #[doc = "Field `PUD1` reader - Port x configuration bits (y = 0..15)"]
-        pub type Pud1R = crate::FieldReader;
-        #[doc = "Field `PUD1` writer - Port x configuration bits (y = 0..15)"]
-        pub type Pud1W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Pud0R as Pud1R;
         #[doc = "Field `PUD2` reader - Port x configuration bits (y = 0..15)"]
-        pub type Pud2R = crate::FieldReader;
-        #[doc = "Field `PUD2` writer - Port x configuration bits (y = 0..15)"]
-        pub type Pud2W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Pud0R as Pud2R;
         #[doc = "Field `PUD3` reader - Port x configuration bits (y = 0..15)"]
-        pub type Pud3R = crate::FieldReader;
-        #[doc = "Field `PUD3` writer - Port x configuration bits (y = 0..15)"]
-        pub type Pud3W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Pud0R as Pud3R;
         #[doc = "Field `PUD4` reader - Port x configuration bits (y = 0..15)"]
-        pub type Pud4R = crate::FieldReader;
-        #[doc = "Field `PUD4` writer - Port x configuration bits (y = 0..15)"]
-        pub type Pud4W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Pud0R as Pud4R;
         #[doc = "Field `PUD5` reader - Port x configuration bits (y = 0..15)"]
-        pub type Pud5R = crate::FieldReader;
-        #[doc = "Field `PUD5` writer - Port x configuration bits (y = 0..15)"]
-        pub type Pud5W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Pud0R as Pud5R;
         #[doc = "Field `PUD6` reader - Port x configuration bits (y = 0..15)"]
-        pub type Pud6R = crate::FieldReader;
-        #[doc = "Field `PUD6` writer - Port x configuration bits (y = 0..15)"]
-        pub type Pud6W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Pud0R as Pud6R;
         #[doc = "Field `PUD7` reader - Port x configuration bits (y = 0..15)"]
-        pub type Pud7R = crate::FieldReader;
-        #[doc = "Field `PUD7` writer - Port x configuration bits (y = 0..15)"]
-        pub type Pud7W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Pud0R as Pud7R;
         #[doc = "Field `PUD8` reader - Port x configuration bits (y = 0..15)"]
-        pub type Pud8R = crate::FieldReader;
-        #[doc = "Field `PUD8` writer - Port x configuration bits (y = 0..15)"]
-        pub type Pud8W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Pud0R as Pud8R;
         #[doc = "Field `PUD9` reader - Port x configuration bits (y = 0..15)"]
-        pub type Pud9R = crate::FieldReader;
-        #[doc = "Field `PUD9` writer - Port x configuration bits (y = 0..15)"]
-        pub type Pud9W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Pud0R as Pud9R;
         #[doc = "Field `PUD10` reader - Port x configuration bits (y = 0..15)"]
-        pub type Pud10R = crate::FieldReader;
-        #[doc = "Field `PUD10` writer - Port x configuration bits (y = 0..15)"]
-        pub type Pud10W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Pud0R as Pud10R;
         #[doc = "Field `PUD11` reader - Port x configuration bits (y = 0..15)"]
-        pub type Pud11R = crate::FieldReader;
-        #[doc = "Field `PUD11` writer - Port x configuration bits (y = 0..15)"]
-        pub type Pud11W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Pud0R as Pud11R;
         #[doc = "Field `PUD12` reader - Port x configuration bits (y = 0..15)"]
-        pub type Pud12R = crate::FieldReader;
-        #[doc = "Field `PUD12` writer - Port x configuration bits (y = 0..15)"]
-        pub type Pud12W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Pud0R as Pud12R;
         #[doc = "Field `PUD13` reader - Port x configuration bits (y = 0..15)"]
-        pub type Pud13R = crate::FieldReader;
-        #[doc = "Field `PUD13` writer - Port x configuration bits (y = 0..15)"]
-        pub type Pud13W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Pud0R as Pud13R;
         #[doc = "Field `PUD14` reader - Port x configuration bits (y = 0..15)"]
-        pub type Pud14R = crate::FieldReader;
-        #[doc = "Field `PUD14` writer - Port x configuration bits (y = 0..15)"]
-        pub type Pud14W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Pud0R as Pud14R;
         #[doc = "Field `PUD15` reader - Port x configuration bits (y = 0..15)"]
-        pub type Pud15R = crate::FieldReader;
+        pub use Pud0R as Pud15R;
+        #[doc = "Field `PUD1` writer - Port x configuration bits (y = 0..15)"]
+        pub use Pud0W as Pud1W;
+        #[doc = "Field `PUD2` writer - Port x configuration bits (y = 0..15)"]
+        pub use Pud0W as Pud2W;
+        #[doc = "Field `PUD3` writer - Port x configuration bits (y = 0..15)"]
+        pub use Pud0W as Pud3W;
+        #[doc = "Field `PUD4` writer - Port x configuration bits (y = 0..15)"]
+        pub use Pud0W as Pud4W;
+        #[doc = "Field `PUD5` writer - Port x configuration bits (y = 0..15)"]
+        pub use Pud0W as Pud5W;
+        #[doc = "Field `PUD6` writer - Port x configuration bits (y = 0..15)"]
+        pub use Pud0W as Pud6W;
+        #[doc = "Field `PUD7` writer - Port x configuration bits (y = 0..15)"]
+        pub use Pud0W as Pud7W;
+        #[doc = "Field `PUD8` writer - Port x configuration bits (y = 0..15)"]
+        pub use Pud0W as Pud8W;
+        #[doc = "Field `PUD9` writer - Port x configuration bits (y = 0..15)"]
+        pub use Pud0W as Pud9W;
+        #[doc = "Field `PUD10` writer - Port x configuration bits (y = 0..15)"]
+        pub use Pud0W as Pud10W;
+        #[doc = "Field `PUD11` writer - Port x configuration bits (y = 0..15)"]
+        pub use Pud0W as Pud11W;
+        #[doc = "Field `PUD12` writer - Port x configuration bits (y = 0..15)"]
+        pub use Pud0W as Pud12W;
+        #[doc = "Field `PUD13` writer - Port x configuration bits (y = 0..15)"]
+        pub use Pud0W as Pud13W;
+        #[doc = "Field `PUD14` writer - Port x configuration bits (y = 0..15)"]
+        pub use Pud0W as Pud14W;
         #[doc = "Field `PUD15` writer - Port x configuration bits (y = 0..15)"]
-        pub type Pud15W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Pud0W as Pud15W;
         impl R {
             #[doc = "Bits 0:1 - Port x configuration bits (y = 0..15)"]
             #[inline(always)]
@@ -17488,38 +18635,72 @@ pub mod gpioc {
     pub mod istat {
         #[doc = "Register `ISTAT` reader"]
         pub type R = crate::R<IstatSpec>;
+        #[doc = "Port input data (y = 0..15)\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Istat0 {
+            #[doc = "0: Input level low"]
+            Low = 0,
+            #[doc = "1: Input level high"]
+            High = 1,
+        }
+        impl From<Istat0> for bool {
+            #[inline(always)]
+            fn from(variant: Istat0) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `ISTAT0` reader - Port input data (y = 0..15)"]
-        pub type Istat0R = crate::BitReader;
+        pub type Istat0R = crate::BitReader<Istat0>;
+        impl Istat0R {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Istat0 {
+                match self.bits {
+                    false => Istat0::Low,
+                    true => Istat0::High,
+                }
+            }
+            #[doc = "Input level low"]
+            #[inline(always)]
+            pub fn is_low(&self) -> bool {
+                *self == Istat0::Low
+            }
+            #[doc = "Input level high"]
+            #[inline(always)]
+            pub fn is_high(&self) -> bool {
+                *self == Istat0::High
+            }
+        }
         #[doc = "Field `ISTAT1` reader - Port input data (y = 0..15)"]
-        pub type Istat1R = crate::BitReader;
+        pub use Istat0R as Istat1R;
         #[doc = "Field `ISTAT2` reader - Port input data (y = 0..15)"]
-        pub type Istat2R = crate::BitReader;
+        pub use Istat0R as Istat2R;
         #[doc = "Field `ISTAT3` reader - Port input data (y = 0..15)"]
-        pub type Istat3R = crate::BitReader;
+        pub use Istat0R as Istat3R;
         #[doc = "Field `ISTAT4` reader - Port input data (y = 0..15)"]
-        pub type Istat4R = crate::BitReader;
+        pub use Istat0R as Istat4R;
         #[doc = "Field `ISTAT5` reader - Port input data (y = 0..15)"]
-        pub type Istat5R = crate::BitReader;
+        pub use Istat0R as Istat5R;
         #[doc = "Field `ISTAT6` reader - Port input data (y = 0..15)"]
-        pub type Istat6R = crate::BitReader;
+        pub use Istat0R as Istat6R;
         #[doc = "Field `ISTAT7` reader - Port input data (y = 0..15)"]
-        pub type Istat7R = crate::BitReader;
+        pub use Istat0R as Istat7R;
         #[doc = "Field `ISTAT8` reader - Port input data (y = 0..15)"]
-        pub type Istat8R = crate::BitReader;
+        pub use Istat0R as Istat8R;
         #[doc = "Field `ISTAT9` reader - Port input data (y = 0..15)"]
-        pub type Istat9R = crate::BitReader;
+        pub use Istat0R as Istat9R;
         #[doc = "Field `ISTAT10` reader - Port input data (y = 0..15)"]
-        pub type Istat10R = crate::BitReader;
+        pub use Istat0R as Istat10R;
         #[doc = "Field `ISTAT11` reader - Port input data (y = 0..15)"]
-        pub type Istat11R = crate::BitReader;
+        pub use Istat0R as Istat11R;
         #[doc = "Field `ISTAT12` reader - Port input data (y = 0..15)"]
-        pub type Istat12R = crate::BitReader;
+        pub use Istat0R as Istat12R;
         #[doc = "Field `ISTAT13` reader - Port input data (y = 0..15)"]
-        pub type Istat13R = crate::BitReader;
+        pub use Istat0R as Istat13R;
         #[doc = "Field `ISTAT14` reader - Port input data (y = 0..15)"]
-        pub type Istat14R = crate::BitReader;
+        pub use Istat0R as Istat14R;
         #[doc = "Field `ISTAT15` reader - Port input data (y = 0..15)"]
-        pub type Istat15R = crate::BitReader;
+        pub use Istat0R as Istat15R;
         impl R {
             #[doc = "Bit 0 - Port input data (y = 0..15)"]
             #[inline(always)]
@@ -17621,70 +18802,119 @@ pub mod gpioc {
         pub type R = crate::R<OctlSpec>;
         #[doc = "Register `OCTL` writer"]
         pub type W = crate::W<OctlSpec>;
+        #[doc = "Port output data (y = 0..15)\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Octl0 {
+            #[doc = "0: Output level low"]
+            Low = 0,
+            #[doc = "1: Output level high"]
+            High = 1,
+        }
+        impl From<Octl0> for bool {
+            #[inline(always)]
+            fn from(variant: Octl0) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `OCTL0` reader - Port output data (y = 0..15)"]
-        pub type Octl0R = crate::BitReader;
+        pub type Octl0R = crate::BitReader<Octl0>;
+        impl Octl0R {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Octl0 {
+                match self.bits {
+                    false => Octl0::Low,
+                    true => Octl0::High,
+                }
+            }
+            #[doc = "Output level low"]
+            #[inline(always)]
+            pub fn is_low(&self) -> bool {
+                *self == Octl0::Low
+            }
+            #[doc = "Output level high"]
+            #[inline(always)]
+            pub fn is_high(&self) -> bool {
+                *self == Octl0::High
+            }
+        }
         #[doc = "Field `OCTL0` writer - Port output data (y = 0..15)"]
-        pub type Octl0W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type Octl0W<'a, REG> = crate::BitWriter<'a, REG, Octl0>;
+        impl<'a, REG> Octl0W<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Output level low"]
+            #[inline(always)]
+            pub fn low(self) -> &'a mut crate::W<REG> {
+                self.variant(Octl0::Low)
+            }
+            #[doc = "Output level high"]
+            #[inline(always)]
+            pub fn high(self) -> &'a mut crate::W<REG> {
+                self.variant(Octl0::High)
+            }
+        }
         #[doc = "Field `OCTL1` reader - Port output data (y = 0..15)"]
-        pub type Octl1R = crate::BitReader;
-        #[doc = "Field `OCTL1` writer - Port output data (y = 0..15)"]
-        pub type Octl1W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Octl0R as Octl1R;
         #[doc = "Field `OCTL2` reader - Port output data (y = 0..15)"]
-        pub type Octl2R = crate::BitReader;
-        #[doc = "Field `OCTL2` writer - Port output data (y = 0..15)"]
-        pub type Octl2W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Octl0R as Octl2R;
         #[doc = "Field `OCTL3` reader - Port output data (y = 0..15)"]
-        pub type Octl3R = crate::BitReader;
-        #[doc = "Field `OCTL3` writer - Port output data (y = 0..15)"]
-        pub type Octl3W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Octl0R as Octl3R;
         #[doc = "Field `OCTL4` reader - Port output data (y = 0..15)"]
-        pub type Octl4R = crate::BitReader;
-        #[doc = "Field `OCTL4` writer - Port output data (y = 0..15)"]
-        pub type Octl4W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Octl0R as Octl4R;
         #[doc = "Field `OCTL5` reader - Port output data (y = 0..15)"]
-        pub type Octl5R = crate::BitReader;
-        #[doc = "Field `OCTL5` writer - Port output data (y = 0..15)"]
-        pub type Octl5W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Octl0R as Octl5R;
         #[doc = "Field `OCTL6` reader - Port output data (y = 0..15)"]
-        pub type Octl6R = crate::BitReader;
-        #[doc = "Field `OCTL6` writer - Port output data (y = 0..15)"]
-        pub type Octl6W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Octl0R as Octl6R;
         #[doc = "Field `OCTL7` reader - Port output data (y = 0..15)"]
-        pub type Octl7R = crate::BitReader;
-        #[doc = "Field `OCTL7` writer - Port output data (y = 0..15)"]
-        pub type Octl7W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Octl0R as Octl7R;
         #[doc = "Field `OCTL8` reader - Port output data (y = 0..15)"]
-        pub type Octl8R = crate::BitReader;
-        #[doc = "Field `OCTL8` writer - Port output data (y = 0..15)"]
-        pub type Octl8W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Octl0R as Octl8R;
         #[doc = "Field `OCTL9` reader - Port output data (y = 0..15)"]
-        pub type Octl9R = crate::BitReader;
-        #[doc = "Field `OCTL9` writer - Port output data (y = 0..15)"]
-        pub type Octl9W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Octl0R as Octl9R;
         #[doc = "Field `OCTL10` reader - Port output data (y = 0..15)"]
-        pub type Octl10R = crate::BitReader;
-        #[doc = "Field `OCTL10` writer - Port output data (y = 0..15)"]
-        pub type Octl10W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Octl0R as Octl10R;
         #[doc = "Field `OCTL11` reader - Port output data (y = 0..15)"]
-        pub type Octl11R = crate::BitReader;
-        #[doc = "Field `OCTL11` writer - Port output data (y = 0..15)"]
-        pub type Octl11W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Octl0R as Octl11R;
         #[doc = "Field `OCTL12` reader - Port output data (y = 0..15)"]
-        pub type Octl12R = crate::BitReader;
-        #[doc = "Field `OCTL12` writer - Port output data (y = 0..15)"]
-        pub type Octl12W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Octl0R as Octl12R;
         #[doc = "Field `OCTL13` reader - Port output data (y = 0..15)"]
-        pub type Octl13R = crate::BitReader;
-        #[doc = "Field `OCTL13` writer - Port output data (y = 0..15)"]
-        pub type Octl13W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Octl0R as Octl13R;
         #[doc = "Field `OCTL14` reader - Port output data (y = 0..15)"]
-        pub type Octl14R = crate::BitReader;
-        #[doc = "Field `OCTL14` writer - Port output data (y = 0..15)"]
-        pub type Octl14W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Octl0R as Octl14R;
         #[doc = "Field `OCTL15` reader - Port output data (y = 0..15)"]
-        pub type Octl15R = crate::BitReader;
+        pub use Octl0R as Octl15R;
+        #[doc = "Field `OCTL1` writer - Port output data (y = 0..15)"]
+        pub use Octl0W as Octl1W;
+        #[doc = "Field `OCTL2` writer - Port output data (y = 0..15)"]
+        pub use Octl0W as Octl2W;
+        #[doc = "Field `OCTL3` writer - Port output data (y = 0..15)"]
+        pub use Octl0W as Octl3W;
+        #[doc = "Field `OCTL4` writer - Port output data (y = 0..15)"]
+        pub use Octl0W as Octl4W;
+        #[doc = "Field `OCTL5` writer - Port output data (y = 0..15)"]
+        pub use Octl0W as Octl5W;
+        #[doc = "Field `OCTL6` writer - Port output data (y = 0..15)"]
+        pub use Octl0W as Octl6W;
+        #[doc = "Field `OCTL7` writer - Port output data (y = 0..15)"]
+        pub use Octl0W as Octl7W;
+        #[doc = "Field `OCTL8` writer - Port output data (y = 0..15)"]
+        pub use Octl0W as Octl8W;
+        #[doc = "Field `OCTL9` writer - Port output data (y = 0..15)"]
+        pub use Octl0W as Octl9W;
+        #[doc = "Field `OCTL10` writer - Port output data (y = 0..15)"]
+        pub use Octl0W as Octl10W;
+        #[doc = "Field `OCTL11` writer - Port output data (y = 0..15)"]
+        pub use Octl0W as Octl11W;
+        #[doc = "Field `OCTL12` writer - Port output data (y = 0..15)"]
+        pub use Octl0W as Octl12W;
+        #[doc = "Field `OCTL13` writer - Port output data (y = 0..15)"]
+        pub use Octl0W as Octl13W;
+        #[doc = "Field `OCTL14` writer - Port output data (y = 0..15)"]
+        pub use Octl0W as Octl14W;
         #[doc = "Field `OCTL15` writer - Port output data (y = 0..15)"]
-        pub type Octl15W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Octl0W as Octl15W;
         impl R {
             #[doc = "Bit 0 - Port output data (y = 0..15)"]
             #[inline(always)]
@@ -17870,70 +19100,114 @@ pub mod gpioc {
     pub mod bop {
         #[doc = "Register `BOP` writer"]
         pub type W = crate::W<BopSpec>;
+        #[doc = "Port x set bit y (y= 0..15)\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Bop0w {
+            #[doc = "1: Set the corresponding output bit"]
+            Set = 1,
+        }
+        impl From<Bop0w> for bool {
+            #[inline(always)]
+            fn from(variant: Bop0w) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `BOP0` writer - Port x set bit y (y= 0..15)"]
-        pub type Bop0W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type Bop0W<'a, REG> = crate::BitWriter<'a, REG, Bop0w>;
+        impl<'a, REG> Bop0W<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Set the corresponding output bit"]
+            #[inline(always)]
+            pub fn set_(self) -> &'a mut crate::W<REG> {
+                self.variant(Bop0w::Set)
+            }
+        }
         #[doc = "Field `BOP1` writer - Port x set bit y (y= 0..15)"]
-        pub type Bop1W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Bop0W as Bop1W;
         #[doc = "Field `BOP2` writer - Port x set bit y (y= 0..15)"]
-        pub type Bop2W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Bop0W as Bop2W;
         #[doc = "Field `BOP3` writer - Port x set bit y (y= 0..15)"]
-        pub type Bop3W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Bop0W as Bop3W;
         #[doc = "Field `BOP4` writer - Port x set bit y (y= 0..15)"]
-        pub type Bop4W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Bop0W as Bop4W;
         #[doc = "Field `BOP5` writer - Port x set bit y (y= 0..15)"]
-        pub type Bop5W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Bop0W as Bop5W;
         #[doc = "Field `BOP6` writer - Port x set bit y (y= 0..15)"]
-        pub type Bop6W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Bop0W as Bop6W;
         #[doc = "Field `BOP7` writer - Port x set bit y (y= 0..15)"]
-        pub type Bop7W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Bop0W as Bop7W;
         #[doc = "Field `BOP8` writer - Port x set bit y (y= 0..15)"]
-        pub type Bop8W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Bop0W as Bop8W;
         #[doc = "Field `BOP9` writer - Port x set bit y (y= 0..15)"]
-        pub type Bop9W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Bop0W as Bop9W;
         #[doc = "Field `BOP10` writer - Port x set bit y (y= 0..15)"]
-        pub type Bop10W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Bop0W as Bop10W;
         #[doc = "Field `BOP11` writer - Port x set bit y (y= 0..15)"]
-        pub type Bop11W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Bop0W as Bop11W;
         #[doc = "Field `BOP12` writer - Port x set bit y (y= 0..15)"]
-        pub type Bop12W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Bop0W as Bop12W;
         #[doc = "Field `BOP13` writer - Port x set bit y (y= 0..15)"]
-        pub type Bop13W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Bop0W as Bop13W;
         #[doc = "Field `BOP14` writer - Port x set bit y (y= 0..15)"]
-        pub type Bop14W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Bop0W as Bop14W;
         #[doc = "Field `BOP15` writer - Port x set bit y (y= 0..15)"]
-        pub type Bop15W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Bop0W as Bop15W;
+        #[doc = "Port x reset bit y (y= 0..15)\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Cr0w {
+            #[doc = "1: Clear the corresponding output bit"]
+            Reset = 1,
+        }
+        impl From<Cr0w> for bool {
+            #[inline(always)]
+            fn from(variant: Cr0w) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `CR0` writer - Port x reset bit y (y= 0..15)"]
-        pub type Cr0W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type Cr0W<'a, REG> = crate::BitWriter<'a, REG, Cr0w>;
+        impl<'a, REG> Cr0W<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Clear the corresponding output bit"]
+            #[inline(always)]
+            pub fn reset(self) -> &'a mut crate::W<REG> {
+                self.variant(Cr0w::Reset)
+            }
+        }
         #[doc = "Field `CR1` writer - Port x reset bit y (y = 0..15)"]
-        pub type Cr1W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr1W;
         #[doc = "Field `CR2` writer - Port x reset bit y (y = 0..15)"]
-        pub type Cr2W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr2W;
         #[doc = "Field `CR3` writer - Port x reset bit y (y = 0..15)"]
-        pub type Cr3W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr3W;
         #[doc = "Field `CR4` writer - Port x reset bit y (y = 0..15)"]
-        pub type Cr4W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr4W;
         #[doc = "Field `CR5` writer - Port x reset bit y (y = 0..15)"]
-        pub type Cr5W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr5W;
         #[doc = "Field `CR6` writer - Port x reset bit y (y = 0..15)"]
-        pub type Cr6W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr6W;
         #[doc = "Field `CR7` writer - Port x reset bit y (y = 0..15)"]
-        pub type Cr7W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr7W;
         #[doc = "Field `CR8` writer - Port x reset bit y (y = 0..15)"]
-        pub type Cr8W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr8W;
         #[doc = "Field `CR9` writer - Port x reset bit y (y = 0..15)"]
-        pub type Cr9W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr9W;
         #[doc = "Field `CR10` writer - Port x reset bit y (y = 0..15)"]
-        pub type Cr10W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr10W;
         #[doc = "Field `CR11` writer - Port x reset bit y (y = 0..15)"]
-        pub type Cr11W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr11W;
         #[doc = "Field `CR12` writer - Port x reset bit y (y = 0..15)"]
-        pub type Cr12W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr12W;
         #[doc = "Field `CR13` writer - Port x reset bit y (y = 0..15)"]
-        pub type Cr13W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr13W;
         #[doc = "Field `CR14` writer - Port x reset bit y (y = 0..15)"]
-        pub type Cr14W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr14W;
         #[doc = "Field `CR15` writer - Port x reset bit y (y = 0..15)"]
-        pub type Cr15W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr15W;
         impl W {
             #[doc = "Bit 0 - Port x set bit y (y= 0..15)"]
             #[inline(always)]
@@ -18393,38 +19667,60 @@ pub mod gpioc {
     pub mod bc {
         #[doc = "Register `BC` writer"]
         pub type W = crate::W<BcSpec>;
+        #[doc = "Port cleat bit\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Cr0w {
+            #[doc = "1: Clear the corresponding output bit"]
+            Reset = 1,
+        }
+        impl From<Cr0w> for bool {
+            #[inline(always)]
+            fn from(variant: Cr0w) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `CR0` writer - Port cleat bit"]
-        pub type Cr0W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type Cr0W<'a, REG> = crate::BitWriter<'a, REG, Cr0w>;
+        impl<'a, REG> Cr0W<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Clear the corresponding output bit"]
+            #[inline(always)]
+            pub fn reset(self) -> &'a mut crate::W<REG> {
+                self.variant(Cr0w::Reset)
+            }
+        }
         #[doc = "Field `CR1` writer - Port cleat bit"]
-        pub type Cr1W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr1W;
         #[doc = "Field `CR2` writer - Port cleat bit"]
-        pub type Cr2W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr2W;
         #[doc = "Field `CR3` writer - Port cleat bit"]
-        pub type Cr3W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr3W;
         #[doc = "Field `CR4` writer - Port cleat bit"]
-        pub type Cr4W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr4W;
         #[doc = "Field `CR5` writer - Port cleat bit"]
-        pub type Cr5W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr5W;
         #[doc = "Field `CR6` writer - Port cleat bit"]
-        pub type Cr6W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr6W;
         #[doc = "Field `CR7` writer - Port cleat bit"]
-        pub type Cr7W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr7W;
         #[doc = "Field `CR8` writer - Port cleat bit"]
-        pub type Cr8W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr8W;
         #[doc = "Field `CR9` writer - Port cleat bit"]
-        pub type Cr9W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr9W;
         #[doc = "Field `CR10` writer - Port cleat bit"]
-        pub type Cr10W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr10W;
         #[doc = "Field `CR11` writer - Port cleat bit"]
-        pub type Cr11W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr11W;
         #[doc = "Field `CR12` writer - Port cleat bit"]
-        pub type Cr12W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr12W;
         #[doc = "Field `CR13` writer - Port cleat bit"]
-        pub type Cr13W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr13W;
         #[doc = "Field `CR14` writer - Port cleat bit"]
-        pub type Cr14W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr14W;
         #[doc = "Field `CR15` writer - Port cleat bit"]
-        pub type Cr15W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr15W;
         impl W {
             #[doc = "Bit 0 - Port cleat bit"]
             #[inline(always)]
@@ -18526,38 +19822,60 @@ pub mod gpioc {
     pub mod tg {
         #[doc = "Register `TG` writer"]
         pub type W = crate::W<TgSpec>;
+        #[doc = "Port toggle bit\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Tg0w {
+            #[doc = "1: Toggle the corresponding output bit"]
+            Toggle = 1,
+        }
+        impl From<Tg0w> for bool {
+            #[inline(always)]
+            fn from(variant: Tg0w) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `TG0` writer - Port toggle bit"]
-        pub type Tg0W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type Tg0W<'a, REG> = crate::BitWriter<'a, REG, Tg0w>;
+        impl<'a, REG> Tg0W<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Toggle the corresponding output bit"]
+            #[inline(always)]
+            pub fn toggle(self) -> &'a mut crate::W<REG> {
+                self.variant(Tg0w::Toggle)
+            }
+        }
         #[doc = "Field `TG1` writer - Port toggle bit"]
-        pub type Tg1W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Tg0W as Tg1W;
         #[doc = "Field `TG2` writer - Port toggle bit"]
-        pub type Tg2W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Tg0W as Tg2W;
         #[doc = "Field `TG3` writer - Port toggle bit"]
-        pub type Tg3W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Tg0W as Tg3W;
         #[doc = "Field `TG4` writer - Port toggle bit"]
-        pub type Tg4W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Tg0W as Tg4W;
         #[doc = "Field `TG5` writer - Port toggle bit"]
-        pub type Tg5W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Tg0W as Tg5W;
         #[doc = "Field `TG6` writer - Port toggle bit"]
-        pub type Tg6W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Tg0W as Tg6W;
         #[doc = "Field `TG7` writer - Port toggle bit"]
-        pub type Tg7W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Tg0W as Tg7W;
         #[doc = "Field `TG8` writer - Port toggle bit"]
-        pub type Tg8W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Tg0W as Tg8W;
         #[doc = "Field `TG9` writer - Port toggle bit"]
-        pub type Tg9W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Tg0W as Tg9W;
         #[doc = "Field `TG10` writer - Port toggle bit"]
-        pub type Tg10W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Tg0W as Tg10W;
         #[doc = "Field `TG11` writer - Port toggle bit"]
-        pub type Tg11W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Tg0W as Tg11W;
         #[doc = "Field `TG12` writer - Port toggle bit"]
-        pub type Tg12W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Tg0W as Tg12W;
         #[doc = "Field `TG13` writer - Port toggle bit"]
-        pub type Tg13W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Tg0W as Tg13W;
         #[doc = "Field `TG14` writer - Port toggle bit"]
-        pub type Tg14W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Tg0W as Tg14W;
         #[doc = "Field `TG15` writer - Port toggle bit"]
-        pub type Tg15W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Tg0W as Tg15W;
         impl W {
             #[doc = "Bit 0 - Port toggle bit"]
             #[inline(always)]
@@ -18744,70 +20062,152 @@ pub mod gpiod {
         pub type R = crate::R<CtlSpec>;
         #[doc = "Register `CTL` writer"]
         pub type W = crate::W<CtlSpec>;
+        #[doc = "Port x configuration bits (y = 0..15)\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Ctl0 {
+            #[doc = "0: Input mode"]
+            Input = 0,
+            #[doc = "1: General-purpose output mode"]
+            Output = 1,
+            #[doc = "2: Alternate function mode"]
+            Alternate = 2,
+            #[doc = "3: Analog mode"]
+            Analog = 3,
+        }
+        impl From<Ctl0> for u8 {
+            #[inline(always)]
+            fn from(variant: Ctl0) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Ctl0 {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Ctl0 {}
         #[doc = "Field `CTL0` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ctl0R = crate::FieldReader;
+        pub type Ctl0R = crate::FieldReader<Ctl0>;
+        impl Ctl0R {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Ctl0 {
+                match self.bits {
+                    0 => Ctl0::Input,
+                    1 => Ctl0::Output,
+                    2 => Ctl0::Alternate,
+                    3 => Ctl0::Analog,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "Input mode"]
+            #[inline(always)]
+            pub fn is_input(&self) -> bool {
+                *self == Ctl0::Input
+            }
+            #[doc = "General-purpose output mode"]
+            #[inline(always)]
+            pub fn is_output(&self) -> bool {
+                *self == Ctl0::Output
+            }
+            #[doc = "Alternate function mode"]
+            #[inline(always)]
+            pub fn is_alternate(&self) -> bool {
+                *self == Ctl0::Alternate
+            }
+            #[doc = "Analog mode"]
+            #[inline(always)]
+            pub fn is_analog(&self) -> bool {
+                *self == Ctl0::Analog
+            }
+        }
         #[doc = "Field `CTL0` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ctl0W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub type Ctl0W<'a, REG> = crate::FieldWriter<'a, REG, 2, Ctl0, crate::Safe>;
+        impl<'a, REG> Ctl0W<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "Input mode"]
+            #[inline(always)]
+            pub fn input(self) -> &'a mut crate::W<REG> {
+                self.variant(Ctl0::Input)
+            }
+            #[doc = "General-purpose output mode"]
+            #[inline(always)]
+            pub fn output(self) -> &'a mut crate::W<REG> {
+                self.variant(Ctl0::Output)
+            }
+            #[doc = "Alternate function mode"]
+            #[inline(always)]
+            pub fn alternate(self) -> &'a mut crate::W<REG> {
+                self.variant(Ctl0::Alternate)
+            }
+            #[doc = "Analog mode"]
+            #[inline(always)]
+            pub fn analog(self) -> &'a mut crate::W<REG> {
+                self.variant(Ctl0::Analog)
+            }
+        }
         #[doc = "Field `CTL1` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ctl1R = crate::FieldReader;
-        #[doc = "Field `CTL1` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ctl1W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ctl0R as Ctl1R;
         #[doc = "Field `CTL2` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ctl2R = crate::FieldReader;
-        #[doc = "Field `CTL2` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ctl2W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ctl0R as Ctl2R;
         #[doc = "Field `CTL3` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ctl3R = crate::FieldReader;
-        #[doc = "Field `CTL3` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ctl3W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ctl0R as Ctl3R;
         #[doc = "Field `CTL4` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ctl4R = crate::FieldReader;
-        #[doc = "Field `CTL4` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ctl4W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ctl0R as Ctl4R;
         #[doc = "Field `CTL5` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ctl5R = crate::FieldReader;
-        #[doc = "Field `CTL5` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ctl5W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ctl0R as Ctl5R;
         #[doc = "Field `CTL6` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ctl6R = crate::FieldReader;
-        #[doc = "Field `CTL6` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ctl6W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ctl0R as Ctl6R;
         #[doc = "Field `CTL7` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ctl7R = crate::FieldReader;
-        #[doc = "Field `CTL7` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ctl7W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ctl0R as Ctl7R;
         #[doc = "Field `CTL8` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ctl8R = crate::FieldReader;
-        #[doc = "Field `CTL8` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ctl8W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ctl0R as Ctl8R;
         #[doc = "Field `CTL9` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ctl9R = crate::FieldReader;
-        #[doc = "Field `CTL9` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ctl9W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ctl0R as Ctl9R;
         #[doc = "Field `CTL10` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ctl10R = crate::FieldReader;
-        #[doc = "Field `CTL10` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ctl10W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ctl0R as Ctl10R;
         #[doc = "Field `CTL11` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ctl11R = crate::FieldReader;
-        #[doc = "Field `CTL11` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ctl11W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ctl0R as Ctl11R;
         #[doc = "Field `CTL12` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ctl12R = crate::FieldReader;
-        #[doc = "Field `CTL12` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ctl12W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ctl0R as Ctl12R;
         #[doc = "Field `CTL13` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ctl13R = crate::FieldReader;
-        #[doc = "Field `CTL13` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ctl13W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ctl0R as Ctl13R;
         #[doc = "Field `CTL14` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ctl14R = crate::FieldReader;
-        #[doc = "Field `CTL14` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ctl14W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ctl0R as Ctl14R;
         #[doc = "Field `CTL15` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ctl15R = crate::FieldReader;
+        pub use Ctl0R as Ctl15R;
+        #[doc = "Field `CTL1` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ctl0W as Ctl1W;
+        #[doc = "Field `CTL2` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ctl0W as Ctl2W;
+        #[doc = "Field `CTL3` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ctl0W as Ctl3W;
+        #[doc = "Field `CTL4` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ctl0W as Ctl4W;
+        #[doc = "Field `CTL5` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ctl0W as Ctl5W;
+        #[doc = "Field `CTL6` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ctl0W as Ctl6W;
+        #[doc = "Field `CTL7` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ctl0W as Ctl7W;
+        #[doc = "Field `CTL8` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ctl0W as Ctl8W;
+        #[doc = "Field `CTL9` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ctl0W as Ctl9W;
+        #[doc = "Field `CTL10` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ctl0W as Ctl10W;
+        #[doc = "Field `CTL11` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ctl0W as Ctl11W;
+        #[doc = "Field `CTL12` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ctl0W as Ctl12W;
+        #[doc = "Field `CTL13` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ctl0W as Ctl13W;
+        #[doc = "Field `CTL14` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ctl0W as Ctl14W;
         #[doc = "Field `CTL15` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ctl15W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ctl0W as Ctl15W;
         impl R {
             #[doc = "Bits 0:1 - Port x configuration bits (y = 0..15)"]
             #[inline(always)]
@@ -18995,70 +20395,119 @@ pub mod gpiod {
         pub type R = crate::R<OmodeSpec>;
         #[doc = "Register `OMODE` writer"]
         pub type W = crate::W<OmodeSpec>;
+        #[doc = "Port x configuration bit 0\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Om0 {
+            #[doc = "0: Push-pull output"]
+            PushPull = 0,
+            #[doc = "1: Open-drain output"]
+            OpenDrain = 1,
+        }
+        impl From<Om0> for bool {
+            #[inline(always)]
+            fn from(variant: Om0) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `OM0` reader - Port x configuration bit 0"]
-        pub type Om0R = crate::BitReader;
+        pub type Om0R = crate::BitReader<Om0>;
+        impl Om0R {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Om0 {
+                match self.bits {
+                    false => Om0::PushPull,
+                    true => Om0::OpenDrain,
+                }
+            }
+            #[doc = "Push-pull output"]
+            #[inline(always)]
+            pub fn is_push_pull(&self) -> bool {
+                *self == Om0::PushPull
+            }
+            #[doc = "Open-drain output"]
+            #[inline(always)]
+            pub fn is_open_drain(&self) -> bool {
+                *self == Om0::OpenDrain
+            }
+        }
         #[doc = "Field `OM0` writer - Port x configuration bit 0"]
-        pub type Om0W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type Om0W<'a, REG> = crate::BitWriter<'a, REG, Om0>;
+        impl<'a, REG> Om0W<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Push-pull output"]
+            #[inline(always)]
+            pub fn push_pull(self) -> &'a mut crate::W<REG> {
+                self.variant(Om0::PushPull)
+            }
+            #[doc = "Open-drain output"]
+            #[inline(always)]
+            pub fn open_drain(self) -> &'a mut crate::W<REG> {
+                self.variant(Om0::OpenDrain)
+            }
+        }
         #[doc = "Field `OM1` reader - Port x configuration bit 1"]
-        pub type Om1R = crate::BitReader;
-        #[doc = "Field `OM1` writer - Port x configuration bit 1"]
-        pub type Om1W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Om0R as Om1R;
         #[doc = "Field `OM2` reader - Port x configuration bit 2"]
-        pub type Om2R = crate::BitReader;
-        #[doc = "Field `OM2` writer - Port x configuration bit 2"]
-        pub type Om2W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Om0R as Om2R;
         #[doc = "Field `OM3` reader - Port x configuration bit 3"]
-        pub type Om3R = crate::BitReader;
-        #[doc = "Field `OM3` writer - Port x configuration bit 3"]
-        pub type Om3W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Om0R as Om3R;
         #[doc = "Field `OM4` reader - Port x configuration bit 4"]
-        pub type Om4R = crate::BitReader;
-        #[doc = "Field `OM4` writer - Port x configuration bit 4"]
-        pub type Om4W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Om0R as Om4R;
         #[doc = "Field `OM5` reader - Port x configuration bit 5"]
-        pub type Om5R = crate::BitReader;
-        #[doc = "Field `OM5` writer - Port x configuration bit 5"]
-        pub type Om5W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Om0R as Om5R;
         #[doc = "Field `OM6` reader - Port x configuration bit 6"]
-        pub type Om6R = crate::BitReader;
-        #[doc = "Field `OM6` writer - Port x configuration bit 6"]
-        pub type Om6W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Om0R as Om6R;
         #[doc = "Field `OM7` reader - Port x configuration bit 7"]
-        pub type Om7R = crate::BitReader;
-        #[doc = "Field `OM7` writer - Port x configuration bit 7"]
-        pub type Om7W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Om0R as Om7R;
         #[doc = "Field `OM8` reader - Port x configuration bit 8"]
-        pub type Om8R = crate::BitReader;
-        #[doc = "Field `OM8` writer - Port x configuration bit 8"]
-        pub type Om8W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Om0R as Om8R;
         #[doc = "Field `OM9` reader - Port x configuration bit 9"]
-        pub type Om9R = crate::BitReader;
-        #[doc = "Field `OM9` writer - Port x configuration bit 9"]
-        pub type Om9W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Om0R as Om9R;
         #[doc = "Field `OM10` reader - Port x configuration bit 10"]
-        pub type Om10R = crate::BitReader;
-        #[doc = "Field `OM10` writer - Port x configuration bit 10"]
-        pub type Om10W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Om0R as Om10R;
         #[doc = "Field `OM11` reader - Port x configuration bit 11"]
-        pub type Om11R = crate::BitReader;
-        #[doc = "Field `OM11` writer - Port x configuration bit 11"]
-        pub type Om11W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Om0R as Om11R;
         #[doc = "Field `OM12` reader - Port x configuration bit 12"]
-        pub type Om12R = crate::BitReader;
-        #[doc = "Field `OM12` writer - Port x configuration bit 12"]
-        pub type Om12W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Om0R as Om12R;
         #[doc = "Field `OM13` reader - Port x configuration bit 13"]
-        pub type Om13R = crate::BitReader;
-        #[doc = "Field `OM13` writer - Port x configuration bit 13"]
-        pub type Om13W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Om0R as Om13R;
         #[doc = "Field `OM14` reader - Port x configuration bit 14"]
-        pub type Om14R = crate::BitReader;
-        #[doc = "Field `OM14` writer - Port x configuration bit 14"]
-        pub type Om14W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Om0R as Om14R;
         #[doc = "Field `OM15` reader - Port x configuration bit 15"]
-        pub type Om15R = crate::BitReader;
+        pub use Om0R as Om15R;
+        #[doc = "Field `OM1` writer - Port x configuration bit 1"]
+        pub use Om0W as Om1W;
+        #[doc = "Field `OM2` writer - Port x configuration bit 2"]
+        pub use Om0W as Om2W;
+        #[doc = "Field `OM3` writer - Port x configuration bit 3"]
+        pub use Om0W as Om3W;
+        #[doc = "Field `OM4` writer - Port x configuration bit 4"]
+        pub use Om0W as Om4W;
+        #[doc = "Field `OM5` writer - Port x configuration bit 5"]
+        pub use Om0W as Om5W;
+        #[doc = "Field `OM6` writer - Port x configuration bit 6"]
+        pub use Om0W as Om6W;
+        #[doc = "Field `OM7` writer - Port x configuration bit 7"]
+        pub use Om0W as Om7W;
+        #[doc = "Field `OM8` writer - Port x configuration bit 8"]
+        pub use Om0W as Om8W;
+        #[doc = "Field `OM9` writer - Port x configuration bit 9"]
+        pub use Om0W as Om9W;
+        #[doc = "Field `OM10` writer - Port x configuration bit 10"]
+        pub use Om0W as Om10W;
+        #[doc = "Field `OM11` writer - Port x configuration bit 11"]
+        pub use Om0W as Om11W;
+        #[doc = "Field `OM12` writer - Port x configuration bit 12"]
+        pub use Om0W as Om12W;
+        #[doc = "Field `OM13` writer - Port x configuration bit 13"]
+        pub use Om0W as Om13W;
+        #[doc = "Field `OM14` writer - Port x configuration bit 14"]
+        pub use Om0W as Om14W;
         #[doc = "Field `OM15` writer - Port x configuration bit 15"]
-        pub type Om15W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Om0W as Om15W;
         impl R {
             #[doc = "Bit 0 - Port x configuration bit 0"]
             #[inline(always)]
@@ -19246,70 +20695,139 @@ pub mod gpiod {
         pub type R = crate::R<OspdSpec>;
         #[doc = "Register `OSPD` writer"]
         pub type W = crate::W<OspdSpec>;
+        #[doc = "Port x configuration bits (y = 0..15)\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Ospd0 {
+            #[doc = "0: Maximum output speed 2 MHz"]
+            Speed2m = 0,
+            #[doc = "1: Maximum output speed 10 MHz"]
+            Speed10m = 1,
+            #[doc = "3: Maximum output speed 50 MHz"]
+            Speed50m = 3,
+        }
+        impl From<Ospd0> for u8 {
+            #[inline(always)]
+            fn from(variant: Ospd0) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Ospd0 {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Ospd0 {}
         #[doc = "Field `OSPD0` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ospd0R = crate::FieldReader;
+        pub type Ospd0R = crate::FieldReader<Ospd0>;
+        impl Ospd0R {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Option<Ospd0> {
+                match self.bits {
+                    0 => Some(Ospd0::Speed2m),
+                    1 => Some(Ospd0::Speed10m),
+                    3 => Some(Ospd0::Speed50m),
+                    _ => None,
+                }
+            }
+            #[doc = "Maximum output speed 2 MHz"]
+            #[inline(always)]
+            pub fn is_speed2m(&self) -> bool {
+                *self == Ospd0::Speed2m
+            }
+            #[doc = "Maximum output speed 10 MHz"]
+            #[inline(always)]
+            pub fn is_speed10m(&self) -> bool {
+                *self == Ospd0::Speed10m
+            }
+            #[doc = "Maximum output speed 50 MHz"]
+            #[inline(always)]
+            pub fn is_speed50m(&self) -> bool {
+                *self == Ospd0::Speed50m
+            }
+        }
         #[doc = "Field `OSPD0` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ospd0W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub type Ospd0W<'a, REG> = crate::FieldWriter<'a, REG, 2, Ospd0>;
+        impl<'a, REG> Ospd0W<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "Maximum output speed 2 MHz"]
+            #[inline(always)]
+            pub fn speed2m(self) -> &'a mut crate::W<REG> {
+                self.variant(Ospd0::Speed2m)
+            }
+            #[doc = "Maximum output speed 10 MHz"]
+            #[inline(always)]
+            pub fn speed10m(self) -> &'a mut crate::W<REG> {
+                self.variant(Ospd0::Speed10m)
+            }
+            #[doc = "Maximum output speed 50 MHz"]
+            #[inline(always)]
+            pub fn speed50m(self) -> &'a mut crate::W<REG> {
+                self.variant(Ospd0::Speed50m)
+            }
+        }
         #[doc = "Field `OSPD1` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ospd1R = crate::FieldReader;
-        #[doc = "Field `OSPD1` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ospd1W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ospd0R as Ospd1R;
         #[doc = "Field `OSPD2` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ospd2R = crate::FieldReader;
-        #[doc = "Field `OSPD2` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ospd2W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ospd0R as Ospd2R;
         #[doc = "Field `OSPD3` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ospd3R = crate::FieldReader;
-        #[doc = "Field `OSPD3` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ospd3W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ospd0R as Ospd3R;
         #[doc = "Field `OSPD4` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ospd4R = crate::FieldReader;
-        #[doc = "Field `OSPD4` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ospd4W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ospd0R as Ospd4R;
         #[doc = "Field `OSPD5` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ospd5R = crate::FieldReader;
-        #[doc = "Field `OSPD5` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ospd5W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ospd0R as Ospd5R;
         #[doc = "Field `OSPD6` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ospd6R = crate::FieldReader;
-        #[doc = "Field `OSPD6` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ospd6W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ospd0R as Ospd6R;
         #[doc = "Field `OSPD7` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ospd7R = crate::FieldReader;
-        #[doc = "Field `OSPD7` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ospd7W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ospd0R as Ospd7R;
         #[doc = "Field `OSPD8` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ospd8R = crate::FieldReader;
-        #[doc = "Field `OSPD8` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ospd8W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ospd0R as Ospd8R;
         #[doc = "Field `OSPD9` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ospd9R = crate::FieldReader;
-        #[doc = "Field `OSPD9` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ospd9W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ospd0R as Ospd9R;
         #[doc = "Field `OSPD10` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ospd10R = crate::FieldReader;
-        #[doc = "Field `OSPD10` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ospd10W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ospd0R as Ospd10R;
         #[doc = "Field `OSPD11` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ospd11R = crate::FieldReader;
-        #[doc = "Field `OSPD11` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ospd11W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ospd0R as Ospd11R;
         #[doc = "Field `OSPD12` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ospd12R = crate::FieldReader;
-        #[doc = "Field `OSPD12` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ospd12W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ospd0R as Ospd12R;
         #[doc = "Field `OSPD13` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ospd13R = crate::FieldReader;
-        #[doc = "Field `OSPD13` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ospd13W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ospd0R as Ospd13R;
         #[doc = "Field `OSPD14` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ospd14R = crate::FieldReader;
-        #[doc = "Field `OSPD14` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ospd14W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ospd0R as Ospd14R;
         #[doc = "Field `OSPD15` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ospd15R = crate::FieldReader;
+        pub use Ospd0R as Ospd15R;
+        #[doc = "Field `OSPD1` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ospd0W as Ospd1W;
+        #[doc = "Field `OSPD2` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ospd0W as Ospd2W;
+        #[doc = "Field `OSPD3` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ospd0W as Ospd3W;
+        #[doc = "Field `OSPD4` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ospd0W as Ospd4W;
+        #[doc = "Field `OSPD5` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ospd0W as Ospd5W;
+        #[doc = "Field `OSPD6` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ospd0W as Ospd6W;
+        #[doc = "Field `OSPD7` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ospd0W as Ospd7W;
+        #[doc = "Field `OSPD8` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ospd0W as Ospd8W;
+        #[doc = "Field `OSPD9` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ospd0W as Ospd9W;
+        #[doc = "Field `OSPD10` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ospd0W as Ospd10W;
+        #[doc = "Field `OSPD11` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ospd0W as Ospd11W;
+        #[doc = "Field `OSPD12` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ospd0W as Ospd12W;
+        #[doc = "Field `OSPD13` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ospd0W as Ospd13W;
+        #[doc = "Field `OSPD14` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ospd0W as Ospd14W;
         #[doc = "Field `OSPD15` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ospd15W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ospd0W as Ospd15W;
         impl R {
             #[doc = "Bits 0:1 - Port x configuration bits (y = 0..15)"]
             #[inline(always)]
@@ -19497,70 +21015,139 @@ pub mod gpiod {
         pub type R = crate::R<PudSpec>;
         #[doc = "Register `PUD` writer"]
         pub type W = crate::W<PudSpec>;
+        #[doc = "Port x configuration bits (y = 0..15)\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Pud0 {
+            #[doc = "0: No pull-up or pull-down"]
+            Floating = 0,
+            #[doc = "1: Pull-up enabled"]
+            PullUp = 1,
+            #[doc = "2: Pull-down enabled"]
+            PullDown = 2,
+        }
+        impl From<Pud0> for u8 {
+            #[inline(always)]
+            fn from(variant: Pud0) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Pud0 {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Pud0 {}
         #[doc = "Field `PUD0` reader - Port x configuration bits (y = 0..15)"]
-        pub type Pud0R = crate::FieldReader;
+        pub type Pud0R = crate::FieldReader<Pud0>;
+        impl Pud0R {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Option<Pud0> {
+                match self.bits {
+                    0 => Some(Pud0::Floating),
+                    1 => Some(Pud0::PullUp),
+                    2 => Some(Pud0::PullDown),
+                    _ => None,
+                }
+            }
+            #[doc = "No pull-up or pull-down"]
+            #[inline(always)]
+            pub fn is_floating(&self) -> bool {
+                *self == Pud0::Floating
+            }
+            #[doc = "Pull-up enabled"]
+            #[inline(always)]
+            pub fn is_pull_up(&self) -> bool {
+                *self == Pud0::PullUp
+            }
+            #[doc = "Pull-down enabled"]
+            #[inline(always)]
+            pub fn is_pull_down(&self) -> bool {
+                *self == Pud0::PullDown
+            }
+        }
         #[doc = "Field `PUD0` writer - Port x configuration bits (y = 0..15)"]
-        pub type Pud0W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub type Pud0W<'a, REG> = crate::FieldWriter<'a, REG, 2, Pud0>;
+        impl<'a, REG> Pud0W<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "No pull-up or pull-down"]
+            #[inline(always)]
+            pub fn floating(self) -> &'a mut crate::W<REG> {
+                self.variant(Pud0::Floating)
+            }
+            #[doc = "Pull-up enabled"]
+            #[inline(always)]
+            pub fn pull_up(self) -> &'a mut crate::W<REG> {
+                self.variant(Pud0::PullUp)
+            }
+            #[doc = "Pull-down enabled"]
+            #[inline(always)]
+            pub fn pull_down(self) -> &'a mut crate::W<REG> {
+                self.variant(Pud0::PullDown)
+            }
+        }
         #[doc = "Field `PUD1` reader - Port x configuration bits (y = 0..15)"]
-        pub type Pud1R = crate::FieldReader;
-        #[doc = "Field `PUD1` writer - Port x configuration bits (y = 0..15)"]
-        pub type Pud1W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Pud0R as Pud1R;
         #[doc = "Field `PUD2` reader - Port x configuration bits (y = 0..15)"]
-        pub type Pud2R = crate::FieldReader;
-        #[doc = "Field `PUD2` writer - Port x configuration bits (y = 0..15)"]
-        pub type Pud2W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Pud0R as Pud2R;
         #[doc = "Field `PUD3` reader - Port x configuration bits (y = 0..15)"]
-        pub type Pud3R = crate::FieldReader;
-        #[doc = "Field `PUD3` writer - Port x configuration bits (y = 0..15)"]
-        pub type Pud3W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Pud0R as Pud3R;
         #[doc = "Field `PUD4` reader - Port x configuration bits (y = 0..15)"]
-        pub type Pud4R = crate::FieldReader;
-        #[doc = "Field `PUD4` writer - Port x configuration bits (y = 0..15)"]
-        pub type Pud4W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Pud0R as Pud4R;
         #[doc = "Field `PUD5` reader - Port x configuration bits (y = 0..15)"]
-        pub type Pud5R = crate::FieldReader;
-        #[doc = "Field `PUD5` writer - Port x configuration bits (y = 0..15)"]
-        pub type Pud5W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Pud0R as Pud5R;
         #[doc = "Field `PUD6` reader - Port x configuration bits (y = 0..15)"]
-        pub type Pud6R = crate::FieldReader;
-        #[doc = "Field `PUD6` writer - Port x configuration bits (y = 0..15)"]
-        pub type Pud6W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Pud0R as Pud6R;
         #[doc = "Field `PUD7` reader - Port x configuration bits (y = 0..15)"]
-        pub type Pud7R = crate::FieldReader;
-        #[doc = "Field `PUD7` writer - Port x configuration bits (y = 0..15)"]
-        pub type Pud7W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Pud0R as Pud7R;
         #[doc = "Field `PUD8` reader - Port x configuration bits (y = 0..15)"]
-        pub type Pud8R = crate::FieldReader;
-        #[doc = "Field `PUD8` writer - Port x configuration bits (y = 0..15)"]
-        pub type Pud8W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Pud0R as Pud8R;
         #[doc = "Field `PUD9` reader - Port x configuration bits (y = 0..15)"]
-        pub type Pud9R = crate::FieldReader;
-        #[doc = "Field `PUD9` writer - Port x configuration bits (y = 0..15)"]
-        pub type Pud9W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Pud0R as Pud9R;
         #[doc = "Field `PUD10` reader - Port x configuration bits (y = 0..15)"]
-        pub type Pud10R = crate::FieldReader;
-        #[doc = "Field `PUD10` writer - Port x configuration bits (y = 0..15)"]
-        pub type Pud10W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Pud0R as Pud10R;
         #[doc = "Field `PUD11` reader - Port x configuration bits (y = 0..15)"]
-        pub type Pud11R = crate::FieldReader;
-        #[doc = "Field `PUD11` writer - Port x configuration bits (y = 0..15)"]
-        pub type Pud11W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Pud0R as Pud11R;
         #[doc = "Field `PUD12` reader - Port x configuration bits (y = 0..15)"]
-        pub type Pud12R = crate::FieldReader;
-        #[doc = "Field `PUD12` writer - Port x configuration bits (y = 0..15)"]
-        pub type Pud12W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Pud0R as Pud12R;
         #[doc = "Field `PUD13` reader - Port x configuration bits (y = 0..15)"]
-        pub type Pud13R = crate::FieldReader;
-        #[doc = "Field `PUD13` writer - Port x configuration bits (y = 0..15)"]
-        pub type Pud13W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Pud0R as Pud13R;
         #[doc = "Field `PUD14` reader - Port x configuration bits (y = 0..15)"]
-        pub type Pud14R = crate::FieldReader;
-        #[doc = "Field `PUD14` writer - Port x configuration bits (y = 0..15)"]
-        pub type Pud14W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Pud0R as Pud14R;
         #[doc = "Field `PUD15` reader - Port x configuration bits (y = 0..15)"]
-        pub type Pud15R = crate::FieldReader;
+        pub use Pud0R as Pud15R;
+        #[doc = "Field `PUD1` writer - Port x configuration bits (y = 0..15)"]
+        pub use Pud0W as Pud1W;
+        #[doc = "Field `PUD2` writer - Port x configuration bits (y = 0..15)"]
+        pub use Pud0W as Pud2W;
+        #[doc = "Field `PUD3` writer - Port x configuration bits (y = 0..15)"]
+        pub use Pud0W as Pud3W;
+        #[doc = "Field `PUD4` writer - Port x configuration bits (y = 0..15)"]
+        pub use Pud0W as Pud4W;
+        #[doc = "Field `PUD5` writer - Port x configuration bits (y = 0..15)"]
+        pub use Pud0W as Pud5W;
+        #[doc = "Field `PUD6` writer - Port x configuration bits (y = 0..15)"]
+        pub use Pud0W as Pud6W;
+        #[doc = "Field `PUD7` writer - Port x configuration bits (y = 0..15)"]
+        pub use Pud0W as Pud7W;
+        #[doc = "Field `PUD8` writer - Port x configuration bits (y = 0..15)"]
+        pub use Pud0W as Pud8W;
+        #[doc = "Field `PUD9` writer - Port x configuration bits (y = 0..15)"]
+        pub use Pud0W as Pud9W;
+        #[doc = "Field `PUD10` writer - Port x configuration bits (y = 0..15)"]
+        pub use Pud0W as Pud10W;
+        #[doc = "Field `PUD11` writer - Port x configuration bits (y = 0..15)"]
+        pub use Pud0W as Pud11W;
+        #[doc = "Field `PUD12` writer - Port x configuration bits (y = 0..15)"]
+        pub use Pud0W as Pud12W;
+        #[doc = "Field `PUD13` writer - Port x configuration bits (y = 0..15)"]
+        pub use Pud0W as Pud13W;
+        #[doc = "Field `PUD14` writer - Port x configuration bits (y = 0..15)"]
+        pub use Pud0W as Pud14W;
         #[doc = "Field `PUD15` writer - Port x configuration bits (y = 0..15)"]
-        pub type Pud15W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Pud0W as Pud15W;
         impl R {
             #[doc = "Bits 0:1 - Port x configuration bits (y = 0..15)"]
             #[inline(always)]
@@ -19746,38 +21333,72 @@ pub mod gpiod {
     pub mod istat {
         #[doc = "Register `ISTAT` reader"]
         pub type R = crate::R<IstatSpec>;
+        #[doc = "Port input data (y = 0..15)\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Istat0 {
+            #[doc = "0: Input level low"]
+            Low = 0,
+            #[doc = "1: Input level high"]
+            High = 1,
+        }
+        impl From<Istat0> for bool {
+            #[inline(always)]
+            fn from(variant: Istat0) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `ISTAT0` reader - Port input data (y = 0..15)"]
-        pub type Istat0R = crate::BitReader;
+        pub type Istat0R = crate::BitReader<Istat0>;
+        impl Istat0R {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Istat0 {
+                match self.bits {
+                    false => Istat0::Low,
+                    true => Istat0::High,
+                }
+            }
+            #[doc = "Input level low"]
+            #[inline(always)]
+            pub fn is_low(&self) -> bool {
+                *self == Istat0::Low
+            }
+            #[doc = "Input level high"]
+            #[inline(always)]
+            pub fn is_high(&self) -> bool {
+                *self == Istat0::High
+            }
+        }
         #[doc = "Field `ISTAT1` reader - Port input data (y = 0..15)"]
-        pub type Istat1R = crate::BitReader;
+        pub use Istat0R as Istat1R;
         #[doc = "Field `ISTAT2` reader - Port input data (y = 0..15)"]
-        pub type Istat2R = crate::BitReader;
+        pub use Istat0R as Istat2R;
         #[doc = "Field `ISTAT3` reader - Port input data (y = 0..15)"]
-        pub type Istat3R = crate::BitReader;
+        pub use Istat0R as Istat3R;
         #[doc = "Field `ISTAT4` reader - Port input data (y = 0..15)"]
-        pub type Istat4R = crate::BitReader;
+        pub use Istat0R as Istat4R;
         #[doc = "Field `ISTAT5` reader - Port input data (y = 0..15)"]
-        pub type Istat5R = crate::BitReader;
+        pub use Istat0R as Istat5R;
         #[doc = "Field `ISTAT6` reader - Port input data (y = 0..15)"]
-        pub type Istat6R = crate::BitReader;
+        pub use Istat0R as Istat6R;
         #[doc = "Field `ISTAT7` reader - Port input data (y = 0..15)"]
-        pub type Istat7R = crate::BitReader;
+        pub use Istat0R as Istat7R;
         #[doc = "Field `ISTAT8` reader - Port input data (y = 0..15)"]
-        pub type Istat8R = crate::BitReader;
+        pub use Istat0R as Istat8R;
         #[doc = "Field `ISTAT9` reader - Port input data (y = 0..15)"]
-        pub type Istat9R = crate::BitReader;
+        pub use Istat0R as Istat9R;
         #[doc = "Field `ISTAT10` reader - Port input data (y = 0..15)"]
-        pub type Istat10R = crate::BitReader;
+        pub use Istat0R as Istat10R;
         #[doc = "Field `ISTAT11` reader - Port input data (y = 0..15)"]
-        pub type Istat11R = crate::BitReader;
+        pub use Istat0R as Istat11R;
         #[doc = "Field `ISTAT12` reader - Port input data (y = 0..15)"]
-        pub type Istat12R = crate::BitReader;
+        pub use Istat0R as Istat12R;
         #[doc = "Field `ISTAT13` reader - Port input data (y = 0..15)"]
-        pub type Istat13R = crate::BitReader;
+        pub use Istat0R as Istat13R;
         #[doc = "Field `ISTAT14` reader - Port input data (y = 0..15)"]
-        pub type Istat14R = crate::BitReader;
+        pub use Istat0R as Istat14R;
         #[doc = "Field `ISTAT15` reader - Port input data (y = 0..15)"]
-        pub type Istat15R = crate::BitReader;
+        pub use Istat0R as Istat15R;
         impl R {
             #[doc = "Bit 0 - Port input data (y = 0..15)"]
             #[inline(always)]
@@ -19879,70 +21500,119 @@ pub mod gpiod {
         pub type R = crate::R<OctlSpec>;
         #[doc = "Register `OCTL` writer"]
         pub type W = crate::W<OctlSpec>;
+        #[doc = "Port output data (y = 0..15)\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Octl0 {
+            #[doc = "0: Output level low"]
+            Low = 0,
+            #[doc = "1: Output level high"]
+            High = 1,
+        }
+        impl From<Octl0> for bool {
+            #[inline(always)]
+            fn from(variant: Octl0) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `OCTL0` reader - Port output data (y = 0..15)"]
-        pub type Octl0R = crate::BitReader;
+        pub type Octl0R = crate::BitReader<Octl0>;
+        impl Octl0R {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Octl0 {
+                match self.bits {
+                    false => Octl0::Low,
+                    true => Octl0::High,
+                }
+            }
+            #[doc = "Output level low"]
+            #[inline(always)]
+            pub fn is_low(&self) -> bool {
+                *self == Octl0::Low
+            }
+            #[doc = "Output level high"]
+            #[inline(always)]
+            pub fn is_high(&self) -> bool {
+                *self == Octl0::High
+            }
+        }
         #[doc = "Field `OCTL0` writer - Port output data (y = 0..15)"]
-        pub type Octl0W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type Octl0W<'a, REG> = crate::BitWriter<'a, REG, Octl0>;
+        impl<'a, REG> Octl0W<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Output level low"]
+            #[inline(always)]
+            pub fn low(self) -> &'a mut crate::W<REG> {
+                self.variant(Octl0::Low)
+            }
+            #[doc = "Output level high"]
+            #[inline(always)]
+            pub fn high(self) -> &'a mut crate::W<REG> {
+                self.variant(Octl0::High)
+            }
+        }
         #[doc = "Field `OCTL1` reader - Port output data (y = 0..15)"]
-        pub type Octl1R = crate::BitReader;
-        #[doc = "Field `OCTL1` writer - Port output data (y = 0..15)"]
-        pub type Octl1W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Octl0R as Octl1R;
         #[doc = "Field `OCTL2` reader - Port output data (y = 0..15)"]
-        pub type Octl2R = crate::BitReader;
-        #[doc = "Field `OCTL2` writer - Port output data (y = 0..15)"]
-        pub type Octl2W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Octl0R as Octl2R;
         #[doc = "Field `OCTL3` reader - Port output data (y = 0..15)"]
-        pub type Octl3R = crate::BitReader;
-        #[doc = "Field `OCTL3` writer - Port output data (y = 0..15)"]
-        pub type Octl3W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Octl0R as Octl3R;
         #[doc = "Field `OCTL4` reader - Port output data (y = 0..15)"]
-        pub type Octl4R = crate::BitReader;
-        #[doc = "Field `OCTL4` writer - Port output data (y = 0..15)"]
-        pub type Octl4W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Octl0R as Octl4R;
         #[doc = "Field `OCTL5` reader - Port output data (y = 0..15)"]
-        pub type Octl5R = crate::BitReader;
-        #[doc = "Field `OCTL5` writer - Port output data (y = 0..15)"]
-        pub type Octl5W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Octl0R as Octl5R;
         #[doc = "Field `OCTL6` reader - Port output data (y = 0..15)"]
-        pub type Octl6R = crate::BitReader;
-        #[doc = "Field `OCTL6` writer - Port output data (y = 0..15)"]
-        pub type Octl6W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Octl0R as Octl6R;
         #[doc = "Field `OCTL7` reader - Port output data (y = 0..15)"]
-        pub type Octl7R = crate::BitReader;
-        #[doc = "Field `OCTL7` writer - Port output data (y = 0..15)"]
-        pub type Octl7W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Octl0R as Octl7R;
         #[doc = "Field `OCTL8` reader - Port output data (y = 0..15)"]
-        pub type Octl8R = crate::BitReader;
-        #[doc = "Field `OCTL8` writer - Port output data (y = 0..15)"]
-        pub type Octl8W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Octl0R as Octl8R;
         #[doc = "Field `OCTL9` reader - Port output data (y = 0..15)"]
-        pub type Octl9R = crate::BitReader;
-        #[doc = "Field `OCTL9` writer - Port output data (y = 0..15)"]
-        pub type Octl9W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Octl0R as Octl9R;
         #[doc = "Field `OCTL10` reader - Port output data (y = 0..15)"]
-        pub type Octl10R = crate::BitReader;
-        #[doc = "Field `OCTL10` writer - Port output data (y = 0..15)"]
-        pub type Octl10W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Octl0R as Octl10R;
         #[doc = "Field `OCTL11` reader - Port output data (y = 0..15)"]
-        pub type Octl11R = crate::BitReader;
-        #[doc = "Field `OCTL11` writer - Port output data (y = 0..15)"]
-        pub type Octl11W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Octl0R as Octl11R;
         #[doc = "Field `OCTL12` reader - Port output data (y = 0..15)"]
-        pub type Octl12R = crate::BitReader;
-        #[doc = "Field `OCTL12` writer - Port output data (y = 0..15)"]
-        pub type Octl12W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Octl0R as Octl12R;
         #[doc = "Field `OCTL13` reader - Port output data (y = 0..15)"]
-        pub type Octl13R = crate::BitReader;
-        #[doc = "Field `OCTL13` writer - Port output data (y = 0..15)"]
-        pub type Octl13W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Octl0R as Octl13R;
         #[doc = "Field `OCTL14` reader - Port output data (y = 0..15)"]
-        pub type Octl14R = crate::BitReader;
-        #[doc = "Field `OCTL14` writer - Port output data (y = 0..15)"]
-        pub type Octl14W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Octl0R as Octl14R;
         #[doc = "Field `OCTL15` reader - Port output data (y = 0..15)"]
-        pub type Octl15R = crate::BitReader;
+        pub use Octl0R as Octl15R;
+        #[doc = "Field `OCTL1` writer - Port output data (y = 0..15)"]
+        pub use Octl0W as Octl1W;
+        #[doc = "Field `OCTL2` writer - Port output data (y = 0..15)"]
+        pub use Octl0W as Octl2W;
+        #[doc = "Field `OCTL3` writer - Port output data (y = 0..15)"]
+        pub use Octl0W as Octl3W;
+        #[doc = "Field `OCTL4` writer - Port output data (y = 0..15)"]
+        pub use Octl0W as Octl4W;
+        #[doc = "Field `OCTL5` writer - Port output data (y = 0..15)"]
+        pub use Octl0W as Octl5W;
+        #[doc = "Field `OCTL6` writer - Port output data (y = 0..15)"]
+        pub use Octl0W as Octl6W;
+        #[doc = "Field `OCTL7` writer - Port output data (y = 0..15)"]
+        pub use Octl0W as Octl7W;
+        #[doc = "Field `OCTL8` writer - Port output data (y = 0..15)"]
+        pub use Octl0W as Octl8W;
+        #[doc = "Field `OCTL9` writer - Port output data (y = 0..15)"]
+        pub use Octl0W as Octl9W;
+        #[doc = "Field `OCTL10` writer - Port output data (y = 0..15)"]
+        pub use Octl0W as Octl10W;
+        #[doc = "Field `OCTL11` writer - Port output data (y = 0..15)"]
+        pub use Octl0W as Octl11W;
+        #[doc = "Field `OCTL12` writer - Port output data (y = 0..15)"]
+        pub use Octl0W as Octl12W;
+        #[doc = "Field `OCTL13` writer - Port output data (y = 0..15)"]
+        pub use Octl0W as Octl13W;
+        #[doc = "Field `OCTL14` writer - Port output data (y = 0..15)"]
+        pub use Octl0W as Octl14W;
         #[doc = "Field `OCTL15` writer - Port output data (y = 0..15)"]
-        pub type Octl15W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Octl0W as Octl15W;
         impl R {
             #[doc = "Bit 0 - Port output data (y = 0..15)"]
             #[inline(always)]
@@ -20128,70 +21798,114 @@ pub mod gpiod {
     pub mod bop {
         #[doc = "Register `BOP` writer"]
         pub type W = crate::W<BopSpec>;
+        #[doc = "Port x set bit y (y= 0..15)\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Bop0w {
+            #[doc = "1: Set the corresponding output bit"]
+            Set = 1,
+        }
+        impl From<Bop0w> for bool {
+            #[inline(always)]
+            fn from(variant: Bop0w) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `BOP0` writer - Port x set bit y (y= 0..15)"]
-        pub type Bop0W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type Bop0W<'a, REG> = crate::BitWriter<'a, REG, Bop0w>;
+        impl<'a, REG> Bop0W<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Set the corresponding output bit"]
+            #[inline(always)]
+            pub fn set_(self) -> &'a mut crate::W<REG> {
+                self.variant(Bop0w::Set)
+            }
+        }
         #[doc = "Field `BOP1` writer - Port x set bit y (y= 0..15)"]
-        pub type Bop1W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Bop0W as Bop1W;
         #[doc = "Field `BOP2` writer - Port x set bit y (y= 0..15)"]
-        pub type Bop2W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Bop0W as Bop2W;
         #[doc = "Field `BOP3` writer - Port x set bit y (y= 0..15)"]
-        pub type Bop3W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Bop0W as Bop3W;
         #[doc = "Field `BOP4` writer - Port x set bit y (y= 0..15)"]
-        pub type Bop4W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Bop0W as Bop4W;
         #[doc = "Field `BOP5` writer - Port x set bit y (y= 0..15)"]
-        pub type Bop5W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Bop0W as Bop5W;
         #[doc = "Field `BOP6` writer - Port x set bit y (y= 0..15)"]
-        pub type Bop6W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Bop0W as Bop6W;
         #[doc = "Field `BOP7` writer - Port x set bit y (y= 0..15)"]
-        pub type Bop7W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Bop0W as Bop7W;
         #[doc = "Field `BOP8` writer - Port x set bit y (y= 0..15)"]
-        pub type Bop8W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Bop0W as Bop8W;
         #[doc = "Field `BOP9` writer - Port x set bit y (y= 0..15)"]
-        pub type Bop9W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Bop0W as Bop9W;
         #[doc = "Field `BOP10` writer - Port x set bit y (y= 0..15)"]
-        pub type Bop10W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Bop0W as Bop10W;
         #[doc = "Field `BOP11` writer - Port x set bit y (y= 0..15)"]
-        pub type Bop11W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Bop0W as Bop11W;
         #[doc = "Field `BOP12` writer - Port x set bit y (y= 0..15)"]
-        pub type Bop12W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Bop0W as Bop12W;
         #[doc = "Field `BOP13` writer - Port x set bit y (y= 0..15)"]
-        pub type Bop13W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Bop0W as Bop13W;
         #[doc = "Field `BOP14` writer - Port x set bit y (y= 0..15)"]
-        pub type Bop14W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Bop0W as Bop14W;
         #[doc = "Field `BOP15` writer - Port x set bit y (y= 0..15)"]
-        pub type Bop15W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Bop0W as Bop15W;
+        #[doc = "Port x reset bit y (y= 0..15)\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Cr0w {
+            #[doc = "1: Clear the corresponding output bit"]
+            Reset = 1,
+        }
+        impl From<Cr0w> for bool {
+            #[inline(always)]
+            fn from(variant: Cr0w) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `CR0` writer - Port x reset bit y (y= 0..15)"]
-        pub type Cr0W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type Cr0W<'a, REG> = crate::BitWriter<'a, REG, Cr0w>;
+        impl<'a, REG> Cr0W<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Clear the corresponding output bit"]
+            #[inline(always)]
+            pub fn reset(self) -> &'a mut crate::W<REG> {
+                self.variant(Cr0w::Reset)
+            }
+        }
         #[doc = "Field `CR1` writer - Port x reset bit y (y = 0..15)"]
-        pub type Cr1W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr1W;
         #[doc = "Field `CR2` writer - Port x reset bit y (y = 0..15)"]
-        pub type Cr2W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr2W;
         #[doc = "Field `CR3` writer - Port x reset bit y (y = 0..15)"]
-        pub type Cr3W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr3W;
         #[doc = "Field `CR4` writer - Port x reset bit y (y = 0..15)"]
-        pub type Cr4W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr4W;
         #[doc = "Field `CR5` writer - Port x reset bit y (y = 0..15)"]
-        pub type Cr5W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr5W;
         #[doc = "Field `CR6` writer - Port x reset bit y (y = 0..15)"]
-        pub type Cr6W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr6W;
         #[doc = "Field `CR7` writer - Port x reset bit y (y = 0..15)"]
-        pub type Cr7W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr7W;
         #[doc = "Field `CR8` writer - Port x reset bit y (y = 0..15)"]
-        pub type Cr8W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr8W;
         #[doc = "Field `CR9` writer - Port x reset bit y (y = 0..15)"]
-        pub type Cr9W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr9W;
         #[doc = "Field `CR10` writer - Port x reset bit y (y = 0..15)"]
-        pub type Cr10W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr10W;
         #[doc = "Field `CR11` writer - Port x reset bit y (y = 0..15)"]
-        pub type Cr11W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr11W;
         #[doc = "Field `CR12` writer - Port x reset bit y (y = 0..15)"]
-        pub type Cr12W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr12W;
         #[doc = "Field `CR13` writer - Port x reset bit y (y = 0..15)"]
-        pub type Cr13W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr13W;
         #[doc = "Field `CR14` writer - Port x reset bit y (y = 0..15)"]
-        pub type Cr14W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr14W;
         #[doc = "Field `CR15` writer - Port x reset bit y (y = 0..15)"]
-        pub type Cr15W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr15W;
         impl W {
             #[doc = "Bit 0 - Port x set bit y (y= 0..15)"]
             #[inline(always)]
@@ -20651,38 +22365,60 @@ pub mod gpiod {
     pub mod bc {
         #[doc = "Register `BC` writer"]
         pub type W = crate::W<BcSpec>;
+        #[doc = "Port cleat bit\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Cr0w {
+            #[doc = "1: Clear the corresponding output bit"]
+            Reset = 1,
+        }
+        impl From<Cr0w> for bool {
+            #[inline(always)]
+            fn from(variant: Cr0w) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `CR0` writer - Port cleat bit"]
-        pub type Cr0W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type Cr0W<'a, REG> = crate::BitWriter<'a, REG, Cr0w>;
+        impl<'a, REG> Cr0W<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Clear the corresponding output bit"]
+            #[inline(always)]
+            pub fn reset(self) -> &'a mut crate::W<REG> {
+                self.variant(Cr0w::Reset)
+            }
+        }
         #[doc = "Field `CR1` writer - Port cleat bit"]
-        pub type Cr1W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr1W;
         #[doc = "Field `CR2` writer - Port cleat bit"]
-        pub type Cr2W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr2W;
         #[doc = "Field `CR3` writer - Port cleat bit"]
-        pub type Cr3W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr3W;
         #[doc = "Field `CR4` writer - Port cleat bit"]
-        pub type Cr4W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr4W;
         #[doc = "Field `CR5` writer - Port cleat bit"]
-        pub type Cr5W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr5W;
         #[doc = "Field `CR6` writer - Port cleat bit"]
-        pub type Cr6W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr6W;
         #[doc = "Field `CR7` writer - Port cleat bit"]
-        pub type Cr7W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr7W;
         #[doc = "Field `CR8` writer - Port cleat bit"]
-        pub type Cr8W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr8W;
         #[doc = "Field `CR9` writer - Port cleat bit"]
-        pub type Cr9W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr9W;
         #[doc = "Field `CR10` writer - Port cleat bit"]
-        pub type Cr10W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr10W;
         #[doc = "Field `CR11` writer - Port cleat bit"]
-        pub type Cr11W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr11W;
         #[doc = "Field `CR12` writer - Port cleat bit"]
-        pub type Cr12W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr12W;
         #[doc = "Field `CR13` writer - Port cleat bit"]
-        pub type Cr13W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr13W;
         #[doc = "Field `CR14` writer - Port cleat bit"]
-        pub type Cr14W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr14W;
         #[doc = "Field `CR15` writer - Port cleat bit"]
-        pub type Cr15W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr15W;
         impl W {
             #[doc = "Bit 0 - Port cleat bit"]
             #[inline(always)]
@@ -20784,38 +22520,60 @@ pub mod gpiod {
     pub mod tg {
         #[doc = "Register `TG` writer"]
         pub type W = crate::W<TgSpec>;
+        #[doc = "Port toggle bit\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Tg0w {
+            #[doc = "1: Toggle the corresponding output bit"]
+            Toggle = 1,
+        }
+        impl From<Tg0w> for bool {
+            #[inline(always)]
+            fn from(variant: Tg0w) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `TG0` writer - Port toggle bit"]
-        pub type Tg0W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type Tg0W<'a, REG> = crate::BitWriter<'a, REG, Tg0w>;
+        impl<'a, REG> Tg0W<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Toggle the corresponding output bit"]
+            #[inline(always)]
+            pub fn toggle(self) -> &'a mut crate::W<REG> {
+                self.variant(Tg0w::Toggle)
+            }
+        }
         #[doc = "Field `TG1` writer - Port toggle bit"]
-        pub type Tg1W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Tg0W as Tg1W;
         #[doc = "Field `TG2` writer - Port toggle bit"]
-        pub type Tg2W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Tg0W as Tg2W;
         #[doc = "Field `TG3` writer - Port toggle bit"]
-        pub type Tg3W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Tg0W as Tg3W;
         #[doc = "Field `TG4` writer - Port toggle bit"]
-        pub type Tg4W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Tg0W as Tg4W;
         #[doc = "Field `TG5` writer - Port toggle bit"]
-        pub type Tg5W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Tg0W as Tg5W;
         #[doc = "Field `TG6` writer - Port toggle bit"]
-        pub type Tg6W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Tg0W as Tg6W;
         #[doc = "Field `TG7` writer - Port toggle bit"]
-        pub type Tg7W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Tg0W as Tg7W;
         #[doc = "Field `TG8` writer - Port toggle bit"]
-        pub type Tg8W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Tg0W as Tg8W;
         #[doc = "Field `TG9` writer - Port toggle bit"]
-        pub type Tg9W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Tg0W as Tg9W;
         #[doc = "Field `TG10` writer - Port toggle bit"]
-        pub type Tg10W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Tg0W as Tg10W;
         #[doc = "Field `TG11` writer - Port toggle bit"]
-        pub type Tg11W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Tg0W as Tg11W;
         #[doc = "Field `TG12` writer - Port toggle bit"]
-        pub type Tg12W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Tg0W as Tg12W;
         #[doc = "Field `TG13` writer - Port toggle bit"]
-        pub type Tg13W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Tg0W as Tg13W;
         #[doc = "Field `TG14` writer - Port toggle bit"]
-        pub type Tg14W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Tg0W as Tg14W;
         #[doc = "Field `TG15` writer - Port toggle bit"]
-        pub type Tg15W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Tg0W as Tg15W;
         impl W {
             #[doc = "Bit 0 - Port toggle bit"]
             #[inline(always)]
@@ -20990,70 +22748,152 @@ pub mod gpiof {
         pub type R = crate::R<CtlSpec>;
         #[doc = "Register `CTL` writer"]
         pub type W = crate::W<CtlSpec>;
+        #[doc = "Port x configuration bits (y = 0..15)\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Ctl0 {
+            #[doc = "0: Input mode"]
+            Input = 0,
+            #[doc = "1: General-purpose output mode"]
+            Output = 1,
+            #[doc = "2: Alternate function mode"]
+            Alternate = 2,
+            #[doc = "3: Analog mode"]
+            Analog = 3,
+        }
+        impl From<Ctl0> for u8 {
+            #[inline(always)]
+            fn from(variant: Ctl0) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Ctl0 {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Ctl0 {}
         #[doc = "Field `CTL0` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ctl0R = crate::FieldReader;
+        pub type Ctl0R = crate::FieldReader<Ctl0>;
+        impl Ctl0R {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Ctl0 {
+                match self.bits {
+                    0 => Ctl0::Input,
+                    1 => Ctl0::Output,
+                    2 => Ctl0::Alternate,
+                    3 => Ctl0::Analog,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "Input mode"]
+            #[inline(always)]
+            pub fn is_input(&self) -> bool {
+                *self == Ctl0::Input
+            }
+            #[doc = "General-purpose output mode"]
+            #[inline(always)]
+            pub fn is_output(&self) -> bool {
+                *self == Ctl0::Output
+            }
+            #[doc = "Alternate function mode"]
+            #[inline(always)]
+            pub fn is_alternate(&self) -> bool {
+                *self == Ctl0::Alternate
+            }
+            #[doc = "Analog mode"]
+            #[inline(always)]
+            pub fn is_analog(&self) -> bool {
+                *self == Ctl0::Analog
+            }
+        }
         #[doc = "Field `CTL0` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ctl0W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub type Ctl0W<'a, REG> = crate::FieldWriter<'a, REG, 2, Ctl0, crate::Safe>;
+        impl<'a, REG> Ctl0W<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "Input mode"]
+            #[inline(always)]
+            pub fn input(self) -> &'a mut crate::W<REG> {
+                self.variant(Ctl0::Input)
+            }
+            #[doc = "General-purpose output mode"]
+            #[inline(always)]
+            pub fn output(self) -> &'a mut crate::W<REG> {
+                self.variant(Ctl0::Output)
+            }
+            #[doc = "Alternate function mode"]
+            #[inline(always)]
+            pub fn alternate(self) -> &'a mut crate::W<REG> {
+                self.variant(Ctl0::Alternate)
+            }
+            #[doc = "Analog mode"]
+            #[inline(always)]
+            pub fn analog(self) -> &'a mut crate::W<REG> {
+                self.variant(Ctl0::Analog)
+            }
+        }
         #[doc = "Field `CTL1` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ctl1R = crate::FieldReader;
-        #[doc = "Field `CTL1` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ctl1W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ctl0R as Ctl1R;
         #[doc = "Field `CTL2` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ctl2R = crate::FieldReader;
-        #[doc = "Field `CTL2` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ctl2W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ctl0R as Ctl2R;
         #[doc = "Field `CTL3` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ctl3R = crate::FieldReader;
-        #[doc = "Field `CTL3` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ctl3W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ctl0R as Ctl3R;
         #[doc = "Field `CTL4` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ctl4R = crate::FieldReader;
-        #[doc = "Field `CTL4` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ctl4W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ctl0R as Ctl4R;
         #[doc = "Field `CTL5` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ctl5R = crate::FieldReader;
-        #[doc = "Field `CTL5` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ctl5W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ctl0R as Ctl5R;
         #[doc = "Field `CTL6` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ctl6R = crate::FieldReader;
-        #[doc = "Field `CTL6` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ctl6W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ctl0R as Ctl6R;
         #[doc = "Field `CTL7` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ctl7R = crate::FieldReader;
-        #[doc = "Field `CTL7` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ctl7W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ctl0R as Ctl7R;
         #[doc = "Field `CTL8` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ctl8R = crate::FieldReader;
-        #[doc = "Field `CTL8` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ctl8W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ctl0R as Ctl8R;
         #[doc = "Field `CTL9` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ctl9R = crate::FieldReader;
-        #[doc = "Field `CTL9` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ctl9W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ctl0R as Ctl9R;
         #[doc = "Field `CTL10` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ctl10R = crate::FieldReader;
-        #[doc = "Field `CTL10` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ctl10W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ctl0R as Ctl10R;
         #[doc = "Field `CTL11` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ctl11R = crate::FieldReader;
-        #[doc = "Field `CTL11` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ctl11W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ctl0R as Ctl11R;
         #[doc = "Field `CTL12` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ctl12R = crate::FieldReader;
-        #[doc = "Field `CTL12` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ctl12W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ctl0R as Ctl12R;
         #[doc = "Field `CTL13` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ctl13R = crate::FieldReader;
-        #[doc = "Field `CTL13` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ctl13W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ctl0R as Ctl13R;
         #[doc = "Field `CTL14` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ctl14R = crate::FieldReader;
-        #[doc = "Field `CTL14` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ctl14W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ctl0R as Ctl14R;
         #[doc = "Field `CTL15` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ctl15R = crate::FieldReader;
+        pub use Ctl0R as Ctl15R;
+        #[doc = "Field `CTL1` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ctl0W as Ctl1W;
+        #[doc = "Field `CTL2` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ctl0W as Ctl2W;
+        #[doc = "Field `CTL3` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ctl0W as Ctl3W;
+        #[doc = "Field `CTL4` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ctl0W as Ctl4W;
+        #[doc = "Field `CTL5` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ctl0W as Ctl5W;
+        #[doc = "Field `CTL6` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ctl0W as Ctl6W;
+        #[doc = "Field `CTL7` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ctl0W as Ctl7W;
+        #[doc = "Field `CTL8` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ctl0W as Ctl8W;
+        #[doc = "Field `CTL9` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ctl0W as Ctl9W;
+        #[doc = "Field `CTL10` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ctl0W as Ctl10W;
+        #[doc = "Field `CTL11` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ctl0W as Ctl11W;
+        #[doc = "Field `CTL12` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ctl0W as Ctl12W;
+        #[doc = "Field `CTL13` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ctl0W as Ctl13W;
+        #[doc = "Field `CTL14` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ctl0W as Ctl14W;
         #[doc = "Field `CTL15` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ctl15W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ctl0W as Ctl15W;
         impl R {
             #[doc = "Bits 0:1 - Port x configuration bits (y = 0..15)"]
             #[inline(always)]
@@ -21241,70 +23081,119 @@ pub mod gpiof {
         pub type R = crate::R<OmodeSpec>;
         #[doc = "Register `OMODE` writer"]
         pub type W = crate::W<OmodeSpec>;
+        #[doc = "Port x configuration bit 0\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Om0 {
+            #[doc = "0: Push-pull output"]
+            PushPull = 0,
+            #[doc = "1: Open-drain output"]
+            OpenDrain = 1,
+        }
+        impl From<Om0> for bool {
+            #[inline(always)]
+            fn from(variant: Om0) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `OM0` reader - Port x configuration bit 0"]
-        pub type Om0R = crate::BitReader;
+        pub type Om0R = crate::BitReader<Om0>;
+        impl Om0R {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Om0 {
+                match self.bits {
+                    false => Om0::PushPull,
+                    true => Om0::OpenDrain,
+                }
+            }
+            #[doc = "Push-pull output"]
+            #[inline(always)]
+            pub fn is_push_pull(&self) -> bool {
+                *self == Om0::PushPull
+            }
+            #[doc = "Open-drain output"]
+            #[inline(always)]
+            pub fn is_open_drain(&self) -> bool {
+                *self == Om0::OpenDrain
+            }
+        }
         #[doc = "Field `OM0` writer - Port x configuration bit 0"]
-        pub type Om0W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type Om0W<'a, REG> = crate::BitWriter<'a, REG, Om0>;
+        impl<'a, REG> Om0W<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Push-pull output"]
+            #[inline(always)]
+            pub fn push_pull(self) -> &'a mut crate::W<REG> {
+                self.variant(Om0::PushPull)
+            }
+            #[doc = "Open-drain output"]
+            #[inline(always)]
+            pub fn open_drain(self) -> &'a mut crate::W<REG> {
+                self.variant(Om0::OpenDrain)
+            }
+        }
         #[doc = "Field `OM1` reader - Port x configuration bit 1"]
-        pub type Om1R = crate::BitReader;
-        #[doc = "Field `OM1` writer - Port x configuration bit 1"]
-        pub type Om1W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Om0R as Om1R;
         #[doc = "Field `OM2` reader - Port x configuration bit 2"]
-        pub type Om2R = crate::BitReader;
-        #[doc = "Field `OM2` writer - Port x configuration bit 2"]
-        pub type Om2W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Om0R as Om2R;
         #[doc = "Field `OM3` reader - Port x configuration bit 3"]
-        pub type Om3R = crate::BitReader;
-        #[doc = "Field `OM3` writer - Port x configuration bit 3"]
-        pub type Om3W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Om0R as Om3R;
         #[doc = "Field `OM4` reader - Port x configuration bit 4"]
-        pub type Om4R = crate::BitReader;
-        #[doc = "Field `OM4` writer - Port x configuration bit 4"]
-        pub type Om4W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Om0R as Om4R;
         #[doc = "Field `OM5` reader - Port x configuration bit 5"]
-        pub type Om5R = crate::BitReader;
-        #[doc = "Field `OM5` writer - Port x configuration bit 5"]
-        pub type Om5W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Om0R as Om5R;
         #[doc = "Field `OM6` reader - Port x configuration bit 6"]
-        pub type Om6R = crate::BitReader;
-        #[doc = "Field `OM6` writer - Port x configuration bit 6"]
-        pub type Om6W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Om0R as Om6R;
         #[doc = "Field `OM7` reader - Port x configuration bit 7"]
-        pub type Om7R = crate::BitReader;
-        #[doc = "Field `OM7` writer - Port x configuration bit 7"]
-        pub type Om7W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Om0R as Om7R;
         #[doc = "Field `OM8` reader - Port x configuration bit 8"]
-        pub type Om8R = crate::BitReader;
-        #[doc = "Field `OM8` writer - Port x configuration bit 8"]
-        pub type Om8W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Om0R as Om8R;
         #[doc = "Field `OM9` reader - Port x configuration bit 9"]
-        pub type Om9R = crate::BitReader;
-        #[doc = "Field `OM9` writer - Port x configuration bit 9"]
-        pub type Om9W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Om0R as Om9R;
         #[doc = "Field `OM10` reader - Port x configuration bit 10"]
-        pub type Om10R = crate::BitReader;
-        #[doc = "Field `OM10` writer - Port x configuration bit 10"]
-        pub type Om10W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Om0R as Om10R;
         #[doc = "Field `OM11` reader - Port x configuration bit 11"]
-        pub type Om11R = crate::BitReader;
-        #[doc = "Field `OM11` writer - Port x configuration bit 11"]
-        pub type Om11W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Om0R as Om11R;
         #[doc = "Field `OM12` reader - Port x configuration bit 12"]
-        pub type Om12R = crate::BitReader;
-        #[doc = "Field `OM12` writer - Port x configuration bit 12"]
-        pub type Om12W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Om0R as Om12R;
         #[doc = "Field `OM13` reader - Port x configuration bit 13"]
-        pub type Om13R = crate::BitReader;
-        #[doc = "Field `OM13` writer - Port x configuration bit 13"]
-        pub type Om13W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Om0R as Om13R;
         #[doc = "Field `OM14` reader - Port x configuration bit 14"]
-        pub type Om14R = crate::BitReader;
-        #[doc = "Field `OM14` writer - Port x configuration bit 14"]
-        pub type Om14W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Om0R as Om14R;
         #[doc = "Field `OM15` reader - Port x configuration bit 15"]
-        pub type Om15R = crate::BitReader;
+        pub use Om0R as Om15R;
+        #[doc = "Field `OM1` writer - Port x configuration bit 1"]
+        pub use Om0W as Om1W;
+        #[doc = "Field `OM2` writer - Port x configuration bit 2"]
+        pub use Om0W as Om2W;
+        #[doc = "Field `OM3` writer - Port x configuration bit 3"]
+        pub use Om0W as Om3W;
+        #[doc = "Field `OM4` writer - Port x configuration bit 4"]
+        pub use Om0W as Om4W;
+        #[doc = "Field `OM5` writer - Port x configuration bit 5"]
+        pub use Om0W as Om5W;
+        #[doc = "Field `OM6` writer - Port x configuration bit 6"]
+        pub use Om0W as Om6W;
+        #[doc = "Field `OM7` writer - Port x configuration bit 7"]
+        pub use Om0W as Om7W;
+        #[doc = "Field `OM8` writer - Port x configuration bit 8"]
+        pub use Om0W as Om8W;
+        #[doc = "Field `OM9` writer - Port x configuration bit 9"]
+        pub use Om0W as Om9W;
+        #[doc = "Field `OM10` writer - Port x configuration bit 10"]
+        pub use Om0W as Om10W;
+        #[doc = "Field `OM11` writer - Port x configuration bit 11"]
+        pub use Om0W as Om11W;
+        #[doc = "Field `OM12` writer - Port x configuration bit 12"]
+        pub use Om0W as Om12W;
+        #[doc = "Field `OM13` writer - Port x configuration bit 13"]
+        pub use Om0W as Om13W;
+        #[doc = "Field `OM14` writer - Port x configuration bit 14"]
+        pub use Om0W as Om14W;
         #[doc = "Field `OM15` writer - Port x configuration bit 15"]
-        pub type Om15W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Om0W as Om15W;
         impl R {
             #[doc = "Bit 0 - Port x configuration bit 0"]
             #[inline(always)]
@@ -21492,70 +23381,139 @@ pub mod gpiof {
         pub type R = crate::R<OspdSpec>;
         #[doc = "Register `OSPD` writer"]
         pub type W = crate::W<OspdSpec>;
+        #[doc = "Port x configuration bits (y = 0..15)\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Ospd0 {
+            #[doc = "0: Maximum output speed 2 MHz"]
+            Speed2m = 0,
+            #[doc = "1: Maximum output speed 10 MHz"]
+            Speed10m = 1,
+            #[doc = "3: Maximum output speed 50 MHz"]
+            Speed50m = 3,
+        }
+        impl From<Ospd0> for u8 {
+            #[inline(always)]
+            fn from(variant: Ospd0) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Ospd0 {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Ospd0 {}
         #[doc = "Field `OSPD0` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ospd0R = crate::FieldReader;
+        pub type Ospd0R = crate::FieldReader<Ospd0>;
+        impl Ospd0R {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Option<Ospd0> {
+                match self.bits {
+                    0 => Some(Ospd0::Speed2m),
+                    1 => Some(Ospd0::Speed10m),
+                    3 => Some(Ospd0::Speed50m),
+                    _ => None,
+                }
+            }
+            #[doc = "Maximum output speed 2 MHz"]
+            #[inline(always)]
+            pub fn is_speed2m(&self) -> bool {
+                *self == Ospd0::Speed2m
+            }
+            #[doc = "Maximum output speed 10 MHz"]
+            #[inline(always)]
+            pub fn is_speed10m(&self) -> bool {
+                *self == Ospd0::Speed10m
+            }
+            #[doc = "Maximum output speed 50 MHz"]
+            #[inline(always)]
+            pub fn is_speed50m(&self) -> bool {
+                *self == Ospd0::Speed50m
+            }
+        }
         #[doc = "Field `OSPD0` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ospd0W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub type Ospd0W<'a, REG> = crate::FieldWriter<'a, REG, 2, Ospd0>;
+        impl<'a, REG> Ospd0W<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "Maximum output speed 2 MHz"]
+            #[inline(always)]
+            pub fn speed2m(self) -> &'a mut crate::W<REG> {
+                self.variant(Ospd0::Speed2m)
+            }
+            #[doc = "Maximum output speed 10 MHz"]
+            #[inline(always)]
+            pub fn speed10m(self) -> &'a mut crate::W<REG> {
+                self.variant(Ospd0::Speed10m)
+            }
+            #[doc = "Maximum output speed 50 MHz"]
+            #[inline(always)]
+            pub fn speed50m(self) -> &'a mut crate::W<REG> {
+                self.variant(Ospd0::Speed50m)
+            }
+        }
         #[doc = "Field `OSPD1` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ospd1R = crate::FieldReader;
-        #[doc = "Field `OSPD1` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ospd1W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ospd0R as Ospd1R;
         #[doc = "Field `OSPD2` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ospd2R = crate::FieldReader;
-        #[doc = "Field `OSPD2` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ospd2W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ospd0R as Ospd2R;
         #[doc = "Field `OSPD3` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ospd3R = crate::FieldReader;
-        #[doc = "Field `OSPD3` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ospd3W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ospd0R as Ospd3R;
         #[doc = "Field `OSPD4` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ospd4R = crate::FieldReader;
-        #[doc = "Field `OSPD4` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ospd4W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ospd0R as Ospd4R;
         #[doc = "Field `OSPD5` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ospd5R = crate::FieldReader;
-        #[doc = "Field `OSPD5` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ospd5W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ospd0R as Ospd5R;
         #[doc = "Field `OSPD6` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ospd6R = crate::FieldReader;
-        #[doc = "Field `OSPD6` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ospd6W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ospd0R as Ospd6R;
         #[doc = "Field `OSPD7` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ospd7R = crate::FieldReader;
-        #[doc = "Field `OSPD7` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ospd7W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ospd0R as Ospd7R;
         #[doc = "Field `OSPD8` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ospd8R = crate::FieldReader;
-        #[doc = "Field `OSPD8` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ospd8W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ospd0R as Ospd8R;
         #[doc = "Field `OSPD9` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ospd9R = crate::FieldReader;
-        #[doc = "Field `OSPD9` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ospd9W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ospd0R as Ospd9R;
         #[doc = "Field `OSPD10` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ospd10R = crate::FieldReader;
-        #[doc = "Field `OSPD10` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ospd10W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ospd0R as Ospd10R;
         #[doc = "Field `OSPD11` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ospd11R = crate::FieldReader;
-        #[doc = "Field `OSPD11` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ospd11W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ospd0R as Ospd11R;
         #[doc = "Field `OSPD12` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ospd12R = crate::FieldReader;
-        #[doc = "Field `OSPD12` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ospd12W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ospd0R as Ospd12R;
         #[doc = "Field `OSPD13` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ospd13R = crate::FieldReader;
-        #[doc = "Field `OSPD13` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ospd13W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ospd0R as Ospd13R;
         #[doc = "Field `OSPD14` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ospd14R = crate::FieldReader;
-        #[doc = "Field `OSPD14` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ospd14W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ospd0R as Ospd14R;
         #[doc = "Field `OSPD15` reader - Port x configuration bits (y = 0..15)"]
-        pub type Ospd15R = crate::FieldReader;
+        pub use Ospd0R as Ospd15R;
+        #[doc = "Field `OSPD1` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ospd0W as Ospd1W;
+        #[doc = "Field `OSPD2` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ospd0W as Ospd2W;
+        #[doc = "Field `OSPD3` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ospd0W as Ospd3W;
+        #[doc = "Field `OSPD4` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ospd0W as Ospd4W;
+        #[doc = "Field `OSPD5` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ospd0W as Ospd5W;
+        #[doc = "Field `OSPD6` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ospd0W as Ospd6W;
+        #[doc = "Field `OSPD7` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ospd0W as Ospd7W;
+        #[doc = "Field `OSPD8` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ospd0W as Ospd8W;
+        #[doc = "Field `OSPD9` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ospd0W as Ospd9W;
+        #[doc = "Field `OSPD10` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ospd0W as Ospd10W;
+        #[doc = "Field `OSPD11` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ospd0W as Ospd11W;
+        #[doc = "Field `OSPD12` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ospd0W as Ospd12W;
+        #[doc = "Field `OSPD13` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ospd0W as Ospd13W;
+        #[doc = "Field `OSPD14` writer - Port x configuration bits (y = 0..15)"]
+        pub use Ospd0W as Ospd14W;
         #[doc = "Field `OSPD15` writer - Port x configuration bits (y = 0..15)"]
-        pub type Ospd15W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Ospd0W as Ospd15W;
         impl R {
             #[doc = "Bits 0:1 - Port x configuration bits (y = 0..15)"]
             #[inline(always)]
@@ -21743,70 +23701,139 @@ pub mod gpiof {
         pub type R = crate::R<PudSpec>;
         #[doc = "Register `PUD` writer"]
         pub type W = crate::W<PudSpec>;
+        #[doc = "Port x configuration bits (y = 0..15)\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Pud0 {
+            #[doc = "0: No pull-up or pull-down"]
+            Floating = 0,
+            #[doc = "1: Pull-up enabled"]
+            PullUp = 1,
+            #[doc = "2: Pull-down enabled"]
+            PullDown = 2,
+        }
+        impl From<Pud0> for u8 {
+            #[inline(always)]
+            fn from(variant: Pud0) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Pud0 {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Pud0 {}
         #[doc = "Field `PUD0` reader - Port x configuration bits (y = 0..15)"]
-        pub type Pud0R = crate::FieldReader;
+        pub type Pud0R = crate::FieldReader<Pud0>;
+        impl Pud0R {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Option<Pud0> {
+                match self.bits {
+                    0 => Some(Pud0::Floating),
+                    1 => Some(Pud0::PullUp),
+                    2 => Some(Pud0::PullDown),
+                    _ => None,
+                }
+            }
+            #[doc = "No pull-up or pull-down"]
+            #[inline(always)]
+            pub fn is_floating(&self) -> bool {
+                *self == Pud0::Floating
+            }
+            #[doc = "Pull-up enabled"]
+            #[inline(always)]
+            pub fn is_pull_up(&self) -> bool {
+                *self == Pud0::PullUp
+            }
+            #[doc = "Pull-down enabled"]
+            #[inline(always)]
+            pub fn is_pull_down(&self) -> bool {
+                *self == Pud0::PullDown
+            }
+        }
         #[doc = "Field `PUD0` writer - Port x configuration bits (y = 0..15)"]
-        pub type Pud0W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub type Pud0W<'a, REG> = crate::FieldWriter<'a, REG, 2, Pud0>;
+        impl<'a, REG> Pud0W<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "No pull-up or pull-down"]
+            #[inline(always)]
+            pub fn floating(self) -> &'a mut crate::W<REG> {
+                self.variant(Pud0::Floating)
+            }
+            #[doc = "Pull-up enabled"]
+            #[inline(always)]
+            pub fn pull_up(self) -> &'a mut crate::W<REG> {
+                self.variant(Pud0::PullUp)
+            }
+            #[doc = "Pull-down enabled"]
+            #[inline(always)]
+            pub fn pull_down(self) -> &'a mut crate::W<REG> {
+                self.variant(Pud0::PullDown)
+            }
+        }
         #[doc = "Field `PUD1` reader - Port x configuration bits (y = 0..15)"]
-        pub type Pud1R = crate::FieldReader;
-        #[doc = "Field `PUD1` writer - Port x configuration bits (y = 0..15)"]
-        pub type Pud1W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Pud0R as Pud1R;
         #[doc = "Field `PUD2` reader - Port x configuration bits (y = 0..15)"]
-        pub type Pud2R = crate::FieldReader;
-        #[doc = "Field `PUD2` writer - Port x configuration bits (y = 0..15)"]
-        pub type Pud2W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Pud0R as Pud2R;
         #[doc = "Field `PUD3` reader - Port x configuration bits (y = 0..15)"]
-        pub type Pud3R = crate::FieldReader;
-        #[doc = "Field `PUD3` writer - Port x configuration bits (y = 0..15)"]
-        pub type Pud3W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Pud0R as Pud3R;
         #[doc = "Field `PUD4` reader - Port x configuration bits (y = 0..15)"]
-        pub type Pud4R = crate::FieldReader;
-        #[doc = "Field `PUD4` writer - Port x configuration bits (y = 0..15)"]
-        pub type Pud4W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Pud0R as Pud4R;
         #[doc = "Field `PUD5` reader - Port x configuration bits (y = 0..15)"]
-        pub type Pud5R = crate::FieldReader;
-        #[doc = "Field `PUD5` writer - Port x configuration bits (y = 0..15)"]
-        pub type Pud5W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Pud0R as Pud5R;
         #[doc = "Field `PUD6` reader - Port x configuration bits (y = 0..15)"]
-        pub type Pud6R = crate::FieldReader;
-        #[doc = "Field `PUD6` writer - Port x configuration bits (y = 0..15)"]
-        pub type Pud6W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Pud0R as Pud6R;
         #[doc = "Field `PUD7` reader - Port x configuration bits (y = 0..15)"]
-        pub type Pud7R = crate::FieldReader;
-        #[doc = "Field `PUD7` writer - Port x configuration bits (y = 0..15)"]
-        pub type Pud7W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Pud0R as Pud7R;
         #[doc = "Field `PUD8` reader - Port x configuration bits (y = 0..15)"]
-        pub type Pud8R = crate::FieldReader;
-        #[doc = "Field `PUD8` writer - Port x configuration bits (y = 0..15)"]
-        pub type Pud8W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Pud0R as Pud8R;
         #[doc = "Field `PUD9` reader - Port x configuration bits (y = 0..15)"]
-        pub type Pud9R = crate::FieldReader;
-        #[doc = "Field `PUD9` writer - Port x configuration bits (y = 0..15)"]
-        pub type Pud9W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Pud0R as Pud9R;
         #[doc = "Field `PUD10` reader - Port x configuration bits (y = 0..15)"]
-        pub type Pud10R = crate::FieldReader;
-        #[doc = "Field `PUD10` writer - Port x configuration bits (y = 0..15)"]
-        pub type Pud10W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Pud0R as Pud10R;
         #[doc = "Field `PUD11` reader - Port x configuration bits (y = 0..15)"]
-        pub type Pud11R = crate::FieldReader;
-        #[doc = "Field `PUD11` writer - Port x configuration bits (y = 0..15)"]
-        pub type Pud11W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Pud0R as Pud11R;
         #[doc = "Field `PUD12` reader - Port x configuration bits (y = 0..15)"]
-        pub type Pud12R = crate::FieldReader;
-        #[doc = "Field `PUD12` writer - Port x configuration bits (y = 0..15)"]
-        pub type Pud12W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Pud0R as Pud12R;
         #[doc = "Field `PUD13` reader - Port x configuration bits (y = 0..15)"]
-        pub type Pud13R = crate::FieldReader;
-        #[doc = "Field `PUD13` writer - Port x configuration bits (y = 0..15)"]
-        pub type Pud13W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Pud0R as Pud13R;
         #[doc = "Field `PUD14` reader - Port x configuration bits (y = 0..15)"]
-        pub type Pud14R = crate::FieldReader;
-        #[doc = "Field `PUD14` writer - Port x configuration bits (y = 0..15)"]
-        pub type Pud14W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Pud0R as Pud14R;
         #[doc = "Field `PUD15` reader - Port x configuration bits (y = 0..15)"]
-        pub type Pud15R = crate::FieldReader;
+        pub use Pud0R as Pud15R;
+        #[doc = "Field `PUD1` writer - Port x configuration bits (y = 0..15)"]
+        pub use Pud0W as Pud1W;
+        #[doc = "Field `PUD2` writer - Port x configuration bits (y = 0..15)"]
+        pub use Pud0W as Pud2W;
+        #[doc = "Field `PUD3` writer - Port x configuration bits (y = 0..15)"]
+        pub use Pud0W as Pud3W;
+        #[doc = "Field `PUD4` writer - Port x configuration bits (y = 0..15)"]
+        pub use Pud0W as Pud4W;
+        #[doc = "Field `PUD5` writer - Port x configuration bits (y = 0..15)"]
+        pub use Pud0W as Pud5W;
+        #[doc = "Field `PUD6` writer - Port x configuration bits (y = 0..15)"]
+        pub use Pud0W as Pud6W;
+        #[doc = "Field `PUD7` writer - Port x configuration bits (y = 0..15)"]
+        pub use Pud0W as Pud7W;
+        #[doc = "Field `PUD8` writer - Port x configuration bits (y = 0..15)"]
+        pub use Pud0W as Pud8W;
+        #[doc = "Field `PUD9` writer - Port x configuration bits (y = 0..15)"]
+        pub use Pud0W as Pud9W;
+        #[doc = "Field `PUD10` writer - Port x configuration bits (y = 0..15)"]
+        pub use Pud0W as Pud10W;
+        #[doc = "Field `PUD11` writer - Port x configuration bits (y = 0..15)"]
+        pub use Pud0W as Pud11W;
+        #[doc = "Field `PUD12` writer - Port x configuration bits (y = 0..15)"]
+        pub use Pud0W as Pud12W;
+        #[doc = "Field `PUD13` writer - Port x configuration bits (y = 0..15)"]
+        pub use Pud0W as Pud13W;
+        #[doc = "Field `PUD14` writer - Port x configuration bits (y = 0..15)"]
+        pub use Pud0W as Pud14W;
         #[doc = "Field `PUD15` writer - Port x configuration bits (y = 0..15)"]
-        pub type Pud15W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use Pud0W as Pud15W;
         impl R {
             #[doc = "Bits 0:1 - Port x configuration bits (y = 0..15)"]
             #[inline(always)]
@@ -21992,38 +24019,72 @@ pub mod gpiof {
     pub mod istat {
         #[doc = "Register `ISTAT` reader"]
         pub type R = crate::R<IstatSpec>;
+        #[doc = "Port input data (y = 0..15)\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Istat0 {
+            #[doc = "0: Input level low"]
+            Low = 0,
+            #[doc = "1: Input level high"]
+            High = 1,
+        }
+        impl From<Istat0> for bool {
+            #[inline(always)]
+            fn from(variant: Istat0) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `ISTAT0` reader - Port input data (y = 0..15)"]
-        pub type Istat0R = crate::BitReader;
+        pub type Istat0R = crate::BitReader<Istat0>;
+        impl Istat0R {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Istat0 {
+                match self.bits {
+                    false => Istat0::Low,
+                    true => Istat0::High,
+                }
+            }
+            #[doc = "Input level low"]
+            #[inline(always)]
+            pub fn is_low(&self) -> bool {
+                *self == Istat0::Low
+            }
+            #[doc = "Input level high"]
+            #[inline(always)]
+            pub fn is_high(&self) -> bool {
+                *self == Istat0::High
+            }
+        }
         #[doc = "Field `ISTAT1` reader - Port input data (y = 0..15)"]
-        pub type Istat1R = crate::BitReader;
+        pub use Istat0R as Istat1R;
         #[doc = "Field `ISTAT2` reader - Port input data (y = 0..15)"]
-        pub type Istat2R = crate::BitReader;
+        pub use Istat0R as Istat2R;
         #[doc = "Field `ISTAT3` reader - Port input data (y = 0..15)"]
-        pub type Istat3R = crate::BitReader;
+        pub use Istat0R as Istat3R;
         #[doc = "Field `ISTAT4` reader - Port input data (y = 0..15)"]
-        pub type Istat4R = crate::BitReader;
+        pub use Istat0R as Istat4R;
         #[doc = "Field `ISTAT5` reader - Port input data (y = 0..15)"]
-        pub type Istat5R = crate::BitReader;
+        pub use Istat0R as Istat5R;
         #[doc = "Field `ISTAT6` reader - Port input data (y = 0..15)"]
-        pub type Istat6R = crate::BitReader;
+        pub use Istat0R as Istat6R;
         #[doc = "Field `ISTAT7` reader - Port input data (y = 0..15)"]
-        pub type Istat7R = crate::BitReader;
+        pub use Istat0R as Istat7R;
         #[doc = "Field `ISTAT8` reader - Port input data (y = 0..15)"]
-        pub type Istat8R = crate::BitReader;
+        pub use Istat0R as Istat8R;
         #[doc = "Field `ISTAT9` reader - Port input data (y = 0..15)"]
-        pub type Istat9R = crate::BitReader;
+        pub use Istat0R as Istat9R;
         #[doc = "Field `ISTAT10` reader - Port input data (y = 0..15)"]
-        pub type Istat10R = crate::BitReader;
+        pub use Istat0R as Istat10R;
         #[doc = "Field `ISTAT11` reader - Port input data (y = 0..15)"]
-        pub type Istat11R = crate::BitReader;
+        pub use Istat0R as Istat11R;
         #[doc = "Field `ISTAT12` reader - Port input data (y = 0..15)"]
-        pub type Istat12R = crate::BitReader;
+        pub use Istat0R as Istat12R;
         #[doc = "Field `ISTAT13` reader - Port input data (y = 0..15)"]
-        pub type Istat13R = crate::BitReader;
+        pub use Istat0R as Istat13R;
         #[doc = "Field `ISTAT14` reader - Port input data (y = 0..15)"]
-        pub type Istat14R = crate::BitReader;
+        pub use Istat0R as Istat14R;
         #[doc = "Field `ISTAT15` reader - Port input data (y = 0..15)"]
-        pub type Istat15R = crate::BitReader;
+        pub use Istat0R as Istat15R;
         impl R {
             #[doc = "Bit 0 - Port input data (y = 0..15)"]
             #[inline(always)]
@@ -22125,70 +24186,119 @@ pub mod gpiof {
         pub type R = crate::R<OctlSpec>;
         #[doc = "Register `OCTL` writer"]
         pub type W = crate::W<OctlSpec>;
+        #[doc = "Port output data (y = 0..15)\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Octl0 {
+            #[doc = "0: Output level low"]
+            Low = 0,
+            #[doc = "1: Output level high"]
+            High = 1,
+        }
+        impl From<Octl0> for bool {
+            #[inline(always)]
+            fn from(variant: Octl0) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `OCTL0` reader - Port output data (y = 0..15)"]
-        pub type Octl0R = crate::BitReader;
+        pub type Octl0R = crate::BitReader<Octl0>;
+        impl Octl0R {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Octl0 {
+                match self.bits {
+                    false => Octl0::Low,
+                    true => Octl0::High,
+                }
+            }
+            #[doc = "Output level low"]
+            #[inline(always)]
+            pub fn is_low(&self) -> bool {
+                *self == Octl0::Low
+            }
+            #[doc = "Output level high"]
+            #[inline(always)]
+            pub fn is_high(&self) -> bool {
+                *self == Octl0::High
+            }
+        }
         #[doc = "Field `OCTL0` writer - Port output data (y = 0..15)"]
-        pub type Octl0W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type Octl0W<'a, REG> = crate::BitWriter<'a, REG, Octl0>;
+        impl<'a, REG> Octl0W<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Output level low"]
+            #[inline(always)]
+            pub fn low(self) -> &'a mut crate::W<REG> {
+                self.variant(Octl0::Low)
+            }
+            #[doc = "Output level high"]
+            #[inline(always)]
+            pub fn high(self) -> &'a mut crate::W<REG> {
+                self.variant(Octl0::High)
+            }
+        }
         #[doc = "Field `OCTL1` reader - Port output data (y = 0..15)"]
-        pub type Octl1R = crate::BitReader;
-        #[doc = "Field `OCTL1` writer - Port output data (y = 0..15)"]
-        pub type Octl1W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Octl0R as Octl1R;
         #[doc = "Field `OCTL2` reader - Port output data (y = 0..15)"]
-        pub type Octl2R = crate::BitReader;
-        #[doc = "Field `OCTL2` writer - Port output data (y = 0..15)"]
-        pub type Octl2W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Octl0R as Octl2R;
         #[doc = "Field `OCTL3` reader - Port output data (y = 0..15)"]
-        pub type Octl3R = crate::BitReader;
-        #[doc = "Field `OCTL3` writer - Port output data (y = 0..15)"]
-        pub type Octl3W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Octl0R as Octl3R;
         #[doc = "Field `OCTL4` reader - Port output data (y = 0..15)"]
-        pub type Octl4R = crate::BitReader;
-        #[doc = "Field `OCTL4` writer - Port output data (y = 0..15)"]
-        pub type Octl4W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Octl0R as Octl4R;
         #[doc = "Field `OCTL5` reader - Port output data (y = 0..15)"]
-        pub type Octl5R = crate::BitReader;
-        #[doc = "Field `OCTL5` writer - Port output data (y = 0..15)"]
-        pub type Octl5W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Octl0R as Octl5R;
         #[doc = "Field `OCTL6` reader - Port output data (y = 0..15)"]
-        pub type Octl6R = crate::BitReader;
-        #[doc = "Field `OCTL6` writer - Port output data (y = 0..15)"]
-        pub type Octl6W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Octl0R as Octl6R;
         #[doc = "Field `OCTL7` reader - Port output data (y = 0..15)"]
-        pub type Octl7R = crate::BitReader;
-        #[doc = "Field `OCTL7` writer - Port output data (y = 0..15)"]
-        pub type Octl7W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Octl0R as Octl7R;
         #[doc = "Field `OCTL8` reader - Port output data (y = 0..15)"]
-        pub type Octl8R = crate::BitReader;
-        #[doc = "Field `OCTL8` writer - Port output data (y = 0..15)"]
-        pub type Octl8W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Octl0R as Octl8R;
         #[doc = "Field `OCTL9` reader - Port output data (y = 0..15)"]
-        pub type Octl9R = crate::BitReader;
-        #[doc = "Field `OCTL9` writer - Port output data (y = 0..15)"]
-        pub type Octl9W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Octl0R as Octl9R;
         #[doc = "Field `OCTL10` reader - Port output data (y = 0..15)"]
-        pub type Octl10R = crate::BitReader;
-        #[doc = "Field `OCTL10` writer - Port output data (y = 0..15)"]
-        pub type Octl10W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Octl0R as Octl10R;
         #[doc = "Field `OCTL11` reader - Port output data (y = 0..15)"]
-        pub type Octl11R = crate::BitReader;
-        #[doc = "Field `OCTL11` writer - Port output data (y = 0..15)"]
-        pub type Octl11W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Octl0R as Octl11R;
         #[doc = "Field `OCTL12` reader - Port output data (y = 0..15)"]
-        pub type Octl12R = crate::BitReader;
-        #[doc = "Field `OCTL12` writer - Port output data (y = 0..15)"]
-        pub type Octl12W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Octl0R as Octl12R;
         #[doc = "Field `OCTL13` reader - Port output data (y = 0..15)"]
-        pub type Octl13R = crate::BitReader;
-        #[doc = "Field `OCTL13` writer - Port output data (y = 0..15)"]
-        pub type Octl13W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Octl0R as Octl13R;
         #[doc = "Field `OCTL14` reader - Port output data (y = 0..15)"]
-        pub type Octl14R = crate::BitReader;
-        #[doc = "Field `OCTL14` writer - Port output data (y = 0..15)"]
-        pub type Octl14W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Octl0R as Octl14R;
         #[doc = "Field `OCTL15` reader - Port output data (y = 0..15)"]
-        pub type Octl15R = crate::BitReader;
+        pub use Octl0R as Octl15R;
+        #[doc = "Field `OCTL1` writer - Port output data (y = 0..15)"]
+        pub use Octl0W as Octl1W;
+        #[doc = "Field `OCTL2` writer - Port output data (y = 0..15)"]
+        pub use Octl0W as Octl2W;
+        #[doc = "Field `OCTL3` writer - Port output data (y = 0..15)"]
+        pub use Octl0W as Octl3W;
+        #[doc = "Field `OCTL4` writer - Port output data (y = 0..15)"]
+        pub use Octl0W as Octl4W;
+        #[doc = "Field `OCTL5` writer - Port output data (y = 0..15)"]
+        pub use Octl0W as Octl5W;
+        #[doc = "Field `OCTL6` writer - Port output data (y = 0..15)"]
+        pub use Octl0W as Octl6W;
+        #[doc = "Field `OCTL7` writer - Port output data (y = 0..15)"]
+        pub use Octl0W as Octl7W;
+        #[doc = "Field `OCTL8` writer - Port output data (y = 0..15)"]
+        pub use Octl0W as Octl8W;
+        #[doc = "Field `OCTL9` writer - Port output data (y = 0..15)"]
+        pub use Octl0W as Octl9W;
+        #[doc = "Field `OCTL10` writer - Port output data (y = 0..15)"]
+        pub use Octl0W as Octl10W;
+        #[doc = "Field `OCTL11` writer - Port output data (y = 0..15)"]
+        pub use Octl0W as Octl11W;
+        #[doc = "Field `OCTL12` writer - Port output data (y = 0..15)"]
+        pub use Octl0W as Octl12W;
+        #[doc = "Field `OCTL13` writer - Port output data (y = 0..15)"]
+        pub use Octl0W as Octl13W;
+        #[doc = "Field `OCTL14` writer - Port output data (y = 0..15)"]
+        pub use Octl0W as Octl14W;
         #[doc = "Field `OCTL15` writer - Port output data (y = 0..15)"]
-        pub type Octl15W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Octl0W as Octl15W;
         impl R {
             #[doc = "Bit 0 - Port output data (y = 0..15)"]
             #[inline(always)]
@@ -22374,70 +24484,114 @@ pub mod gpiof {
     pub mod bop {
         #[doc = "Register `BOP` writer"]
         pub type W = crate::W<BopSpec>;
+        #[doc = "Port x set bit y (y= 0..15)\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Bop0w {
+            #[doc = "1: Set the corresponding output bit"]
+            Set = 1,
+        }
+        impl From<Bop0w> for bool {
+            #[inline(always)]
+            fn from(variant: Bop0w) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `BOP0` writer - Port x set bit y (y= 0..15)"]
-        pub type Bop0W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type Bop0W<'a, REG> = crate::BitWriter<'a, REG, Bop0w>;
+        impl<'a, REG> Bop0W<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Set the corresponding output bit"]
+            #[inline(always)]
+            pub fn set_(self) -> &'a mut crate::W<REG> {
+                self.variant(Bop0w::Set)
+            }
+        }
         #[doc = "Field `BOP1` writer - Port x set bit y (y= 0..15)"]
-        pub type Bop1W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Bop0W as Bop1W;
         #[doc = "Field `BOP2` writer - Port x set bit y (y= 0..15)"]
-        pub type Bop2W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Bop0W as Bop2W;
         #[doc = "Field `BOP3` writer - Port x set bit y (y= 0..15)"]
-        pub type Bop3W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Bop0W as Bop3W;
         #[doc = "Field `BOP4` writer - Port x set bit y (y= 0..15)"]
-        pub type Bop4W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Bop0W as Bop4W;
         #[doc = "Field `BOP5` writer - Port x set bit y (y= 0..15)"]
-        pub type Bop5W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Bop0W as Bop5W;
         #[doc = "Field `BOP6` writer - Port x set bit y (y= 0..15)"]
-        pub type Bop6W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Bop0W as Bop6W;
         #[doc = "Field `BOP7` writer - Port x set bit y (y= 0..15)"]
-        pub type Bop7W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Bop0W as Bop7W;
         #[doc = "Field `BOP8` writer - Port x set bit y (y= 0..15)"]
-        pub type Bop8W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Bop0W as Bop8W;
         #[doc = "Field `BOP9` writer - Port x set bit y (y= 0..15)"]
-        pub type Bop9W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Bop0W as Bop9W;
         #[doc = "Field `BOP10` writer - Port x set bit y (y= 0..15)"]
-        pub type Bop10W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Bop0W as Bop10W;
         #[doc = "Field `BOP11` writer - Port x set bit y (y= 0..15)"]
-        pub type Bop11W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Bop0W as Bop11W;
         #[doc = "Field `BOP12` writer - Port x set bit y (y= 0..15)"]
-        pub type Bop12W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Bop0W as Bop12W;
         #[doc = "Field `BOP13` writer - Port x set bit y (y= 0..15)"]
-        pub type Bop13W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Bop0W as Bop13W;
         #[doc = "Field `BOP14` writer - Port x set bit y (y= 0..15)"]
-        pub type Bop14W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Bop0W as Bop14W;
         #[doc = "Field `BOP15` writer - Port x set bit y (y= 0..15)"]
-        pub type Bop15W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Bop0W as Bop15W;
+        #[doc = "Port x set bit y (y= 0..15)\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Cr0w {
+            #[doc = "1: Clear the corresponding output bit"]
+            Reset = 1,
+        }
+        impl From<Cr0w> for bool {
+            #[inline(always)]
+            fn from(variant: Cr0w) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `CR0` writer - Port x set bit y (y= 0..15)"]
-        pub type Cr0W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type Cr0W<'a, REG> = crate::BitWriter<'a, REG, Cr0w>;
+        impl<'a, REG> Cr0W<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Clear the corresponding output bit"]
+            #[inline(always)]
+            pub fn reset(self) -> &'a mut crate::W<REG> {
+                self.variant(Cr0w::Reset)
+            }
+        }
         #[doc = "Field `CR1` writer - Port x reset bit y (y = 0..15)"]
-        pub type Cr1W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr1W;
         #[doc = "Field `CR2` writer - Port x reset bit y (y = 0..15)"]
-        pub type Cr2W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr2W;
         #[doc = "Field `CR3` writer - Port x reset bit y (y = 0..15)"]
-        pub type Cr3W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr3W;
         #[doc = "Field `CR4` writer - Port x reset bit y (y = 0..15)"]
-        pub type Cr4W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr4W;
         #[doc = "Field `CR5` writer - Port x reset bit y (y = 0..15)"]
-        pub type Cr5W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr5W;
         #[doc = "Field `CR6` writer - Port x reset bit y (y = 0..15)"]
-        pub type Cr6W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr6W;
         #[doc = "Field `CR7` writer - Port x reset bit y (y = 0..15)"]
-        pub type Cr7W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr7W;
         #[doc = "Field `CR8` writer - Port x reset bit y (y = 0..15)"]
-        pub type Cr8W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr8W;
         #[doc = "Field `CR9` writer - Port x reset bit y (y = 0..15)"]
-        pub type Cr9W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr9W;
         #[doc = "Field `CR10` writer - Port x reset bit y (y = 0..15)"]
-        pub type Cr10W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr10W;
         #[doc = "Field `CR11` writer - Port x reset bit y (y = 0..15)"]
-        pub type Cr11W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr11W;
         #[doc = "Field `CR12` writer - Port x reset bit y (y = 0..15)"]
-        pub type Cr12W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr12W;
         #[doc = "Field `CR13` writer - Port x reset bit y (y = 0..15)"]
-        pub type Cr13W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr13W;
         #[doc = "Field `CR14` writer - Port x reset bit y (y = 0..15)"]
-        pub type Cr14W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr14W;
         #[doc = "Field `CR15` writer - Port x reset bit y (y = 0..15)"]
-        pub type Cr15W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr15W;
         impl W {
             #[doc = "Bit 0 - Port x set bit y (y= 0..15)"]
             #[inline(always)]
@@ -22619,38 +24773,60 @@ pub mod gpiof {
     pub mod bc {
         #[doc = "Register `BC` writer"]
         pub type W = crate::W<BcSpec>;
+        #[doc = "Port x Reset bit y\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Cr0w {
+            #[doc = "1: Clear the corresponding output bit"]
+            Reset = 1,
+        }
+        impl From<Cr0w> for bool {
+            #[inline(always)]
+            fn from(variant: Cr0w) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `CR0` writer - Port x Reset bit y"]
-        pub type Cr0W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type Cr0W<'a, REG> = crate::BitWriter<'a, REG, Cr0w>;
+        impl<'a, REG> Cr0W<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Clear the corresponding output bit"]
+            #[inline(always)]
+            pub fn reset(self) -> &'a mut crate::W<REG> {
+                self.variant(Cr0w::Reset)
+            }
+        }
         #[doc = "Field `CR1` writer - Port x Reset bit y"]
-        pub type Cr1W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr1W;
         #[doc = "Field `CR2` writer - Port x Reset bit y"]
-        pub type Cr2W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr2W;
         #[doc = "Field `CR3` writer - Port x Reset bit y"]
-        pub type Cr3W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr3W;
         #[doc = "Field `CR4` writer - Port x Reset bit y"]
-        pub type Cr4W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr4W;
         #[doc = "Field `CR5` writer - Port x Reset bit y"]
-        pub type Cr5W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr5W;
         #[doc = "Field `CR6` writer - Port x Reset bit y"]
-        pub type Cr6W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr6W;
         #[doc = "Field `CR7` writer - Port x Reset bit y"]
-        pub type Cr7W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr7W;
         #[doc = "Field `CR8` writer - Port x Reset bit y"]
-        pub type Cr8W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr8W;
         #[doc = "Field `CR9` writer - Port x Reset bit y"]
-        pub type Cr9W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr9W;
         #[doc = "Field `CR10` writer - Port x Reset bit y"]
-        pub type Cr10W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr10W;
         #[doc = "Field `CR11` writer - Port x Reset bit y"]
-        pub type Cr11W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr11W;
         #[doc = "Field `CR12` writer - Port x Reset bit y"]
-        pub type Cr12W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr12W;
         #[doc = "Field `CR13` writer - Port x Reset bit y"]
-        pub type Cr13W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr13W;
         #[doc = "Field `CR14` writer - Port x Reset bit y"]
-        pub type Cr14W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr14W;
         #[doc = "Field `CR15` writer - Port x Reset bit y"]
-        pub type Cr15W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Cr0W as Cr15W;
         impl W {
             #[doc = "Bit 0 - Port x Reset bit y"]
             #[inline(always)]
@@ -22752,38 +24928,60 @@ pub mod gpiof {
     pub mod tg {
         #[doc = "Register `TG` writer"]
         pub type W = crate::W<TgSpec>;
+        #[doc = "Port toggle bit\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Tg0w {
+            #[doc = "1: Toggle the corresponding output bit"]
+            Toggle = 1,
+        }
+        impl From<Tg0w> for bool {
+            #[inline(always)]
+            fn from(variant: Tg0w) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `TG0` writer - Port toggle bit"]
-        pub type Tg0W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type Tg0W<'a, REG> = crate::BitWriter<'a, REG, Tg0w>;
+        impl<'a, REG> Tg0W<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Toggle the corresponding output bit"]
+            #[inline(always)]
+            pub fn toggle(self) -> &'a mut crate::W<REG> {
+                self.variant(Tg0w::Toggle)
+            }
+        }
         #[doc = "Field `TG1` writer - Port toggle bit"]
-        pub type Tg1W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Tg0W as Tg1W;
         #[doc = "Field `TG2` writer - Port toggle bit"]
-        pub type Tg2W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Tg0W as Tg2W;
         #[doc = "Field `TG3` writer - Port toggle bit"]
-        pub type Tg3W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Tg0W as Tg3W;
         #[doc = "Field `TG4` writer - Port toggle bit"]
-        pub type Tg4W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Tg0W as Tg4W;
         #[doc = "Field `TG5` writer - Port toggle bit"]
-        pub type Tg5W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Tg0W as Tg5W;
         #[doc = "Field `TG6` writer - Port toggle bit"]
-        pub type Tg6W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Tg0W as Tg6W;
         #[doc = "Field `TG7` writer - Port toggle bit"]
-        pub type Tg7W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Tg0W as Tg7W;
         #[doc = "Field `TG8` writer - Port toggle bit"]
-        pub type Tg8W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Tg0W as Tg8W;
         #[doc = "Field `TG9` writer - Port toggle bit"]
-        pub type Tg9W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Tg0W as Tg9W;
         #[doc = "Field `TG10` writer - Port toggle bit"]
-        pub type Tg10W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Tg0W as Tg10W;
         #[doc = "Field `TG11` writer - Port toggle bit"]
-        pub type Tg11W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Tg0W as Tg11W;
         #[doc = "Field `TG12` writer - Port toggle bit"]
-        pub type Tg12W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Tg0W as Tg12W;
         #[doc = "Field `TG13` writer - Port toggle bit"]
-        pub type Tg13W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Tg0W as Tg13W;
         #[doc = "Field `TG14` writer - Port toggle bit"]
-        pub type Tg14W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Tg0W as Tg14W;
         #[doc = "Field `TG15` writer - Port toggle bit"]
-        pub type Tg15W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Tg0W as Tg15W;
         impl W {
             #[doc = "Bit 0 - Port toggle bit"]
             #[inline(always)]
@@ -24778,26 +26976,75 @@ pub mod rcu {
         pub type Sram1spenR = crate::BitReader;
         #[doc = "Field `SRAM1SPEN` writer - SRAM1 interface clock enable"]
         pub type Sram1spenW<'a, REG> = crate::BitWriter<'a, REG>;
+        #[doc = "GPIO port A clock enable\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Paen {
+            #[doc = "0: GPIO port clock disabled"]
+            Disabled = 0,
+            #[doc = "1: GPIO port clock enabled"]
+            Enabled = 1,
+        }
+        impl From<Paen> for bool {
+            #[inline(always)]
+            fn from(variant: Paen) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `PAEN` reader - GPIO port A clock enable"]
-        pub type PaenR = crate::BitReader;
+        pub type PaenR = crate::BitReader<Paen>;
+        impl PaenR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Paen {
+                match self.bits {
+                    false => Paen::Disabled,
+                    true => Paen::Enabled,
+                }
+            }
+            #[doc = "GPIO port clock disabled"]
+            #[inline(always)]
+            pub fn is_disabled(&self) -> bool {
+                *self == Paen::Disabled
+            }
+            #[doc = "GPIO port clock enabled"]
+            #[inline(always)]
+            pub fn is_enabled(&self) -> bool {
+                *self == Paen::Enabled
+            }
+        }
         #[doc = "Field `PAEN` writer - GPIO port A clock enable"]
-        pub type PaenW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type PaenW<'a, REG> = crate::BitWriter<'a, REG, Paen>;
+        impl<'a, REG> PaenW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "GPIO port clock disabled"]
+            #[inline(always)]
+            pub fn disabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Paen::Disabled)
+            }
+            #[doc = "GPIO port clock enabled"]
+            #[inline(always)]
+            pub fn enabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Paen::Enabled)
+            }
+        }
         #[doc = "Field `PBEN` reader - GPIO port B clock enable"]
-        pub type PbenR = crate::BitReader;
-        #[doc = "Field `PBEN` writer - GPIO port B clock enable"]
-        pub type PbenW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use PaenR as PbenR;
         #[doc = "Field `PCEN` reader - GPIO port C clock enable"]
-        pub type PcenR = crate::BitReader;
-        #[doc = "Field `PCEN` writer - GPIO port C clock enable"]
-        pub type PcenW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use PaenR as PcenR;
         #[doc = "Field `PDEN` reader - GPIO port D clock enable"]
-        pub type PdenR = crate::BitReader;
-        #[doc = "Field `PDEN` writer - GPIO port D clock enable"]
-        pub type PdenW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use PaenR as PdenR;
         #[doc = "Field `PFEN` reader - GPIO port F clock enable"]
-        pub type PfenR = crate::BitReader;
+        pub use PaenR as PfenR;
+        #[doc = "Field `PBEN` writer - GPIO port B clock enable"]
+        pub use PaenW as PbenW;
+        #[doc = "Field `PCEN` writer - GPIO port C clock enable"]
+        pub use PaenW as PcenW;
+        #[doc = "Field `PDEN` writer - GPIO port D clock enable"]
+        pub use PaenW as PdenW;
         #[doc = "Field `PFEN` writer - GPIO port F clock enable"]
-        pub type PfenW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use PaenW as PfenW;
         impl R {
             #[doc = "Bit 0 - DMA clock enable"]
             #[inline(always)]

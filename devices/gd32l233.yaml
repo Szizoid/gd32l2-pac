@@ -1,5 +1,10 @@
 _svd: ../target/generate/GD32L23x.svd
 
+_include:
+  - gd32l233/interrupts.yaml
+  - ../peripherals/gpio/gpio.yaml
+  - ../peripherals/rcu/rcu_l2.yaml
+
 _modify:
   cpu:
     # GD32L233RC has no FPU (Keil device description).
