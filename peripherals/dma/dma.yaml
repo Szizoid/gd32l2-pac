@@ -1,0 +1,41 @@
+# GD32L23x User Manual Rev2.6, sections 11.5.1–11.5.4.
+DMA:
+  INTF:
+    "GIF*":
+      NoEvent: [0, "No channel event"]
+      Event: [1, "A channel event occurred"]
+    "FTFIF*":
+      NotComplete: [0, "No transfer-complete event"]
+      Complete: [1, "Transfer complete"]
+    "HTFIF*":
+      NotHalf: [0, "No half-transfer event"]
+      Half: [1, "Half transfer complete"]
+    "ERRIF*":
+      NoError: [0, "No transfer error"]
+      Error: [1, "Transfer error"]
+  INTC:
+    "GIFC*":
+      Clear: [1, "Clear all interrupt flags for this channel"]
+    "FTFIFC*,HTFIFC*,ERRIFC*":
+      Clear: [1, "Clear the corresponding interrupt flag"]
+  "CH[0-6]CTL":
+    "M2M,CMEN,ERRIE,HTFIE,FTFIE,CHEN":
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+    PRIO:
+      Low: [0, "Low priority"]
+      Medium: [1, "Medium priority"]
+      High: [2, "High priority"]
+      VeryHigh: [3, "Very high priority"]
+    "[MP]WIDTH":
+      Bits8: [0, "8-bit transfers"]
+      Bits16: [1, "16-bit transfers"]
+      Bits32: [2, "32-bit transfers"]
+    "[MP]NAGA":
+      Fixed: [0, "Keep the address fixed"]
+      Increment: [1, "Increment the address after each transfer"]
+    DIR:
+      FromPeripheral: [0, "Read from the peripheral address"]
+      FromMemory: [1, "Read from the memory address"]
+  "CH[0-6]CNT":
+    CNT: [0, 0xFFFF]

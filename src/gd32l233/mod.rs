@@ -3706,62 +3706,198 @@ pub mod dma {
     pub mod intf {
         #[doc = "Register `INTF` reader"]
         pub type R = crate::R<IntfSpec>;
+        #[doc = "Channel 0 Global interrupt flag\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Gif0 {
+            #[doc = "0: No channel event"]
+            NoEvent = 0,
+            #[doc = "1: A channel event occurred"]
+            Event = 1,
+        }
+        impl From<Gif0> for bool {
+            #[inline(always)]
+            fn from(variant: Gif0) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `GIF0` reader - Channel 0 Global interrupt flag"]
-        pub type Gif0R = crate::BitReader;
+        pub type Gif0R = crate::BitReader<Gif0>;
+        impl Gif0R {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Gif0 {
+                match self.bits {
+                    false => Gif0::NoEvent,
+                    true => Gif0::Event,
+                }
+            }
+            #[doc = "No channel event"]
+            #[inline(always)]
+            pub fn is_no_event(&self) -> bool {
+                *self == Gif0::NoEvent
+            }
+            #[doc = "A channel event occurred"]
+            #[inline(always)]
+            pub fn is_event(&self) -> bool {
+                *self == Gif0::Event
+            }
+        }
+        #[doc = "Channel 0 Full Transfer Finish flag\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Ftfif0 {
+            #[doc = "0: No transfer-complete event"]
+            NotComplete = 0,
+            #[doc = "1: Transfer complete"]
+            Complete = 1,
+        }
+        impl From<Ftfif0> for bool {
+            #[inline(always)]
+            fn from(variant: Ftfif0) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `FTFIF0` reader - Channel 0 Full Transfer Finish flag"]
-        pub type Ftfif0R = crate::BitReader;
+        pub type Ftfif0R = crate::BitReader<Ftfif0>;
+        impl Ftfif0R {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Ftfif0 {
+                match self.bits {
+                    false => Ftfif0::NotComplete,
+                    true => Ftfif0::Complete,
+                }
+            }
+            #[doc = "No transfer-complete event"]
+            #[inline(always)]
+            pub fn is_not_complete(&self) -> bool {
+                *self == Ftfif0::NotComplete
+            }
+            #[doc = "Transfer complete"]
+            #[inline(always)]
+            pub fn is_complete(&self) -> bool {
+                *self == Ftfif0::Complete
+            }
+        }
+        #[doc = "Channel 0 Half Transfer Finish flag\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Htfif0 {
+            #[doc = "0: No half-transfer event"]
+            NotHalf = 0,
+            #[doc = "1: Half transfer complete"]
+            Half = 1,
+        }
+        impl From<Htfif0> for bool {
+            #[inline(always)]
+            fn from(variant: Htfif0) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `HTFIF0` reader - Channel 0 Half Transfer Finish flag"]
-        pub type Htfif0R = crate::BitReader;
+        pub type Htfif0R = crate::BitReader<Htfif0>;
+        impl Htfif0R {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Htfif0 {
+                match self.bits {
+                    false => Htfif0::NotHalf,
+                    true => Htfif0::Half,
+                }
+            }
+            #[doc = "No half-transfer event"]
+            #[inline(always)]
+            pub fn is_not_half(&self) -> bool {
+                *self == Htfif0::NotHalf
+            }
+            #[doc = "Half transfer complete"]
+            #[inline(always)]
+            pub fn is_half(&self) -> bool {
+                *self == Htfif0::Half
+            }
+        }
+        #[doc = "Channel 0 Error flag\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Errif0 {
+            #[doc = "0: No transfer error"]
+            NoError = 0,
+            #[doc = "1: Transfer error"]
+            Error = 1,
+        }
+        impl From<Errif0> for bool {
+            #[inline(always)]
+            fn from(variant: Errif0) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `ERRIF0` reader - Channel 0 Error flag"]
-        pub type Errif0R = crate::BitReader;
-        #[doc = "Field `GIF1` reader - Channel 1 Global interrupt flag"]
-        pub type Gif1R = crate::BitReader;
-        #[doc = "Field `FTFIF1` reader - Channel 1 Full Transfer Finish flag"]
-        pub type Ftfif1R = crate::BitReader;
-        #[doc = "Field `HTFIF1` reader - Channel 1 Half Transfer Finish flag"]
-        pub type Htfif1R = crate::BitReader;
+        pub type Errif0R = crate::BitReader<Errif0>;
+        impl Errif0R {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Errif0 {
+                match self.bits {
+                    false => Errif0::NoError,
+                    true => Errif0::Error,
+                }
+            }
+            #[doc = "No transfer error"]
+            #[inline(always)]
+            pub fn is_no_error(&self) -> bool {
+                *self == Errif0::NoError
+            }
+            #[doc = "Transfer error"]
+            #[inline(always)]
+            pub fn is_error(&self) -> bool {
+                *self == Errif0::Error
+            }
+        }
         #[doc = "Field `ERRIF1` reader - Channel 1 Error flag"]
-        pub type Errif1R = crate::BitReader;
-        #[doc = "Field `GIF2` reader - Channel 2 Global interrupt flag"]
-        pub type Gif2R = crate::BitReader;
-        #[doc = "Field `FTFIF2` reader - Channel 2 Full Transfer Finish flag"]
-        pub type Ftfif2R = crate::BitReader;
-        #[doc = "Field `HTFIF2` reader - Channel 2 Half Transfer Finish flag"]
-        pub type Htfif2R = crate::BitReader;
+        pub use Errif0R as Errif1R;
         #[doc = "Field `ERRIF2` reader - Channel 2 Error flag"]
-        pub type Errif2R = crate::BitReader;
-        #[doc = "Field `GIF3` reader - Channel 3 Global interrupt flag"]
-        pub type Gif3R = crate::BitReader;
-        #[doc = "Field `FTFIF3` reader - Channel 3 Full Transfer Finish flag"]
-        pub type Ftfif3R = crate::BitReader;
-        #[doc = "Field `HTFIF3` reader - Channel 3 Half Transfer Finish flag"]
-        pub type Htfif3R = crate::BitReader;
+        pub use Errif0R as Errif2R;
         #[doc = "Field `ERRIF3` reader - Channel 3 Error flag"]
-        pub type Errif3R = crate::BitReader;
-        #[doc = "Field `GIF4` reader - Channel 4 Global interrupt flag"]
-        pub type Gif4R = crate::BitReader;
-        #[doc = "Field `FTFIF4` reader - Channel 4 Full Transfer Finish flag"]
-        pub type Ftfif4R = crate::BitReader;
-        #[doc = "Field `HTFIF4` reader - Channel 4 Half Transfer Finish flag"]
-        pub type Htfif4R = crate::BitReader;
+        pub use Errif0R as Errif3R;
         #[doc = "Field `ERRIF4` reader - Channel 4 Error flag"]
-        pub type Errif4R = crate::BitReader;
-        #[doc = "Field `GIF5` reader - Channel 5 Global interrupt flag"]
-        pub type Gif5R = crate::BitReader;
-        #[doc = "Field `FTFIF5` reader - Channel 5 Full Transfer Finish flag"]
-        pub type Ftfif5R = crate::BitReader;
-        #[doc = "Field `HTFIF5` reader - Channel 5 Half Transfer Finish flag"]
-        pub type Htfif5R = crate::BitReader;
+        pub use Errif0R as Errif4R;
         #[doc = "Field `ERRIF5` reader - Channel 5 Error flag"]
-        pub type Errif5R = crate::BitReader;
-        #[doc = "Field `GIF6` reader - Channel 6 Global interrupt flag"]
-        pub type Gif6R = crate::BitReader;
-        #[doc = "Field `FTFIF6` reader - Channel 6 Full Transfer Finish flag"]
-        pub type Ftfif6R = crate::BitReader;
-        #[doc = "Field `HTFIF6` reader - Channel 6 Half Transfer Finish flag"]
-        pub type Htfif6R = crate::BitReader;
+        pub use Errif0R as Errif5R;
         #[doc = "Field `ERRIF6` reader - Channel 6 Error flag"]
-        pub type Errif6R = crate::BitReader;
+        pub use Errif0R as Errif6R;
+        #[doc = "Field `FTFIF1` reader - Channel 1 Full Transfer Finish flag"]
+        pub use Ftfif0R as Ftfif1R;
+        #[doc = "Field `FTFIF2` reader - Channel 2 Full Transfer Finish flag"]
+        pub use Ftfif0R as Ftfif2R;
+        #[doc = "Field `FTFIF3` reader - Channel 3 Full Transfer Finish flag"]
+        pub use Ftfif0R as Ftfif3R;
+        #[doc = "Field `FTFIF4` reader - Channel 4 Full Transfer Finish flag"]
+        pub use Ftfif0R as Ftfif4R;
+        #[doc = "Field `FTFIF5` reader - Channel 5 Full Transfer Finish flag"]
+        pub use Ftfif0R as Ftfif5R;
+        #[doc = "Field `FTFIF6` reader - Channel 6 Full Transfer Finish flag"]
+        pub use Ftfif0R as Ftfif6R;
+        #[doc = "Field `GIF1` reader - Channel 1 Global interrupt flag"]
+        pub use Gif0R as Gif1R;
+        #[doc = "Field `GIF2` reader - Channel 2 Global interrupt flag"]
+        pub use Gif0R as Gif2R;
+        #[doc = "Field `GIF3` reader - Channel 3 Global interrupt flag"]
+        pub use Gif0R as Gif3R;
+        #[doc = "Field `GIF4` reader - Channel 4 Global interrupt flag"]
+        pub use Gif0R as Gif4R;
+        #[doc = "Field `GIF5` reader - Channel 5 Global interrupt flag"]
+        pub use Gif0R as Gif5R;
+        #[doc = "Field `GIF6` reader - Channel 6 Global interrupt flag"]
+        pub use Gif0R as Gif6R;
+        #[doc = "Field `HTFIF1` reader - Channel 1 Half Transfer Finish flag"]
+        pub use Htfif0R as Htfif1R;
+        #[doc = "Field `HTFIF2` reader - Channel 2 Half Transfer Finish flag"]
+        pub use Htfif0R as Htfif2R;
+        #[doc = "Field `HTFIF3` reader - Channel 3 Half Transfer Finish flag"]
+        pub use Htfif0R as Htfif3R;
+        #[doc = "Field `HTFIF4` reader - Channel 4 Half Transfer Finish flag"]
+        pub use Htfif0R as Htfif4R;
+        #[doc = "Field `HTFIF5` reader - Channel 5 Half Transfer Finish flag"]
+        pub use Htfif0R as Htfif5R;
+        #[doc = "Field `HTFIF6` reader - Channel 6 Half Transfer Finish flag"]
+        pub use Htfif0R as Htfif6R;
         impl R {
             #[doc = "Bit 0 - Channel 0 Global interrupt flag"]
             #[inline(always)]
@@ -3921,62 +4057,106 @@ pub mod dma {
     pub mod intc {
         #[doc = "Register `INTC` writer"]
         pub type W = crate::W<IntcSpec>;
+        #[doc = "Channel 0 Global interrupt flag clear\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Gifc0 {
+            #[doc = "1: Clear all interrupt flags for this channel"]
+            Clear = 1,
+        }
+        impl From<Gifc0> for bool {
+            #[inline(always)]
+            fn from(variant: Gifc0) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `GIFC0` writer - Channel 0 Global interrupt flag clear"]
-        pub type Gifc0W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type Gifc0W<'a, REG> = crate::BitWriter<'a, REG, Gifc0>;
+        impl<'a, REG> Gifc0W<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Clear all interrupt flags for this channel"]
+            #[inline(always)]
+            pub fn clear(self) -> &'a mut crate::W<REG> {
+                self.variant(Gifc0::Clear)
+            }
+        }
+        #[doc = "Channel 0 Full Transfer Finish clear\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Ftfifc0 {
+            #[doc = "1: Clear the corresponding interrupt flag"]
+            Clear = 1,
+        }
+        impl From<Ftfifc0> for bool {
+            #[inline(always)]
+            fn from(variant: Ftfifc0) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `FTFIFC0` writer - Channel 0 Full Transfer Finish clear"]
-        pub type Ftfifc0W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type Ftfifc0W<'a, REG> = crate::BitWriter<'a, REG, Ftfifc0>;
+        impl<'a, REG> Ftfifc0W<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Clear the corresponding interrupt flag"]
+            #[inline(always)]
+            pub fn clear(self) -> &'a mut crate::W<REG> {
+                self.variant(Ftfifc0::Clear)
+            }
+        }
         #[doc = "Field `HTFIFC0` writer - Channel 0 Half Transfer clear"]
-        pub type Htfifc0W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Ftfifc0W as Htfifc0W;
         #[doc = "Field `ERRIFC0` writer - Channel 0 Error clear"]
-        pub type Errifc0W<'a, REG> = crate::BitWriter<'a, REG>;
-        #[doc = "Field `GIFC1` writer - Channel 1 Global interrupt flag clear"]
-        pub type Gifc1W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Ftfifc0W as Errifc0W;
         #[doc = "Field `FTFIFC1` writer - Channel 1 Full Transfer Finish clear"]
-        pub type Ftfifc1W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Ftfifc0W as Ftfifc1W;
         #[doc = "Field `HTFIFC1` writer - Channel 1 Half Transfer clear"]
-        pub type Htfifc1W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Ftfifc0W as Htfifc1W;
         #[doc = "Field `ERRIFC1` writer - Channel 1 Error clear"]
-        pub type Errifc1W<'a, REG> = crate::BitWriter<'a, REG>;
-        #[doc = "Field `GIFC2` writer - Channel 2 Global interrupt flag clear"]
-        pub type Gifc2W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Ftfifc0W as Errifc1W;
         #[doc = "Field `FTFIFC2` writer - Channel 2 Full Transfer Finish clear"]
-        pub type Ftfifc2W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Ftfifc0W as Ftfifc2W;
         #[doc = "Field `HTFIFC2` writer - Channel 2 Half Transfer clear"]
-        pub type Htfifc2W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Ftfifc0W as Htfifc2W;
         #[doc = "Field `ERRIFC2` writer - Channel 2 Error clear"]
-        pub type Errifc2W<'a, REG> = crate::BitWriter<'a, REG>;
-        #[doc = "Field `GIFC3` writer - Channel 3 Global interrupt flag clear"]
-        pub type Gifc3W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Ftfifc0W as Errifc2W;
         #[doc = "Field `FTFIFC3` writer - Channel 3 Full Transfer Finish clear"]
-        pub type Ftfifc3W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Ftfifc0W as Ftfifc3W;
         #[doc = "Field `HTFIFC3` writer - Channel 3 Half Transfer clear"]
-        pub type Htfifc3W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Ftfifc0W as Htfifc3W;
         #[doc = "Field `ERRIFC3` writer - Channel 3 Error clear"]
-        pub type Errifc3W<'a, REG> = crate::BitWriter<'a, REG>;
-        #[doc = "Field `GIFC4` writer - Channel 4 Global interrupt flag clear"]
-        pub type Gifc4W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Ftfifc0W as Errifc3W;
         #[doc = "Field `FTFIFC4` writer - Channel 4 Full Transfer Finish clear"]
-        pub type Ftfifc4W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Ftfifc0W as Ftfifc4W;
         #[doc = "Field `HTFIFC4` writer - Channel 4 Half Transfer clear"]
-        pub type Htfifc4W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Ftfifc0W as Htfifc4W;
         #[doc = "Field `ERRIFC4` writer - Channel 4 Error clear"]
-        pub type Errifc4W<'a, REG> = crate::BitWriter<'a, REG>;
-        #[doc = "Field `GIFC5` writer - Channel 5 Global interrupt flag clear"]
-        pub type Gifc5W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Ftfifc0W as Errifc4W;
         #[doc = "Field `FTFIFC5` writer - Channel 5 Full Transfer Finish clear"]
-        pub type Ftfifc5W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Ftfifc0W as Ftfifc5W;
         #[doc = "Field `HTFIFC5` writer - Channel 4 Half Transfer clear"]
-        pub type Htfifc5W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Ftfifc0W as Htfifc5W;
         #[doc = "Field `ERRIFC5` writer - Channel 5 Error clear"]
-        pub type Errifc5W<'a, REG> = crate::BitWriter<'a, REG>;
-        #[doc = "Field `GIFC6` writer - Channel 6 Global interrupt flag clear"]
-        pub type Gifc6W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Ftfifc0W as Errifc5W;
         #[doc = "Field `FTFIFC6` writer - Channel 6 Full Transfer Finish clear"]
-        pub type Ftfifc6W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Ftfifc0W as Ftfifc6W;
         #[doc = "Field `HTFIFC6` writer - Channel 4 Half Transfer clear"]
-        pub type Htfifc6W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Ftfifc0W as Htfifc6W;
         #[doc = "Field `ERRIFC6` writer - Channel 6 Error clear"]
-        pub type Errifc6W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Ftfifc0W as Errifc6W;
+        #[doc = "Field `GIFC1` writer - Channel 1 Global interrupt flag clear"]
+        pub use Gifc0W as Gifc1W;
+        #[doc = "Field `GIFC2` writer - Channel 2 Global interrupt flag clear"]
+        pub use Gifc0W as Gifc2W;
+        #[doc = "Field `GIFC3` writer - Channel 3 Global interrupt flag clear"]
+        pub use Gifc0W as Gifc3W;
+        #[doc = "Field `GIFC4` writer - Channel 4 Global interrupt flag clear"]
+        pub use Gifc0W as Gifc4W;
+        #[doc = "Field `GIFC5` writer - Channel 5 Global interrupt flag clear"]
+        pub use Gifc0W as Gifc5W;
+        #[doc = "Field `GIFC6` writer - Channel 6 Global interrupt flag clear"]
+        pub use Gifc0W as Gifc6W;
         impl W {
             #[doc = "Bit 0 - Channel 0 Global interrupt flag clear"]
             #[inline(always)]
@@ -4140,54 +4320,352 @@ pub mod dma {
         pub type R = crate::R<Ch0ctlSpec>;
         #[doc = "Register `CH0CTL` writer"]
         pub type W = crate::W<Ch0ctlSpec>;
+        #[doc = "Channel enable\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Chen {
+            #[doc = "0: Disabled"]
+            Disabled = 0,
+            #[doc = "1: Enabled"]
+            Enabled = 1,
+        }
+        impl From<Chen> for bool {
+            #[inline(always)]
+            fn from(variant: Chen) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `CHEN` reader - Channel enable"]
-        pub type ChenR = crate::BitReader;
+        pub type ChenR = crate::BitReader<Chen>;
+        impl ChenR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Chen {
+                match self.bits {
+                    false => Chen::Disabled,
+                    true => Chen::Enabled,
+                }
+            }
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn is_disabled(&self) -> bool {
+                *self == Chen::Disabled
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn is_enabled(&self) -> bool {
+                *self == Chen::Enabled
+            }
+        }
         #[doc = "Field `CHEN` writer - Channel enable"]
-        pub type ChenW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type ChenW<'a, REG> = crate::BitWriter<'a, REG, Chen>;
+        impl<'a, REG> ChenW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn disabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Chen::Disabled)
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn enabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Chen::Enabled)
+            }
+        }
         #[doc = "Field `FTFIE` reader - Full Transfer Finish interrupt enable"]
-        pub type FtfieR = crate::BitReader;
-        #[doc = "Field `FTFIE` writer - Full Transfer Finish interrupt enable"]
-        pub type FtfieW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use ChenR as FtfieR;
         #[doc = "Field `HTFIE` reader - Half Transfer Finish interrupt enable"]
-        pub type HtfieR = crate::BitReader;
-        #[doc = "Field `HTFIE` writer - Half Transfer Finish interrupt enable"]
-        pub type HtfieW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use ChenR as HtfieR;
         #[doc = "Field `ERRIE` reader - Transfer access error interrupt enable"]
-        pub type ErrieR = crate::BitReader;
+        pub use ChenR as ErrieR;
+        #[doc = "Field `FTFIE` writer - Full Transfer Finish interrupt enable"]
+        pub use ChenW as FtfieW;
+        #[doc = "Field `HTFIE` writer - Half Transfer Finish interrupt enable"]
+        pub use ChenW as HtfieW;
         #[doc = "Field `ERRIE` writer - Transfer access error interrupt enable"]
-        pub type ErrieW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use ChenW as ErrieW;
+        #[doc = "Transfer direction\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Dir {
+            #[doc = "0: Read from the peripheral address"]
+            FromPeripheral = 0,
+            #[doc = "1: Read from the memory address"]
+            FromMemory = 1,
+        }
+        impl From<Dir> for bool {
+            #[inline(always)]
+            fn from(variant: Dir) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `DIR` reader - Transfer direction"]
-        pub type DirR = crate::BitReader;
+        pub type DirR = crate::BitReader<Dir>;
+        impl DirR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Dir {
+                match self.bits {
+                    false => Dir::FromPeripheral,
+                    true => Dir::FromMemory,
+                }
+            }
+            #[doc = "Read from the peripheral address"]
+            #[inline(always)]
+            pub fn is_from_peripheral(&self) -> bool {
+                *self == Dir::FromPeripheral
+            }
+            #[doc = "Read from the memory address"]
+            #[inline(always)]
+            pub fn is_from_memory(&self) -> bool {
+                *self == Dir::FromMemory
+            }
+        }
         #[doc = "Field `DIR` writer - Transfer direction"]
-        pub type DirW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type DirW<'a, REG> = crate::BitWriter<'a, REG, Dir>;
+        impl<'a, REG> DirW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Read from the peripheral address"]
+            #[inline(always)]
+            pub fn from_peripheral(self) -> &'a mut crate::W<REG> {
+                self.variant(Dir::FromPeripheral)
+            }
+            #[doc = "Read from the memory address"]
+            #[inline(always)]
+            pub fn from_memory(self) -> &'a mut crate::W<REG> {
+                self.variant(Dir::FromMemory)
+            }
+        }
         #[doc = "Field `CMEN` reader - Circular mode enable"]
-        pub type CmenR = crate::BitReader;
+        pub use ChenR as CmenR;
         #[doc = "Field `CMEN` writer - Circular mode enable"]
-        pub type CmenW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use ChenW as CmenW;
+        #[doc = "Next address generation algorithm of peripheral\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Pnaga {
+            #[doc = "0: Keep the address fixed"]
+            Fixed = 0,
+            #[doc = "1: Increment the address after each transfer"]
+            Increment = 1,
+        }
+        impl From<Pnaga> for bool {
+            #[inline(always)]
+            fn from(variant: Pnaga) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `PNAGA` reader - Next address generation algorithm of peripheral"]
-        pub type PnagaR = crate::BitReader;
+        pub type PnagaR = crate::BitReader<Pnaga>;
+        impl PnagaR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Pnaga {
+                match self.bits {
+                    false => Pnaga::Fixed,
+                    true => Pnaga::Increment,
+                }
+            }
+            #[doc = "Keep the address fixed"]
+            #[inline(always)]
+            pub fn is_fixed(&self) -> bool {
+                *self == Pnaga::Fixed
+            }
+            #[doc = "Increment the address after each transfer"]
+            #[inline(always)]
+            pub fn is_increment(&self) -> bool {
+                *self == Pnaga::Increment
+            }
+        }
         #[doc = "Field `PNAGA` writer - Next address generation algorithm of peripheral"]
-        pub type PnagaW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type PnagaW<'a, REG> = crate::BitWriter<'a, REG, Pnaga>;
+        impl<'a, REG> PnagaW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Keep the address fixed"]
+            #[inline(always)]
+            pub fn fixed(self) -> &'a mut crate::W<REG> {
+                self.variant(Pnaga::Fixed)
+            }
+            #[doc = "Increment the address after each transfer"]
+            #[inline(always)]
+            pub fn increment(self) -> &'a mut crate::W<REG> {
+                self.variant(Pnaga::Increment)
+            }
+        }
         #[doc = "Field `MNAGA` reader - Next address generation algorithm of memory"]
-        pub type MnagaR = crate::BitReader;
+        pub use PnagaR as MnagaR;
         #[doc = "Field `MNAGA` writer - Next address generation algorithm of memory"]
-        pub type MnagaW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use PnagaW as MnagaW;
+        #[doc = "Transfer data size of peripheral\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Pwidth {
+            #[doc = "0: 8-bit transfers"]
+            Bits8 = 0,
+            #[doc = "1: 16-bit transfers"]
+            Bits16 = 1,
+            #[doc = "2: 32-bit transfers"]
+            Bits32 = 2,
+        }
+        impl From<Pwidth> for u8 {
+            #[inline(always)]
+            fn from(variant: Pwidth) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Pwidth {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Pwidth {}
         #[doc = "Field `PWIDTH` reader - Transfer data size of peripheral"]
-        pub type PwidthR = crate::FieldReader;
+        pub type PwidthR = crate::FieldReader<Pwidth>;
+        impl PwidthR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Option<Pwidth> {
+                match self.bits {
+                    0 => Some(Pwidth::Bits8),
+                    1 => Some(Pwidth::Bits16),
+                    2 => Some(Pwidth::Bits32),
+                    _ => None,
+                }
+            }
+            #[doc = "8-bit transfers"]
+            #[inline(always)]
+            pub fn is_bits8(&self) -> bool {
+                *self == Pwidth::Bits8
+            }
+            #[doc = "16-bit transfers"]
+            #[inline(always)]
+            pub fn is_bits16(&self) -> bool {
+                *self == Pwidth::Bits16
+            }
+            #[doc = "32-bit transfers"]
+            #[inline(always)]
+            pub fn is_bits32(&self) -> bool {
+                *self == Pwidth::Bits32
+            }
+        }
         #[doc = "Field `PWIDTH` writer - Transfer data size of peripheral"]
-        pub type PwidthW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub type PwidthW<'a, REG> = crate::FieldWriter<'a, REG, 2, Pwidth>;
+        impl<'a, REG> PwidthW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "8-bit transfers"]
+            #[inline(always)]
+            pub fn bits8(self) -> &'a mut crate::W<REG> {
+                self.variant(Pwidth::Bits8)
+            }
+            #[doc = "16-bit transfers"]
+            #[inline(always)]
+            pub fn bits16(self) -> &'a mut crate::W<REG> {
+                self.variant(Pwidth::Bits16)
+            }
+            #[doc = "32-bit transfers"]
+            #[inline(always)]
+            pub fn bits32(self) -> &'a mut crate::W<REG> {
+                self.variant(Pwidth::Bits32)
+            }
+        }
         #[doc = "Field `MWIDTH` reader - Transfer data size of memory"]
-        pub type MwidthR = crate::FieldReader;
+        pub use PwidthR as MwidthR;
         #[doc = "Field `MWIDTH` writer - Transfer data size of memory"]
-        pub type MwidthW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use PwidthW as MwidthW;
+        #[doc = "Priority Level of this channel\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Prio {
+            #[doc = "0: Low priority"]
+            Low = 0,
+            #[doc = "1: Medium priority"]
+            Medium = 1,
+            #[doc = "2: High priority"]
+            High = 2,
+            #[doc = "3: Very high priority"]
+            VeryHigh = 3,
+        }
+        impl From<Prio> for u8 {
+            #[inline(always)]
+            fn from(variant: Prio) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Prio {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Prio {}
         #[doc = "Field `PRIO` reader - Priority Level of this channel"]
-        pub type PrioR = crate::FieldReader;
+        pub type PrioR = crate::FieldReader<Prio>;
+        impl PrioR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Prio {
+                match self.bits {
+                    0 => Prio::Low,
+                    1 => Prio::Medium,
+                    2 => Prio::High,
+                    3 => Prio::VeryHigh,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "Low priority"]
+            #[inline(always)]
+            pub fn is_low(&self) -> bool {
+                *self == Prio::Low
+            }
+            #[doc = "Medium priority"]
+            #[inline(always)]
+            pub fn is_medium(&self) -> bool {
+                *self == Prio::Medium
+            }
+            #[doc = "High priority"]
+            #[inline(always)]
+            pub fn is_high(&self) -> bool {
+                *self == Prio::High
+            }
+            #[doc = "Very high priority"]
+            #[inline(always)]
+            pub fn is_very_high(&self) -> bool {
+                *self == Prio::VeryHigh
+            }
+        }
         #[doc = "Field `PRIO` writer - Priority Level of this channel"]
-        pub type PrioW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub type PrioW<'a, REG> = crate::FieldWriter<'a, REG, 2, Prio, crate::Safe>;
+        impl<'a, REG> PrioW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "Low priority"]
+            #[inline(always)]
+            pub fn low(self) -> &'a mut crate::W<REG> {
+                self.variant(Prio::Low)
+            }
+            #[doc = "Medium priority"]
+            #[inline(always)]
+            pub fn medium(self) -> &'a mut crate::W<REG> {
+                self.variant(Prio::Medium)
+            }
+            #[doc = "High priority"]
+            #[inline(always)]
+            pub fn high(self) -> &'a mut crate::W<REG> {
+                self.variant(Prio::High)
+            }
+            #[doc = "Very high priority"]
+            #[inline(always)]
+            pub fn very_high(self) -> &'a mut crate::W<REG> {
+                self.variant(Prio::VeryHigh)
+            }
+        }
         #[doc = "Field `M2M` reader - Memory to memory mode"]
-        pub type M2mR = crate::BitReader;
+        pub use ChenR as M2mR;
         #[doc = "Field `M2M` writer - Memory to memory mode"]
-        pub type M2mW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use ChenW as M2mW;
         impl R {
             #[doc = "Bit 0 - Channel enable"]
             #[inline(always)]
@@ -4338,7 +4816,7 @@ pub mod dma {
         #[doc = "Field `CNT` reader - Transfer counter"]
         pub type CntR = crate::FieldReader<u16>;
         #[doc = "Field `CNT` writer - Transfer counter"]
-        pub type CntW<'a, REG> = crate::FieldWriter<'a, REG, 16, u16>;
+        pub type CntW<'a, REG> = crate::FieldWriter<'a, REG, 16, u16, crate::Safe>;
         impl R {
             #[doc = "Bits 0:15 - Transfer counter"]
             #[inline(always)]
@@ -4458,54 +4936,352 @@ pub mod dma {
         pub type R = crate::R<Ch1ctlSpec>;
         #[doc = "Register `CH1CTL` writer"]
         pub type W = crate::W<Ch1ctlSpec>;
+        #[doc = "Channel enable\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Chen {
+            #[doc = "0: Disabled"]
+            Disabled = 0,
+            #[doc = "1: Enabled"]
+            Enabled = 1,
+        }
+        impl From<Chen> for bool {
+            #[inline(always)]
+            fn from(variant: Chen) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `CHEN` reader - Channel enable"]
-        pub type ChenR = crate::BitReader;
+        pub type ChenR = crate::BitReader<Chen>;
+        impl ChenR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Chen {
+                match self.bits {
+                    false => Chen::Disabled,
+                    true => Chen::Enabled,
+                }
+            }
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn is_disabled(&self) -> bool {
+                *self == Chen::Disabled
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn is_enabled(&self) -> bool {
+                *self == Chen::Enabled
+            }
+        }
         #[doc = "Field `CHEN` writer - Channel enable"]
-        pub type ChenW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type ChenW<'a, REG> = crate::BitWriter<'a, REG, Chen>;
+        impl<'a, REG> ChenW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn disabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Chen::Disabled)
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn enabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Chen::Enabled)
+            }
+        }
         #[doc = "Field `FTFIE` reader - Full Transfer Finish interrupt enable"]
-        pub type FtfieR = crate::BitReader;
-        #[doc = "Field `FTFIE` writer - Full Transfer Finish interrupt enable"]
-        pub type FtfieW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use ChenR as FtfieR;
         #[doc = "Field `HTFIE` reader - Half Transfer Finish interrupt enable"]
-        pub type HtfieR = crate::BitReader;
-        #[doc = "Field `HTFIE` writer - Half Transfer Finish interrupt enable"]
-        pub type HtfieW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use ChenR as HtfieR;
         #[doc = "Field `ERRIE` reader - Error interrupt enable"]
-        pub type ErrieR = crate::BitReader;
+        pub use ChenR as ErrieR;
+        #[doc = "Field `FTFIE` writer - Full Transfer Finish interrupt enable"]
+        pub use ChenW as FtfieW;
+        #[doc = "Field `HTFIE` writer - Half Transfer Finish interrupt enable"]
+        pub use ChenW as HtfieW;
         #[doc = "Field `ERRIE` writer - Error interrupt enable"]
-        pub type ErrieW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use ChenW as ErrieW;
+        #[doc = "Transfer direction\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Dir {
+            #[doc = "0: Read from the peripheral address"]
+            FromPeripheral = 0,
+            #[doc = "1: Read from the memory address"]
+            FromMemory = 1,
+        }
+        impl From<Dir> for bool {
+            #[inline(always)]
+            fn from(variant: Dir) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `DIR` reader - Transfer direction"]
-        pub type DirR = crate::BitReader;
+        pub type DirR = crate::BitReader<Dir>;
+        impl DirR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Dir {
+                match self.bits {
+                    false => Dir::FromPeripheral,
+                    true => Dir::FromMemory,
+                }
+            }
+            #[doc = "Read from the peripheral address"]
+            #[inline(always)]
+            pub fn is_from_peripheral(&self) -> bool {
+                *self == Dir::FromPeripheral
+            }
+            #[doc = "Read from the memory address"]
+            #[inline(always)]
+            pub fn is_from_memory(&self) -> bool {
+                *self == Dir::FromMemory
+            }
+        }
         #[doc = "Field `DIR` writer - Transfer direction"]
-        pub type DirW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type DirW<'a, REG> = crate::BitWriter<'a, REG, Dir>;
+        impl<'a, REG> DirW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Read from the peripheral address"]
+            #[inline(always)]
+            pub fn from_peripheral(self) -> &'a mut crate::W<REG> {
+                self.variant(Dir::FromPeripheral)
+            }
+            #[doc = "Read from the memory address"]
+            #[inline(always)]
+            pub fn from_memory(self) -> &'a mut crate::W<REG> {
+                self.variant(Dir::FromMemory)
+            }
+        }
         #[doc = "Field `CMEN` reader - Circular mode enable"]
-        pub type CmenR = crate::BitReader;
+        pub use ChenR as CmenR;
         #[doc = "Field `CMEN` writer - Circular mode enable"]
-        pub type CmenW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use ChenW as CmenW;
+        #[doc = "Next address generation algorithm of peripheral\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Pnaga {
+            #[doc = "0: Keep the address fixed"]
+            Fixed = 0,
+            #[doc = "1: Increment the address after each transfer"]
+            Increment = 1,
+        }
+        impl From<Pnaga> for bool {
+            #[inline(always)]
+            fn from(variant: Pnaga) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `PNAGA` reader - Next address generation algorithm of peripheral"]
-        pub type PnagaR = crate::BitReader;
+        pub type PnagaR = crate::BitReader<Pnaga>;
+        impl PnagaR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Pnaga {
+                match self.bits {
+                    false => Pnaga::Fixed,
+                    true => Pnaga::Increment,
+                }
+            }
+            #[doc = "Keep the address fixed"]
+            #[inline(always)]
+            pub fn is_fixed(&self) -> bool {
+                *self == Pnaga::Fixed
+            }
+            #[doc = "Increment the address after each transfer"]
+            #[inline(always)]
+            pub fn is_increment(&self) -> bool {
+                *self == Pnaga::Increment
+            }
+        }
         #[doc = "Field `PNAGA` writer - Next address generation algorithm of peripheral"]
-        pub type PnagaW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type PnagaW<'a, REG> = crate::BitWriter<'a, REG, Pnaga>;
+        impl<'a, REG> PnagaW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Keep the address fixed"]
+            #[inline(always)]
+            pub fn fixed(self) -> &'a mut crate::W<REG> {
+                self.variant(Pnaga::Fixed)
+            }
+            #[doc = "Increment the address after each transfer"]
+            #[inline(always)]
+            pub fn increment(self) -> &'a mut crate::W<REG> {
+                self.variant(Pnaga::Increment)
+            }
+        }
         #[doc = "Field `MNAGA` reader - Next address generation algorithm of memory"]
-        pub type MnagaR = crate::BitReader;
+        pub use PnagaR as MnagaR;
         #[doc = "Field `MNAGA` writer - Next address generation algorithm of memory"]
-        pub type MnagaW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use PnagaW as MnagaW;
+        #[doc = "Transfer data size of peripheral\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Pwidth {
+            #[doc = "0: 8-bit transfers"]
+            Bits8 = 0,
+            #[doc = "1: 16-bit transfers"]
+            Bits16 = 1,
+            #[doc = "2: 32-bit transfers"]
+            Bits32 = 2,
+        }
+        impl From<Pwidth> for u8 {
+            #[inline(always)]
+            fn from(variant: Pwidth) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Pwidth {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Pwidth {}
         #[doc = "Field `PWIDTH` reader - Transfer data size of peripheral"]
-        pub type PwidthR = crate::FieldReader;
+        pub type PwidthR = crate::FieldReader<Pwidth>;
+        impl PwidthR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Option<Pwidth> {
+                match self.bits {
+                    0 => Some(Pwidth::Bits8),
+                    1 => Some(Pwidth::Bits16),
+                    2 => Some(Pwidth::Bits32),
+                    _ => None,
+                }
+            }
+            #[doc = "8-bit transfers"]
+            #[inline(always)]
+            pub fn is_bits8(&self) -> bool {
+                *self == Pwidth::Bits8
+            }
+            #[doc = "16-bit transfers"]
+            #[inline(always)]
+            pub fn is_bits16(&self) -> bool {
+                *self == Pwidth::Bits16
+            }
+            #[doc = "32-bit transfers"]
+            #[inline(always)]
+            pub fn is_bits32(&self) -> bool {
+                *self == Pwidth::Bits32
+            }
+        }
         #[doc = "Field `PWIDTH` writer - Transfer data size of peripheral"]
-        pub type PwidthW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub type PwidthW<'a, REG> = crate::FieldWriter<'a, REG, 2, Pwidth>;
+        impl<'a, REG> PwidthW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "8-bit transfers"]
+            #[inline(always)]
+            pub fn bits8(self) -> &'a mut crate::W<REG> {
+                self.variant(Pwidth::Bits8)
+            }
+            #[doc = "16-bit transfers"]
+            #[inline(always)]
+            pub fn bits16(self) -> &'a mut crate::W<REG> {
+                self.variant(Pwidth::Bits16)
+            }
+            #[doc = "32-bit transfers"]
+            #[inline(always)]
+            pub fn bits32(self) -> &'a mut crate::W<REG> {
+                self.variant(Pwidth::Bits32)
+            }
+        }
         #[doc = "Field `MWIDTH` reader - Transfer data size of memory"]
-        pub type MwidthR = crate::FieldReader;
+        pub use PwidthR as MwidthR;
         #[doc = "Field `MWIDTH` writer - Transfer data size of memory"]
-        pub type MwidthW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use PwidthW as MwidthW;
+        #[doc = "Priority Level of this channel\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Prio {
+            #[doc = "0: Low priority"]
+            Low = 0,
+            #[doc = "1: Medium priority"]
+            Medium = 1,
+            #[doc = "2: High priority"]
+            High = 2,
+            #[doc = "3: Very high priority"]
+            VeryHigh = 3,
+        }
+        impl From<Prio> for u8 {
+            #[inline(always)]
+            fn from(variant: Prio) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Prio {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Prio {}
         #[doc = "Field `PRIO` reader - Priority Level of this channel"]
-        pub type PrioR = crate::FieldReader;
+        pub type PrioR = crate::FieldReader<Prio>;
+        impl PrioR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Prio {
+                match self.bits {
+                    0 => Prio::Low,
+                    1 => Prio::Medium,
+                    2 => Prio::High,
+                    3 => Prio::VeryHigh,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "Low priority"]
+            #[inline(always)]
+            pub fn is_low(&self) -> bool {
+                *self == Prio::Low
+            }
+            #[doc = "Medium priority"]
+            #[inline(always)]
+            pub fn is_medium(&self) -> bool {
+                *self == Prio::Medium
+            }
+            #[doc = "High priority"]
+            #[inline(always)]
+            pub fn is_high(&self) -> bool {
+                *self == Prio::High
+            }
+            #[doc = "Very high priority"]
+            #[inline(always)]
+            pub fn is_very_high(&self) -> bool {
+                *self == Prio::VeryHigh
+            }
+        }
         #[doc = "Field `PRIO` writer - Priority Level of this channel"]
-        pub type PrioW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub type PrioW<'a, REG> = crate::FieldWriter<'a, REG, 2, Prio, crate::Safe>;
+        impl<'a, REG> PrioW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "Low priority"]
+            #[inline(always)]
+            pub fn low(self) -> &'a mut crate::W<REG> {
+                self.variant(Prio::Low)
+            }
+            #[doc = "Medium priority"]
+            #[inline(always)]
+            pub fn medium(self) -> &'a mut crate::W<REG> {
+                self.variant(Prio::Medium)
+            }
+            #[doc = "High priority"]
+            #[inline(always)]
+            pub fn high(self) -> &'a mut crate::W<REG> {
+                self.variant(Prio::High)
+            }
+            #[doc = "Very high priority"]
+            #[inline(always)]
+            pub fn very_high(self) -> &'a mut crate::W<REG> {
+                self.variant(Prio::VeryHigh)
+            }
+        }
         #[doc = "Field `M2M` reader - Memory to memory mode"]
-        pub type M2mR = crate::BitReader;
+        pub use ChenR as M2mR;
         #[doc = "Field `M2M` writer - Memory to memory mode"]
-        pub type M2mW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use ChenW as M2mW;
         impl R {
             #[doc = "Bit 0 - Channel enable"]
             #[inline(always)]
@@ -4656,7 +5432,7 @@ pub mod dma {
         #[doc = "Field `CNT` reader - Transfer counter"]
         pub type CntR = crate::FieldReader<u16>;
         #[doc = "Field `CNT` writer - Transfer counter"]
-        pub type CntW<'a, REG> = crate::FieldWriter<'a, REG, 16, u16>;
+        pub type CntW<'a, REG> = crate::FieldWriter<'a, REG, 16, u16, crate::Safe>;
         impl R {
             #[doc = "Bits 0:15 - Transfer counter"]
             #[inline(always)]
@@ -4776,54 +5552,352 @@ pub mod dma {
         pub type R = crate::R<Ch2ctlSpec>;
         #[doc = "Register `CH2CTL` writer"]
         pub type W = crate::W<Ch2ctlSpec>;
+        #[doc = "Channel enable\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Chen {
+            #[doc = "0: Disabled"]
+            Disabled = 0,
+            #[doc = "1: Enabled"]
+            Enabled = 1,
+        }
+        impl From<Chen> for bool {
+            #[inline(always)]
+            fn from(variant: Chen) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `CHEN` reader - Channel enable"]
-        pub type ChenR = crate::BitReader;
+        pub type ChenR = crate::BitReader<Chen>;
+        impl ChenR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Chen {
+                match self.bits {
+                    false => Chen::Disabled,
+                    true => Chen::Enabled,
+                }
+            }
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn is_disabled(&self) -> bool {
+                *self == Chen::Disabled
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn is_enabled(&self) -> bool {
+                *self == Chen::Enabled
+            }
+        }
         #[doc = "Field `CHEN` writer - Channel enable"]
-        pub type ChenW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type ChenW<'a, REG> = crate::BitWriter<'a, REG, Chen>;
+        impl<'a, REG> ChenW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn disabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Chen::Disabled)
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn enabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Chen::Enabled)
+            }
+        }
         #[doc = "Field `FTFIE` reader - Full Transfer Finish interrupt enable"]
-        pub type FtfieR = crate::BitReader;
-        #[doc = "Field `FTFIE` writer - Full Transfer Finish interrupt enable"]
-        pub type FtfieW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use ChenR as FtfieR;
         #[doc = "Field `HTFIE` reader - Half Transfer Finish interrupt enable"]
-        pub type HtfieR = crate::BitReader;
-        #[doc = "Field `HTFIE` writer - Half Transfer Finish interrupt enable"]
-        pub type HtfieW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use ChenR as HtfieR;
         #[doc = "Field `ERRIE` reader - Error interrupt enable"]
-        pub type ErrieR = crate::BitReader;
+        pub use ChenR as ErrieR;
+        #[doc = "Field `FTFIE` writer - Full Transfer Finish interrupt enable"]
+        pub use ChenW as FtfieW;
+        #[doc = "Field `HTFIE` writer - Half Transfer Finish interrupt enable"]
+        pub use ChenW as HtfieW;
         #[doc = "Field `ERRIE` writer - Error interrupt enable"]
-        pub type ErrieW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use ChenW as ErrieW;
+        #[doc = "Transfer direction\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Dir {
+            #[doc = "0: Read from the peripheral address"]
+            FromPeripheral = 0,
+            #[doc = "1: Read from the memory address"]
+            FromMemory = 1,
+        }
+        impl From<Dir> for bool {
+            #[inline(always)]
+            fn from(variant: Dir) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `DIR` reader - Transfer direction"]
-        pub type DirR = crate::BitReader;
+        pub type DirR = crate::BitReader<Dir>;
+        impl DirR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Dir {
+                match self.bits {
+                    false => Dir::FromPeripheral,
+                    true => Dir::FromMemory,
+                }
+            }
+            #[doc = "Read from the peripheral address"]
+            #[inline(always)]
+            pub fn is_from_peripheral(&self) -> bool {
+                *self == Dir::FromPeripheral
+            }
+            #[doc = "Read from the memory address"]
+            #[inline(always)]
+            pub fn is_from_memory(&self) -> bool {
+                *self == Dir::FromMemory
+            }
+        }
         #[doc = "Field `DIR` writer - Transfer direction"]
-        pub type DirW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type DirW<'a, REG> = crate::BitWriter<'a, REG, Dir>;
+        impl<'a, REG> DirW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Read from the peripheral address"]
+            #[inline(always)]
+            pub fn from_peripheral(self) -> &'a mut crate::W<REG> {
+                self.variant(Dir::FromPeripheral)
+            }
+            #[doc = "Read from the memory address"]
+            #[inline(always)]
+            pub fn from_memory(self) -> &'a mut crate::W<REG> {
+                self.variant(Dir::FromMemory)
+            }
+        }
         #[doc = "Field `CMEN` reader - Circular mode enable"]
-        pub type CmenR = crate::BitReader;
+        pub use ChenR as CmenR;
         #[doc = "Field `CMEN` writer - Circular mode enable"]
-        pub type CmenW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use ChenW as CmenW;
+        #[doc = "Next address generation algorithm of peripheral\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Pnaga {
+            #[doc = "0: Keep the address fixed"]
+            Fixed = 0,
+            #[doc = "1: Increment the address after each transfer"]
+            Increment = 1,
+        }
+        impl From<Pnaga> for bool {
+            #[inline(always)]
+            fn from(variant: Pnaga) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `PNAGA` reader - Next address generation algorithm of peripheral"]
-        pub type PnagaR = crate::BitReader;
+        pub type PnagaR = crate::BitReader<Pnaga>;
+        impl PnagaR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Pnaga {
+                match self.bits {
+                    false => Pnaga::Fixed,
+                    true => Pnaga::Increment,
+                }
+            }
+            #[doc = "Keep the address fixed"]
+            #[inline(always)]
+            pub fn is_fixed(&self) -> bool {
+                *self == Pnaga::Fixed
+            }
+            #[doc = "Increment the address after each transfer"]
+            #[inline(always)]
+            pub fn is_increment(&self) -> bool {
+                *self == Pnaga::Increment
+            }
+        }
         #[doc = "Field `PNAGA` writer - Next address generation algorithm of peripheral"]
-        pub type PnagaW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type PnagaW<'a, REG> = crate::BitWriter<'a, REG, Pnaga>;
+        impl<'a, REG> PnagaW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Keep the address fixed"]
+            #[inline(always)]
+            pub fn fixed(self) -> &'a mut crate::W<REG> {
+                self.variant(Pnaga::Fixed)
+            }
+            #[doc = "Increment the address after each transfer"]
+            #[inline(always)]
+            pub fn increment(self) -> &'a mut crate::W<REG> {
+                self.variant(Pnaga::Increment)
+            }
+        }
         #[doc = "Field `MNAGA` reader - Next address generation algorithm of memory"]
-        pub type MnagaR = crate::BitReader;
+        pub use PnagaR as MnagaR;
         #[doc = "Field `MNAGA` writer - Next address generation algorithm of memory"]
-        pub type MnagaW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use PnagaW as MnagaW;
+        #[doc = "Transfer data size of peripheral\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Pwidth {
+            #[doc = "0: 8-bit transfers"]
+            Bits8 = 0,
+            #[doc = "1: 16-bit transfers"]
+            Bits16 = 1,
+            #[doc = "2: 32-bit transfers"]
+            Bits32 = 2,
+        }
+        impl From<Pwidth> for u8 {
+            #[inline(always)]
+            fn from(variant: Pwidth) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Pwidth {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Pwidth {}
         #[doc = "Field `PWIDTH` reader - Transfer data size of peripheral"]
-        pub type PwidthR = crate::FieldReader;
+        pub type PwidthR = crate::FieldReader<Pwidth>;
+        impl PwidthR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Option<Pwidth> {
+                match self.bits {
+                    0 => Some(Pwidth::Bits8),
+                    1 => Some(Pwidth::Bits16),
+                    2 => Some(Pwidth::Bits32),
+                    _ => None,
+                }
+            }
+            #[doc = "8-bit transfers"]
+            #[inline(always)]
+            pub fn is_bits8(&self) -> bool {
+                *self == Pwidth::Bits8
+            }
+            #[doc = "16-bit transfers"]
+            #[inline(always)]
+            pub fn is_bits16(&self) -> bool {
+                *self == Pwidth::Bits16
+            }
+            #[doc = "32-bit transfers"]
+            #[inline(always)]
+            pub fn is_bits32(&self) -> bool {
+                *self == Pwidth::Bits32
+            }
+        }
         #[doc = "Field `PWIDTH` writer - Transfer data size of peripheral"]
-        pub type PwidthW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub type PwidthW<'a, REG> = crate::FieldWriter<'a, REG, 2, Pwidth>;
+        impl<'a, REG> PwidthW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "8-bit transfers"]
+            #[inline(always)]
+            pub fn bits8(self) -> &'a mut crate::W<REG> {
+                self.variant(Pwidth::Bits8)
+            }
+            #[doc = "16-bit transfers"]
+            #[inline(always)]
+            pub fn bits16(self) -> &'a mut crate::W<REG> {
+                self.variant(Pwidth::Bits16)
+            }
+            #[doc = "32-bit transfers"]
+            #[inline(always)]
+            pub fn bits32(self) -> &'a mut crate::W<REG> {
+                self.variant(Pwidth::Bits32)
+            }
+        }
         #[doc = "Field `MWIDTH` reader - Transfer data size of memory"]
-        pub type MwidthR = crate::FieldReader;
+        pub use PwidthR as MwidthR;
         #[doc = "Field `MWIDTH` writer - Transfer data size of memory"]
-        pub type MwidthW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use PwidthW as MwidthW;
+        #[doc = "Priority Level of this channel\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Prio {
+            #[doc = "0: Low priority"]
+            Low = 0,
+            #[doc = "1: Medium priority"]
+            Medium = 1,
+            #[doc = "2: High priority"]
+            High = 2,
+            #[doc = "3: Very high priority"]
+            VeryHigh = 3,
+        }
+        impl From<Prio> for u8 {
+            #[inline(always)]
+            fn from(variant: Prio) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Prio {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Prio {}
         #[doc = "Field `PRIO` reader - Priority Level of this channel"]
-        pub type PrioR = crate::FieldReader;
+        pub type PrioR = crate::FieldReader<Prio>;
+        impl PrioR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Prio {
+                match self.bits {
+                    0 => Prio::Low,
+                    1 => Prio::Medium,
+                    2 => Prio::High,
+                    3 => Prio::VeryHigh,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "Low priority"]
+            #[inline(always)]
+            pub fn is_low(&self) -> bool {
+                *self == Prio::Low
+            }
+            #[doc = "Medium priority"]
+            #[inline(always)]
+            pub fn is_medium(&self) -> bool {
+                *self == Prio::Medium
+            }
+            #[doc = "High priority"]
+            #[inline(always)]
+            pub fn is_high(&self) -> bool {
+                *self == Prio::High
+            }
+            #[doc = "Very high priority"]
+            #[inline(always)]
+            pub fn is_very_high(&self) -> bool {
+                *self == Prio::VeryHigh
+            }
+        }
         #[doc = "Field `PRIO` writer - Priority Level of this channel"]
-        pub type PrioW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub type PrioW<'a, REG> = crate::FieldWriter<'a, REG, 2, Prio, crate::Safe>;
+        impl<'a, REG> PrioW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "Low priority"]
+            #[inline(always)]
+            pub fn low(self) -> &'a mut crate::W<REG> {
+                self.variant(Prio::Low)
+            }
+            #[doc = "Medium priority"]
+            #[inline(always)]
+            pub fn medium(self) -> &'a mut crate::W<REG> {
+                self.variant(Prio::Medium)
+            }
+            #[doc = "High priority"]
+            #[inline(always)]
+            pub fn high(self) -> &'a mut crate::W<REG> {
+                self.variant(Prio::High)
+            }
+            #[doc = "Very high priority"]
+            #[inline(always)]
+            pub fn very_high(self) -> &'a mut crate::W<REG> {
+                self.variant(Prio::VeryHigh)
+            }
+        }
         #[doc = "Field `M2M` reader - Memory to memory mode"]
-        pub type M2mR = crate::BitReader;
+        pub use ChenR as M2mR;
         #[doc = "Field `M2M` writer - Memory to memory mode"]
-        pub type M2mW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use ChenW as M2mW;
         impl R {
             #[doc = "Bit 0 - Channel enable"]
             #[inline(always)]
@@ -4974,7 +6048,7 @@ pub mod dma {
         #[doc = "Field `CNT` reader - Transfer counter"]
         pub type CntR = crate::FieldReader<u16>;
         #[doc = "Field `CNT` writer - Transfer counter"]
-        pub type CntW<'a, REG> = crate::FieldWriter<'a, REG, 16, u16>;
+        pub type CntW<'a, REG> = crate::FieldWriter<'a, REG, 16, u16, crate::Safe>;
         impl R {
             #[doc = "Bits 0:15 - Transfer counter"]
             #[inline(always)]
@@ -5094,54 +6168,352 @@ pub mod dma {
         pub type R = crate::R<Ch3ctlSpec>;
         #[doc = "Register `CH3CTL` writer"]
         pub type W = crate::W<Ch3ctlSpec>;
+        #[doc = "Channel enable\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Chen {
+            #[doc = "0: Disabled"]
+            Disabled = 0,
+            #[doc = "1: Enabled"]
+            Enabled = 1,
+        }
+        impl From<Chen> for bool {
+            #[inline(always)]
+            fn from(variant: Chen) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `CHEN` reader - Channel enable"]
-        pub type ChenR = crate::BitReader;
+        pub type ChenR = crate::BitReader<Chen>;
+        impl ChenR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Chen {
+                match self.bits {
+                    false => Chen::Disabled,
+                    true => Chen::Enabled,
+                }
+            }
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn is_disabled(&self) -> bool {
+                *self == Chen::Disabled
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn is_enabled(&self) -> bool {
+                *self == Chen::Enabled
+            }
+        }
         #[doc = "Field `CHEN` writer - Channel enable"]
-        pub type ChenW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type ChenW<'a, REG> = crate::BitWriter<'a, REG, Chen>;
+        impl<'a, REG> ChenW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn disabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Chen::Disabled)
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn enabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Chen::Enabled)
+            }
+        }
         #[doc = "Field `FTFIE` reader - Full Transfer Finish interrupt enable"]
-        pub type FtfieR = crate::BitReader;
-        #[doc = "Field `FTFIE` writer - Full Transfer Finish interrupt enable"]
-        pub type FtfieW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use ChenR as FtfieR;
         #[doc = "Field `HTFIE` reader - Half Transfer Finish interrupt enable"]
-        pub type HtfieR = crate::BitReader;
-        #[doc = "Field `HTFIE` writer - Half Transfer Finish interrupt enable"]
-        pub type HtfieW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use ChenR as HtfieR;
         #[doc = "Field `ERRIE` reader - Error interrupt enable"]
-        pub type ErrieR = crate::BitReader;
+        pub use ChenR as ErrieR;
+        #[doc = "Field `FTFIE` writer - Full Transfer Finish interrupt enable"]
+        pub use ChenW as FtfieW;
+        #[doc = "Field `HTFIE` writer - Half Transfer Finish interrupt enable"]
+        pub use ChenW as HtfieW;
         #[doc = "Field `ERRIE` writer - Error interrupt enable"]
-        pub type ErrieW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use ChenW as ErrieW;
+        #[doc = "Transfer direction\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Dir {
+            #[doc = "0: Read from the peripheral address"]
+            FromPeripheral = 0,
+            #[doc = "1: Read from the memory address"]
+            FromMemory = 1,
+        }
+        impl From<Dir> for bool {
+            #[inline(always)]
+            fn from(variant: Dir) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `DIR` reader - Transfer direction"]
-        pub type DirR = crate::BitReader;
+        pub type DirR = crate::BitReader<Dir>;
+        impl DirR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Dir {
+                match self.bits {
+                    false => Dir::FromPeripheral,
+                    true => Dir::FromMemory,
+                }
+            }
+            #[doc = "Read from the peripheral address"]
+            #[inline(always)]
+            pub fn is_from_peripheral(&self) -> bool {
+                *self == Dir::FromPeripheral
+            }
+            #[doc = "Read from the memory address"]
+            #[inline(always)]
+            pub fn is_from_memory(&self) -> bool {
+                *self == Dir::FromMemory
+            }
+        }
         #[doc = "Field `DIR` writer - Transfer direction"]
-        pub type DirW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type DirW<'a, REG> = crate::BitWriter<'a, REG, Dir>;
+        impl<'a, REG> DirW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Read from the peripheral address"]
+            #[inline(always)]
+            pub fn from_peripheral(self) -> &'a mut crate::W<REG> {
+                self.variant(Dir::FromPeripheral)
+            }
+            #[doc = "Read from the memory address"]
+            #[inline(always)]
+            pub fn from_memory(self) -> &'a mut crate::W<REG> {
+                self.variant(Dir::FromMemory)
+            }
+        }
         #[doc = "Field `CMEN` reader - Circular mode enable"]
-        pub type CmenR = crate::BitReader;
+        pub use ChenR as CmenR;
         #[doc = "Field `CMEN` writer - Circular mode enable"]
-        pub type CmenW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use ChenW as CmenW;
+        #[doc = "Next address generation algorithm of peripheral\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Pnaga {
+            #[doc = "0: Keep the address fixed"]
+            Fixed = 0,
+            #[doc = "1: Increment the address after each transfer"]
+            Increment = 1,
+        }
+        impl From<Pnaga> for bool {
+            #[inline(always)]
+            fn from(variant: Pnaga) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `PNAGA` reader - Next address generation algorithm of peripheral"]
-        pub type PnagaR = crate::BitReader;
+        pub type PnagaR = crate::BitReader<Pnaga>;
+        impl PnagaR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Pnaga {
+                match self.bits {
+                    false => Pnaga::Fixed,
+                    true => Pnaga::Increment,
+                }
+            }
+            #[doc = "Keep the address fixed"]
+            #[inline(always)]
+            pub fn is_fixed(&self) -> bool {
+                *self == Pnaga::Fixed
+            }
+            #[doc = "Increment the address after each transfer"]
+            #[inline(always)]
+            pub fn is_increment(&self) -> bool {
+                *self == Pnaga::Increment
+            }
+        }
         #[doc = "Field `PNAGA` writer - Next address generation algorithm of peripheral"]
-        pub type PnagaW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type PnagaW<'a, REG> = crate::BitWriter<'a, REG, Pnaga>;
+        impl<'a, REG> PnagaW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Keep the address fixed"]
+            #[inline(always)]
+            pub fn fixed(self) -> &'a mut crate::W<REG> {
+                self.variant(Pnaga::Fixed)
+            }
+            #[doc = "Increment the address after each transfer"]
+            #[inline(always)]
+            pub fn increment(self) -> &'a mut crate::W<REG> {
+                self.variant(Pnaga::Increment)
+            }
+        }
         #[doc = "Field `MNAGA` reader - Next address generation algorithm of memory"]
-        pub type MnagaR = crate::BitReader;
+        pub use PnagaR as MnagaR;
         #[doc = "Field `MNAGA` writer - Next address generation algorithm of memory"]
-        pub type MnagaW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use PnagaW as MnagaW;
+        #[doc = "Transfer data size of peripheral\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Pwidth {
+            #[doc = "0: 8-bit transfers"]
+            Bits8 = 0,
+            #[doc = "1: 16-bit transfers"]
+            Bits16 = 1,
+            #[doc = "2: 32-bit transfers"]
+            Bits32 = 2,
+        }
+        impl From<Pwidth> for u8 {
+            #[inline(always)]
+            fn from(variant: Pwidth) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Pwidth {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Pwidth {}
         #[doc = "Field `PWIDTH` reader - Transfer data size of peripheral"]
-        pub type PwidthR = crate::FieldReader;
+        pub type PwidthR = crate::FieldReader<Pwidth>;
+        impl PwidthR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Option<Pwidth> {
+                match self.bits {
+                    0 => Some(Pwidth::Bits8),
+                    1 => Some(Pwidth::Bits16),
+                    2 => Some(Pwidth::Bits32),
+                    _ => None,
+                }
+            }
+            #[doc = "8-bit transfers"]
+            #[inline(always)]
+            pub fn is_bits8(&self) -> bool {
+                *self == Pwidth::Bits8
+            }
+            #[doc = "16-bit transfers"]
+            #[inline(always)]
+            pub fn is_bits16(&self) -> bool {
+                *self == Pwidth::Bits16
+            }
+            #[doc = "32-bit transfers"]
+            #[inline(always)]
+            pub fn is_bits32(&self) -> bool {
+                *self == Pwidth::Bits32
+            }
+        }
         #[doc = "Field `PWIDTH` writer - Transfer data size of peripheral"]
-        pub type PwidthW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub type PwidthW<'a, REG> = crate::FieldWriter<'a, REG, 2, Pwidth>;
+        impl<'a, REG> PwidthW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "8-bit transfers"]
+            #[inline(always)]
+            pub fn bits8(self) -> &'a mut crate::W<REG> {
+                self.variant(Pwidth::Bits8)
+            }
+            #[doc = "16-bit transfers"]
+            #[inline(always)]
+            pub fn bits16(self) -> &'a mut crate::W<REG> {
+                self.variant(Pwidth::Bits16)
+            }
+            #[doc = "32-bit transfers"]
+            #[inline(always)]
+            pub fn bits32(self) -> &'a mut crate::W<REG> {
+                self.variant(Pwidth::Bits32)
+            }
+        }
         #[doc = "Field `MWIDTH` reader - Transfer data size of memory"]
-        pub type MwidthR = crate::FieldReader;
+        pub use PwidthR as MwidthR;
         #[doc = "Field `MWIDTH` writer - Transfer data size of memory"]
-        pub type MwidthW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use PwidthW as MwidthW;
+        #[doc = "Priority Level of this channel\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Prio {
+            #[doc = "0: Low priority"]
+            Low = 0,
+            #[doc = "1: Medium priority"]
+            Medium = 1,
+            #[doc = "2: High priority"]
+            High = 2,
+            #[doc = "3: Very high priority"]
+            VeryHigh = 3,
+        }
+        impl From<Prio> for u8 {
+            #[inline(always)]
+            fn from(variant: Prio) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Prio {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Prio {}
         #[doc = "Field `PRIO` reader - Priority Level of this channel"]
-        pub type PrioR = crate::FieldReader;
+        pub type PrioR = crate::FieldReader<Prio>;
+        impl PrioR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Prio {
+                match self.bits {
+                    0 => Prio::Low,
+                    1 => Prio::Medium,
+                    2 => Prio::High,
+                    3 => Prio::VeryHigh,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "Low priority"]
+            #[inline(always)]
+            pub fn is_low(&self) -> bool {
+                *self == Prio::Low
+            }
+            #[doc = "Medium priority"]
+            #[inline(always)]
+            pub fn is_medium(&self) -> bool {
+                *self == Prio::Medium
+            }
+            #[doc = "High priority"]
+            #[inline(always)]
+            pub fn is_high(&self) -> bool {
+                *self == Prio::High
+            }
+            #[doc = "Very high priority"]
+            #[inline(always)]
+            pub fn is_very_high(&self) -> bool {
+                *self == Prio::VeryHigh
+            }
+        }
         #[doc = "Field `PRIO` writer - Priority Level of this channel"]
-        pub type PrioW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub type PrioW<'a, REG> = crate::FieldWriter<'a, REG, 2, Prio, crate::Safe>;
+        impl<'a, REG> PrioW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "Low priority"]
+            #[inline(always)]
+            pub fn low(self) -> &'a mut crate::W<REG> {
+                self.variant(Prio::Low)
+            }
+            #[doc = "Medium priority"]
+            #[inline(always)]
+            pub fn medium(self) -> &'a mut crate::W<REG> {
+                self.variant(Prio::Medium)
+            }
+            #[doc = "High priority"]
+            #[inline(always)]
+            pub fn high(self) -> &'a mut crate::W<REG> {
+                self.variant(Prio::High)
+            }
+            #[doc = "Very high priority"]
+            #[inline(always)]
+            pub fn very_high(self) -> &'a mut crate::W<REG> {
+                self.variant(Prio::VeryHigh)
+            }
+        }
         #[doc = "Field `M2M` reader - Memory to memory mode"]
-        pub type M2mR = crate::BitReader;
+        pub use ChenR as M2mR;
         #[doc = "Field `M2M` writer - Memory to memory mode"]
-        pub type M2mW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use ChenW as M2mW;
         impl R {
             #[doc = "Bit 0 - Channel enable"]
             #[inline(always)]
@@ -5292,7 +6664,7 @@ pub mod dma {
         #[doc = "Field `CNT` reader - Transfer counter"]
         pub type CntR = crate::FieldReader<u16>;
         #[doc = "Field `CNT` writer - Transfer counter"]
-        pub type CntW<'a, REG> = crate::FieldWriter<'a, REG, 16, u16>;
+        pub type CntW<'a, REG> = crate::FieldWriter<'a, REG, 16, u16, crate::Safe>;
         impl R {
             #[doc = "Bits 0:15 - Transfer counter"]
             #[inline(always)]
@@ -5412,54 +6784,352 @@ pub mod dma {
         pub type R = crate::R<Ch4ctlSpec>;
         #[doc = "Register `CH4CTL` writer"]
         pub type W = crate::W<Ch4ctlSpec>;
+        #[doc = "Channel enable\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Chen {
+            #[doc = "0: Disabled"]
+            Disabled = 0,
+            #[doc = "1: Enabled"]
+            Enabled = 1,
+        }
+        impl From<Chen> for bool {
+            #[inline(always)]
+            fn from(variant: Chen) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `CHEN` reader - Channel enable"]
-        pub type ChenR = crate::BitReader;
+        pub type ChenR = crate::BitReader<Chen>;
+        impl ChenR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Chen {
+                match self.bits {
+                    false => Chen::Disabled,
+                    true => Chen::Enabled,
+                }
+            }
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn is_disabled(&self) -> bool {
+                *self == Chen::Disabled
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn is_enabled(&self) -> bool {
+                *self == Chen::Enabled
+            }
+        }
         #[doc = "Field `CHEN` writer - Channel enable"]
-        pub type ChenW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type ChenW<'a, REG> = crate::BitWriter<'a, REG, Chen>;
+        impl<'a, REG> ChenW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn disabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Chen::Disabled)
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn enabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Chen::Enabled)
+            }
+        }
         #[doc = "Field `FTFIE` reader - Full Transfer Finish interrupt enable"]
-        pub type FtfieR = crate::BitReader;
-        #[doc = "Field `FTFIE` writer - Full Transfer Finish interrupt enable"]
-        pub type FtfieW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use ChenR as FtfieR;
         #[doc = "Field `HTFIE` reader - Half Transfer Finish interrupt enable"]
-        pub type HtfieR = crate::BitReader;
-        #[doc = "Field `HTFIE` writer - Half Transfer Finish interrupt enable"]
-        pub type HtfieW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use ChenR as HtfieR;
         #[doc = "Field `ERRIE` reader - Error interrupt enable"]
-        pub type ErrieR = crate::BitReader;
+        pub use ChenR as ErrieR;
+        #[doc = "Field `FTFIE` writer - Full Transfer Finish interrupt enable"]
+        pub use ChenW as FtfieW;
+        #[doc = "Field `HTFIE` writer - Half Transfer Finish interrupt enable"]
+        pub use ChenW as HtfieW;
         #[doc = "Field `ERRIE` writer - Error interrupt enable"]
-        pub type ErrieW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use ChenW as ErrieW;
+        #[doc = "Transfer direction\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Dir {
+            #[doc = "0: Read from the peripheral address"]
+            FromPeripheral = 0,
+            #[doc = "1: Read from the memory address"]
+            FromMemory = 1,
+        }
+        impl From<Dir> for bool {
+            #[inline(always)]
+            fn from(variant: Dir) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `DIR` reader - Transfer direction"]
-        pub type DirR = crate::BitReader;
+        pub type DirR = crate::BitReader<Dir>;
+        impl DirR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Dir {
+                match self.bits {
+                    false => Dir::FromPeripheral,
+                    true => Dir::FromMemory,
+                }
+            }
+            #[doc = "Read from the peripheral address"]
+            #[inline(always)]
+            pub fn is_from_peripheral(&self) -> bool {
+                *self == Dir::FromPeripheral
+            }
+            #[doc = "Read from the memory address"]
+            #[inline(always)]
+            pub fn is_from_memory(&self) -> bool {
+                *self == Dir::FromMemory
+            }
+        }
         #[doc = "Field `DIR` writer - Transfer direction"]
-        pub type DirW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type DirW<'a, REG> = crate::BitWriter<'a, REG, Dir>;
+        impl<'a, REG> DirW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Read from the peripheral address"]
+            #[inline(always)]
+            pub fn from_peripheral(self) -> &'a mut crate::W<REG> {
+                self.variant(Dir::FromPeripheral)
+            }
+            #[doc = "Read from the memory address"]
+            #[inline(always)]
+            pub fn from_memory(self) -> &'a mut crate::W<REG> {
+                self.variant(Dir::FromMemory)
+            }
+        }
         #[doc = "Field `CMEN` reader - Circular mode enable"]
-        pub type CmenR = crate::BitReader;
+        pub use ChenR as CmenR;
         #[doc = "Field `CMEN` writer - Circular mode enable"]
-        pub type CmenW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use ChenW as CmenW;
+        #[doc = "Next address generation algorithm of peripheral\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Pnaga {
+            #[doc = "0: Keep the address fixed"]
+            Fixed = 0,
+            #[doc = "1: Increment the address after each transfer"]
+            Increment = 1,
+        }
+        impl From<Pnaga> for bool {
+            #[inline(always)]
+            fn from(variant: Pnaga) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `PNAGA` reader - Next address generation algorithm of peripheral"]
-        pub type PnagaR = crate::BitReader;
+        pub type PnagaR = crate::BitReader<Pnaga>;
+        impl PnagaR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Pnaga {
+                match self.bits {
+                    false => Pnaga::Fixed,
+                    true => Pnaga::Increment,
+                }
+            }
+            #[doc = "Keep the address fixed"]
+            #[inline(always)]
+            pub fn is_fixed(&self) -> bool {
+                *self == Pnaga::Fixed
+            }
+            #[doc = "Increment the address after each transfer"]
+            #[inline(always)]
+            pub fn is_increment(&self) -> bool {
+                *self == Pnaga::Increment
+            }
+        }
         #[doc = "Field `PNAGA` writer - Next address generation algorithm of peripheral"]
-        pub type PnagaW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type PnagaW<'a, REG> = crate::BitWriter<'a, REG, Pnaga>;
+        impl<'a, REG> PnagaW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Keep the address fixed"]
+            #[inline(always)]
+            pub fn fixed(self) -> &'a mut crate::W<REG> {
+                self.variant(Pnaga::Fixed)
+            }
+            #[doc = "Increment the address after each transfer"]
+            #[inline(always)]
+            pub fn increment(self) -> &'a mut crate::W<REG> {
+                self.variant(Pnaga::Increment)
+            }
+        }
         #[doc = "Field `MNAGA` reader - Next address generation algorithm of memory"]
-        pub type MnagaR = crate::BitReader;
+        pub use PnagaR as MnagaR;
         #[doc = "Field `MNAGA` writer - Next address generation algorithm of memory"]
-        pub type MnagaW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use PnagaW as MnagaW;
+        #[doc = "Transfer data size of peripheral\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Pwidth {
+            #[doc = "0: 8-bit transfers"]
+            Bits8 = 0,
+            #[doc = "1: 16-bit transfers"]
+            Bits16 = 1,
+            #[doc = "2: 32-bit transfers"]
+            Bits32 = 2,
+        }
+        impl From<Pwidth> for u8 {
+            #[inline(always)]
+            fn from(variant: Pwidth) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Pwidth {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Pwidth {}
         #[doc = "Field `PWIDTH` reader - Transfer data size of peripheral"]
-        pub type PwidthR = crate::FieldReader;
+        pub type PwidthR = crate::FieldReader<Pwidth>;
+        impl PwidthR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Option<Pwidth> {
+                match self.bits {
+                    0 => Some(Pwidth::Bits8),
+                    1 => Some(Pwidth::Bits16),
+                    2 => Some(Pwidth::Bits32),
+                    _ => None,
+                }
+            }
+            #[doc = "8-bit transfers"]
+            #[inline(always)]
+            pub fn is_bits8(&self) -> bool {
+                *self == Pwidth::Bits8
+            }
+            #[doc = "16-bit transfers"]
+            #[inline(always)]
+            pub fn is_bits16(&self) -> bool {
+                *self == Pwidth::Bits16
+            }
+            #[doc = "32-bit transfers"]
+            #[inline(always)]
+            pub fn is_bits32(&self) -> bool {
+                *self == Pwidth::Bits32
+            }
+        }
         #[doc = "Field `PWIDTH` writer - Transfer data size of peripheral"]
-        pub type PwidthW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub type PwidthW<'a, REG> = crate::FieldWriter<'a, REG, 2, Pwidth>;
+        impl<'a, REG> PwidthW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "8-bit transfers"]
+            #[inline(always)]
+            pub fn bits8(self) -> &'a mut crate::W<REG> {
+                self.variant(Pwidth::Bits8)
+            }
+            #[doc = "16-bit transfers"]
+            #[inline(always)]
+            pub fn bits16(self) -> &'a mut crate::W<REG> {
+                self.variant(Pwidth::Bits16)
+            }
+            #[doc = "32-bit transfers"]
+            #[inline(always)]
+            pub fn bits32(self) -> &'a mut crate::W<REG> {
+                self.variant(Pwidth::Bits32)
+            }
+        }
         #[doc = "Field `MWIDTH` reader - Transfer data size of memory"]
-        pub type MwidthR = crate::FieldReader;
+        pub use PwidthR as MwidthR;
         #[doc = "Field `MWIDTH` writer - Transfer data size of memory"]
-        pub type MwidthW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use PwidthW as MwidthW;
+        #[doc = "Priority Level of this channel\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Prio {
+            #[doc = "0: Low priority"]
+            Low = 0,
+            #[doc = "1: Medium priority"]
+            Medium = 1,
+            #[doc = "2: High priority"]
+            High = 2,
+            #[doc = "3: Very high priority"]
+            VeryHigh = 3,
+        }
+        impl From<Prio> for u8 {
+            #[inline(always)]
+            fn from(variant: Prio) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Prio {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Prio {}
         #[doc = "Field `PRIO` reader - Priority Level of this channel"]
-        pub type PrioR = crate::FieldReader;
+        pub type PrioR = crate::FieldReader<Prio>;
+        impl PrioR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Prio {
+                match self.bits {
+                    0 => Prio::Low,
+                    1 => Prio::Medium,
+                    2 => Prio::High,
+                    3 => Prio::VeryHigh,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "Low priority"]
+            #[inline(always)]
+            pub fn is_low(&self) -> bool {
+                *self == Prio::Low
+            }
+            #[doc = "Medium priority"]
+            #[inline(always)]
+            pub fn is_medium(&self) -> bool {
+                *self == Prio::Medium
+            }
+            #[doc = "High priority"]
+            #[inline(always)]
+            pub fn is_high(&self) -> bool {
+                *self == Prio::High
+            }
+            #[doc = "Very high priority"]
+            #[inline(always)]
+            pub fn is_very_high(&self) -> bool {
+                *self == Prio::VeryHigh
+            }
+        }
         #[doc = "Field `PRIO` writer - Priority Level of this channel"]
-        pub type PrioW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub type PrioW<'a, REG> = crate::FieldWriter<'a, REG, 2, Prio, crate::Safe>;
+        impl<'a, REG> PrioW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "Low priority"]
+            #[inline(always)]
+            pub fn low(self) -> &'a mut crate::W<REG> {
+                self.variant(Prio::Low)
+            }
+            #[doc = "Medium priority"]
+            #[inline(always)]
+            pub fn medium(self) -> &'a mut crate::W<REG> {
+                self.variant(Prio::Medium)
+            }
+            #[doc = "High priority"]
+            #[inline(always)]
+            pub fn high(self) -> &'a mut crate::W<REG> {
+                self.variant(Prio::High)
+            }
+            #[doc = "Very high priority"]
+            #[inline(always)]
+            pub fn very_high(self) -> &'a mut crate::W<REG> {
+                self.variant(Prio::VeryHigh)
+            }
+        }
         #[doc = "Field `M2M` reader - Memory to memory mode"]
-        pub type M2mR = crate::BitReader;
+        pub use ChenR as M2mR;
         #[doc = "Field `M2M` writer - Memory to memory mode"]
-        pub type M2mW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use ChenW as M2mW;
         impl R {
             #[doc = "Bit 0 - Channel enable"]
             #[inline(always)]
@@ -5610,7 +7280,7 @@ pub mod dma {
         #[doc = "Field `CNT` reader - Transfer counter"]
         pub type CntR = crate::FieldReader<u16>;
         #[doc = "Field `CNT` writer - Transfer counter"]
-        pub type CntW<'a, REG> = crate::FieldWriter<'a, REG, 16, u16>;
+        pub type CntW<'a, REG> = crate::FieldWriter<'a, REG, 16, u16, crate::Safe>;
         impl R {
             #[doc = "Bits 0:15 - Transfer counter"]
             #[inline(always)]
@@ -5730,54 +7400,352 @@ pub mod dma {
         pub type R = crate::R<Ch5ctlSpec>;
         #[doc = "Register `CH5CTL` writer"]
         pub type W = crate::W<Ch5ctlSpec>;
+        #[doc = "Channel enable\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Chen {
+            #[doc = "0: Disabled"]
+            Disabled = 0,
+            #[doc = "1: Enabled"]
+            Enabled = 1,
+        }
+        impl From<Chen> for bool {
+            #[inline(always)]
+            fn from(variant: Chen) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `CHEN` reader - Channel enable"]
-        pub type ChenR = crate::BitReader;
+        pub type ChenR = crate::BitReader<Chen>;
+        impl ChenR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Chen {
+                match self.bits {
+                    false => Chen::Disabled,
+                    true => Chen::Enabled,
+                }
+            }
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn is_disabled(&self) -> bool {
+                *self == Chen::Disabled
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn is_enabled(&self) -> bool {
+                *self == Chen::Enabled
+            }
+        }
         #[doc = "Field `CHEN` writer - Channel enable"]
-        pub type ChenW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type ChenW<'a, REG> = crate::BitWriter<'a, REG, Chen>;
+        impl<'a, REG> ChenW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn disabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Chen::Disabled)
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn enabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Chen::Enabled)
+            }
+        }
         #[doc = "Field `FTFIE` reader - Full Transfer Finish interrupt enable"]
-        pub type FtfieR = crate::BitReader;
-        #[doc = "Field `FTFIE` writer - Full Transfer Finish interrupt enable"]
-        pub type FtfieW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use ChenR as FtfieR;
         #[doc = "Field `HTFIE` reader - Half Transfer Finish interrupt enable"]
-        pub type HtfieR = crate::BitReader;
-        #[doc = "Field `HTFIE` writer - Half Transfer Finish interrupt enable"]
-        pub type HtfieW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use ChenR as HtfieR;
         #[doc = "Field `ERRIE` reader - Error interrupt enable"]
-        pub type ErrieR = crate::BitReader;
+        pub use ChenR as ErrieR;
+        #[doc = "Field `FTFIE` writer - Full Transfer Finish interrupt enable"]
+        pub use ChenW as FtfieW;
+        #[doc = "Field `HTFIE` writer - Half Transfer Finish interrupt enable"]
+        pub use ChenW as HtfieW;
         #[doc = "Field `ERRIE` writer - Error interrupt enable"]
-        pub type ErrieW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use ChenW as ErrieW;
+        #[doc = "Transfer direction\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Dir {
+            #[doc = "0: Read from the peripheral address"]
+            FromPeripheral = 0,
+            #[doc = "1: Read from the memory address"]
+            FromMemory = 1,
+        }
+        impl From<Dir> for bool {
+            #[inline(always)]
+            fn from(variant: Dir) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `DIR` reader - Transfer direction"]
-        pub type DirR = crate::BitReader;
+        pub type DirR = crate::BitReader<Dir>;
+        impl DirR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Dir {
+                match self.bits {
+                    false => Dir::FromPeripheral,
+                    true => Dir::FromMemory,
+                }
+            }
+            #[doc = "Read from the peripheral address"]
+            #[inline(always)]
+            pub fn is_from_peripheral(&self) -> bool {
+                *self == Dir::FromPeripheral
+            }
+            #[doc = "Read from the memory address"]
+            #[inline(always)]
+            pub fn is_from_memory(&self) -> bool {
+                *self == Dir::FromMemory
+            }
+        }
         #[doc = "Field `DIR` writer - Transfer direction"]
-        pub type DirW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type DirW<'a, REG> = crate::BitWriter<'a, REG, Dir>;
+        impl<'a, REG> DirW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Read from the peripheral address"]
+            #[inline(always)]
+            pub fn from_peripheral(self) -> &'a mut crate::W<REG> {
+                self.variant(Dir::FromPeripheral)
+            }
+            #[doc = "Read from the memory address"]
+            #[inline(always)]
+            pub fn from_memory(self) -> &'a mut crate::W<REG> {
+                self.variant(Dir::FromMemory)
+            }
+        }
         #[doc = "Field `CMEN` reader - Circular mode enable"]
-        pub type CmenR = crate::BitReader;
+        pub use ChenR as CmenR;
         #[doc = "Field `CMEN` writer - Circular mode enable"]
-        pub type CmenW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use ChenW as CmenW;
+        #[doc = "Next address generation algorithm of peripheral\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Pnaga {
+            #[doc = "0: Keep the address fixed"]
+            Fixed = 0,
+            #[doc = "1: Increment the address after each transfer"]
+            Increment = 1,
+        }
+        impl From<Pnaga> for bool {
+            #[inline(always)]
+            fn from(variant: Pnaga) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `PNAGA` reader - Next address generation algorithm of peripheral"]
-        pub type PnagaR = crate::BitReader;
+        pub type PnagaR = crate::BitReader<Pnaga>;
+        impl PnagaR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Pnaga {
+                match self.bits {
+                    false => Pnaga::Fixed,
+                    true => Pnaga::Increment,
+                }
+            }
+            #[doc = "Keep the address fixed"]
+            #[inline(always)]
+            pub fn is_fixed(&self) -> bool {
+                *self == Pnaga::Fixed
+            }
+            #[doc = "Increment the address after each transfer"]
+            #[inline(always)]
+            pub fn is_increment(&self) -> bool {
+                *self == Pnaga::Increment
+            }
+        }
         #[doc = "Field `PNAGA` writer - Next address generation algorithm of peripheral"]
-        pub type PnagaW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type PnagaW<'a, REG> = crate::BitWriter<'a, REG, Pnaga>;
+        impl<'a, REG> PnagaW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Keep the address fixed"]
+            #[inline(always)]
+            pub fn fixed(self) -> &'a mut crate::W<REG> {
+                self.variant(Pnaga::Fixed)
+            }
+            #[doc = "Increment the address after each transfer"]
+            #[inline(always)]
+            pub fn increment(self) -> &'a mut crate::W<REG> {
+                self.variant(Pnaga::Increment)
+            }
+        }
         #[doc = "Field `MNAGA` reader - Next address generation algorithm of memory"]
-        pub type MnagaR = crate::BitReader;
+        pub use PnagaR as MnagaR;
         #[doc = "Field `MNAGA` writer - Next address generation algorithm of memory"]
-        pub type MnagaW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use PnagaW as MnagaW;
+        #[doc = "Transfer data size of peripheral\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Pwidth {
+            #[doc = "0: 8-bit transfers"]
+            Bits8 = 0,
+            #[doc = "1: 16-bit transfers"]
+            Bits16 = 1,
+            #[doc = "2: 32-bit transfers"]
+            Bits32 = 2,
+        }
+        impl From<Pwidth> for u8 {
+            #[inline(always)]
+            fn from(variant: Pwidth) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Pwidth {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Pwidth {}
         #[doc = "Field `PWIDTH` reader - Transfer data size of peripheral"]
-        pub type PwidthR = crate::FieldReader;
+        pub type PwidthR = crate::FieldReader<Pwidth>;
+        impl PwidthR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Option<Pwidth> {
+                match self.bits {
+                    0 => Some(Pwidth::Bits8),
+                    1 => Some(Pwidth::Bits16),
+                    2 => Some(Pwidth::Bits32),
+                    _ => None,
+                }
+            }
+            #[doc = "8-bit transfers"]
+            #[inline(always)]
+            pub fn is_bits8(&self) -> bool {
+                *self == Pwidth::Bits8
+            }
+            #[doc = "16-bit transfers"]
+            #[inline(always)]
+            pub fn is_bits16(&self) -> bool {
+                *self == Pwidth::Bits16
+            }
+            #[doc = "32-bit transfers"]
+            #[inline(always)]
+            pub fn is_bits32(&self) -> bool {
+                *self == Pwidth::Bits32
+            }
+        }
         #[doc = "Field `PWIDTH` writer - Transfer data size of peripheral"]
-        pub type PwidthW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub type PwidthW<'a, REG> = crate::FieldWriter<'a, REG, 2, Pwidth>;
+        impl<'a, REG> PwidthW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "8-bit transfers"]
+            #[inline(always)]
+            pub fn bits8(self) -> &'a mut crate::W<REG> {
+                self.variant(Pwidth::Bits8)
+            }
+            #[doc = "16-bit transfers"]
+            #[inline(always)]
+            pub fn bits16(self) -> &'a mut crate::W<REG> {
+                self.variant(Pwidth::Bits16)
+            }
+            #[doc = "32-bit transfers"]
+            #[inline(always)]
+            pub fn bits32(self) -> &'a mut crate::W<REG> {
+                self.variant(Pwidth::Bits32)
+            }
+        }
         #[doc = "Field `MWIDTH` reader - Transfer data size of memory"]
-        pub type MwidthR = crate::FieldReader;
+        pub use PwidthR as MwidthR;
         #[doc = "Field `MWIDTH` writer - Transfer data size of memory"]
-        pub type MwidthW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use PwidthW as MwidthW;
+        #[doc = "Priority Level of this channel\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Prio {
+            #[doc = "0: Low priority"]
+            Low = 0,
+            #[doc = "1: Medium priority"]
+            Medium = 1,
+            #[doc = "2: High priority"]
+            High = 2,
+            #[doc = "3: Very high priority"]
+            VeryHigh = 3,
+        }
+        impl From<Prio> for u8 {
+            #[inline(always)]
+            fn from(variant: Prio) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Prio {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Prio {}
         #[doc = "Field `PRIO` reader - Priority Level of this channel"]
-        pub type PrioR = crate::FieldReader;
+        pub type PrioR = crate::FieldReader<Prio>;
+        impl PrioR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Prio {
+                match self.bits {
+                    0 => Prio::Low,
+                    1 => Prio::Medium,
+                    2 => Prio::High,
+                    3 => Prio::VeryHigh,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "Low priority"]
+            #[inline(always)]
+            pub fn is_low(&self) -> bool {
+                *self == Prio::Low
+            }
+            #[doc = "Medium priority"]
+            #[inline(always)]
+            pub fn is_medium(&self) -> bool {
+                *self == Prio::Medium
+            }
+            #[doc = "High priority"]
+            #[inline(always)]
+            pub fn is_high(&self) -> bool {
+                *self == Prio::High
+            }
+            #[doc = "Very high priority"]
+            #[inline(always)]
+            pub fn is_very_high(&self) -> bool {
+                *self == Prio::VeryHigh
+            }
+        }
         #[doc = "Field `PRIO` writer - Priority Level of this channel"]
-        pub type PrioW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub type PrioW<'a, REG> = crate::FieldWriter<'a, REG, 2, Prio, crate::Safe>;
+        impl<'a, REG> PrioW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "Low priority"]
+            #[inline(always)]
+            pub fn low(self) -> &'a mut crate::W<REG> {
+                self.variant(Prio::Low)
+            }
+            #[doc = "Medium priority"]
+            #[inline(always)]
+            pub fn medium(self) -> &'a mut crate::W<REG> {
+                self.variant(Prio::Medium)
+            }
+            #[doc = "High priority"]
+            #[inline(always)]
+            pub fn high(self) -> &'a mut crate::W<REG> {
+                self.variant(Prio::High)
+            }
+            #[doc = "Very high priority"]
+            #[inline(always)]
+            pub fn very_high(self) -> &'a mut crate::W<REG> {
+                self.variant(Prio::VeryHigh)
+            }
+        }
         #[doc = "Field `M2M` reader - Memory to memory mode"]
-        pub type M2mR = crate::BitReader;
+        pub use ChenR as M2mR;
         #[doc = "Field `M2M` writer - Memory to memory mode"]
-        pub type M2mW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use ChenW as M2mW;
         impl R {
             #[doc = "Bit 0 - Channel enable"]
             #[inline(always)]
@@ -5928,7 +7896,7 @@ pub mod dma {
         #[doc = "Field `CNT` reader - Transfer counter"]
         pub type CntR = crate::FieldReader<u16>;
         #[doc = "Field `CNT` writer - Transfer counter"]
-        pub type CntW<'a, REG> = crate::FieldWriter<'a, REG, 16, u16>;
+        pub type CntW<'a, REG> = crate::FieldWriter<'a, REG, 16, u16, crate::Safe>;
         impl R {
             #[doc = "Bits 0:15 - Transfer counter"]
             #[inline(always)]
@@ -6048,54 +8016,352 @@ pub mod dma {
         pub type R = crate::R<Ch6ctlSpec>;
         #[doc = "Register `CH6CTL` writer"]
         pub type W = crate::W<Ch6ctlSpec>;
+        #[doc = "Channel enable\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Chen {
+            #[doc = "0: Disabled"]
+            Disabled = 0,
+            #[doc = "1: Enabled"]
+            Enabled = 1,
+        }
+        impl From<Chen> for bool {
+            #[inline(always)]
+            fn from(variant: Chen) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `CHEN` reader - Channel enable"]
-        pub type ChenR = crate::BitReader;
+        pub type ChenR = crate::BitReader<Chen>;
+        impl ChenR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Chen {
+                match self.bits {
+                    false => Chen::Disabled,
+                    true => Chen::Enabled,
+                }
+            }
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn is_disabled(&self) -> bool {
+                *self == Chen::Disabled
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn is_enabled(&self) -> bool {
+                *self == Chen::Enabled
+            }
+        }
         #[doc = "Field `CHEN` writer - Channel enable"]
-        pub type ChenW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type ChenW<'a, REG> = crate::BitWriter<'a, REG, Chen>;
+        impl<'a, REG> ChenW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn disabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Chen::Disabled)
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn enabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Chen::Enabled)
+            }
+        }
         #[doc = "Field `FTFIE` reader - Full Transfer Finish interrupt enable"]
-        pub type FtfieR = crate::BitReader;
-        #[doc = "Field `FTFIE` writer - Full Transfer Finish interrupt enable"]
-        pub type FtfieW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use ChenR as FtfieR;
         #[doc = "Field `HTFIE` reader - Half Transfer Finish interrupt enable"]
-        pub type HtfieR = crate::BitReader;
-        #[doc = "Field `HTFIE` writer - Half Transfer Finish interrupt enable"]
-        pub type HtfieW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use ChenR as HtfieR;
         #[doc = "Field `ERRIE` reader - Error interrupt enable"]
-        pub type ErrieR = crate::BitReader;
+        pub use ChenR as ErrieR;
+        #[doc = "Field `FTFIE` writer - Full Transfer Finish interrupt enable"]
+        pub use ChenW as FtfieW;
+        #[doc = "Field `HTFIE` writer - Half Transfer Finish interrupt enable"]
+        pub use ChenW as HtfieW;
         #[doc = "Field `ERRIE` writer - Error interrupt enable"]
-        pub type ErrieW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use ChenW as ErrieW;
+        #[doc = "Transfer direction\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Dir {
+            #[doc = "0: Read from the peripheral address"]
+            FromPeripheral = 0,
+            #[doc = "1: Read from the memory address"]
+            FromMemory = 1,
+        }
+        impl From<Dir> for bool {
+            #[inline(always)]
+            fn from(variant: Dir) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `DIR` reader - Transfer direction"]
-        pub type DirR = crate::BitReader;
+        pub type DirR = crate::BitReader<Dir>;
+        impl DirR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Dir {
+                match self.bits {
+                    false => Dir::FromPeripheral,
+                    true => Dir::FromMemory,
+                }
+            }
+            #[doc = "Read from the peripheral address"]
+            #[inline(always)]
+            pub fn is_from_peripheral(&self) -> bool {
+                *self == Dir::FromPeripheral
+            }
+            #[doc = "Read from the memory address"]
+            #[inline(always)]
+            pub fn is_from_memory(&self) -> bool {
+                *self == Dir::FromMemory
+            }
+        }
         #[doc = "Field `DIR` writer - Transfer direction"]
-        pub type DirW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type DirW<'a, REG> = crate::BitWriter<'a, REG, Dir>;
+        impl<'a, REG> DirW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Read from the peripheral address"]
+            #[inline(always)]
+            pub fn from_peripheral(self) -> &'a mut crate::W<REG> {
+                self.variant(Dir::FromPeripheral)
+            }
+            #[doc = "Read from the memory address"]
+            #[inline(always)]
+            pub fn from_memory(self) -> &'a mut crate::W<REG> {
+                self.variant(Dir::FromMemory)
+            }
+        }
         #[doc = "Field `CMEN` reader - Circular mode enable"]
-        pub type CmenR = crate::BitReader;
+        pub use ChenR as CmenR;
         #[doc = "Field `CMEN` writer - Circular mode enable"]
-        pub type CmenW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use ChenW as CmenW;
+        #[doc = "Next address generation algorithm of peripheral\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Pnaga {
+            #[doc = "0: Keep the address fixed"]
+            Fixed = 0,
+            #[doc = "1: Increment the address after each transfer"]
+            Increment = 1,
+        }
+        impl From<Pnaga> for bool {
+            #[inline(always)]
+            fn from(variant: Pnaga) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `PNAGA` reader - Next address generation algorithm of peripheral"]
-        pub type PnagaR = crate::BitReader;
+        pub type PnagaR = crate::BitReader<Pnaga>;
+        impl PnagaR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Pnaga {
+                match self.bits {
+                    false => Pnaga::Fixed,
+                    true => Pnaga::Increment,
+                }
+            }
+            #[doc = "Keep the address fixed"]
+            #[inline(always)]
+            pub fn is_fixed(&self) -> bool {
+                *self == Pnaga::Fixed
+            }
+            #[doc = "Increment the address after each transfer"]
+            #[inline(always)]
+            pub fn is_increment(&self) -> bool {
+                *self == Pnaga::Increment
+            }
+        }
         #[doc = "Field `PNAGA` writer - Next address generation algorithm of peripheral"]
-        pub type PnagaW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type PnagaW<'a, REG> = crate::BitWriter<'a, REG, Pnaga>;
+        impl<'a, REG> PnagaW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Keep the address fixed"]
+            #[inline(always)]
+            pub fn fixed(self) -> &'a mut crate::W<REG> {
+                self.variant(Pnaga::Fixed)
+            }
+            #[doc = "Increment the address after each transfer"]
+            #[inline(always)]
+            pub fn increment(self) -> &'a mut crate::W<REG> {
+                self.variant(Pnaga::Increment)
+            }
+        }
         #[doc = "Field `MNAGA` reader - Next address generation algorithm of memory"]
-        pub type MnagaR = crate::BitReader;
+        pub use PnagaR as MnagaR;
         #[doc = "Field `MNAGA` writer - Next address generation algorithm of memory"]
-        pub type MnagaW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use PnagaW as MnagaW;
+        #[doc = "Transfer data size of peripheral\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Pwidth {
+            #[doc = "0: 8-bit transfers"]
+            Bits8 = 0,
+            #[doc = "1: 16-bit transfers"]
+            Bits16 = 1,
+            #[doc = "2: 32-bit transfers"]
+            Bits32 = 2,
+        }
+        impl From<Pwidth> for u8 {
+            #[inline(always)]
+            fn from(variant: Pwidth) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Pwidth {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Pwidth {}
         #[doc = "Field `PWIDTH` reader - Transfer data size of peripheral"]
-        pub type PwidthR = crate::FieldReader;
+        pub type PwidthR = crate::FieldReader<Pwidth>;
+        impl PwidthR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Option<Pwidth> {
+                match self.bits {
+                    0 => Some(Pwidth::Bits8),
+                    1 => Some(Pwidth::Bits16),
+                    2 => Some(Pwidth::Bits32),
+                    _ => None,
+                }
+            }
+            #[doc = "8-bit transfers"]
+            #[inline(always)]
+            pub fn is_bits8(&self) -> bool {
+                *self == Pwidth::Bits8
+            }
+            #[doc = "16-bit transfers"]
+            #[inline(always)]
+            pub fn is_bits16(&self) -> bool {
+                *self == Pwidth::Bits16
+            }
+            #[doc = "32-bit transfers"]
+            #[inline(always)]
+            pub fn is_bits32(&self) -> bool {
+                *self == Pwidth::Bits32
+            }
+        }
         #[doc = "Field `PWIDTH` writer - Transfer data size of peripheral"]
-        pub type PwidthW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub type PwidthW<'a, REG> = crate::FieldWriter<'a, REG, 2, Pwidth>;
+        impl<'a, REG> PwidthW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "8-bit transfers"]
+            #[inline(always)]
+            pub fn bits8(self) -> &'a mut crate::W<REG> {
+                self.variant(Pwidth::Bits8)
+            }
+            #[doc = "16-bit transfers"]
+            #[inline(always)]
+            pub fn bits16(self) -> &'a mut crate::W<REG> {
+                self.variant(Pwidth::Bits16)
+            }
+            #[doc = "32-bit transfers"]
+            #[inline(always)]
+            pub fn bits32(self) -> &'a mut crate::W<REG> {
+                self.variant(Pwidth::Bits32)
+            }
+        }
         #[doc = "Field `MWIDTH` reader - Transfer data size of memory"]
-        pub type MwidthR = crate::FieldReader;
+        pub use PwidthR as MwidthR;
         #[doc = "Field `MWIDTH` writer - Transfer data size of memory"]
-        pub type MwidthW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub use PwidthW as MwidthW;
+        #[doc = "Priority Level of this channel\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Prio {
+            #[doc = "0: Low priority"]
+            Low = 0,
+            #[doc = "1: Medium priority"]
+            Medium = 1,
+            #[doc = "2: High priority"]
+            High = 2,
+            #[doc = "3: Very high priority"]
+            VeryHigh = 3,
+        }
+        impl From<Prio> for u8 {
+            #[inline(always)]
+            fn from(variant: Prio) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Prio {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Prio {}
         #[doc = "Field `PRIO` reader - Priority Level of this channel"]
-        pub type PrioR = crate::FieldReader;
+        pub type PrioR = crate::FieldReader<Prio>;
+        impl PrioR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Prio {
+                match self.bits {
+                    0 => Prio::Low,
+                    1 => Prio::Medium,
+                    2 => Prio::High,
+                    3 => Prio::VeryHigh,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "Low priority"]
+            #[inline(always)]
+            pub fn is_low(&self) -> bool {
+                *self == Prio::Low
+            }
+            #[doc = "Medium priority"]
+            #[inline(always)]
+            pub fn is_medium(&self) -> bool {
+                *self == Prio::Medium
+            }
+            #[doc = "High priority"]
+            #[inline(always)]
+            pub fn is_high(&self) -> bool {
+                *self == Prio::High
+            }
+            #[doc = "Very high priority"]
+            #[inline(always)]
+            pub fn is_very_high(&self) -> bool {
+                *self == Prio::VeryHigh
+            }
+        }
         #[doc = "Field `PRIO` writer - Priority Level of this channel"]
-        pub type PrioW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub type PrioW<'a, REG> = crate::FieldWriter<'a, REG, 2, Prio, crate::Safe>;
+        impl<'a, REG> PrioW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "Low priority"]
+            #[inline(always)]
+            pub fn low(self) -> &'a mut crate::W<REG> {
+                self.variant(Prio::Low)
+            }
+            #[doc = "Medium priority"]
+            #[inline(always)]
+            pub fn medium(self) -> &'a mut crate::W<REG> {
+                self.variant(Prio::Medium)
+            }
+            #[doc = "High priority"]
+            #[inline(always)]
+            pub fn high(self) -> &'a mut crate::W<REG> {
+                self.variant(Prio::High)
+            }
+            #[doc = "Very high priority"]
+            #[inline(always)]
+            pub fn very_high(self) -> &'a mut crate::W<REG> {
+                self.variant(Prio::VeryHigh)
+            }
+        }
         #[doc = "Field `M2M` reader - Memory to memory mode"]
-        pub type M2mR = crate::BitReader;
+        pub use ChenR as M2mR;
         #[doc = "Field `M2M` writer - Memory to memory mode"]
-        pub type M2mW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use ChenW as M2mW;
         impl R {
             #[doc = "Bit 0 - Channel enable"]
             #[inline(always)]
@@ -6246,7 +8512,7 @@ pub mod dma {
         #[doc = "Field `CNT` reader - Transfer counter"]
         pub type CntR = crate::FieldReader<u16>;
         #[doc = "Field `CNT` writer - Transfer counter"]
-        pub type CntW<'a, REG> = crate::FieldWriter<'a, REG, 16, u16>;
+        pub type CntW<'a, REG> = crate::FieldWriter<'a, REG, 16, u16, crate::Safe>;
         impl R {
             #[doc = "Bits 0:15 - Transfer counter"]
             #[inline(always)]

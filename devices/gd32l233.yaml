@@ -3,6 +3,7 @@ _svd: ../target/generate/GD32L23x.svd
 _include:
   - gd32l233/interrupts.yaml
   - ../peripherals/crc/crc.yaml
+  - ../peripherals/dma/dma.yaml
   - ../peripherals/exti/exti.yaml
   - ../peripherals/fwdgt/fwdgt.yaml
   - ../peripherals/gpio/gpio.yaml
