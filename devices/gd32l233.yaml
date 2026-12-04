@@ -20,6 +20,7 @@ _include:
   - ../peripherals/spi/spi_controls.yaml
   - ../peripherals/syscfg/syscfg.yaml
   - ../peripherals/timer/timer_controls.yaml
+  - ../peripherals/usart/events.yaml
   - ../peripherals/usart/usart_controls.yaml
   - ../peripherals/wwdgt/wwdgt.yaml
   - gd32l233/interrupts.yaml
