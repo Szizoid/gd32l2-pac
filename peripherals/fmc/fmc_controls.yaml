@@ -1,0 +1,40 @@
+# GD32L23x User Manual Rev2.6 and Device Firmware Pack 1.0.3.
+FMC:
+  WS:
+    PFEN:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+    WSCNT:
+      Ws0: [0, "Ws0"]
+      Ws1: [1, "Ws1"]
+      Ws2: [2, "Ws2"]
+      Ws3: [3, "Ws3"]
+  CTL:
+    ENDIE:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+    ERRIE:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+  STAT:
+    _modify:
+      PGERR:
+        modifiedWriteValues: "oneToClear"
+      PGAERR:
+        modifiedWriteValues: "oneToClear"
+      WPERR:
+        modifiedWriteValues: "oneToClear"
+      ENDF:
+        modifiedWriteValues: "oneToClear"
+    PGERR:
+      _write:
+        Clear: [1, "Clear the flag"]
+    PGAERR:
+      _write:
+        Clear: [1, "Clear the flag"]
+    WPERR:
+      _write:
+        Clear: [1, "Clear the flag"]
+    ENDF:
+      _write:
+        Clear: [1, "Clear the flag"]
