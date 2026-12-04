@@ -1,0 +1,63 @@
+# GD32L23x User Manual Rev2.6, chapter 5.
+CTC:
+  CTL0:
+    CKOKIE:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+    CKWARNIE:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+    ERRIE:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+    EREFIE:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+    CNTEN:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+    AUTOTRIM:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+    SWREFPUL:
+      _write:
+        Generate: [1, "Generate a software reference pulse"]
+  CTL1:
+    REFPOL:
+      Rising: [0, "Rising"]
+      Falling: [1, "Falling"]
+    REFSEL:
+      Gpio: [0, "Gpio"]
+      Lxtal: [1, "Lxtal"]
+      UsbSof: [2, "UsbSof"]
+    REFPSC:
+      Div1: [0, "Divide by 1"]
+      Div2: [1, "Divide by 2"]
+      Div4: [2, "Divide by 4"]
+      Div8: [3, "Divide by 8"]
+      Div16: [4, "Divide by 16"]
+      Div32: [5, "Divide by 32"]
+      Div64: [6, "Divide by 64"]
+      Div128: [7, "Divide by 128"]
+  INTC:
+    CKOKIC:
+      _write:
+        Clear: [1, "Clear the flag"]
+    CKWARNIC:
+      _write:
+        Clear: [1, "Clear the flag"]
+    ERRIC:
+      _write:
+        Clear: [1, "Clear the flag"]
+    EREFIC:
+      _write:
+        Clear: [1, "Clear the flag"]
+    _modify:
+      CKOKIC:
+        modifiedWriteValues: "oneToClear"
+      CKWARNIC:
+        modifiedWriteValues: "oneToClear"
+      ERRIC:
+        modifiedWriteValues: "oneToClear"
+      EREFIC:
+        modifiedWriteValues: "oneToClear"
