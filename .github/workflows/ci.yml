@@ -33,3 +33,7 @@ jobs:
           cargo fmt --check
           cargo check --no-default-features
           cargo check --target thumbv8m.base-none-eabi --features gd32l233
+      - name: Build docs for docs.rs configuration
+        run: cargo doc --locked --no-deps --target thumbv8m.base-none-eabi --features gd32l233,rt,critical-section
+      - name: Link firmware using the packaged PAC
+        run: bash .github/package-smoke/check.sh

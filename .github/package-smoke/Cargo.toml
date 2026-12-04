@@ -1,0 +1,13 @@
+[package]
+name = "gd32l233-package-smoke"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+cortex-m = { version = "0.7.7", features = ["critical-section-single-core"] }
+cortex-m-rt = "0.7.5"
+gd32l2-pac = { path = "../pac", features = ["gd32l233", "rt", "critical-section"] }
+
+[profile.dev]
+panic = "abort"
