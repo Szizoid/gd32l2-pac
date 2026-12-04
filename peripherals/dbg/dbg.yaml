@@ -1,0 +1,33 @@
+# GD32L23x User Manual Rev2.6, section 13.4, and gd32l23x_dbg.h.
+_modify:
+  DBGMCU:
+    name: DBG
+
+DBG:
+  CTL0:
+    _modify:
+      TIMER2_HOLD:
+        name: TIMER1_HOLD
+        description: Hold TIMER1 counter when the core is halted
+      TIMER3_HOLD:
+        name: TIMER2_HOLD
+        description: Hold TIMER2 counter when the core is halted
+      TIMER6_HOLD:
+        name: TIMER5_HOLD
+        description: Hold TIMER5 counter when the core is halted
+      TIMER7_HOLD:
+        name: TIMER6_HOLD
+        description: Hold TIMER6 counter when the core is halted
+      TIMER9_HOLD:
+        name: TIMER8_HOLD
+        description: Hold TIMER8 counter when the core is halted
+      TIMER12_HOLD:
+        name: TIMER11_HOLD
+        description: Hold TIMER11 counter when the core is halted
+    "*_HOLD":
+      Disabled: [0, "Debug hold disabled"]
+      Enabled: [1, "Debug hold enabled"]
+  CTL1:
+    "*_HOLD":
+      Disabled: [0, "Debug hold disabled"]
+      Enabled: [1, "Debug hold enabled"]

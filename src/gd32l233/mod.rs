@@ -3161,14 +3161,14 @@ pub mod ctc {
     }
 }
 #[doc = "Debug support"]
-pub type Dbgmcu = crate::Periph<dbgmcu::RegisterBlock, 0x4001_5800>;
-impl core::fmt::Debug for Dbgmcu {
+pub type Dbg = crate::Periph<dbg::RegisterBlock, 0x4001_5800>;
+impl core::fmt::Debug for Dbg {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("Dbgmcu").finish()
+        f.debug_struct("Dbg").finish()
     }
 }
 #[doc = "Debug support"]
-pub mod dbgmcu {
+pub mod dbg {
     #[repr(C)]
     #[doc = "Register block"]
     pub struct RegisterBlock {
@@ -3228,58 +3228,107 @@ pub mod dbgmcu {
         pub type R = crate::R<Ctl0Spec>;
         #[doc = "Register `CTL0` writer"]
         pub type W = crate::W<Ctl0Spec>;
+        #[doc = "Sleep mode hold register\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum SlpHold {
+            #[doc = "0: Debug hold disabled"]
+            Disabled = 0,
+            #[doc = "1: Debug hold enabled"]
+            Enabled = 1,
+        }
+        impl From<SlpHold> for bool {
+            #[inline(always)]
+            fn from(variant: SlpHold) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `SLP_HOLD` reader - Sleep mode hold register"]
-        pub type SlpHoldR = crate::BitReader;
+        pub type SlpHoldR = crate::BitReader<SlpHold>;
+        impl SlpHoldR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> SlpHold {
+                match self.bits {
+                    false => SlpHold::Disabled,
+                    true => SlpHold::Enabled,
+                }
+            }
+            #[doc = "Debug hold disabled"]
+            #[inline(always)]
+            pub fn is_disabled(&self) -> bool {
+                *self == SlpHold::Disabled
+            }
+            #[doc = "Debug hold enabled"]
+            #[inline(always)]
+            pub fn is_enabled(&self) -> bool {
+                *self == SlpHold::Enabled
+            }
+        }
         #[doc = "Field `SLP_HOLD` writer - Sleep mode hold register"]
-        pub type SlpHoldW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type SlpHoldW<'a, REG> = crate::BitWriter<'a, REG, SlpHold>;
+        impl<'a, REG> SlpHoldW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Debug hold disabled"]
+            #[inline(always)]
+            pub fn disabled(self) -> &'a mut crate::W<REG> {
+                self.variant(SlpHold::Disabled)
+            }
+            #[doc = "Debug hold enabled"]
+            #[inline(always)]
+            pub fn enabled(self) -> &'a mut crate::W<REG> {
+                self.variant(SlpHold::Enabled)
+            }
+        }
         #[doc = "Field `DSLP_HOLD` reader - DEEPSLEEP mode hold Mode"]
-        pub type DslpHoldR = crate::BitReader;
-        #[doc = "Field `DSLP_HOLD` writer - DEEPSLEEP mode hold Mode"]
-        pub type DslpHoldW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use SlpHoldR as DslpHoldR;
         #[doc = "Field `STB_HOLD` reader - Standby mode hold Mode"]
-        pub type StbHoldR = crate::BitReader;
-        #[doc = "Field `STB_HOLD` writer - Standby mode hold Mode"]
-        pub type StbHoldW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use SlpHoldR as StbHoldR;
         #[doc = "Field `FWDGT_HOLD` reader - FWDGT hold register"]
-        pub type FwdgtHoldR = crate::BitReader;
-        #[doc = "Field `FWDGT_HOLD` writer - FWDGT hold register"]
-        pub type FwdgtHoldW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use SlpHoldR as FwdgtHoldR;
         #[doc = "Field `WWDGT_HOLD` reader - WWDGT hold register"]
-        pub type WwdgtHoldR = crate::BitReader;
-        #[doc = "Field `WWDGT_HOLD` writer - WWDGT hold register"]
-        pub type WwdgtHoldW<'a, REG> = crate::BitWriter<'a, REG>;
-        #[doc = "Field `TIMER2_HOLD` reader - Timer 2 hold register"]
-        pub type Timer2HoldR = crate::BitReader;
-        #[doc = "Field `TIMER2_HOLD` writer - Timer 2 hold register"]
-        pub type Timer2HoldW<'a, REG> = crate::BitWriter<'a, REG>;
-        #[doc = "Field `TIMER3_HOLD` reader - Timer 3 hold register"]
-        pub type Timer3HoldR = crate::BitReader;
-        #[doc = "Field `TIMER3_HOLD` writer - Timer 3 hold register"]
-        pub type Timer3HoldW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use SlpHoldR as WwdgtHoldR;
+        #[doc = "Field `TIMER1_HOLD` reader - Hold TIMER1 counter when the core is halted"]
+        pub use SlpHoldR as Timer1HoldR;
+        #[doc = "Field `TIMER2_HOLD` reader - Hold TIMER2 counter when the core is halted"]
+        pub use SlpHoldR as Timer2HoldR;
         #[doc = "Field `I2C0_HOLD` reader - I2C0 hold register"]
-        pub type I2c0HoldR = crate::BitReader;
-        #[doc = "Field `I2C0_HOLD` writer - I2C0 hold register"]
-        pub type I2c0HoldW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use SlpHoldR as I2c0HoldR;
         #[doc = "Field `I2C1_HOLD` reader - I2C1 hold register"]
-        pub type I2c1HoldR = crate::BitReader;
+        pub use SlpHoldR as I2c1HoldR;
+        #[doc = "Field `TIMER5_HOLD` reader - Hold TIMER5 counter when the core is halted"]
+        pub use SlpHoldR as Timer5HoldR;
+        #[doc = "Field `TIMER6_HOLD` reader - Hold TIMER6 counter when the core is halted"]
+        pub use SlpHoldR as Timer6HoldR;
+        #[doc = "Field `TIMER8_HOLD` reader - Hold TIMER8 counter when the core is halted"]
+        pub use SlpHoldR as Timer8HoldR;
+        #[doc = "Field `TIMER11_HOLD` reader - Hold TIMER11 counter when the core is halted"]
+        pub use SlpHoldR as Timer11HoldR;
+        #[doc = "Field `DSLP_HOLD` writer - DEEPSLEEP mode hold Mode"]
+        pub use SlpHoldW as DslpHoldW;
+        #[doc = "Field `STB_HOLD` writer - Standby mode hold Mode"]
+        pub use SlpHoldW as StbHoldW;
+        #[doc = "Field `FWDGT_HOLD` writer - FWDGT hold register"]
+        pub use SlpHoldW as FwdgtHoldW;
+        #[doc = "Field `WWDGT_HOLD` writer - WWDGT hold register"]
+        pub use SlpHoldW as WwdgtHoldW;
+        #[doc = "Field `TIMER1_HOLD` writer - Hold TIMER1 counter when the core is halted"]
+        pub use SlpHoldW as Timer1HoldW;
+        #[doc = "Field `TIMER2_HOLD` writer - Hold TIMER2 counter when the core is halted"]
+        pub use SlpHoldW as Timer2HoldW;
+        #[doc = "Field `I2C0_HOLD` writer - I2C0 hold register"]
+        pub use SlpHoldW as I2c0HoldW;
         #[doc = "Field `I2C1_HOLD` writer - I2C1 hold register"]
-        pub type I2c1HoldW<'a, REG> = crate::BitWriter<'a, REG>;
-        #[doc = "Field `TIMER6_HOLD` reader - Timer 6 hold register"]
-        pub type Timer6HoldR = crate::BitReader;
-        #[doc = "Field `TIMER6_HOLD` writer - Timer 6 hold register"]
-        pub type Timer6HoldW<'a, REG> = crate::BitWriter<'a, REG>;
-        #[doc = "Field `TIMER7_HOLD` reader - Timer 7 hold register"]
-        pub type Timer7HoldR = crate::BitReader;
-        #[doc = "Field `TIMER7_HOLD` writer - Timer 7 hold register"]
-        pub type Timer7HoldW<'a, REG> = crate::BitWriter<'a, REG>;
-        #[doc = "Field `TIMER9_HOLD` reader - Timer 9 hold register"]
-        pub type Timer9HoldR = crate::BitReader;
-        #[doc = "Field `TIMER9_HOLD` writer - Timer 9 hold register"]
-        pub type Timer9HoldW<'a, REG> = crate::BitWriter<'a, REG>;
-        #[doc = "Field `TIMER12_HOLD` reader - Timer 12 hold register"]
-        pub type Timer12HoldR = crate::BitReader;
-        #[doc = "Field `TIMER12_HOLD` writer - Timer 12 hold register"]
-        pub type Timer12HoldW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use SlpHoldW as I2c1HoldW;
+        #[doc = "Field `TIMER5_HOLD` writer - Hold TIMER5 counter when the core is halted"]
+        pub use SlpHoldW as Timer5HoldW;
+        #[doc = "Field `TIMER6_HOLD` writer - Hold TIMER6 counter when the core is halted"]
+        pub use SlpHoldW as Timer6HoldW;
+        #[doc = "Field `TIMER8_HOLD` writer - Hold TIMER8 counter when the core is halted"]
+        pub use SlpHoldW as Timer8HoldW;
+        #[doc = "Field `TIMER11_HOLD` writer - Hold TIMER11 counter when the core is halted"]
+        pub use SlpHoldW as Timer11HoldW;
         impl R {
             #[doc = "Bit 0 - Sleep mode hold register"]
             #[inline(always)]
@@ -3306,15 +3355,15 @@ pub mod dbgmcu {
             pub fn wwdgt_hold(&self) -> WwdgtHoldR {
                 WwdgtHoldR::new(((self.bits >> 9) & 1) != 0)
             }
-            #[doc = "Bit 12 - Timer 2 hold register"]
+            #[doc = "Bit 12 - Hold TIMER1 counter when the core is halted"]
+            #[inline(always)]
+            pub fn timer1_hold(&self) -> Timer1HoldR {
+                Timer1HoldR::new(((self.bits >> 12) & 1) != 0)
+            }
+            #[doc = "Bit 13 - Hold TIMER2 counter when the core is halted"]
             #[inline(always)]
             pub fn timer2_hold(&self) -> Timer2HoldR {
-                Timer2HoldR::new(((self.bits >> 12) & 1) != 0)
-            }
-            #[doc = "Bit 13 - Timer 3 hold register"]
-            #[inline(always)]
-            pub fn timer3_hold(&self) -> Timer3HoldR {
-                Timer3HoldR::new(((self.bits >> 13) & 1) != 0)
+                Timer2HoldR::new(((self.bits >> 13) & 1) != 0)
             }
             #[doc = "Bit 15 - I2C0 hold register"]
             #[inline(always)]
@@ -3326,25 +3375,25 @@ pub mod dbgmcu {
             pub fn i2c1_hold(&self) -> I2c1HoldR {
                 I2c1HoldR::new(((self.bits >> 16) & 1) != 0)
             }
-            #[doc = "Bit 20 - Timer 6 hold register"]
+            #[doc = "Bit 20 - Hold TIMER5 counter when the core is halted"]
+            #[inline(always)]
+            pub fn timer5_hold(&self) -> Timer5HoldR {
+                Timer5HoldR::new(((self.bits >> 20) & 1) != 0)
+            }
+            #[doc = "Bit 21 - Hold TIMER6 counter when the core is halted"]
             #[inline(always)]
             pub fn timer6_hold(&self) -> Timer6HoldR {
-                Timer6HoldR::new(((self.bits >> 20) & 1) != 0)
+                Timer6HoldR::new(((self.bits >> 21) & 1) != 0)
             }
-            #[doc = "Bit 21 - Timer 7 hold register"]
+            #[doc = "Bit 23 - Hold TIMER8 counter when the core is halted"]
             #[inline(always)]
-            pub fn timer7_hold(&self) -> Timer7HoldR {
-                Timer7HoldR::new(((self.bits >> 21) & 1) != 0)
+            pub fn timer8_hold(&self) -> Timer8HoldR {
+                Timer8HoldR::new(((self.bits >> 23) & 1) != 0)
             }
-            #[doc = "Bit 23 - Timer 9 hold register"]
+            #[doc = "Bit 26 - Hold TIMER11 counter when the core is halted"]
             #[inline(always)]
-            pub fn timer9_hold(&self) -> Timer9HoldR {
-                Timer9HoldR::new(((self.bits >> 23) & 1) != 0)
-            }
-            #[doc = "Bit 26 - Timer 12 hold register"]
-            #[inline(always)]
-            pub fn timer12_hold(&self) -> Timer12HoldR {
-                Timer12HoldR::new(((self.bits >> 26) & 1) != 0)
+            pub fn timer11_hold(&self) -> Timer11HoldR {
+                Timer11HoldR::new(((self.bits >> 26) & 1) != 0)
             }
         }
         impl W {
@@ -3373,15 +3422,15 @@ pub mod dbgmcu {
             pub fn wwdgt_hold(&mut self) -> WwdgtHoldW<'_, Ctl0Spec> {
                 WwdgtHoldW::new(self, 9)
             }
-            #[doc = "Bit 12 - Timer 2 hold register"]
+            #[doc = "Bit 12 - Hold TIMER1 counter when the core is halted"]
+            #[inline(always)]
+            pub fn timer1_hold(&mut self) -> Timer1HoldW<'_, Ctl0Spec> {
+                Timer1HoldW::new(self, 12)
+            }
+            #[doc = "Bit 13 - Hold TIMER2 counter when the core is halted"]
             #[inline(always)]
             pub fn timer2_hold(&mut self) -> Timer2HoldW<'_, Ctl0Spec> {
-                Timer2HoldW::new(self, 12)
-            }
-            #[doc = "Bit 13 - Timer 3 hold register"]
-            #[inline(always)]
-            pub fn timer3_hold(&mut self) -> Timer3HoldW<'_, Ctl0Spec> {
-                Timer3HoldW::new(self, 13)
+                Timer2HoldW::new(self, 13)
             }
             #[doc = "Bit 15 - I2C0 hold register"]
             #[inline(always)]
@@ -3393,25 +3442,25 @@ pub mod dbgmcu {
             pub fn i2c1_hold(&mut self) -> I2c1HoldW<'_, Ctl0Spec> {
                 I2c1HoldW::new(self, 16)
             }
-            #[doc = "Bit 20 - Timer 6 hold register"]
+            #[doc = "Bit 20 - Hold TIMER5 counter when the core is halted"]
+            #[inline(always)]
+            pub fn timer5_hold(&mut self) -> Timer5HoldW<'_, Ctl0Spec> {
+                Timer5HoldW::new(self, 20)
+            }
+            #[doc = "Bit 21 - Hold TIMER6 counter when the core is halted"]
             #[inline(always)]
             pub fn timer6_hold(&mut self) -> Timer6HoldW<'_, Ctl0Spec> {
-                Timer6HoldW::new(self, 20)
+                Timer6HoldW::new(self, 21)
             }
-            #[doc = "Bit 21 - Timer 7 hold register"]
+            #[doc = "Bit 23 - Hold TIMER8 counter when the core is halted"]
             #[inline(always)]
-            pub fn timer7_hold(&mut self) -> Timer7HoldW<'_, Ctl0Spec> {
-                Timer7HoldW::new(self, 21)
+            pub fn timer8_hold(&mut self) -> Timer8HoldW<'_, Ctl0Spec> {
+                Timer8HoldW::new(self, 23)
             }
-            #[doc = "Bit 23 - Timer 9 hold register"]
+            #[doc = "Bit 26 - Hold TIMER11 counter when the core is halted"]
             #[inline(always)]
-            pub fn timer9_hold(&mut self) -> Timer9HoldW<'_, Ctl0Spec> {
-                Timer9HoldW::new(self, 23)
-            }
-            #[doc = "Bit 26 - Timer 12 hold register"]
-            #[inline(always)]
-            pub fn timer12_hold(&mut self) -> Timer12HoldW<'_, Ctl0Spec> {
-                Timer12HoldW::new(self, 26)
+            pub fn timer11_hold(&mut self) -> Timer11HoldW<'_, Ctl0Spec> {
+                Timer11HoldW::new(self, 26)
             }
         }
         #[doc = "Debug Control Register 0\n\nYou can [`read`](crate::Reg::read) this register and get [`ctl0::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`ctl0::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
@@ -3437,18 +3486,67 @@ pub mod dbgmcu {
         pub type R = crate::R<Ctl1Spec>;
         #[doc = "Register `CTL1` writer"]
         pub type W = crate::W<Ctl1Spec>;
+        #[doc = "RTC hold register\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum RtcHold {
+            #[doc = "0: Debug hold disabled"]
+            Disabled = 0,
+            #[doc = "1: Debug hold enabled"]
+            Enabled = 1,
+        }
+        impl From<RtcHold> for bool {
+            #[inline(always)]
+            fn from(variant: RtcHold) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `RTC_HOLD` reader - RTC hold register"]
-        pub type RtcHoldR = crate::BitReader;
+        pub type RtcHoldR = crate::BitReader<RtcHold>;
+        impl RtcHoldR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> RtcHold {
+                match self.bits {
+                    false => RtcHold::Disabled,
+                    true => RtcHold::Enabled,
+                }
+            }
+            #[doc = "Debug hold disabled"]
+            #[inline(always)]
+            pub fn is_disabled(&self) -> bool {
+                *self == RtcHold::Disabled
+            }
+            #[doc = "Debug hold enabled"]
+            #[inline(always)]
+            pub fn is_enabled(&self) -> bool {
+                *self == RtcHold::Enabled
+            }
+        }
         #[doc = "Field `RTC_HOLD` writer - RTC hold register"]
-        pub type RtcHoldW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type RtcHoldW<'a, REG> = crate::BitWriter<'a, REG, RtcHold>;
+        impl<'a, REG> RtcHoldW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Debug hold disabled"]
+            #[inline(always)]
+            pub fn disabled(self) -> &'a mut crate::W<REG> {
+                self.variant(RtcHold::Disabled)
+            }
+            #[doc = "Debug hold enabled"]
+            #[inline(always)]
+            pub fn enabled(self) -> &'a mut crate::W<REG> {
+                self.variant(RtcHold::Enabled)
+            }
+        }
         #[doc = "Field `LPTIMER_HOLD` reader - LPTIMER hold register"]
-        pub type LptimerHoldR = crate::BitReader;
-        #[doc = "Field `LPTIMER_HOLD` writer - LPTIMER hold register"]
-        pub type LptimerHoldW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use RtcHoldR as LptimerHoldR;
         #[doc = "Field `I2C2_HOLD` reader - I2C2 hold register"]
-        pub type I2c2HoldR = crate::BitReader;
+        pub use RtcHoldR as I2c2HoldR;
+        #[doc = "Field `LPTIMER_HOLD` writer - LPTIMER hold register"]
+        pub use RtcHoldW as LptimerHoldW;
         #[doc = "Field `I2C2_HOLD` writer - I2C2 hold register"]
-        pub type I2c2HoldW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use RtcHoldW as I2c2HoldW;
         impl R {
             #[doc = "Bit 10 - RTC hold register"]
             #[inline(always)]
@@ -59316,8 +59414,8 @@ pub struct Peripherals {
     pub crc: Crc,
     #[doc = "CTC"]
     pub ctc: Ctc,
-    #[doc = "DBGMCU"]
-    pub dbgmcu: Dbgmcu,
+    #[doc = "DBG"]
+    pub dbg: Dbg,
     #[doc = "DMA"]
     pub dma: Dma,
     #[doc = "DMAMUX"]
@@ -59421,7 +59519,7 @@ impl Peripherals {
             adc: unsafe { Adc::steal() },
             crc: unsafe { Crc::steal() },
             ctc: unsafe { Ctc::steal() },
-            dbgmcu: unsafe { Dbgmcu::steal() },
+            dbg: unsafe { Dbg::steal() },
             dma: unsafe { Dma::steal() },
             dmamux: unsafe { Dmamux::steal() },
             exti: unsafe { Exti::steal() },
