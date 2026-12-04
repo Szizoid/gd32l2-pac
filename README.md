@@ -22,11 +22,11 @@ This project is inspired by [gd32-rs](https://github.com/gd32-rust/gd32-rs). The
 
 ### Example
 
-The crate is available from GitHub during development. For the example below, use the Cortex-M critical-section implementation if your firmware does not already provide one.
+The crate is available on [crates.io](https://crates.io/crates/gd32l2-pac). For the example below, use the Cortex-M critical-section implementation if your firmware does not already provide one.
 
 ```toml
 [dependencies]
-gd32l2-pac = { git = "https://github.com/Szizoid/gd32l2-pac", features = ["gd32l233", "critical-section"] }
+gd32l2-pac = { version = "0.1.0", features = ["gd32l233", "critical-section"] }
 cortex-m = { version = "0.7.7", features = ["critical-section-single-core"] }
 ```
 
@@ -76,11 +76,11 @@ Rust-крейт для доступа к периферии (PAC) микроко
 
 ### Пример
 
-На этапе разработки крейт можно подключить из GitHub. Для примера ниже подойдёт реализация критических секций из `cortex-m`, если в прошивке ещё нет своей.
+Крейт доступен на [crates.io](https://crates.io/crates/gd32l2-pac). Для примера ниже подойдёт реализация критических секций из `cortex-m`, если в прошивке ещё нет своей.
 
 ```toml
 [dependencies]
-gd32l2-pac = { git = "https://github.com/Szizoid/gd32l2-pac", features = ["gd32l233", "critical-section"] }
+gd32l2-pac = { version = "0.1.0", features = ["gd32l233", "critical-section"] }
 cortex-m = { version = "0.7.7", features = ["critical-section-single-core"] }
 ```
 
