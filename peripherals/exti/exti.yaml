@@ -1,0 +1,32 @@
+# GD32L23x User Manual Rev2.6, sections 6.6.1–6.6.6.
+EXTI:
+  INTEN:
+    "INTEN*":
+      Masked: [0, "Interrupt from this line is disabled"]
+      Unmasked: [1, "Interrupt from this line is enabled"]
+  EVEN:
+    "EVEN*":
+      Masked: [0, "Event from this line is disabled"]
+      Unmasked: [1, "Event from this line is enabled"]
+  RTEN:
+    "RTEN*":
+      Disabled: [0, "Rising-edge trigger disabled"]
+      Enabled: [1, "Rising-edge trigger enabled"]
+  FTEN:
+    "FTEN*":
+      Disabled: [0, "Falling-edge trigger disabled"]
+      Enabled: [1, "Falling-edge trigger enabled"]
+  SWIEV:
+    "SWIEV*":
+      _write:
+        Pend: [1, "Trigger a software interrupt or event"]
+  PD:
+    _modify:
+      "PD*":
+        modifiedWriteValues: oneToClear
+    "PD*":
+      _read:
+        NotPending: [0, "No trigger request is pending"]
+        Pending: [1, "A trigger request is pending"]
+      _write:
+        Clear: [1, "Clear the pending request"]

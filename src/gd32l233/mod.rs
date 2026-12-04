@@ -7812,126 +7812,175 @@ pub mod exti {
         pub type R = crate::R<IntenSpec>;
         #[doc = "Register `INTEN` writer"]
         pub type W = crate::W<IntenSpec>;
+        #[doc = "Enable Interrupt on line 0\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Inten0 {
+            #[doc = "0: Interrupt from this line is disabled"]
+            Masked = 0,
+            #[doc = "1: Interrupt from this line is enabled"]
+            Unmasked = 1,
+        }
+        impl From<Inten0> for bool {
+            #[inline(always)]
+            fn from(variant: Inten0) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `INTEN0` reader - Enable Interrupt on line 0"]
-        pub type Inten0R = crate::BitReader;
+        pub type Inten0R = crate::BitReader<Inten0>;
+        impl Inten0R {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Inten0 {
+                match self.bits {
+                    false => Inten0::Masked,
+                    true => Inten0::Unmasked,
+                }
+            }
+            #[doc = "Interrupt from this line is disabled"]
+            #[inline(always)]
+            pub fn is_masked(&self) -> bool {
+                *self == Inten0::Masked
+            }
+            #[doc = "Interrupt from this line is enabled"]
+            #[inline(always)]
+            pub fn is_unmasked(&self) -> bool {
+                *self == Inten0::Unmasked
+            }
+        }
         #[doc = "Field `INTEN0` writer - Enable Interrupt on line 0"]
-        pub type Inten0W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type Inten0W<'a, REG> = crate::BitWriter<'a, REG, Inten0>;
+        impl<'a, REG> Inten0W<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Interrupt from this line is disabled"]
+            #[inline(always)]
+            pub fn masked(self) -> &'a mut crate::W<REG> {
+                self.variant(Inten0::Masked)
+            }
+            #[doc = "Interrupt from this line is enabled"]
+            #[inline(always)]
+            pub fn unmasked(self) -> &'a mut crate::W<REG> {
+                self.variant(Inten0::Unmasked)
+            }
+        }
         #[doc = "Field `INTEN1` reader - Enable Interrupt on line 1"]
-        pub type Inten1R = crate::BitReader;
-        #[doc = "Field `INTEN1` writer - Enable Interrupt on line 1"]
-        pub type Inten1W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Inten0R as Inten1R;
         #[doc = "Field `INTEN2` reader - Enable Interrupt on line 2"]
-        pub type Inten2R = crate::BitReader;
-        #[doc = "Field `INTEN2` writer - Enable Interrupt on line 2"]
-        pub type Inten2W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Inten0R as Inten2R;
         #[doc = "Field `INTEN3` reader - Enable Interrupt on line 3"]
-        pub type Inten3R = crate::BitReader;
-        #[doc = "Field `INTEN3` writer - Enable Interrupt on line 3"]
-        pub type Inten3W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Inten0R as Inten3R;
         #[doc = "Field `INTEN4` reader - Enable Interrupt on line 4"]
-        pub type Inten4R = crate::BitReader;
-        #[doc = "Field `INTEN4` writer - Enable Interrupt on line 4"]
-        pub type Inten4W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Inten0R as Inten4R;
         #[doc = "Field `INTEN5` reader - Enable Interrupt on line 5"]
-        pub type Inten5R = crate::BitReader;
-        #[doc = "Field `INTEN5` writer - Enable Interrupt on line 5"]
-        pub type Inten5W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Inten0R as Inten5R;
         #[doc = "Field `INTEN6` reader - Enable Interrupt on line 6"]
-        pub type Inten6R = crate::BitReader;
-        #[doc = "Field `INTEN6` writer - Enable Interrupt on line 6"]
-        pub type Inten6W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Inten0R as Inten6R;
         #[doc = "Field `INTEN7` reader - Enable Interrupt on line 7"]
-        pub type Inten7R = crate::BitReader;
-        #[doc = "Field `INTEN7` writer - Enable Interrupt on line 7"]
-        pub type Inten7W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Inten0R as Inten7R;
         #[doc = "Field `INTEN8` reader - Enable Interrupt on line 8"]
-        pub type Inten8R = crate::BitReader;
-        #[doc = "Field `INTEN8` writer - Enable Interrupt on line 8"]
-        pub type Inten8W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Inten0R as Inten8R;
         #[doc = "Field `INTEN9` reader - Enable Interrupt on line 9"]
-        pub type Inten9R = crate::BitReader;
-        #[doc = "Field `INTEN9` writer - Enable Interrupt on line 9"]
-        pub type Inten9W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Inten0R as Inten9R;
         #[doc = "Field `INTEN10` reader - Enable Interrupt on line 10"]
-        pub type Inten10R = crate::BitReader;
-        #[doc = "Field `INTEN10` writer - Enable Interrupt on line 10"]
-        pub type Inten10W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Inten0R as Inten10R;
         #[doc = "Field `INTEN11` reader - Enable Interrupt on line 11"]
-        pub type Inten11R = crate::BitReader;
-        #[doc = "Field `INTEN11` writer - Enable Interrupt on line 11"]
-        pub type Inten11W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Inten0R as Inten11R;
         #[doc = "Field `INTEN12` reader - Enable Interrupt on line 12"]
-        pub type Inten12R = crate::BitReader;
-        #[doc = "Field `INTEN12` writer - Enable Interrupt on line 12"]
-        pub type Inten12W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Inten0R as Inten12R;
         #[doc = "Field `INTEN13` reader - Enable Interrupt on line 13"]
-        pub type Inten13R = crate::BitReader;
-        #[doc = "Field `INTEN13` writer - Enable Interrupt on line 13"]
-        pub type Inten13W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Inten0R as Inten13R;
         #[doc = "Field `INTEN14` reader - Enable Interrupt on line 14"]
-        pub type Inten14R = crate::BitReader;
-        #[doc = "Field `INTEN14` writer - Enable Interrupt on line 14"]
-        pub type Inten14W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Inten0R as Inten14R;
         #[doc = "Field `INTEN15` reader - Enable Interrupt on line 15"]
-        pub type Inten15R = crate::BitReader;
-        #[doc = "Field `INTEN15` writer - Enable Interrupt on line 15"]
-        pub type Inten15W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Inten0R as Inten15R;
         #[doc = "Field `INTEN16` reader - Enable Interrupt on line 16"]
-        pub type Inten16R = crate::BitReader;
-        #[doc = "Field `INTEN16` writer - Enable Interrupt on line 16"]
-        pub type Inten16W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Inten0R as Inten16R;
         #[doc = "Field `INTEN17` reader - Enable Interrupt on line 17"]
-        pub type Inten17R = crate::BitReader;
-        #[doc = "Field `INTEN17` writer - Enable Interrupt on line 17"]
-        pub type Inten17W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Inten0R as Inten17R;
         #[doc = "Field `INTEN18` reader - Enable Interrupt on line 18"]
-        pub type Inten18R = crate::BitReader;
-        #[doc = "Field `INTEN18` writer - Enable Interrupt on line 18"]
-        pub type Inten18W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Inten0R as Inten18R;
         #[doc = "Field `INTEN19` reader - Enable Interrupt on line 19"]
-        pub type Inten19R = crate::BitReader;
-        #[doc = "Field `INTEN19` writer - Enable Interrupt on line 19"]
-        pub type Inten19W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Inten0R as Inten19R;
         #[doc = "Field `INTEN20` reader - Enable Interrupt on line 20"]
-        pub type Inten20R = crate::BitReader;
-        #[doc = "Field `INTEN20` writer - Enable Interrupt on line 20"]
-        pub type Inten20W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Inten0R as Inten20R;
         #[doc = "Field `INTEN21` reader - Enable Interrupt on line 21"]
-        pub type Inten21R = crate::BitReader;
-        #[doc = "Field `INTEN21` writer - Enable Interrupt on line 21"]
-        pub type Inten21W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Inten0R as Inten21R;
         #[doc = "Field `INTEN22` reader - Enable Interrupt on line 22"]
-        pub type Inten22R = crate::BitReader;
-        #[doc = "Field `INTEN22` writer - Enable Interrupt on line 22"]
-        pub type Inten22W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Inten0R as Inten22R;
         #[doc = "Field `INTEN23` reader - Enable Interrupt on line 23"]
-        pub type Inten23R = crate::BitReader;
-        #[doc = "Field `INTEN23` writer - Enable Interrupt on line 23"]
-        pub type Inten23W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Inten0R as Inten23R;
         #[doc = "Field `INTEN24` reader - Enable Interrupt on line 24"]
-        pub type Inten24R = crate::BitReader;
-        #[doc = "Field `INTEN24` writer - Enable Interrupt on line 24"]
-        pub type Inten24W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Inten0R as Inten24R;
         #[doc = "Field `INTEN25` reader - Enable Interrupt on line 25"]
-        pub type Inten25R = crate::BitReader;
-        #[doc = "Field `INTEN25` writer - Enable Interrupt on line 25"]
-        pub type Inten25W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Inten0R as Inten25R;
         #[doc = "Field `INTEN26` reader - Enable Interrupt on line 26"]
-        pub type Inten26R = crate::BitReader;
-        #[doc = "Field `INTEN26` writer - Enable Interrupt on line 26"]
-        pub type Inten26W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Inten0R as Inten26R;
         #[doc = "Field `INTEN27` reader - Enable Interrupt on line 27"]
-        pub type Inten27R = crate::BitReader;
-        #[doc = "Field `INTEN27` writer - Enable Interrupt on line 27"]
-        pub type Inten27W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Inten0R as Inten27R;
         #[doc = "Field `INTEN28` reader - Enable Interrupt on line 28"]
-        pub type Inten28R = crate::BitReader;
-        #[doc = "Field `INTEN28` writer - Enable Interrupt on line 28"]
-        pub type Inten28W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Inten0R as Inten28R;
         #[doc = "Field `INTEN29` reader - Enable Interrupt on line 29"]
-        pub type Inten29R = crate::BitReader;
+        pub use Inten0R as Inten29R;
+        #[doc = "Field `INTEN1` writer - Enable Interrupt on line 1"]
+        pub use Inten0W as Inten1W;
+        #[doc = "Field `INTEN2` writer - Enable Interrupt on line 2"]
+        pub use Inten0W as Inten2W;
+        #[doc = "Field `INTEN3` writer - Enable Interrupt on line 3"]
+        pub use Inten0W as Inten3W;
+        #[doc = "Field `INTEN4` writer - Enable Interrupt on line 4"]
+        pub use Inten0W as Inten4W;
+        #[doc = "Field `INTEN5` writer - Enable Interrupt on line 5"]
+        pub use Inten0W as Inten5W;
+        #[doc = "Field `INTEN6` writer - Enable Interrupt on line 6"]
+        pub use Inten0W as Inten6W;
+        #[doc = "Field `INTEN7` writer - Enable Interrupt on line 7"]
+        pub use Inten0W as Inten7W;
+        #[doc = "Field `INTEN8` writer - Enable Interrupt on line 8"]
+        pub use Inten0W as Inten8W;
+        #[doc = "Field `INTEN9` writer - Enable Interrupt on line 9"]
+        pub use Inten0W as Inten9W;
+        #[doc = "Field `INTEN10` writer - Enable Interrupt on line 10"]
+        pub use Inten0W as Inten10W;
+        #[doc = "Field `INTEN11` writer - Enable Interrupt on line 11"]
+        pub use Inten0W as Inten11W;
+        #[doc = "Field `INTEN12` writer - Enable Interrupt on line 12"]
+        pub use Inten0W as Inten12W;
+        #[doc = "Field `INTEN13` writer - Enable Interrupt on line 13"]
+        pub use Inten0W as Inten13W;
+        #[doc = "Field `INTEN14` writer - Enable Interrupt on line 14"]
+        pub use Inten0W as Inten14W;
+        #[doc = "Field `INTEN15` writer - Enable Interrupt on line 15"]
+        pub use Inten0W as Inten15W;
+        #[doc = "Field `INTEN16` writer - Enable Interrupt on line 16"]
+        pub use Inten0W as Inten16W;
+        #[doc = "Field `INTEN17` writer - Enable Interrupt on line 17"]
+        pub use Inten0W as Inten17W;
+        #[doc = "Field `INTEN18` writer - Enable Interrupt on line 18"]
+        pub use Inten0W as Inten18W;
+        #[doc = "Field `INTEN19` writer - Enable Interrupt on line 19"]
+        pub use Inten0W as Inten19W;
+        #[doc = "Field `INTEN20` writer - Enable Interrupt on line 20"]
+        pub use Inten0W as Inten20W;
+        #[doc = "Field `INTEN21` writer - Enable Interrupt on line 21"]
+        pub use Inten0W as Inten21W;
+        #[doc = "Field `INTEN22` writer - Enable Interrupt on line 22"]
+        pub use Inten0W as Inten22W;
+        #[doc = "Field `INTEN23` writer - Enable Interrupt on line 23"]
+        pub use Inten0W as Inten23W;
+        #[doc = "Field `INTEN24` writer - Enable Interrupt on line 24"]
+        pub use Inten0W as Inten24W;
+        #[doc = "Field `INTEN25` writer - Enable Interrupt on line 25"]
+        pub use Inten0W as Inten25W;
+        #[doc = "Field `INTEN26` writer - Enable Interrupt on line 26"]
+        pub use Inten0W as Inten26W;
+        #[doc = "Field `INTEN27` writer - Enable Interrupt on line 27"]
+        pub use Inten0W as Inten27W;
+        #[doc = "Field `INTEN28` writer - Enable Interrupt on line 28"]
+        pub use Inten0W as Inten28W;
         #[doc = "Field `INTEN29` writer - Enable Interrupt on line 29"]
-        pub type Inten29W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Inten0W as Inten29W;
         impl R {
             #[doc = "Bit 0 - Enable Interrupt on line 0"]
             #[inline(always)]
@@ -8259,126 +8308,175 @@ pub mod exti {
         pub type R = crate::R<EvenSpec>;
         #[doc = "Register `EVEN` writer"]
         pub type W = crate::W<EvenSpec>;
+        #[doc = "Enable Event on line 0\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Even0 {
+            #[doc = "0: Event from this line is disabled"]
+            Masked = 0,
+            #[doc = "1: Event from this line is enabled"]
+            Unmasked = 1,
+        }
+        impl From<Even0> for bool {
+            #[inline(always)]
+            fn from(variant: Even0) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `EVEN0` reader - Enable Event on line 0"]
-        pub type Even0R = crate::BitReader;
+        pub type Even0R = crate::BitReader<Even0>;
+        impl Even0R {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Even0 {
+                match self.bits {
+                    false => Even0::Masked,
+                    true => Even0::Unmasked,
+                }
+            }
+            #[doc = "Event from this line is disabled"]
+            #[inline(always)]
+            pub fn is_masked(&self) -> bool {
+                *self == Even0::Masked
+            }
+            #[doc = "Event from this line is enabled"]
+            #[inline(always)]
+            pub fn is_unmasked(&self) -> bool {
+                *self == Even0::Unmasked
+            }
+        }
         #[doc = "Field `EVEN0` writer - Enable Event on line 0"]
-        pub type Even0W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type Even0W<'a, REG> = crate::BitWriter<'a, REG, Even0>;
+        impl<'a, REG> Even0W<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Event from this line is disabled"]
+            #[inline(always)]
+            pub fn masked(self) -> &'a mut crate::W<REG> {
+                self.variant(Even0::Masked)
+            }
+            #[doc = "Event from this line is enabled"]
+            #[inline(always)]
+            pub fn unmasked(self) -> &'a mut crate::W<REG> {
+                self.variant(Even0::Unmasked)
+            }
+        }
         #[doc = "Field `EVEN1` reader - Enable Event on line 1"]
-        pub type Even1R = crate::BitReader;
-        #[doc = "Field `EVEN1` writer - Enable Event on line 1"]
-        pub type Even1W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Even0R as Even1R;
         #[doc = "Field `EVEN2` reader - Enable Event on line 2"]
-        pub type Even2R = crate::BitReader;
-        #[doc = "Field `EVEN2` writer - Enable Event on line 2"]
-        pub type Even2W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Even0R as Even2R;
         #[doc = "Field `EVEN3` reader - Enable Event on line 3"]
-        pub type Even3R = crate::BitReader;
-        #[doc = "Field `EVEN3` writer - Enable Event on line 3"]
-        pub type Even3W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Even0R as Even3R;
         #[doc = "Field `EVEN4` reader - Enable Event on line 4"]
-        pub type Even4R = crate::BitReader;
-        #[doc = "Field `EVEN4` writer - Enable Event on line 4"]
-        pub type Even4W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Even0R as Even4R;
         #[doc = "Field `EVEN5` reader - Enable Event on line 5"]
-        pub type Even5R = crate::BitReader;
-        #[doc = "Field `EVEN5` writer - Enable Event on line 5"]
-        pub type Even5W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Even0R as Even5R;
         #[doc = "Field `EVEN6` reader - Enable Event on line 6"]
-        pub type Even6R = crate::BitReader;
-        #[doc = "Field `EVEN6` writer - Enable Event on line 6"]
-        pub type Even6W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Even0R as Even6R;
         #[doc = "Field `EVEN7` reader - Enable Event on line 7"]
-        pub type Even7R = crate::BitReader;
-        #[doc = "Field `EVEN7` writer - Enable Event on line 7"]
-        pub type Even7W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Even0R as Even7R;
         #[doc = "Field `EVEN8` reader - Enable Event on line 8"]
-        pub type Even8R = crate::BitReader;
-        #[doc = "Field `EVEN8` writer - Enable Event on line 8"]
-        pub type Even8W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Even0R as Even8R;
         #[doc = "Field `EVEN9` reader - Enable Event on line 9"]
-        pub type Even9R = crate::BitReader;
-        #[doc = "Field `EVEN9` writer - Enable Event on line 9"]
-        pub type Even9W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Even0R as Even9R;
         #[doc = "Field `EVEN10` reader - Enable Event on line 10"]
-        pub type Even10R = crate::BitReader;
-        #[doc = "Field `EVEN10` writer - Enable Event on line 10"]
-        pub type Even10W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Even0R as Even10R;
         #[doc = "Field `EVEN11` reader - Enable Event on line 11"]
-        pub type Even11R = crate::BitReader;
-        #[doc = "Field `EVEN11` writer - Enable Event on line 11"]
-        pub type Even11W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Even0R as Even11R;
         #[doc = "Field `EVEN12` reader - Enable Event on line 12"]
-        pub type Even12R = crate::BitReader;
-        #[doc = "Field `EVEN12` writer - Enable Event on line 12"]
-        pub type Even12W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Even0R as Even12R;
         #[doc = "Field `EVEN13` reader - Enable Event on line 13"]
-        pub type Even13R = crate::BitReader;
-        #[doc = "Field `EVEN13` writer - Enable Event on line 13"]
-        pub type Even13W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Even0R as Even13R;
         #[doc = "Field `EVEN14` reader - Enable Event on line 14"]
-        pub type Even14R = crate::BitReader;
-        #[doc = "Field `EVEN14` writer - Enable Event on line 14"]
-        pub type Even14W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Even0R as Even14R;
         #[doc = "Field `EVEN15` reader - Enable Event on line 15"]
-        pub type Even15R = crate::BitReader;
-        #[doc = "Field `EVEN15` writer - Enable Event on line 15"]
-        pub type Even15W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Even0R as Even15R;
         #[doc = "Field `EVEN16` reader - Enable Event on line 16"]
-        pub type Even16R = crate::BitReader;
-        #[doc = "Field `EVEN16` writer - Enable Event on line 16"]
-        pub type Even16W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Even0R as Even16R;
         #[doc = "Field `EVEN17` reader - Enable Event on line 17"]
-        pub type Even17R = crate::BitReader;
-        #[doc = "Field `EVEN17` writer - Enable Event on line 17"]
-        pub type Even17W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Even0R as Even17R;
         #[doc = "Field `EVEN18` reader - Enable Event on line 18"]
-        pub type Even18R = crate::BitReader;
-        #[doc = "Field `EVEN18` writer - Enable Event on line 18"]
-        pub type Even18W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Even0R as Even18R;
         #[doc = "Field `EVEN19` reader - Enable Event on line 19"]
-        pub type Even19R = crate::BitReader;
-        #[doc = "Field `EVEN19` writer - Enable Event on line 19"]
-        pub type Even19W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Even0R as Even19R;
         #[doc = "Field `EVEN20` reader - Enable Event on line 20"]
-        pub type Even20R = crate::BitReader;
-        #[doc = "Field `EVEN20` writer - Enable Event on line 20"]
-        pub type Even20W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Even0R as Even20R;
         #[doc = "Field `EVEN21` reader - Enable Event on line 21"]
-        pub type Even21R = crate::BitReader;
-        #[doc = "Field `EVEN21` writer - Enable Event on line 21"]
-        pub type Even21W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Even0R as Even21R;
         #[doc = "Field `EVEN22` reader - Enable Event on line 22"]
-        pub type Even22R = crate::BitReader;
-        #[doc = "Field `EVEN22` writer - Enable Event on line 22"]
-        pub type Even22W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Even0R as Even22R;
         #[doc = "Field `EVEN23` reader - Enable Event on line 23"]
-        pub type Even23R = crate::BitReader;
-        #[doc = "Field `EVEN23` writer - Enable Event on line 23"]
-        pub type Even23W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Even0R as Even23R;
         #[doc = "Field `EVEN24` reader - Enable Event on line 24"]
-        pub type Even24R = crate::BitReader;
-        #[doc = "Field `EVEN24` writer - Enable Event on line 24"]
-        pub type Even24W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Even0R as Even24R;
         #[doc = "Field `EVEN25` reader - Enable Event on line 25"]
-        pub type Even25R = crate::BitReader;
-        #[doc = "Field `EVEN25` writer - Enable Event on line 25"]
-        pub type Even25W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Even0R as Even25R;
         #[doc = "Field `EVEN26` reader - Enable Event on line 26"]
-        pub type Even26R = crate::BitReader;
-        #[doc = "Field `EVEN26` writer - Enable Event on line 26"]
-        pub type Even26W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Even0R as Even26R;
         #[doc = "Field `EVEN27` reader - Enable Event on line 27"]
-        pub type Even27R = crate::BitReader;
-        #[doc = "Field `EVEN27` writer - Enable Event on line 27"]
-        pub type Even27W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Even0R as Even27R;
         #[doc = "Field `EVEN28` reader - Enable Event on line 28"]
-        pub type Even28R = crate::BitReader;
-        #[doc = "Field `EVEN28` writer - Enable Event on line 28"]
-        pub type Even28W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Even0R as Even28R;
         #[doc = "Field `EVEN29` reader - Enable Event on line 29"]
-        pub type Even29R = crate::BitReader;
+        pub use Even0R as Even29R;
+        #[doc = "Field `EVEN1` writer - Enable Event on line 1"]
+        pub use Even0W as Even1W;
+        #[doc = "Field `EVEN2` writer - Enable Event on line 2"]
+        pub use Even0W as Even2W;
+        #[doc = "Field `EVEN3` writer - Enable Event on line 3"]
+        pub use Even0W as Even3W;
+        #[doc = "Field `EVEN4` writer - Enable Event on line 4"]
+        pub use Even0W as Even4W;
+        #[doc = "Field `EVEN5` writer - Enable Event on line 5"]
+        pub use Even0W as Even5W;
+        #[doc = "Field `EVEN6` writer - Enable Event on line 6"]
+        pub use Even0W as Even6W;
+        #[doc = "Field `EVEN7` writer - Enable Event on line 7"]
+        pub use Even0W as Even7W;
+        #[doc = "Field `EVEN8` writer - Enable Event on line 8"]
+        pub use Even0W as Even8W;
+        #[doc = "Field `EVEN9` writer - Enable Event on line 9"]
+        pub use Even0W as Even9W;
+        #[doc = "Field `EVEN10` writer - Enable Event on line 10"]
+        pub use Even0W as Even10W;
+        #[doc = "Field `EVEN11` writer - Enable Event on line 11"]
+        pub use Even0W as Even11W;
+        #[doc = "Field `EVEN12` writer - Enable Event on line 12"]
+        pub use Even0W as Even12W;
+        #[doc = "Field `EVEN13` writer - Enable Event on line 13"]
+        pub use Even0W as Even13W;
+        #[doc = "Field `EVEN14` writer - Enable Event on line 14"]
+        pub use Even0W as Even14W;
+        #[doc = "Field `EVEN15` writer - Enable Event on line 15"]
+        pub use Even0W as Even15W;
+        #[doc = "Field `EVEN16` writer - Enable Event on line 16"]
+        pub use Even0W as Even16W;
+        #[doc = "Field `EVEN17` writer - Enable Event on line 17"]
+        pub use Even0W as Even17W;
+        #[doc = "Field `EVEN18` writer - Enable Event on line 18"]
+        pub use Even0W as Even18W;
+        #[doc = "Field `EVEN19` writer - Enable Event on line 19"]
+        pub use Even0W as Even19W;
+        #[doc = "Field `EVEN20` writer - Enable Event on line 20"]
+        pub use Even0W as Even20W;
+        #[doc = "Field `EVEN21` writer - Enable Event on line 21"]
+        pub use Even0W as Even21W;
+        #[doc = "Field `EVEN22` writer - Enable Event on line 22"]
+        pub use Even0W as Even22W;
+        #[doc = "Field `EVEN23` writer - Enable Event on line 23"]
+        pub use Even0W as Even23W;
+        #[doc = "Field `EVEN24` writer - Enable Event on line 24"]
+        pub use Even0W as Even24W;
+        #[doc = "Field `EVEN25` writer - Enable Event on line 25"]
+        pub use Even0W as Even25W;
+        #[doc = "Field `EVEN26` writer - Enable Event on line 26"]
+        pub use Even0W as Even26W;
+        #[doc = "Field `EVEN27` writer - Enable Event on line 27"]
+        pub use Even0W as Even27W;
+        #[doc = "Field `EVEN28` writer - Enable Event on line 28"]
+        pub use Even0W as Even28W;
         #[doc = "Field `EVEN29` writer - Enable Event on line 29"]
-        pub type Even29W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Even0W as Even29W;
         impl R {
             #[doc = "Bit 0 - Enable Event on line 0"]
             #[inline(always)]
@@ -8706,122 +8804,171 @@ pub mod exti {
         pub type R = crate::R<RtenSpec>;
         #[doc = "Register `RTEN` writer"]
         pub type W = crate::W<RtenSpec>;
+        #[doc = "Rising trigger event configuration of line 0\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Rten0 {
+            #[doc = "0: Rising-edge trigger disabled"]
+            Disabled = 0,
+            #[doc = "1: Rising-edge trigger enabled"]
+            Enabled = 1,
+        }
+        impl From<Rten0> for bool {
+            #[inline(always)]
+            fn from(variant: Rten0) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `RTEN0` reader - Rising trigger event configuration of line 0"]
-        pub type Rten0R = crate::BitReader;
+        pub type Rten0R = crate::BitReader<Rten0>;
+        impl Rten0R {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Rten0 {
+                match self.bits {
+                    false => Rten0::Disabled,
+                    true => Rten0::Enabled,
+                }
+            }
+            #[doc = "Rising-edge trigger disabled"]
+            #[inline(always)]
+            pub fn is_disabled(&self) -> bool {
+                *self == Rten0::Disabled
+            }
+            #[doc = "Rising-edge trigger enabled"]
+            #[inline(always)]
+            pub fn is_enabled(&self) -> bool {
+                *self == Rten0::Enabled
+            }
+        }
         #[doc = "Field `RTEN0` writer - Rising trigger event configuration of line 0"]
-        pub type Rten0W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type Rten0W<'a, REG> = crate::BitWriter<'a, REG, Rten0>;
+        impl<'a, REG> Rten0W<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Rising-edge trigger disabled"]
+            #[inline(always)]
+            pub fn disabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Rten0::Disabled)
+            }
+            #[doc = "Rising-edge trigger enabled"]
+            #[inline(always)]
+            pub fn enabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Rten0::Enabled)
+            }
+        }
         #[doc = "Field `RTEN1` reader - Rising trigger event configuration of line 1"]
-        pub type Rten1R = crate::BitReader;
-        #[doc = "Field `RTEN1` writer - Rising trigger event configuration of line 1"]
-        pub type Rten1W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Rten0R as Rten1R;
         #[doc = "Field `RTEN2` reader - Rising trigger event configuration of line 2"]
-        pub type Rten2R = crate::BitReader;
-        #[doc = "Field `RTEN2` writer - Rising trigger event configuration of line 2"]
-        pub type Rten2W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Rten0R as Rten2R;
         #[doc = "Field `RTEN3` reader - Rising trigger event configuration of line 3"]
-        pub type Rten3R = crate::BitReader;
-        #[doc = "Field `RTEN3` writer - Rising trigger event configuration of line 3"]
-        pub type Rten3W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Rten0R as Rten3R;
         #[doc = "Field `RTEN4` reader - Rising trigger event configuration of line 4"]
-        pub type Rten4R = crate::BitReader;
-        #[doc = "Field `RTEN4` writer - Rising trigger event configuration of line 4"]
-        pub type Rten4W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Rten0R as Rten4R;
         #[doc = "Field `RTEN5` reader - Rising trigger event configuration of line 5"]
-        pub type Rten5R = crate::BitReader;
-        #[doc = "Field `RTEN5` writer - Rising trigger event configuration of line 5"]
-        pub type Rten5W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Rten0R as Rten5R;
         #[doc = "Field `RTEN6` reader - Rising trigger event configuration of line 6"]
-        pub type Rten6R = crate::BitReader;
-        #[doc = "Field `RTEN6` writer - Rising trigger event configuration of line 6"]
-        pub type Rten6W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Rten0R as Rten6R;
         #[doc = "Field `RTEN7` reader - Rising trigger event configuration of line 7"]
-        pub type Rten7R = crate::BitReader;
-        #[doc = "Field `RTEN7` writer - Rising trigger event configuration of line 7"]
-        pub type Rten7W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Rten0R as Rten7R;
         #[doc = "Field `RTEN8` reader - Rising trigger event configuration of line 8"]
-        pub type Rten8R = crate::BitReader;
-        #[doc = "Field `RTEN8` writer - Rising trigger event configuration of line 8"]
-        pub type Rten8W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Rten0R as Rten8R;
         #[doc = "Field `RTEN9` reader - Rising trigger event configuration of line 9"]
-        pub type Rten9R = crate::BitReader;
-        #[doc = "Field `RTEN9` writer - Rising trigger event configuration of line 9"]
-        pub type Rten9W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Rten0R as Rten9R;
         #[doc = "Field `RTEN10` reader - Rising trigger event configuration of line 10"]
-        pub type Rten10R = crate::BitReader;
-        #[doc = "Field `RTEN10` writer - Rising trigger event configuration of line 10"]
-        pub type Rten10W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Rten0R as Rten10R;
         #[doc = "Field `RTEN11` reader - Rising trigger event configuration of line 11"]
-        pub type Rten11R = crate::BitReader;
-        #[doc = "Field `RTEN11` writer - Rising trigger event configuration of line 11"]
-        pub type Rten11W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Rten0R as Rten11R;
         #[doc = "Field `RTEN12` reader - Rising trigger event configuration of line 12"]
-        pub type Rten12R = crate::BitReader;
-        #[doc = "Field `RTEN12` writer - Rising trigger event configuration of line 12"]
-        pub type Rten12W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Rten0R as Rten12R;
         #[doc = "Field `RTEN13` reader - Rising trigger event configuration of line 13"]
-        pub type Rten13R = crate::BitReader;
-        #[doc = "Field `RTEN13` writer - Rising trigger event configuration of line 13"]
-        pub type Rten13W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Rten0R as Rten13R;
         #[doc = "Field `RTEN14` reader - Rising trigger event configuration of line 14"]
-        pub type Rten14R = crate::BitReader;
-        #[doc = "Field `RTEN14` writer - Rising trigger event configuration of line 14"]
-        pub type Rten14W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Rten0R as Rten14R;
         #[doc = "Field `RTEN15` reader - Rising trigger event configuration of line 15"]
-        pub type Rten15R = crate::BitReader;
-        #[doc = "Field `RTEN15` writer - Rising trigger event configuration of line 15"]
-        pub type Rten15W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Rten0R as Rten15R;
         #[doc = "Field `RTEN16` reader - Rising trigger event configuration of line 16"]
-        pub type Rten16R = crate::BitReader;
-        #[doc = "Field `RTEN16` writer - Rising trigger event configuration of line 16"]
-        pub type Rten16W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Rten0R as Rten16R;
         #[doc = "Field `RTEN17` reader - Rising trigger event configuration of line 17"]
-        pub type Rten17R = crate::BitReader;
-        #[doc = "Field `RTEN17` writer - Rising trigger event configuration of line 17"]
-        pub type Rten17W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Rten0R as Rten17R;
         #[doc = "Field `RTEN18` reader - Rising trigger event configuration of line 18"]
-        pub type Rten18R = crate::BitReader;
-        #[doc = "Field `RTEN18` writer - Rising trigger event configuration of line 18"]
-        pub type Rten18W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Rten0R as Rten18R;
         #[doc = "Field `RTEN19` reader - Rising trigger event configuration of line 19"]
-        pub type Rten19R = crate::BitReader;
-        #[doc = "Field `RTEN19` writer - Rising trigger event configuration of line 19"]
-        pub type Rten19W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Rten0R as Rten19R;
         #[doc = "Field `RTEN21` reader - Rising trigger event configuration of line 21"]
-        pub type Rten21R = crate::BitReader;
-        #[doc = "Field `RTEN21` writer - Rising trigger event configuration of line 21"]
-        pub type Rten21W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Rten0R as Rten21R;
         #[doc = "Field `RTEN22` reader - Rising trigger event configuration of line 22"]
-        pub type Rten22R = crate::BitReader;
-        #[doc = "Field `RTEN22` writer - Rising trigger event configuration of line 22"]
-        pub type Rten22W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Rten0R as Rten22R;
         #[doc = "Field `RTEN23` reader - Rising trigger event configuration of line 23"]
-        pub type Rten23R = crate::BitReader;
-        #[doc = "Field `RTEN23` writer - Rising trigger event configuration of line 23"]
-        pub type Rten23W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Rten0R as Rten23R;
         #[doc = "Field `RTEN24` reader - Rising trigger event configuration of line 24"]
-        pub type Rten24R = crate::BitReader;
-        #[doc = "Field `RTEN24` writer - Rising trigger event configuration of line 24"]
-        pub type Rten24W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Rten0R as Rten24R;
         #[doc = "Field `RTEN25` reader - Rising trigger event configuration of line 25"]
-        pub type Rten25R = crate::BitReader;
-        #[doc = "Field `RTEN25` writer - Rising trigger event configuration of line 25"]
-        pub type Rten25W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Rten0R as Rten25R;
         #[doc = "Field `RTEN26` reader - Rising trigger event configuration of line 26"]
-        pub type Rten26R = crate::BitReader;
-        #[doc = "Field `RTEN26` writer - Rising trigger event configuration of line 26"]
-        pub type Rten26W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Rten0R as Rten26R;
         #[doc = "Field `RTEN27` reader - Rising trigger event configuration of line 27"]
-        pub type Rten27R = crate::BitReader;
-        #[doc = "Field `RTEN27` writer - Rising trigger event configuration of line 27"]
-        pub type Rten27W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Rten0R as Rten27R;
         #[doc = "Field `RTEN28` reader - Rising trigger event configuration of line 28"]
-        pub type Rten28R = crate::BitReader;
-        #[doc = "Field `RTEN28` writer - Rising trigger event configuration of line 28"]
-        pub type Rten28W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Rten0R as Rten28R;
         #[doc = "Field `RTEN29` reader - Rising trigger event configuration of line 29"]
-        pub type Rten29R = crate::BitReader;
+        pub use Rten0R as Rten29R;
+        #[doc = "Field `RTEN1` writer - Rising trigger event configuration of line 1"]
+        pub use Rten0W as Rten1W;
+        #[doc = "Field `RTEN2` writer - Rising trigger event configuration of line 2"]
+        pub use Rten0W as Rten2W;
+        #[doc = "Field `RTEN3` writer - Rising trigger event configuration of line 3"]
+        pub use Rten0W as Rten3W;
+        #[doc = "Field `RTEN4` writer - Rising trigger event configuration of line 4"]
+        pub use Rten0W as Rten4W;
+        #[doc = "Field `RTEN5` writer - Rising trigger event configuration of line 5"]
+        pub use Rten0W as Rten5W;
+        #[doc = "Field `RTEN6` writer - Rising trigger event configuration of line 6"]
+        pub use Rten0W as Rten6W;
+        #[doc = "Field `RTEN7` writer - Rising trigger event configuration of line 7"]
+        pub use Rten0W as Rten7W;
+        #[doc = "Field `RTEN8` writer - Rising trigger event configuration of line 8"]
+        pub use Rten0W as Rten8W;
+        #[doc = "Field `RTEN9` writer - Rising trigger event configuration of line 9"]
+        pub use Rten0W as Rten9W;
+        #[doc = "Field `RTEN10` writer - Rising trigger event configuration of line 10"]
+        pub use Rten0W as Rten10W;
+        #[doc = "Field `RTEN11` writer - Rising trigger event configuration of line 11"]
+        pub use Rten0W as Rten11W;
+        #[doc = "Field `RTEN12` writer - Rising trigger event configuration of line 12"]
+        pub use Rten0W as Rten12W;
+        #[doc = "Field `RTEN13` writer - Rising trigger event configuration of line 13"]
+        pub use Rten0W as Rten13W;
+        #[doc = "Field `RTEN14` writer - Rising trigger event configuration of line 14"]
+        pub use Rten0W as Rten14W;
+        #[doc = "Field `RTEN15` writer - Rising trigger event configuration of line 15"]
+        pub use Rten0W as Rten15W;
+        #[doc = "Field `RTEN16` writer - Rising trigger event configuration of line 16"]
+        pub use Rten0W as Rten16W;
+        #[doc = "Field `RTEN17` writer - Rising trigger event configuration of line 17"]
+        pub use Rten0W as Rten17W;
+        #[doc = "Field `RTEN18` writer - Rising trigger event configuration of line 18"]
+        pub use Rten0W as Rten18W;
+        #[doc = "Field `RTEN19` writer - Rising trigger event configuration of line 19"]
+        pub use Rten0W as Rten19W;
+        #[doc = "Field `RTEN21` writer - Rising trigger event configuration of line 21"]
+        pub use Rten0W as Rten21W;
+        #[doc = "Field `RTEN22` writer - Rising trigger event configuration of line 22"]
+        pub use Rten0W as Rten22W;
+        #[doc = "Field `RTEN23` writer - Rising trigger event configuration of line 23"]
+        pub use Rten0W as Rten23W;
+        #[doc = "Field `RTEN24` writer - Rising trigger event configuration of line 24"]
+        pub use Rten0W as Rten24W;
+        #[doc = "Field `RTEN25` writer - Rising trigger event configuration of line 25"]
+        pub use Rten0W as Rten25W;
+        #[doc = "Field `RTEN26` writer - Rising trigger event configuration of line 26"]
+        pub use Rten0W as Rten26W;
+        #[doc = "Field `RTEN27` writer - Rising trigger event configuration of line 27"]
+        pub use Rten0W as Rten27W;
+        #[doc = "Field `RTEN28` writer - Rising trigger event configuration of line 28"]
+        pub use Rten0W as Rten28W;
         #[doc = "Field `RTEN29` writer - Rising trigger event configuration of line 29"]
-        pub type Rten29W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Rten0W as Rten29W;
         impl R {
             #[doc = "Bit 0 - Rising trigger event configuration of line 0"]
             #[inline(always)]
@@ -9139,122 +9286,171 @@ pub mod exti {
         pub type R = crate::R<FtenSpec>;
         #[doc = "Register `FTEN` writer"]
         pub type W = crate::W<FtenSpec>;
+        #[doc = "Falling trigger event configuration of line 0\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Ften0 {
+            #[doc = "0: Falling-edge trigger disabled"]
+            Disabled = 0,
+            #[doc = "1: Falling-edge trigger enabled"]
+            Enabled = 1,
+        }
+        impl From<Ften0> for bool {
+            #[inline(always)]
+            fn from(variant: Ften0) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `FTEN0` reader - Falling trigger event configuration of line 0"]
-        pub type Ften0R = crate::BitReader;
+        pub type Ften0R = crate::BitReader<Ften0>;
+        impl Ften0R {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Ften0 {
+                match self.bits {
+                    false => Ften0::Disabled,
+                    true => Ften0::Enabled,
+                }
+            }
+            #[doc = "Falling-edge trigger disabled"]
+            #[inline(always)]
+            pub fn is_disabled(&self) -> bool {
+                *self == Ften0::Disabled
+            }
+            #[doc = "Falling-edge trigger enabled"]
+            #[inline(always)]
+            pub fn is_enabled(&self) -> bool {
+                *self == Ften0::Enabled
+            }
+        }
         #[doc = "Field `FTEN0` writer - Falling trigger event configuration of line 0"]
-        pub type Ften0W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type Ften0W<'a, REG> = crate::BitWriter<'a, REG, Ften0>;
+        impl<'a, REG> Ften0W<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Falling-edge trigger disabled"]
+            #[inline(always)]
+            pub fn disabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Ften0::Disabled)
+            }
+            #[doc = "Falling-edge trigger enabled"]
+            #[inline(always)]
+            pub fn enabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Ften0::Enabled)
+            }
+        }
         #[doc = "Field `FTEN1` reader - Falling trigger event configuration of line 1"]
-        pub type Ften1R = crate::BitReader;
-        #[doc = "Field `FTEN1` writer - Falling trigger event configuration of line 1"]
-        pub type Ften1W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Ften0R as Ften1R;
         #[doc = "Field `FTEN2` reader - Falling trigger event configuration of line 2"]
-        pub type Ften2R = crate::BitReader;
-        #[doc = "Field `FTEN2` writer - Falling trigger event configuration of line 2"]
-        pub type Ften2W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Ften0R as Ften2R;
         #[doc = "Field `FTEN3` reader - Falling trigger event configuration of line 3"]
-        pub type Ften3R = crate::BitReader;
-        #[doc = "Field `FTEN3` writer - Falling trigger event configuration of line 3"]
-        pub type Ften3W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Ften0R as Ften3R;
         #[doc = "Field `FTEN4` reader - Falling trigger event configuration of line 4"]
-        pub type Ften4R = crate::BitReader;
-        #[doc = "Field `FTEN4` writer - Falling trigger event configuration of line 4"]
-        pub type Ften4W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Ften0R as Ften4R;
         #[doc = "Field `FTEN5` reader - Falling trigger event configuration of line 5"]
-        pub type Ften5R = crate::BitReader;
-        #[doc = "Field `FTEN5` writer - Falling trigger event configuration of line 5"]
-        pub type Ften5W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Ften0R as Ften5R;
         #[doc = "Field `FTEN6` reader - Falling trigger event configuration of line 6"]
-        pub type Ften6R = crate::BitReader;
-        #[doc = "Field `FTEN6` writer - Falling trigger event configuration of line 6"]
-        pub type Ften6W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Ften0R as Ften6R;
         #[doc = "Field `FTEN7` reader - Falling trigger event configuration of line 7"]
-        pub type Ften7R = crate::BitReader;
-        #[doc = "Field `FTEN7` writer - Falling trigger event configuration of line 7"]
-        pub type Ften7W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Ften0R as Ften7R;
         #[doc = "Field `FTEN8` reader - Falling trigger event configuration of line 8"]
-        pub type Ften8R = crate::BitReader;
-        #[doc = "Field `FTEN8` writer - Falling trigger event configuration of line 8"]
-        pub type Ften8W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Ften0R as Ften8R;
         #[doc = "Field `FTEN9` reader - Falling trigger event configuration of line 9"]
-        pub type Ften9R = crate::BitReader;
-        #[doc = "Field `FTEN9` writer - Falling trigger event configuration of line 9"]
-        pub type Ften9W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Ften0R as Ften9R;
         #[doc = "Field `FTEN10` reader - Falling trigger event configuration of line 10"]
-        pub type Ften10R = crate::BitReader;
-        #[doc = "Field `FTEN10` writer - Falling trigger event configuration of line 10"]
-        pub type Ften10W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Ften0R as Ften10R;
         #[doc = "Field `FTEN11` reader - Falling trigger event configuration of line 11"]
-        pub type Ften11R = crate::BitReader;
-        #[doc = "Field `FTEN11` writer - Falling trigger event configuration of line 11"]
-        pub type Ften11W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Ften0R as Ften11R;
         #[doc = "Field `FTEN12` reader - Falling trigger event configuration of line 12"]
-        pub type Ften12R = crate::BitReader;
-        #[doc = "Field `FTEN12` writer - Falling trigger event configuration of line 12"]
-        pub type Ften12W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Ften0R as Ften12R;
         #[doc = "Field `FTEN13` reader - Falling trigger event configuration of line 13"]
-        pub type Ften13R = crate::BitReader;
-        #[doc = "Field `FTEN13` writer - Falling trigger event configuration of line 13"]
-        pub type Ften13W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Ften0R as Ften13R;
         #[doc = "Field `FTEN14` reader - Falling trigger event configuration of line 14"]
-        pub type Ften14R = crate::BitReader;
-        #[doc = "Field `FTEN14` writer - Falling trigger event configuration of line 14"]
-        pub type Ften14W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Ften0R as Ften14R;
         #[doc = "Field `FTEN15` reader - Falling trigger event configuration of line 15"]
-        pub type Ften15R = crate::BitReader;
-        #[doc = "Field `FTEN15` writer - Falling trigger event configuration of line 15"]
-        pub type Ften15W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Ften0R as Ften15R;
         #[doc = "Field `FTEN16` reader - Falling trigger event configuration of line 16"]
-        pub type Ften16R = crate::BitReader;
-        #[doc = "Field `FTEN16` writer - Falling trigger event configuration of line 16"]
-        pub type Ften16W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Ften0R as Ften16R;
         #[doc = "Field `FTEN17` reader - Falling trigger event configuration of line 17"]
-        pub type Ften17R = crate::BitReader;
-        #[doc = "Field `FTEN17` writer - Falling trigger event configuration of line 17"]
-        pub type Ften17W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Ften0R as Ften17R;
         #[doc = "Field `FTEN18` reader - Falling trigger event configuration of line 18"]
-        pub type Ften18R = crate::BitReader;
-        #[doc = "Field `FTEN18` writer - Falling trigger event configuration of line 18"]
-        pub type Ften18W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Ften0R as Ften18R;
         #[doc = "Field `FTEN19` reader - Falling trigger event configuration of line 19"]
-        pub type Ften19R = crate::BitReader;
-        #[doc = "Field `FTEN19` writer - Falling trigger event configuration of line 19"]
-        pub type Ften19W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Ften0R as Ften19R;
         #[doc = "Field `FTEN21` reader - Falling trigger event configuration of line 21"]
-        pub type Ften21R = crate::BitReader;
-        #[doc = "Field `FTEN21` writer - Falling trigger event configuration of line 21"]
-        pub type Ften21W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Ften0R as Ften21R;
         #[doc = "Field `FTEN22` reader - Falling trigger event configuration of line 22"]
-        pub type Ften22R = crate::BitReader;
-        #[doc = "Field `FTEN22` writer - Falling trigger event configuration of line 22"]
-        pub type Ften22W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Ften0R as Ften22R;
         #[doc = "Field `FTEN23` reader - Falling trigger event configuration of line 23"]
-        pub type Ften23R = crate::BitReader;
-        #[doc = "Field `FTEN23` writer - Falling trigger event configuration of line 23"]
-        pub type Ften23W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Ften0R as Ften23R;
         #[doc = "Field `FTEN24` reader - Falling trigger event configuration of line 24"]
-        pub type Ften24R = crate::BitReader;
-        #[doc = "Field `FTEN24` writer - Falling trigger event configuration of line 24"]
-        pub type Ften24W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Ften0R as Ften24R;
         #[doc = "Field `FTEN25` reader - Falling trigger event configuration of line 25"]
-        pub type Ften25R = crate::BitReader;
-        #[doc = "Field `FTEN25` writer - Falling trigger event configuration of line 25"]
-        pub type Ften25W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Ften0R as Ften25R;
         #[doc = "Field `FTEN26` reader - Falling trigger event configuration of line 26"]
-        pub type Ften26R = crate::BitReader;
-        #[doc = "Field `FTEN26` writer - Falling trigger event configuration of line 26"]
-        pub type Ften26W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Ften0R as Ften26R;
         #[doc = "Field `FTEN27` reader - Falling trigger event configuration of line 27"]
-        pub type Ften27R = crate::BitReader;
-        #[doc = "Field `FTEN27` writer - Falling trigger event configuration of line 27"]
-        pub type Ften27W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Ften0R as Ften27R;
         #[doc = "Field `FTEN28` reader - Falling trigger event configuration of line 28"]
-        pub type Ften28R = crate::BitReader;
-        #[doc = "Field `FTEN28` writer - Falling trigger event configuration of line 28"]
-        pub type Ften28W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Ften0R as Ften28R;
         #[doc = "Field `FTEN29` reader - Falling trigger event configuration of line 29"]
-        pub type Ften29R = crate::BitReader;
+        pub use Ften0R as Ften29R;
+        #[doc = "Field `FTEN1` writer - Falling trigger event configuration of line 1"]
+        pub use Ften0W as Ften1W;
+        #[doc = "Field `FTEN2` writer - Falling trigger event configuration of line 2"]
+        pub use Ften0W as Ften2W;
+        #[doc = "Field `FTEN3` writer - Falling trigger event configuration of line 3"]
+        pub use Ften0W as Ften3W;
+        #[doc = "Field `FTEN4` writer - Falling trigger event configuration of line 4"]
+        pub use Ften0W as Ften4W;
+        #[doc = "Field `FTEN5` writer - Falling trigger event configuration of line 5"]
+        pub use Ften0W as Ften5W;
+        #[doc = "Field `FTEN6` writer - Falling trigger event configuration of line 6"]
+        pub use Ften0W as Ften6W;
+        #[doc = "Field `FTEN7` writer - Falling trigger event configuration of line 7"]
+        pub use Ften0W as Ften7W;
+        #[doc = "Field `FTEN8` writer - Falling trigger event configuration of line 8"]
+        pub use Ften0W as Ften8W;
+        #[doc = "Field `FTEN9` writer - Falling trigger event configuration of line 9"]
+        pub use Ften0W as Ften9W;
+        #[doc = "Field `FTEN10` writer - Falling trigger event configuration of line 10"]
+        pub use Ften0W as Ften10W;
+        #[doc = "Field `FTEN11` writer - Falling trigger event configuration of line 11"]
+        pub use Ften0W as Ften11W;
+        #[doc = "Field `FTEN12` writer - Falling trigger event configuration of line 12"]
+        pub use Ften0W as Ften12W;
+        #[doc = "Field `FTEN13` writer - Falling trigger event configuration of line 13"]
+        pub use Ften0W as Ften13W;
+        #[doc = "Field `FTEN14` writer - Falling trigger event configuration of line 14"]
+        pub use Ften0W as Ften14W;
+        #[doc = "Field `FTEN15` writer - Falling trigger event configuration of line 15"]
+        pub use Ften0W as Ften15W;
+        #[doc = "Field `FTEN16` writer - Falling trigger event configuration of line 16"]
+        pub use Ften0W as Ften16W;
+        #[doc = "Field `FTEN17` writer - Falling trigger event configuration of line 17"]
+        pub use Ften0W as Ften17W;
+        #[doc = "Field `FTEN18` writer - Falling trigger event configuration of line 18"]
+        pub use Ften0W as Ften18W;
+        #[doc = "Field `FTEN19` writer - Falling trigger event configuration of line 19"]
+        pub use Ften0W as Ften19W;
+        #[doc = "Field `FTEN21` writer - Falling trigger event configuration of line 21"]
+        pub use Ften0W as Ften21W;
+        #[doc = "Field `FTEN22` writer - Falling trigger event configuration of line 22"]
+        pub use Ften0W as Ften22W;
+        #[doc = "Field `FTEN23` writer - Falling trigger event configuration of line 23"]
+        pub use Ften0W as Ften23W;
+        #[doc = "Field `FTEN24` writer - Falling trigger event configuration of line 24"]
+        pub use Ften0W as Ften24W;
+        #[doc = "Field `FTEN25` writer - Falling trigger event configuration of line 25"]
+        pub use Ften0W as Ften25W;
+        #[doc = "Field `FTEN26` writer - Falling trigger event configuration of line 26"]
+        pub use Ften0W as Ften26W;
+        #[doc = "Field `FTEN27` writer - Falling trigger event configuration of line 27"]
+        pub use Ften0W as Ften27W;
+        #[doc = "Field `FTEN28` writer - Falling trigger event configuration of line 28"]
+        pub use Ften0W as Ften28W;
         #[doc = "Field `FTEN29` writer - Falling trigger event configuration of line 29"]
-        pub type Ften29W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Ften0W as Ften29W;
         impl R {
             #[doc = "Bit 0 - Falling trigger event configuration of line 0"]
             #[inline(always)]
@@ -9572,118 +9768,155 @@ pub mod exti {
         pub type R = crate::R<SwievSpec>;
         #[doc = "Register `SWIEV` writer"]
         pub type W = crate::W<SwievSpec>;
+        #[doc = "Software Interrupt on line 0\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Swiev0w {
+            #[doc = "1: Trigger a software interrupt or event"]
+            Pend = 1,
+        }
+        impl From<Swiev0w> for bool {
+            #[inline(always)]
+            fn from(variant: Swiev0w) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `SWIEV0` reader - Software Interrupt on line 0"]
-        pub type Swiev0R = crate::BitReader;
+        pub type Swiev0R = crate::BitReader<Swiev0w>;
+        impl Swiev0R {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Option<Swiev0w> {
+                match self.bits {
+                    true => Some(Swiev0w::Pend),
+                    _ => None,
+                }
+            }
+            #[doc = "Trigger a software interrupt or event"]
+            #[inline(always)]
+            pub fn is_pend(&self) -> bool {
+                *self == Swiev0w::Pend
+            }
+        }
         #[doc = "Field `SWIEV0` writer - Software Interrupt on line 0"]
-        pub type Swiev0W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type Swiev0W<'a, REG> = crate::BitWriter<'a, REG, Swiev0w>;
+        impl<'a, REG> Swiev0W<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Trigger a software interrupt or event"]
+            #[inline(always)]
+            pub fn pend(self) -> &'a mut crate::W<REG> {
+                self.variant(Swiev0w::Pend)
+            }
+        }
         #[doc = "Field `SWIEV1` reader - Software Interrupt on line 1"]
-        pub type Swiev1R = crate::BitReader;
-        #[doc = "Field `SWIEV1` writer - Software Interrupt on line 1"]
-        pub type Swiev1W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Swiev0R as Swiev1R;
         #[doc = "Field `SWIEV2` reader - Software Interrupt on line 2"]
-        pub type Swiev2R = crate::BitReader;
-        #[doc = "Field `SWIEV2` writer - Software Interrupt on line 2"]
-        pub type Swiev2W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Swiev0R as Swiev2R;
         #[doc = "Field `SWIEV3` reader - Software Interrupt on line 3"]
-        pub type Swiev3R = crate::BitReader;
-        #[doc = "Field `SWIEV3` writer - Software Interrupt on line 3"]
-        pub type Swiev3W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Swiev0R as Swiev3R;
         #[doc = "Field `SWIEV4` reader - Software Interrupt on line 4"]
-        pub type Swiev4R = crate::BitReader;
-        #[doc = "Field `SWIEV4` writer - Software Interrupt on line 4"]
-        pub type Swiev4W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Swiev0R as Swiev4R;
         #[doc = "Field `SWIEV5` reader - Software Interrupt on line 5"]
-        pub type Swiev5R = crate::BitReader;
-        #[doc = "Field `SWIEV5` writer - Software Interrupt on line 5"]
-        pub type Swiev5W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Swiev0R as Swiev5R;
         #[doc = "Field `SWIEV6` reader - Software Interrupt on line 6"]
-        pub type Swiev6R = crate::BitReader;
-        #[doc = "Field `SWIEV6` writer - Software Interrupt on line 6"]
-        pub type Swiev6W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Swiev0R as Swiev6R;
         #[doc = "Field `SWIEV7` reader - Software Interrupt on line 7"]
-        pub type Swiev7R = crate::BitReader;
-        #[doc = "Field `SWIEV7` writer - Software Interrupt on line 7"]
-        pub type Swiev7W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Swiev0R as Swiev7R;
         #[doc = "Field `SWIEV8` reader - Software Interrupt on line 8"]
-        pub type Swiev8R = crate::BitReader;
-        #[doc = "Field `SWIEV8` writer - Software Interrupt on line 8"]
-        pub type Swiev8W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Swiev0R as Swiev8R;
         #[doc = "Field `SWIEV9` reader - Software Interrupt on line 9"]
-        pub type Swiev9R = crate::BitReader;
-        #[doc = "Field `SWIEV9` writer - Software Interrupt on line 9"]
-        pub type Swiev9W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Swiev0R as Swiev9R;
         #[doc = "Field `SWIEV10` reader - Software Interrupt on line 10"]
-        pub type Swiev10R = crate::BitReader;
-        #[doc = "Field `SWIEV10` writer - Software Interrupt on line 10"]
-        pub type Swiev10W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Swiev0R as Swiev10R;
         #[doc = "Field `SWIEV11` reader - Software Interrupt on line 11"]
-        pub type Swiev11R = crate::BitReader;
-        #[doc = "Field `SWIEV11` writer - Software Interrupt on line 11"]
-        pub type Swiev11W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Swiev0R as Swiev11R;
         #[doc = "Field `SWIEV12` reader - Software Interrupt on line 12"]
-        pub type Swiev12R = crate::BitReader;
-        #[doc = "Field `SWIEV12` writer - Software Interrupt on line 12"]
-        pub type Swiev12W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Swiev0R as Swiev12R;
         #[doc = "Field `SWIEV13` reader - Software Interrupt on line 13"]
-        pub type Swiev13R = crate::BitReader;
-        #[doc = "Field `SWIEV13` writer - Software Interrupt on line 13"]
-        pub type Swiev13W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Swiev0R as Swiev13R;
         #[doc = "Field `SWIEV14` reader - Software Interrupt on line 14"]
-        pub type Swiev14R = crate::BitReader;
-        #[doc = "Field `SWIEV14` writer - Software Interrupt on line 14"]
-        pub type Swiev14W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Swiev0R as Swiev14R;
         #[doc = "Field `SWIEV15` reader - Software Interrupt on line 15"]
-        pub type Swiev15R = crate::BitReader;
-        #[doc = "Field `SWIEV15` writer - Software Interrupt on line 15"]
-        pub type Swiev15W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Swiev0R as Swiev15R;
         #[doc = "Field `SWIEV16` reader - Software Interrupt on line 16"]
-        pub type Swiev16R = crate::BitReader;
-        #[doc = "Field `SWIEV16` writer - Software Interrupt on line 16"]
-        pub type Swiev16W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Swiev0R as Swiev16R;
         #[doc = "Field `SWIEV17` reader - Software Interrupt on line 17"]
-        pub type Swiev17R = crate::BitReader;
-        #[doc = "Field `SWIEV17` writer - Software Interrupt on line 17"]
-        pub type Swiev17W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Swiev0R as Swiev17R;
         #[doc = "Field `SWIEV19` reader - Software Interrupt on line 19"]
-        pub type Swiev19R = crate::BitReader;
-        #[doc = "Field `SWIEV19` writer - Software Interrupt on line 19"]
-        pub type Swiev19W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Swiev0R as Swiev19R;
         #[doc = "Field `SWIEV21` reader - Software Interrupt on line 21"]
-        pub type Swiev21R = crate::BitReader;
-        #[doc = "Field `SWIEV21` writer - Software Interrupt on line 21"]
-        pub type Swiev21W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Swiev0R as Swiev21R;
         #[doc = "Field `SWIEV22` reader - Software Interrupt on line 22"]
-        pub type Swiev22R = crate::BitReader;
-        #[doc = "Field `SWIEV22` writer - Software Interrupt on line 22"]
-        pub type Swiev22W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Swiev0R as Swiev22R;
         #[doc = "Field `SWIEV23` reader - Software Interrupt on line 23"]
-        pub type Swiev23R = crate::BitReader;
-        #[doc = "Field `SWIEV23` writer - Software Interrupt on line 23"]
-        pub type Swiev23W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Swiev0R as Swiev23R;
         #[doc = "Field `SWIEV24` reader - Software Interrupt on line 24"]
-        pub type Swiev24R = crate::BitReader;
-        #[doc = "Field `SWIEV24` writer - Software Interrupt on line 24"]
-        pub type Swiev24W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Swiev0R as Swiev24R;
         #[doc = "Field `SWIEV25` reader - Software Interrupt on line 25"]
-        pub type Swiev25R = crate::BitReader;
-        #[doc = "Field `SWIEV25` writer - Software Interrupt on line 25"]
-        pub type Swiev25W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Swiev0R as Swiev25R;
         #[doc = "Field `SWIEV26` reader - Software Interrupt on line 26"]
-        pub type Swiev26R = crate::BitReader;
-        #[doc = "Field `SWIEV26` writer - Software Interrupt on line 26"]
-        pub type Swiev26W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Swiev0R as Swiev26R;
         #[doc = "Field `SWIEV27` reader - Software Interrupt on line 27"]
-        pub type Swiev27R = crate::BitReader;
-        #[doc = "Field `SWIEV27` writer - Software Interrupt on line 27"]
-        pub type Swiev27W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Swiev0R as Swiev27R;
         #[doc = "Field `SWIEV28` reader - Software Interrupt on line 28"]
-        pub type Swiev28R = crate::BitReader;
-        #[doc = "Field `SWIEV28` writer - Software Interrupt on line 28"]
-        pub type Swiev28W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Swiev0R as Swiev28R;
         #[doc = "Field `SWIEV29` reader - Software Interrupt on line 29"]
-        pub type Swiev29R = crate::BitReader;
+        pub use Swiev0R as Swiev29R;
+        #[doc = "Field `SWIEV1` writer - Software Interrupt on line 1"]
+        pub use Swiev0W as Swiev1W;
+        #[doc = "Field `SWIEV2` writer - Software Interrupt on line 2"]
+        pub use Swiev0W as Swiev2W;
+        #[doc = "Field `SWIEV3` writer - Software Interrupt on line 3"]
+        pub use Swiev0W as Swiev3W;
+        #[doc = "Field `SWIEV4` writer - Software Interrupt on line 4"]
+        pub use Swiev0W as Swiev4W;
+        #[doc = "Field `SWIEV5` writer - Software Interrupt on line 5"]
+        pub use Swiev0W as Swiev5W;
+        #[doc = "Field `SWIEV6` writer - Software Interrupt on line 6"]
+        pub use Swiev0W as Swiev6W;
+        #[doc = "Field `SWIEV7` writer - Software Interrupt on line 7"]
+        pub use Swiev0W as Swiev7W;
+        #[doc = "Field `SWIEV8` writer - Software Interrupt on line 8"]
+        pub use Swiev0W as Swiev8W;
+        #[doc = "Field `SWIEV9` writer - Software Interrupt on line 9"]
+        pub use Swiev0W as Swiev9W;
+        #[doc = "Field `SWIEV10` writer - Software Interrupt on line 10"]
+        pub use Swiev0W as Swiev10W;
+        #[doc = "Field `SWIEV11` writer - Software Interrupt on line 11"]
+        pub use Swiev0W as Swiev11W;
+        #[doc = "Field `SWIEV12` writer - Software Interrupt on line 12"]
+        pub use Swiev0W as Swiev12W;
+        #[doc = "Field `SWIEV13` writer - Software Interrupt on line 13"]
+        pub use Swiev0W as Swiev13W;
+        #[doc = "Field `SWIEV14` writer - Software Interrupt on line 14"]
+        pub use Swiev0W as Swiev14W;
+        #[doc = "Field `SWIEV15` writer - Software Interrupt on line 15"]
+        pub use Swiev0W as Swiev15W;
+        #[doc = "Field `SWIEV16` writer - Software Interrupt on line 16"]
+        pub use Swiev0W as Swiev16W;
+        #[doc = "Field `SWIEV17` writer - Software Interrupt on line 17"]
+        pub use Swiev0W as Swiev17W;
+        #[doc = "Field `SWIEV19` writer - Software Interrupt on line 19"]
+        pub use Swiev0W as Swiev19W;
+        #[doc = "Field `SWIEV21` writer - Software Interrupt on line 21"]
+        pub use Swiev0W as Swiev21W;
+        #[doc = "Field `SWIEV22` writer - Software Interrupt on line 22"]
+        pub use Swiev0W as Swiev22W;
+        #[doc = "Field `SWIEV23` writer - Software Interrupt on line 23"]
+        pub use Swiev0W as Swiev23W;
+        #[doc = "Field `SWIEV24` writer - Software Interrupt on line 24"]
+        pub use Swiev0W as Swiev24W;
+        #[doc = "Field `SWIEV25` writer - Software Interrupt on line 25"]
+        pub use Swiev0W as Swiev25W;
+        #[doc = "Field `SWIEV26` writer - Software Interrupt on line 26"]
+        pub use Swiev0W as Swiev26W;
+        #[doc = "Field `SWIEV27` writer - Software Interrupt on line 27"]
+        pub use Swiev0W as Swiev27W;
+        #[doc = "Field `SWIEV28` writer - Software Interrupt on line 28"]
+        pub use Swiev0W as Swiev28W;
         #[doc = "Field `SWIEV29` writer - Software Interrupt on line 29"]
-        pub type Swiev29W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Swiev0W as Swiev29W;
         impl R {
             #[doc = "Bit 0 - Software Interrupt on line 0"]
             #[inline(always)]
@@ -9991,118 +10224,174 @@ pub mod exti {
         pub type R = crate::R<PdSpec>;
         #[doc = "Register `PD` writer"]
         pub type W = crate::W<PdSpec>;
+        #[doc = "Pending bit 0\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Pd0r {
+            #[doc = "0: No trigger request is pending"]
+            NotPending = 0,
+            #[doc = "1: A trigger request is pending"]
+            Pending = 1,
+        }
+        impl From<Pd0r> for bool {
+            #[inline(always)]
+            fn from(variant: Pd0r) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `PD0` reader - Pending bit 0"]
-        pub type Pd0R = crate::BitReader;
+        pub type Pd0R = crate::BitReader<Pd0r>;
+        impl Pd0R {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Pd0r {
+                match self.bits {
+                    false => Pd0r::NotPending,
+                    true => Pd0r::Pending,
+                }
+            }
+            #[doc = "No trigger request is pending"]
+            #[inline(always)]
+            pub fn is_not_pending(&self) -> bool {
+                *self == Pd0r::NotPending
+            }
+            #[doc = "A trigger request is pending"]
+            #[inline(always)]
+            pub fn is_pending(&self) -> bool {
+                *self == Pd0r::Pending
+            }
+        }
+        #[doc = "Pending bit 0\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Pd0wWO {
+            #[doc = "1: Clear the pending request"]
+            Clear = 1,
+        }
+        impl From<Pd0wWO> for bool {
+            #[inline(always)]
+            fn from(variant: Pd0wWO) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `PD0` writer - Pending bit 0"]
-        pub type Pd0W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type Pd0W<'a, REG> = crate::BitWriter1C<'a, REG, Pd0wWO>;
+        impl<'a, REG> Pd0W<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Clear the pending request"]
+            #[inline(always)]
+            pub fn clear(self) -> &'a mut crate::W<REG> {
+                self.variant(Pd0wWO::Clear)
+            }
+        }
         #[doc = "Field `PD1` reader - Pending bit 1"]
-        pub type Pd1R = crate::BitReader;
-        #[doc = "Field `PD1` writer - Pending bit 1"]
-        pub type Pd1W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Pd0R as Pd1R;
         #[doc = "Field `PD2` reader - Pending bit 2"]
-        pub type Pd2R = crate::BitReader;
-        #[doc = "Field `PD2` writer - Pending bit 2"]
-        pub type Pd2W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Pd0R as Pd2R;
         #[doc = "Field `PD3` reader - Pending bit 3"]
-        pub type Pd3R = crate::BitReader;
-        #[doc = "Field `PD3` writer - Pending bit 3"]
-        pub type Pd3W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Pd0R as Pd3R;
         #[doc = "Field `PD4` reader - Pending bit 4"]
-        pub type Pd4R = crate::BitReader;
-        #[doc = "Field `PD4` writer - Pending bit 4"]
-        pub type Pd4W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Pd0R as Pd4R;
         #[doc = "Field `PD5` reader - Pending bit 5"]
-        pub type Pd5R = crate::BitReader;
-        #[doc = "Field `PD5` writer - Pending bit 5"]
-        pub type Pd5W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Pd0R as Pd5R;
         #[doc = "Field `PD6` reader - Pending bit 6"]
-        pub type Pd6R = crate::BitReader;
-        #[doc = "Field `PD6` writer - Pending bit 6"]
-        pub type Pd6W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Pd0R as Pd6R;
         #[doc = "Field `PD7` reader - Pending bit 7"]
-        pub type Pd7R = crate::BitReader;
-        #[doc = "Field `PD7` writer - Pending bit 7"]
-        pub type Pd7W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Pd0R as Pd7R;
         #[doc = "Field `PD8` reader - Pending bit 8"]
-        pub type Pd8R = crate::BitReader;
-        #[doc = "Field `PD8` writer - Pending bit 8"]
-        pub type Pd8W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Pd0R as Pd8R;
         #[doc = "Field `PD9` reader - Pending bit 9"]
-        pub type Pd9R = crate::BitReader;
-        #[doc = "Field `PD9` writer - Pending bit 9"]
-        pub type Pd9W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Pd0R as Pd9R;
         #[doc = "Field `PD10` reader - Pending bit 10"]
-        pub type Pd10R = crate::BitReader;
-        #[doc = "Field `PD10` writer - Pending bit 10"]
-        pub type Pd10W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Pd0R as Pd10R;
         #[doc = "Field `PD11` reader - Pending bit 11"]
-        pub type Pd11R = crate::BitReader;
-        #[doc = "Field `PD11` writer - Pending bit 11"]
-        pub type Pd11W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Pd0R as Pd11R;
         #[doc = "Field `PD12` reader - Pending bit 12"]
-        pub type Pd12R = crate::BitReader;
-        #[doc = "Field `PD12` writer - Pending bit 12"]
-        pub type Pd12W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Pd0R as Pd12R;
         #[doc = "Field `PD13` reader - Pending bit 13"]
-        pub type Pd13R = crate::BitReader;
-        #[doc = "Field `PD13` writer - Pending bit 13"]
-        pub type Pd13W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Pd0R as Pd13R;
         #[doc = "Field `PD14` reader - Pending bit 14"]
-        pub type Pd14R = crate::BitReader;
-        #[doc = "Field `PD14` writer - Pending bit 14"]
-        pub type Pd14W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Pd0R as Pd14R;
         #[doc = "Field `PD15` reader - Pending bit 15"]
-        pub type Pd15R = crate::BitReader;
-        #[doc = "Field `PD15` writer - Pending bit 15"]
-        pub type Pd15W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Pd0R as Pd15R;
         #[doc = "Field `PD16` reader - Pending bit 16"]
-        pub type Pd16R = crate::BitReader;
-        #[doc = "Field `PD16` writer - Pending bit 16"]
-        pub type Pd16W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Pd0R as Pd16R;
         #[doc = "Field `PD17` reader - Pending bit 17"]
-        pub type Pd17R = crate::BitReader;
-        #[doc = "Field `PD17` writer - Pending bit 17"]
-        pub type Pd17W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Pd0R as Pd17R;
         #[doc = "Field `PD19` reader - Pending bit 19"]
-        pub type Pd19R = crate::BitReader;
-        #[doc = "Field `PD19` writer - Pending bit 19"]
-        pub type Pd19W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Pd0R as Pd19R;
         #[doc = "Field `PD21` reader - Pending bit 21"]
-        pub type Pd21R = crate::BitReader;
-        #[doc = "Field `PD21` writer - Pending bit 21"]
-        pub type Pd21W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Pd0R as Pd21R;
         #[doc = "Field `PD22` reader - Pending bit 22"]
-        pub type Pd22R = crate::BitReader;
-        #[doc = "Field `PD22` writer - Pending bit 22"]
-        pub type Pd22W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Pd0R as Pd22R;
         #[doc = "Field `PD23` reader - Pending bit 23"]
-        pub type Pd23R = crate::BitReader;
-        #[doc = "Field `PD23` writer - Pending bit 23"]
-        pub type Pd23W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Pd0R as Pd23R;
         #[doc = "Field `PD24` reader - Pending bit 24"]
-        pub type Pd24R = crate::BitReader;
-        #[doc = "Field `PD24` writer - Pending bit 24"]
-        pub type Pd24W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Pd0R as Pd24R;
         #[doc = "Field `PD25` reader - Pending bit 25"]
-        pub type Pd25R = crate::BitReader;
-        #[doc = "Field `PD25` writer - Pending bit 25"]
-        pub type Pd25W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Pd0R as Pd25R;
         #[doc = "Field `PD26` reader - Pending bit 26"]
-        pub type Pd26R = crate::BitReader;
-        #[doc = "Field `PD26` writer - Pending bit 26"]
-        pub type Pd26W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Pd0R as Pd26R;
         #[doc = "Field `PD27` reader - Pending bit 27"]
-        pub type Pd27R = crate::BitReader;
-        #[doc = "Field `PD27` writer - Pending bit 27"]
-        pub type Pd27W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Pd0R as Pd27R;
         #[doc = "Field `PD28` reader - Pending bit 28"]
-        pub type Pd28R = crate::BitReader;
-        #[doc = "Field `PD28` writer - Pending bit 28"]
-        pub type Pd28W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Pd0R as Pd28R;
         #[doc = "Field `PD29` reader - Pending bit 29"]
-        pub type Pd29R = crate::BitReader;
+        pub use Pd0R as Pd29R;
+        #[doc = "Field `PD1` writer - Pending bit 1"]
+        pub use Pd0W as Pd1W;
+        #[doc = "Field `PD2` writer - Pending bit 2"]
+        pub use Pd0W as Pd2W;
+        #[doc = "Field `PD3` writer - Pending bit 3"]
+        pub use Pd0W as Pd3W;
+        #[doc = "Field `PD4` writer - Pending bit 4"]
+        pub use Pd0W as Pd4W;
+        #[doc = "Field `PD5` writer - Pending bit 5"]
+        pub use Pd0W as Pd5W;
+        #[doc = "Field `PD6` writer - Pending bit 6"]
+        pub use Pd0W as Pd6W;
+        #[doc = "Field `PD7` writer - Pending bit 7"]
+        pub use Pd0W as Pd7W;
+        #[doc = "Field `PD8` writer - Pending bit 8"]
+        pub use Pd0W as Pd8W;
+        #[doc = "Field `PD9` writer - Pending bit 9"]
+        pub use Pd0W as Pd9W;
+        #[doc = "Field `PD10` writer - Pending bit 10"]
+        pub use Pd0W as Pd10W;
+        #[doc = "Field `PD11` writer - Pending bit 11"]
+        pub use Pd0W as Pd11W;
+        #[doc = "Field `PD12` writer - Pending bit 12"]
+        pub use Pd0W as Pd12W;
+        #[doc = "Field `PD13` writer - Pending bit 13"]
+        pub use Pd0W as Pd13W;
+        #[doc = "Field `PD14` writer - Pending bit 14"]
+        pub use Pd0W as Pd14W;
+        #[doc = "Field `PD15` writer - Pending bit 15"]
+        pub use Pd0W as Pd15W;
+        #[doc = "Field `PD16` writer - Pending bit 16"]
+        pub use Pd0W as Pd16W;
+        #[doc = "Field `PD17` writer - Pending bit 17"]
+        pub use Pd0W as Pd17W;
+        #[doc = "Field `PD19` writer - Pending bit 19"]
+        pub use Pd0W as Pd19W;
+        #[doc = "Field `PD21` writer - Pending bit 21"]
+        pub use Pd0W as Pd21W;
+        #[doc = "Field `PD22` writer - Pending bit 22"]
+        pub use Pd0W as Pd22W;
+        #[doc = "Field `PD23` writer - Pending bit 23"]
+        pub use Pd0W as Pd23W;
+        #[doc = "Field `PD24` writer - Pending bit 24"]
+        pub use Pd0W as Pd24W;
+        #[doc = "Field `PD25` writer - Pending bit 25"]
+        pub use Pd0W as Pd25W;
+        #[doc = "Field `PD26` writer - Pending bit 26"]
+        pub use Pd0W as Pd26W;
+        #[doc = "Field `PD27` writer - Pending bit 27"]
+        pub use Pd0W as Pd27W;
+        #[doc = "Field `PD28` writer - Pending bit 28"]
+        pub use Pd0W as Pd28W;
         #[doc = "Field `PD29` writer - Pending bit 29"]
-        pub type Pd29W<'a, REG> = crate::BitWriter<'a, REG>;
+        pub use Pd0W as Pd29W;
         impl R {
             #[doc = "Bit 0 - Pending bit 0"]
             #[inline(always)]
@@ -10397,6 +10686,7 @@ pub mod exti {
         #[doc = "`write(|w| ..)` method takes [`pd::W`](W) writer structure"]
         impl crate::Writable for PdSpec {
             type Safety = crate::Unsafe;
+            const ONE_TO_MODIFY_FIELDS_BITMAP: u32 = 0x3feb_ffff;
         }
         #[doc = "`reset()` method sets PD to value 0"]
         impl crate::Resettable for PdSpec {}
@@ -35480,22 +35770,376 @@ pub mod syscfg {
         pub type R = crate::R<Extiss0Spec>;
         #[doc = "Register `EXTISS0` writer"]
         pub type W = crate::W<Extiss0Spec>;
+        #[doc = "EXTI 0 sources selection\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Exti0Ss {
+            #[doc = "0: PA0 pin"]
+            Pa0 = 0,
+            #[doc = "1: PB0 pin"]
+            Pb0 = 1,
+            #[doc = "2: PC0 pin"]
+            Pc0 = 2,
+            #[doc = "3: PD0 pin"]
+            Pd0 = 3,
+            #[doc = "5: PF0 pin"]
+            Pf0 = 5,
+        }
+        impl From<Exti0Ss> for u8 {
+            #[inline(always)]
+            fn from(variant: Exti0Ss) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Exti0Ss {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Exti0Ss {}
         #[doc = "Field `EXTI0_SS` reader - EXTI 0 sources selection"]
-        pub type Exti0SsR = crate::FieldReader;
+        pub type Exti0SsR = crate::FieldReader<Exti0Ss>;
+        impl Exti0SsR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Option<Exti0Ss> {
+                match self.bits {
+                    0 => Some(Exti0Ss::Pa0),
+                    1 => Some(Exti0Ss::Pb0),
+                    2 => Some(Exti0Ss::Pc0),
+                    3 => Some(Exti0Ss::Pd0),
+                    5 => Some(Exti0Ss::Pf0),
+                    _ => None,
+                }
+            }
+            #[doc = "PA0 pin"]
+            #[inline(always)]
+            pub fn is_pa0(&self) -> bool {
+                *self == Exti0Ss::Pa0
+            }
+            #[doc = "PB0 pin"]
+            #[inline(always)]
+            pub fn is_pb0(&self) -> bool {
+                *self == Exti0Ss::Pb0
+            }
+            #[doc = "PC0 pin"]
+            #[inline(always)]
+            pub fn is_pc0(&self) -> bool {
+                *self == Exti0Ss::Pc0
+            }
+            #[doc = "PD0 pin"]
+            #[inline(always)]
+            pub fn is_pd0(&self) -> bool {
+                *self == Exti0Ss::Pd0
+            }
+            #[doc = "PF0 pin"]
+            #[inline(always)]
+            pub fn is_pf0(&self) -> bool {
+                *self == Exti0Ss::Pf0
+            }
+        }
         #[doc = "Field `EXTI0_SS` writer - EXTI 0 sources selection"]
-        pub type Exti0SsW<'a, REG> = crate::FieldWriter<'a, REG, 4>;
+        pub type Exti0SsW<'a, REG> = crate::FieldWriter<'a, REG, 4, Exti0Ss>;
+        impl<'a, REG> Exti0SsW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "PA0 pin"]
+            #[inline(always)]
+            pub fn pa0(self) -> &'a mut crate::W<REG> {
+                self.variant(Exti0Ss::Pa0)
+            }
+            #[doc = "PB0 pin"]
+            #[inline(always)]
+            pub fn pb0(self) -> &'a mut crate::W<REG> {
+                self.variant(Exti0Ss::Pb0)
+            }
+            #[doc = "PC0 pin"]
+            #[inline(always)]
+            pub fn pc0(self) -> &'a mut crate::W<REG> {
+                self.variant(Exti0Ss::Pc0)
+            }
+            #[doc = "PD0 pin"]
+            #[inline(always)]
+            pub fn pd0(self) -> &'a mut crate::W<REG> {
+                self.variant(Exti0Ss::Pd0)
+            }
+            #[doc = "PF0 pin"]
+            #[inline(always)]
+            pub fn pf0(self) -> &'a mut crate::W<REG> {
+                self.variant(Exti0Ss::Pf0)
+            }
+        }
+        #[doc = "EXTI 1 sources selection\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Exti1Ss {
+            #[doc = "0: PA1 pin"]
+            Pa1 = 0,
+            #[doc = "1: PB1 pin"]
+            Pb1 = 1,
+            #[doc = "2: PC1 pin"]
+            Pc1 = 2,
+            #[doc = "3: PD1 pin"]
+            Pd1 = 3,
+            #[doc = "5: PF1 pin"]
+            Pf1 = 5,
+        }
+        impl From<Exti1Ss> for u8 {
+            #[inline(always)]
+            fn from(variant: Exti1Ss) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Exti1Ss {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Exti1Ss {}
         #[doc = "Field `EXTI1_SS` reader - EXTI 1 sources selection"]
-        pub type Exti1SsR = crate::FieldReader;
+        pub type Exti1SsR = crate::FieldReader<Exti1Ss>;
+        impl Exti1SsR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Option<Exti1Ss> {
+                match self.bits {
+                    0 => Some(Exti1Ss::Pa1),
+                    1 => Some(Exti1Ss::Pb1),
+                    2 => Some(Exti1Ss::Pc1),
+                    3 => Some(Exti1Ss::Pd1),
+                    5 => Some(Exti1Ss::Pf1),
+                    _ => None,
+                }
+            }
+            #[doc = "PA1 pin"]
+            #[inline(always)]
+            pub fn is_pa1(&self) -> bool {
+                *self == Exti1Ss::Pa1
+            }
+            #[doc = "PB1 pin"]
+            #[inline(always)]
+            pub fn is_pb1(&self) -> bool {
+                *self == Exti1Ss::Pb1
+            }
+            #[doc = "PC1 pin"]
+            #[inline(always)]
+            pub fn is_pc1(&self) -> bool {
+                *self == Exti1Ss::Pc1
+            }
+            #[doc = "PD1 pin"]
+            #[inline(always)]
+            pub fn is_pd1(&self) -> bool {
+                *self == Exti1Ss::Pd1
+            }
+            #[doc = "PF1 pin"]
+            #[inline(always)]
+            pub fn is_pf1(&self) -> bool {
+                *self == Exti1Ss::Pf1
+            }
+        }
         #[doc = "Field `EXTI1_SS` writer - EXTI 1 sources selection"]
-        pub type Exti1SsW<'a, REG> = crate::FieldWriter<'a, REG, 4>;
+        pub type Exti1SsW<'a, REG> = crate::FieldWriter<'a, REG, 4, Exti1Ss>;
+        impl<'a, REG> Exti1SsW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "PA1 pin"]
+            #[inline(always)]
+            pub fn pa1(self) -> &'a mut crate::W<REG> {
+                self.variant(Exti1Ss::Pa1)
+            }
+            #[doc = "PB1 pin"]
+            #[inline(always)]
+            pub fn pb1(self) -> &'a mut crate::W<REG> {
+                self.variant(Exti1Ss::Pb1)
+            }
+            #[doc = "PC1 pin"]
+            #[inline(always)]
+            pub fn pc1(self) -> &'a mut crate::W<REG> {
+                self.variant(Exti1Ss::Pc1)
+            }
+            #[doc = "PD1 pin"]
+            #[inline(always)]
+            pub fn pd1(self) -> &'a mut crate::W<REG> {
+                self.variant(Exti1Ss::Pd1)
+            }
+            #[doc = "PF1 pin"]
+            #[inline(always)]
+            pub fn pf1(self) -> &'a mut crate::W<REG> {
+                self.variant(Exti1Ss::Pf1)
+            }
+        }
+        #[doc = "EXTI 2 sources selection\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Exti2Ss {
+            #[doc = "0: PA2 pin"]
+            Pa2 = 0,
+            #[doc = "1: PB2 pin"]
+            Pb2 = 1,
+            #[doc = "2: PC2 pin"]
+            Pc2 = 2,
+            #[doc = "3: PD2 pin"]
+            Pd2 = 3,
+        }
+        impl From<Exti2Ss> for u8 {
+            #[inline(always)]
+            fn from(variant: Exti2Ss) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Exti2Ss {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Exti2Ss {}
         #[doc = "Field `EXTI2_SS` reader - EXTI 2 sources selection"]
-        pub type Exti2SsR = crate::FieldReader;
+        pub type Exti2SsR = crate::FieldReader<Exti2Ss>;
+        impl Exti2SsR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Option<Exti2Ss> {
+                match self.bits {
+                    0 => Some(Exti2Ss::Pa2),
+                    1 => Some(Exti2Ss::Pb2),
+                    2 => Some(Exti2Ss::Pc2),
+                    3 => Some(Exti2Ss::Pd2),
+                    _ => None,
+                }
+            }
+            #[doc = "PA2 pin"]
+            #[inline(always)]
+            pub fn is_pa2(&self) -> bool {
+                *self == Exti2Ss::Pa2
+            }
+            #[doc = "PB2 pin"]
+            #[inline(always)]
+            pub fn is_pb2(&self) -> bool {
+                *self == Exti2Ss::Pb2
+            }
+            #[doc = "PC2 pin"]
+            #[inline(always)]
+            pub fn is_pc2(&self) -> bool {
+                *self == Exti2Ss::Pc2
+            }
+            #[doc = "PD2 pin"]
+            #[inline(always)]
+            pub fn is_pd2(&self) -> bool {
+                *self == Exti2Ss::Pd2
+            }
+        }
         #[doc = "Field `EXTI2_SS` writer - EXTI 2 sources selection"]
-        pub type Exti2SsW<'a, REG> = crate::FieldWriter<'a, REG, 4>;
+        pub type Exti2SsW<'a, REG> = crate::FieldWriter<'a, REG, 4, Exti2Ss>;
+        impl<'a, REG> Exti2SsW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "PA2 pin"]
+            #[inline(always)]
+            pub fn pa2(self) -> &'a mut crate::W<REG> {
+                self.variant(Exti2Ss::Pa2)
+            }
+            #[doc = "PB2 pin"]
+            #[inline(always)]
+            pub fn pb2(self) -> &'a mut crate::W<REG> {
+                self.variant(Exti2Ss::Pb2)
+            }
+            #[doc = "PC2 pin"]
+            #[inline(always)]
+            pub fn pc2(self) -> &'a mut crate::W<REG> {
+                self.variant(Exti2Ss::Pc2)
+            }
+            #[doc = "PD2 pin"]
+            #[inline(always)]
+            pub fn pd2(self) -> &'a mut crate::W<REG> {
+                self.variant(Exti2Ss::Pd2)
+            }
+        }
+        #[doc = "EXTI 3 sources selection\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Exti3Ss {
+            #[doc = "0: PA3 pin"]
+            Pa3 = 0,
+            #[doc = "1: PB3 pin"]
+            Pb3 = 1,
+            #[doc = "2: PC3 pin"]
+            Pc3 = 2,
+            #[doc = "3: PD3 pin"]
+            Pd3 = 3,
+        }
+        impl From<Exti3Ss> for u8 {
+            #[inline(always)]
+            fn from(variant: Exti3Ss) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Exti3Ss {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Exti3Ss {}
         #[doc = "Field `EXTI3_SS` reader - EXTI 3 sources selection"]
-        pub type Exti3SsR = crate::FieldReader;
+        pub type Exti3SsR = crate::FieldReader<Exti3Ss>;
+        impl Exti3SsR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Option<Exti3Ss> {
+                match self.bits {
+                    0 => Some(Exti3Ss::Pa3),
+                    1 => Some(Exti3Ss::Pb3),
+                    2 => Some(Exti3Ss::Pc3),
+                    3 => Some(Exti3Ss::Pd3),
+                    _ => None,
+                }
+            }
+            #[doc = "PA3 pin"]
+            #[inline(always)]
+            pub fn is_pa3(&self) -> bool {
+                *self == Exti3Ss::Pa3
+            }
+            #[doc = "PB3 pin"]
+            #[inline(always)]
+            pub fn is_pb3(&self) -> bool {
+                *self == Exti3Ss::Pb3
+            }
+            #[doc = "PC3 pin"]
+            #[inline(always)]
+            pub fn is_pc3(&self) -> bool {
+                *self == Exti3Ss::Pc3
+            }
+            #[doc = "PD3 pin"]
+            #[inline(always)]
+            pub fn is_pd3(&self) -> bool {
+                *self == Exti3Ss::Pd3
+            }
+        }
         #[doc = "Field `EXTI3_SS` writer - EXTI 3 sources selection"]
-        pub type Exti3SsW<'a, REG> = crate::FieldWriter<'a, REG, 4>;
+        pub type Exti3SsW<'a, REG> = crate::FieldWriter<'a, REG, 4, Exti3Ss>;
+        impl<'a, REG> Exti3SsW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "PA3 pin"]
+            #[inline(always)]
+            pub fn pa3(self) -> &'a mut crate::W<REG> {
+                self.variant(Exti3Ss::Pa3)
+            }
+            #[doc = "PB3 pin"]
+            #[inline(always)]
+            pub fn pb3(self) -> &'a mut crate::W<REG> {
+                self.variant(Exti3Ss::Pb3)
+            }
+            #[doc = "PC3 pin"]
+            #[inline(always)]
+            pub fn pc3(self) -> &'a mut crate::W<REG> {
+                self.variant(Exti3Ss::Pc3)
+            }
+            #[doc = "PD3 pin"]
+            #[inline(always)]
+            pub fn pd3(self) -> &'a mut crate::W<REG> {
+                self.variant(Exti3Ss::Pd3)
+            }
+        }
         impl R {
             #[doc = "Bits 0:3 - EXTI 0 sources selection"]
             #[inline(always)]
@@ -35563,22 +36207,337 @@ pub mod syscfg {
         pub type R = crate::R<Extiss1Spec>;
         #[doc = "Register `EXTISS1` writer"]
         pub type W = crate::W<Extiss1Spec>;
+        #[doc = "EXTI 4 sources selection\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Exti4Ss {
+            #[doc = "0: PA4 pin"]
+            Pa4 = 0,
+            #[doc = "1: PB4 pin"]
+            Pb4 = 1,
+            #[doc = "2: PC4 pin"]
+            Pc4 = 2,
+            #[doc = "3: PD4 pin"]
+            Pd4 = 3,
+        }
+        impl From<Exti4Ss> for u8 {
+            #[inline(always)]
+            fn from(variant: Exti4Ss) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Exti4Ss {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Exti4Ss {}
         #[doc = "Field `EXTI4_SS` reader - EXTI 4 sources selection"]
-        pub type Exti4SsR = crate::FieldReader;
+        pub type Exti4SsR = crate::FieldReader<Exti4Ss>;
+        impl Exti4SsR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Option<Exti4Ss> {
+                match self.bits {
+                    0 => Some(Exti4Ss::Pa4),
+                    1 => Some(Exti4Ss::Pb4),
+                    2 => Some(Exti4Ss::Pc4),
+                    3 => Some(Exti4Ss::Pd4),
+                    _ => None,
+                }
+            }
+            #[doc = "PA4 pin"]
+            #[inline(always)]
+            pub fn is_pa4(&self) -> bool {
+                *self == Exti4Ss::Pa4
+            }
+            #[doc = "PB4 pin"]
+            #[inline(always)]
+            pub fn is_pb4(&self) -> bool {
+                *self == Exti4Ss::Pb4
+            }
+            #[doc = "PC4 pin"]
+            #[inline(always)]
+            pub fn is_pc4(&self) -> bool {
+                *self == Exti4Ss::Pc4
+            }
+            #[doc = "PD4 pin"]
+            #[inline(always)]
+            pub fn is_pd4(&self) -> bool {
+                *self == Exti4Ss::Pd4
+            }
+        }
         #[doc = "Field `EXTI4_SS` writer - EXTI 4 sources selection"]
-        pub type Exti4SsW<'a, REG> = crate::FieldWriter<'a, REG, 4>;
+        pub type Exti4SsW<'a, REG> = crate::FieldWriter<'a, REG, 4, Exti4Ss>;
+        impl<'a, REG> Exti4SsW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "PA4 pin"]
+            #[inline(always)]
+            pub fn pa4(self) -> &'a mut crate::W<REG> {
+                self.variant(Exti4Ss::Pa4)
+            }
+            #[doc = "PB4 pin"]
+            #[inline(always)]
+            pub fn pb4(self) -> &'a mut crate::W<REG> {
+                self.variant(Exti4Ss::Pb4)
+            }
+            #[doc = "PC4 pin"]
+            #[inline(always)]
+            pub fn pc4(self) -> &'a mut crate::W<REG> {
+                self.variant(Exti4Ss::Pc4)
+            }
+            #[doc = "PD4 pin"]
+            #[inline(always)]
+            pub fn pd4(self) -> &'a mut crate::W<REG> {
+                self.variant(Exti4Ss::Pd4)
+            }
+        }
+        #[doc = "EXTI 5 sources selection\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Exti5Ss {
+            #[doc = "0: PA5 pin"]
+            Pa5 = 0,
+            #[doc = "1: PB5 pin"]
+            Pb5 = 1,
+            #[doc = "2: PC5 pin"]
+            Pc5 = 2,
+            #[doc = "3: PD5 pin"]
+            Pd5 = 3,
+        }
+        impl From<Exti5Ss> for u8 {
+            #[inline(always)]
+            fn from(variant: Exti5Ss) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Exti5Ss {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Exti5Ss {}
         #[doc = "Field `EXTI5_SS` reader - EXTI 5 sources selection"]
-        pub type Exti5SsR = crate::FieldReader;
+        pub type Exti5SsR = crate::FieldReader<Exti5Ss>;
+        impl Exti5SsR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Option<Exti5Ss> {
+                match self.bits {
+                    0 => Some(Exti5Ss::Pa5),
+                    1 => Some(Exti5Ss::Pb5),
+                    2 => Some(Exti5Ss::Pc5),
+                    3 => Some(Exti5Ss::Pd5),
+                    _ => None,
+                }
+            }
+            #[doc = "PA5 pin"]
+            #[inline(always)]
+            pub fn is_pa5(&self) -> bool {
+                *self == Exti5Ss::Pa5
+            }
+            #[doc = "PB5 pin"]
+            #[inline(always)]
+            pub fn is_pb5(&self) -> bool {
+                *self == Exti5Ss::Pb5
+            }
+            #[doc = "PC5 pin"]
+            #[inline(always)]
+            pub fn is_pc5(&self) -> bool {
+                *self == Exti5Ss::Pc5
+            }
+            #[doc = "PD5 pin"]
+            #[inline(always)]
+            pub fn is_pd5(&self) -> bool {
+                *self == Exti5Ss::Pd5
+            }
+        }
         #[doc = "Field `EXTI5_SS` writer - EXTI 5 sources selection"]
-        pub type Exti5SsW<'a, REG> = crate::FieldWriter<'a, REG, 4>;
+        pub type Exti5SsW<'a, REG> = crate::FieldWriter<'a, REG, 4, Exti5Ss>;
+        impl<'a, REG> Exti5SsW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "PA5 pin"]
+            #[inline(always)]
+            pub fn pa5(self) -> &'a mut crate::W<REG> {
+                self.variant(Exti5Ss::Pa5)
+            }
+            #[doc = "PB5 pin"]
+            #[inline(always)]
+            pub fn pb5(self) -> &'a mut crate::W<REG> {
+                self.variant(Exti5Ss::Pb5)
+            }
+            #[doc = "PC5 pin"]
+            #[inline(always)]
+            pub fn pc5(self) -> &'a mut crate::W<REG> {
+                self.variant(Exti5Ss::Pc5)
+            }
+            #[doc = "PD5 pin"]
+            #[inline(always)]
+            pub fn pd5(self) -> &'a mut crate::W<REG> {
+                self.variant(Exti5Ss::Pd5)
+            }
+        }
+        #[doc = "EXTI 6 sources selection\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Exti6Ss {
+            #[doc = "0: PA6 pin"]
+            Pa6 = 0,
+            #[doc = "1: PB6 pin"]
+            Pb6 = 1,
+            #[doc = "2: PC6 pin"]
+            Pc6 = 2,
+            #[doc = "3: PD6 pin"]
+            Pd6 = 3,
+        }
+        impl From<Exti6Ss> for u8 {
+            #[inline(always)]
+            fn from(variant: Exti6Ss) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Exti6Ss {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Exti6Ss {}
         #[doc = "Field `EXTI6_SS` reader - EXTI 6 sources selection"]
-        pub type Exti6SsR = crate::FieldReader;
+        pub type Exti6SsR = crate::FieldReader<Exti6Ss>;
+        impl Exti6SsR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Option<Exti6Ss> {
+                match self.bits {
+                    0 => Some(Exti6Ss::Pa6),
+                    1 => Some(Exti6Ss::Pb6),
+                    2 => Some(Exti6Ss::Pc6),
+                    3 => Some(Exti6Ss::Pd6),
+                    _ => None,
+                }
+            }
+            #[doc = "PA6 pin"]
+            #[inline(always)]
+            pub fn is_pa6(&self) -> bool {
+                *self == Exti6Ss::Pa6
+            }
+            #[doc = "PB6 pin"]
+            #[inline(always)]
+            pub fn is_pb6(&self) -> bool {
+                *self == Exti6Ss::Pb6
+            }
+            #[doc = "PC6 pin"]
+            #[inline(always)]
+            pub fn is_pc6(&self) -> bool {
+                *self == Exti6Ss::Pc6
+            }
+            #[doc = "PD6 pin"]
+            #[inline(always)]
+            pub fn is_pd6(&self) -> bool {
+                *self == Exti6Ss::Pd6
+            }
+        }
         #[doc = "Field `EXTI6_SS` writer - EXTI 6 sources selection"]
-        pub type Exti6SsW<'a, REG> = crate::FieldWriter<'a, REG, 4>;
+        pub type Exti6SsW<'a, REG> = crate::FieldWriter<'a, REG, 4, Exti6Ss>;
+        impl<'a, REG> Exti6SsW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "PA6 pin"]
+            #[inline(always)]
+            pub fn pa6(self) -> &'a mut crate::W<REG> {
+                self.variant(Exti6Ss::Pa6)
+            }
+            #[doc = "PB6 pin"]
+            #[inline(always)]
+            pub fn pb6(self) -> &'a mut crate::W<REG> {
+                self.variant(Exti6Ss::Pb6)
+            }
+            #[doc = "PC6 pin"]
+            #[inline(always)]
+            pub fn pc6(self) -> &'a mut crate::W<REG> {
+                self.variant(Exti6Ss::Pc6)
+            }
+            #[doc = "PD6 pin"]
+            #[inline(always)]
+            pub fn pd6(self) -> &'a mut crate::W<REG> {
+                self.variant(Exti6Ss::Pd6)
+            }
+        }
+        #[doc = "EXTI 7 sources selection\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Exti7Ss {
+            #[doc = "0: PA7 pin"]
+            Pa7 = 0,
+            #[doc = "1: PB7 pin"]
+            Pb7 = 1,
+            #[doc = "2: PC7 pin"]
+            Pc7 = 2,
+        }
+        impl From<Exti7Ss> for u8 {
+            #[inline(always)]
+            fn from(variant: Exti7Ss) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Exti7Ss {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Exti7Ss {}
         #[doc = "Field `EXTI7_SS` reader - EXTI 7 sources selection"]
-        pub type Exti7SsR = crate::FieldReader;
+        pub type Exti7SsR = crate::FieldReader<Exti7Ss>;
+        impl Exti7SsR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Option<Exti7Ss> {
+                match self.bits {
+                    0 => Some(Exti7Ss::Pa7),
+                    1 => Some(Exti7Ss::Pb7),
+                    2 => Some(Exti7Ss::Pc7),
+                    _ => None,
+                }
+            }
+            #[doc = "PA7 pin"]
+            #[inline(always)]
+            pub fn is_pa7(&self) -> bool {
+                *self == Exti7Ss::Pa7
+            }
+            #[doc = "PB7 pin"]
+            #[inline(always)]
+            pub fn is_pb7(&self) -> bool {
+                *self == Exti7Ss::Pb7
+            }
+            #[doc = "PC7 pin"]
+            #[inline(always)]
+            pub fn is_pc7(&self) -> bool {
+                *self == Exti7Ss::Pc7
+            }
+        }
         #[doc = "Field `EXTI7_SS` writer - EXTI 7 sources selection"]
-        pub type Exti7SsW<'a, REG> = crate::FieldWriter<'a, REG, 4>;
+        pub type Exti7SsW<'a, REG> = crate::FieldWriter<'a, REG, 4, Exti7Ss>;
+        impl<'a, REG> Exti7SsW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "PA7 pin"]
+            #[inline(always)]
+            pub fn pa7(self) -> &'a mut crate::W<REG> {
+                self.variant(Exti7Ss::Pa7)
+            }
+            #[doc = "PB7 pin"]
+            #[inline(always)]
+            pub fn pb7(self) -> &'a mut crate::W<REG> {
+                self.variant(Exti7Ss::Pb7)
+            }
+            #[doc = "PC7 pin"]
+            #[inline(always)]
+            pub fn pc7(self) -> &'a mut crate::W<REG> {
+                self.variant(Exti7Ss::Pc7)
+            }
+        }
         impl R {
             #[doc = "Bits 0:3 - EXTI 4 sources selection"]
             #[inline(always)]
@@ -35646,22 +36605,324 @@ pub mod syscfg {
         pub type R = crate::R<Extiss2Spec>;
         #[doc = "Register `EXTISS2` writer"]
         pub type W = crate::W<Extiss2Spec>;
+        #[doc = "EXTI 8 sources selection\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Exti8Ss {
+            #[doc = "0: PA8 pin"]
+            Pa8 = 0,
+            #[doc = "1: PB8 pin"]
+            Pb8 = 1,
+            #[doc = "2: PC8 pin"]
+            Pc8 = 2,
+            #[doc = "3: PD8 pin"]
+            Pd8 = 3,
+        }
+        impl From<Exti8Ss> for u8 {
+            #[inline(always)]
+            fn from(variant: Exti8Ss) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Exti8Ss {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Exti8Ss {}
         #[doc = "Field `EXTI8_SS` reader - EXTI 8 sources selection"]
-        pub type Exti8SsR = crate::FieldReader;
+        pub type Exti8SsR = crate::FieldReader<Exti8Ss>;
+        impl Exti8SsR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Option<Exti8Ss> {
+                match self.bits {
+                    0 => Some(Exti8Ss::Pa8),
+                    1 => Some(Exti8Ss::Pb8),
+                    2 => Some(Exti8Ss::Pc8),
+                    3 => Some(Exti8Ss::Pd8),
+                    _ => None,
+                }
+            }
+            #[doc = "PA8 pin"]
+            #[inline(always)]
+            pub fn is_pa8(&self) -> bool {
+                *self == Exti8Ss::Pa8
+            }
+            #[doc = "PB8 pin"]
+            #[inline(always)]
+            pub fn is_pb8(&self) -> bool {
+                *self == Exti8Ss::Pb8
+            }
+            #[doc = "PC8 pin"]
+            #[inline(always)]
+            pub fn is_pc8(&self) -> bool {
+                *self == Exti8Ss::Pc8
+            }
+            #[doc = "PD8 pin"]
+            #[inline(always)]
+            pub fn is_pd8(&self) -> bool {
+                *self == Exti8Ss::Pd8
+            }
+        }
         #[doc = "Field `EXTI8_SS` writer - EXTI 8 sources selection"]
-        pub type Exti8SsW<'a, REG> = crate::FieldWriter<'a, REG, 4>;
+        pub type Exti8SsW<'a, REG> = crate::FieldWriter<'a, REG, 4, Exti8Ss>;
+        impl<'a, REG> Exti8SsW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "PA8 pin"]
+            #[inline(always)]
+            pub fn pa8(self) -> &'a mut crate::W<REG> {
+                self.variant(Exti8Ss::Pa8)
+            }
+            #[doc = "PB8 pin"]
+            #[inline(always)]
+            pub fn pb8(self) -> &'a mut crate::W<REG> {
+                self.variant(Exti8Ss::Pb8)
+            }
+            #[doc = "PC8 pin"]
+            #[inline(always)]
+            pub fn pc8(self) -> &'a mut crate::W<REG> {
+                self.variant(Exti8Ss::Pc8)
+            }
+            #[doc = "PD8 pin"]
+            #[inline(always)]
+            pub fn pd8(self) -> &'a mut crate::W<REG> {
+                self.variant(Exti8Ss::Pd8)
+            }
+        }
+        #[doc = "EXTI 9 sources selection\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Exti9Ss {
+            #[doc = "0: PA9 pin"]
+            Pa9 = 0,
+            #[doc = "1: PB9 pin"]
+            Pb9 = 1,
+            #[doc = "2: PC9 pin"]
+            Pc9 = 2,
+            #[doc = "3: PD9 pin"]
+            Pd9 = 3,
+        }
+        impl From<Exti9Ss> for u8 {
+            #[inline(always)]
+            fn from(variant: Exti9Ss) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Exti9Ss {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Exti9Ss {}
         #[doc = "Field `EXTI9_SS` reader - EXTI 9 sources selection"]
-        pub type Exti9SsR = crate::FieldReader;
+        pub type Exti9SsR = crate::FieldReader<Exti9Ss>;
+        impl Exti9SsR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Option<Exti9Ss> {
+                match self.bits {
+                    0 => Some(Exti9Ss::Pa9),
+                    1 => Some(Exti9Ss::Pb9),
+                    2 => Some(Exti9Ss::Pc9),
+                    3 => Some(Exti9Ss::Pd9),
+                    _ => None,
+                }
+            }
+            #[doc = "PA9 pin"]
+            #[inline(always)]
+            pub fn is_pa9(&self) -> bool {
+                *self == Exti9Ss::Pa9
+            }
+            #[doc = "PB9 pin"]
+            #[inline(always)]
+            pub fn is_pb9(&self) -> bool {
+                *self == Exti9Ss::Pb9
+            }
+            #[doc = "PC9 pin"]
+            #[inline(always)]
+            pub fn is_pc9(&self) -> bool {
+                *self == Exti9Ss::Pc9
+            }
+            #[doc = "PD9 pin"]
+            #[inline(always)]
+            pub fn is_pd9(&self) -> bool {
+                *self == Exti9Ss::Pd9
+            }
+        }
         #[doc = "Field `EXTI9_SS` writer - EXTI 9 sources selection"]
-        pub type Exti9SsW<'a, REG> = crate::FieldWriter<'a, REG, 4>;
+        pub type Exti9SsW<'a, REG> = crate::FieldWriter<'a, REG, 4, Exti9Ss>;
+        impl<'a, REG> Exti9SsW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "PA9 pin"]
+            #[inline(always)]
+            pub fn pa9(self) -> &'a mut crate::W<REG> {
+                self.variant(Exti9Ss::Pa9)
+            }
+            #[doc = "PB9 pin"]
+            #[inline(always)]
+            pub fn pb9(self) -> &'a mut crate::W<REG> {
+                self.variant(Exti9Ss::Pb9)
+            }
+            #[doc = "PC9 pin"]
+            #[inline(always)]
+            pub fn pc9(self) -> &'a mut crate::W<REG> {
+                self.variant(Exti9Ss::Pc9)
+            }
+            #[doc = "PD9 pin"]
+            #[inline(always)]
+            pub fn pd9(self) -> &'a mut crate::W<REG> {
+                self.variant(Exti9Ss::Pd9)
+            }
+        }
+        #[doc = "EXTI 10 sources selection\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Exti10Ss {
+            #[doc = "0: PA10 pin"]
+            Pa10 = 0,
+            #[doc = "1: PB10 pin"]
+            Pb10 = 1,
+            #[doc = "2: PC10 pin"]
+            Pc10 = 2,
+        }
+        impl From<Exti10Ss> for u8 {
+            #[inline(always)]
+            fn from(variant: Exti10Ss) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Exti10Ss {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Exti10Ss {}
         #[doc = "Field `EXTI10_SS` reader - EXTI 10 sources selection"]
-        pub type Exti10SsR = crate::FieldReader;
+        pub type Exti10SsR = crate::FieldReader<Exti10Ss>;
+        impl Exti10SsR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Option<Exti10Ss> {
+                match self.bits {
+                    0 => Some(Exti10Ss::Pa10),
+                    1 => Some(Exti10Ss::Pb10),
+                    2 => Some(Exti10Ss::Pc10),
+                    _ => None,
+                }
+            }
+            #[doc = "PA10 pin"]
+            #[inline(always)]
+            pub fn is_pa10(&self) -> bool {
+                *self == Exti10Ss::Pa10
+            }
+            #[doc = "PB10 pin"]
+            #[inline(always)]
+            pub fn is_pb10(&self) -> bool {
+                *self == Exti10Ss::Pb10
+            }
+            #[doc = "PC10 pin"]
+            #[inline(always)]
+            pub fn is_pc10(&self) -> bool {
+                *self == Exti10Ss::Pc10
+            }
+        }
         #[doc = "Field `EXTI10_SS` writer - EXTI 10 sources selection"]
-        pub type Exti10SsW<'a, REG> = crate::FieldWriter<'a, REG, 4>;
+        pub type Exti10SsW<'a, REG> = crate::FieldWriter<'a, REG, 4, Exti10Ss>;
+        impl<'a, REG> Exti10SsW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "PA10 pin"]
+            #[inline(always)]
+            pub fn pa10(self) -> &'a mut crate::W<REG> {
+                self.variant(Exti10Ss::Pa10)
+            }
+            #[doc = "PB10 pin"]
+            #[inline(always)]
+            pub fn pb10(self) -> &'a mut crate::W<REG> {
+                self.variant(Exti10Ss::Pb10)
+            }
+            #[doc = "PC10 pin"]
+            #[inline(always)]
+            pub fn pc10(self) -> &'a mut crate::W<REG> {
+                self.variant(Exti10Ss::Pc10)
+            }
+        }
+        #[doc = "EXTI 11 sources selection\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Exti11Ss {
+            #[doc = "0: PA11 pin"]
+            Pa11 = 0,
+            #[doc = "1: PB11 pin"]
+            Pb11 = 1,
+            #[doc = "2: PC11 pin"]
+            Pc11 = 2,
+        }
+        impl From<Exti11Ss> for u8 {
+            #[inline(always)]
+            fn from(variant: Exti11Ss) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Exti11Ss {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Exti11Ss {}
         #[doc = "Field `EXTI11_SS` reader - EXTI 11 sources selection"]
-        pub type Exti11SsR = crate::FieldReader;
+        pub type Exti11SsR = crate::FieldReader<Exti11Ss>;
+        impl Exti11SsR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Option<Exti11Ss> {
+                match self.bits {
+                    0 => Some(Exti11Ss::Pa11),
+                    1 => Some(Exti11Ss::Pb11),
+                    2 => Some(Exti11Ss::Pc11),
+                    _ => None,
+                }
+            }
+            #[doc = "PA11 pin"]
+            #[inline(always)]
+            pub fn is_pa11(&self) -> bool {
+                *self == Exti11Ss::Pa11
+            }
+            #[doc = "PB11 pin"]
+            #[inline(always)]
+            pub fn is_pb11(&self) -> bool {
+                *self == Exti11Ss::Pb11
+            }
+            #[doc = "PC11 pin"]
+            #[inline(always)]
+            pub fn is_pc11(&self) -> bool {
+                *self == Exti11Ss::Pc11
+            }
+        }
         #[doc = "Field `EXTI11_SS` writer - EXTI 11 sources selection"]
-        pub type Exti11SsW<'a, REG> = crate::FieldWriter<'a, REG, 4>;
+        pub type Exti11SsW<'a, REG> = crate::FieldWriter<'a, REG, 4, Exti11Ss>;
+        impl<'a, REG> Exti11SsW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "PA11 pin"]
+            #[inline(always)]
+            pub fn pa11(self) -> &'a mut crate::W<REG> {
+                self.variant(Exti11Ss::Pa11)
+            }
+            #[doc = "PB11 pin"]
+            #[inline(always)]
+            pub fn pb11(self) -> &'a mut crate::W<REG> {
+                self.variant(Exti11Ss::Pb11)
+            }
+            #[doc = "PC11 pin"]
+            #[inline(always)]
+            pub fn pc11(self) -> &'a mut crate::W<REG> {
+                self.variant(Exti11Ss::Pc11)
+            }
+        }
         impl R {
             #[doc = "Bits 0:3 - EXTI 8 sources selection"]
             #[inline(always)]
@@ -35729,22 +36990,298 @@ pub mod syscfg {
         pub type R = crate::R<Extiss3Spec>;
         #[doc = "Register `EXTISS3` writer"]
         pub type W = crate::W<Extiss3Spec>;
+        #[doc = "EXTI 12 sources selection\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Exti12Ss {
+            #[doc = "0: PA12 pin"]
+            Pa12 = 0,
+            #[doc = "1: PB12 pin"]
+            Pb12 = 1,
+            #[doc = "2: PC12 pin"]
+            Pc12 = 2,
+        }
+        impl From<Exti12Ss> for u8 {
+            #[inline(always)]
+            fn from(variant: Exti12Ss) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Exti12Ss {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Exti12Ss {}
         #[doc = "Field `EXTI12_SS` reader - EXTI 12 sources selection"]
-        pub type Exti12SsR = crate::FieldReader;
+        pub type Exti12SsR = crate::FieldReader<Exti12Ss>;
+        impl Exti12SsR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Option<Exti12Ss> {
+                match self.bits {
+                    0 => Some(Exti12Ss::Pa12),
+                    1 => Some(Exti12Ss::Pb12),
+                    2 => Some(Exti12Ss::Pc12),
+                    _ => None,
+                }
+            }
+            #[doc = "PA12 pin"]
+            #[inline(always)]
+            pub fn is_pa12(&self) -> bool {
+                *self == Exti12Ss::Pa12
+            }
+            #[doc = "PB12 pin"]
+            #[inline(always)]
+            pub fn is_pb12(&self) -> bool {
+                *self == Exti12Ss::Pb12
+            }
+            #[doc = "PC12 pin"]
+            #[inline(always)]
+            pub fn is_pc12(&self) -> bool {
+                *self == Exti12Ss::Pc12
+            }
+        }
         #[doc = "Field `EXTI12_SS` writer - EXTI 12 sources selection"]
-        pub type Exti12SsW<'a, REG> = crate::FieldWriter<'a, REG, 4>;
+        pub type Exti12SsW<'a, REG> = crate::FieldWriter<'a, REG, 4, Exti12Ss>;
+        impl<'a, REG> Exti12SsW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "PA12 pin"]
+            #[inline(always)]
+            pub fn pa12(self) -> &'a mut crate::W<REG> {
+                self.variant(Exti12Ss::Pa12)
+            }
+            #[doc = "PB12 pin"]
+            #[inline(always)]
+            pub fn pb12(self) -> &'a mut crate::W<REG> {
+                self.variant(Exti12Ss::Pb12)
+            }
+            #[doc = "PC12 pin"]
+            #[inline(always)]
+            pub fn pc12(self) -> &'a mut crate::W<REG> {
+                self.variant(Exti12Ss::Pc12)
+            }
+        }
+        #[doc = "EXTI 13 sources selection\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Exti13Ss {
+            #[doc = "0: PA13 pin"]
+            Pa13 = 0,
+            #[doc = "1: PB13 pin"]
+            Pb13 = 1,
+            #[doc = "2: PC13 pin"]
+            Pc13 = 2,
+        }
+        impl From<Exti13Ss> for u8 {
+            #[inline(always)]
+            fn from(variant: Exti13Ss) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Exti13Ss {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Exti13Ss {}
         #[doc = "Field `EXTI13_SS` reader - EXTI 13 sources selection"]
-        pub type Exti13SsR = crate::FieldReader;
+        pub type Exti13SsR = crate::FieldReader<Exti13Ss>;
+        impl Exti13SsR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Option<Exti13Ss> {
+                match self.bits {
+                    0 => Some(Exti13Ss::Pa13),
+                    1 => Some(Exti13Ss::Pb13),
+                    2 => Some(Exti13Ss::Pc13),
+                    _ => None,
+                }
+            }
+            #[doc = "PA13 pin"]
+            #[inline(always)]
+            pub fn is_pa13(&self) -> bool {
+                *self == Exti13Ss::Pa13
+            }
+            #[doc = "PB13 pin"]
+            #[inline(always)]
+            pub fn is_pb13(&self) -> bool {
+                *self == Exti13Ss::Pb13
+            }
+            #[doc = "PC13 pin"]
+            #[inline(always)]
+            pub fn is_pc13(&self) -> bool {
+                *self == Exti13Ss::Pc13
+            }
+        }
         #[doc = "Field `EXTI13_SS` writer - EXTI 13 sources selection"]
-        pub type Exti13SsW<'a, REG> = crate::FieldWriter<'a, REG, 4>;
+        pub type Exti13SsW<'a, REG> = crate::FieldWriter<'a, REG, 4, Exti13Ss>;
+        impl<'a, REG> Exti13SsW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "PA13 pin"]
+            #[inline(always)]
+            pub fn pa13(self) -> &'a mut crate::W<REG> {
+                self.variant(Exti13Ss::Pa13)
+            }
+            #[doc = "PB13 pin"]
+            #[inline(always)]
+            pub fn pb13(self) -> &'a mut crate::W<REG> {
+                self.variant(Exti13Ss::Pb13)
+            }
+            #[doc = "PC13 pin"]
+            #[inline(always)]
+            pub fn pc13(self) -> &'a mut crate::W<REG> {
+                self.variant(Exti13Ss::Pc13)
+            }
+        }
+        #[doc = "EXTI 14 sources selection\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Exti14Ss {
+            #[doc = "0: PA14 pin"]
+            Pa14 = 0,
+            #[doc = "1: PB14 pin"]
+            Pb14 = 1,
+            #[doc = "2: PC14 pin"]
+            Pc14 = 2,
+        }
+        impl From<Exti14Ss> for u8 {
+            #[inline(always)]
+            fn from(variant: Exti14Ss) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Exti14Ss {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Exti14Ss {}
         #[doc = "Field `EXTI14_SS` reader - EXTI 14 sources selection"]
-        pub type Exti14SsR = crate::FieldReader;
+        pub type Exti14SsR = crate::FieldReader<Exti14Ss>;
+        impl Exti14SsR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Option<Exti14Ss> {
+                match self.bits {
+                    0 => Some(Exti14Ss::Pa14),
+                    1 => Some(Exti14Ss::Pb14),
+                    2 => Some(Exti14Ss::Pc14),
+                    _ => None,
+                }
+            }
+            #[doc = "PA14 pin"]
+            #[inline(always)]
+            pub fn is_pa14(&self) -> bool {
+                *self == Exti14Ss::Pa14
+            }
+            #[doc = "PB14 pin"]
+            #[inline(always)]
+            pub fn is_pb14(&self) -> bool {
+                *self == Exti14Ss::Pb14
+            }
+            #[doc = "PC14 pin"]
+            #[inline(always)]
+            pub fn is_pc14(&self) -> bool {
+                *self == Exti14Ss::Pc14
+            }
+        }
         #[doc = "Field `EXTI14_SS` writer - EXTI 14 sources selection"]
-        pub type Exti14SsW<'a, REG> = crate::FieldWriter<'a, REG, 4>;
+        pub type Exti14SsW<'a, REG> = crate::FieldWriter<'a, REG, 4, Exti14Ss>;
+        impl<'a, REG> Exti14SsW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "PA14 pin"]
+            #[inline(always)]
+            pub fn pa14(self) -> &'a mut crate::W<REG> {
+                self.variant(Exti14Ss::Pa14)
+            }
+            #[doc = "PB14 pin"]
+            #[inline(always)]
+            pub fn pb14(self) -> &'a mut crate::W<REG> {
+                self.variant(Exti14Ss::Pb14)
+            }
+            #[doc = "PC14 pin"]
+            #[inline(always)]
+            pub fn pc14(self) -> &'a mut crate::W<REG> {
+                self.variant(Exti14Ss::Pc14)
+            }
+        }
+        #[doc = "EXTI 15 sources selection\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Exti15Ss {
+            #[doc = "0: PA15 pin"]
+            Pa15 = 0,
+            #[doc = "1: PB15 pin"]
+            Pb15 = 1,
+            #[doc = "2: PC15 pin"]
+            Pc15 = 2,
+        }
+        impl From<Exti15Ss> for u8 {
+            #[inline(always)]
+            fn from(variant: Exti15Ss) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Exti15Ss {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Exti15Ss {}
         #[doc = "Field `EXTI15_SS` reader - EXTI 15 sources selection"]
-        pub type Exti15SsR = crate::FieldReader;
+        pub type Exti15SsR = crate::FieldReader<Exti15Ss>;
+        impl Exti15SsR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Option<Exti15Ss> {
+                match self.bits {
+                    0 => Some(Exti15Ss::Pa15),
+                    1 => Some(Exti15Ss::Pb15),
+                    2 => Some(Exti15Ss::Pc15),
+                    _ => None,
+                }
+            }
+            #[doc = "PA15 pin"]
+            #[inline(always)]
+            pub fn is_pa15(&self) -> bool {
+                *self == Exti15Ss::Pa15
+            }
+            #[doc = "PB15 pin"]
+            #[inline(always)]
+            pub fn is_pb15(&self) -> bool {
+                *self == Exti15Ss::Pb15
+            }
+            #[doc = "PC15 pin"]
+            #[inline(always)]
+            pub fn is_pc15(&self) -> bool {
+                *self == Exti15Ss::Pc15
+            }
+        }
         #[doc = "Field `EXTI15_SS` writer - EXTI 15 sources selection"]
-        pub type Exti15SsW<'a, REG> = crate::FieldWriter<'a, REG, 4>;
+        pub type Exti15SsW<'a, REG> = crate::FieldWriter<'a, REG, 4, Exti15Ss>;
+        impl<'a, REG> Exti15SsW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "PA15 pin"]
+            #[inline(always)]
+            pub fn pa15(self) -> &'a mut crate::W<REG> {
+                self.variant(Exti15Ss::Pa15)
+            }
+            #[doc = "PB15 pin"]
+            #[inline(always)]
+            pub fn pb15(self) -> &'a mut crate::W<REG> {
+                self.variant(Exti15Ss::Pb15)
+            }
+            #[doc = "PC15 pin"]
+            #[inline(always)]
+            pub fn pc15(self) -> &'a mut crate::W<REG> {
+                self.variant(Exti15Ss::Pc15)
+            }
+        }
         impl R {
             #[doc = "Bits 0:3 - EXTI 12 sources selection"]
             #[inline(always)]

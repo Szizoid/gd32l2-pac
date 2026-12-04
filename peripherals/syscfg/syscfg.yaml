@@ -1,0 +1,82 @@
+# GD32L23x User Manual Rev2.6, sections 1.6.2–1.6.5 and Table 6-4.
+# Use canonical encodings with the ignored high bit clear.
+SYSCFG:
+  EXTISS0:
+    EXTI0_SS:
+      PA0: [0, "PA0 pin"]
+      PB0: [1, "PB0 pin"]
+      PC0: [2, "PC0 pin"]
+      PD0: [3, "PD0 pin"]
+      PF0: [5, "PF0 pin"]
+    EXTI1_SS:
+      PA1: [0, "PA1 pin"]
+      PB1: [1, "PB1 pin"]
+      PC1: [2, "PC1 pin"]
+      PD1: [3, "PD1 pin"]
+      PF1: [5, "PF1 pin"]
+    EXTI2_SS:
+      PA2: [0, "PA2 pin"]
+      PB2: [1, "PB2 pin"]
+      PC2: [2, "PC2 pin"]
+      PD2: [3, "PD2 pin"]
+    EXTI3_SS:
+      PA3: [0, "PA3 pin"]
+      PB3: [1, "PB3 pin"]
+      PC3: [2, "PC3 pin"]
+      PD3: [3, "PD3 pin"]
+  EXTISS1:
+    EXTI4_SS:
+      PA4: [0, "PA4 pin"]
+      PB4: [1, "PB4 pin"]
+      PC4: [2, "PC4 pin"]
+      PD4: [3, "PD4 pin"]
+    EXTI5_SS:
+      PA5: [0, "PA5 pin"]
+      PB5: [1, "PB5 pin"]
+      PC5: [2, "PC5 pin"]
+      PD5: [3, "PD5 pin"]
+    EXTI6_SS:
+      PA6: [0, "PA6 pin"]
+      PB6: [1, "PB6 pin"]
+      PC6: [2, "PC6 pin"]
+      PD6: [3, "PD6 pin"]
+    EXTI7_SS:
+      PA7: [0, "PA7 pin"]
+      PB7: [1, "PB7 pin"]
+      PC7: [2, "PC7 pin"]
+  EXTISS2:
+    EXTI8_SS:
+      PA8: [0, "PA8 pin"]
+      PB8: [1, "PB8 pin"]
+      PC8: [2, "PC8 pin"]
+      PD8: [3, "PD8 pin"]
+    EXTI9_SS:
+      PA9: [0, "PA9 pin"]
+      PB9: [1, "PB9 pin"]
+      PC9: [2, "PC9 pin"]
+      PD9: [3, "PD9 pin"]
+    EXTI10_SS:
+      PA10: [0, "PA10 pin"]
+      PB10: [1, "PB10 pin"]
+      PC10: [2, "PC10 pin"]
+    EXTI11_SS:
+      PA11: [0, "PA11 pin"]
+      PB11: [1, "PB11 pin"]
+      PC11: [2, "PC11 pin"]
+  EXTISS3:
+    EXTI12_SS:
+      PA12: [0, "PA12 pin"]
+      PB12: [1, "PB12 pin"]
+      PC12: [2, "PC12 pin"]
+    EXTI13_SS:
+      PA13: [0, "PA13 pin"]
+      PB13: [1, "PB13 pin"]
+      PC13: [2, "PC13 pin"]
+    EXTI14_SS:
+      PA14: [0, "PA14 pin"]
+      PB14: [1, "PB14 pin"]
+      PC14: [2, "PC14 pin"]
+    EXTI15_SS:
+      PA15: [0, "PA15 pin"]
+      PB15: [1, "PB15 pin"]
+      PC15: [2, "PC15 pin"]

@@ -2,8 +2,10 @@ _svd: ../target/generate/GD32L23x.svd
 
 _include:
   - gd32l233/interrupts.yaml
+  - ../peripherals/exti/exti.yaml
   - ../peripherals/gpio/gpio.yaml
   - ../peripherals/rcu/rcu_l2.yaml
+  - ../peripherals/syscfg/syscfg.yaml
 
 _modify:
   cpu:
