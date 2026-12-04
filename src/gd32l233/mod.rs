@@ -11600,8 +11600,50 @@ pub mod fwdgt {
     pub mod ctl {
         #[doc = "Register `CTL` writer"]
         pub type W = crate::W<CtlSpec>;
+        #[doc = "Key value\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u16)]
+        pub enum Cmd {
+            #[doc = "21845: Enable writes to PSC, RLD and WND"]
+            Enable = 21845,
+            #[doc = "43690: Reload the watchdog counter"]
+            Reset = 43690,
+            #[doc = "52428: Start the watchdog"]
+            Start = 52428,
+        }
+        impl From<Cmd> for u16 {
+            #[inline(always)]
+            fn from(variant: Cmd) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Cmd {
+            type Ux = u16;
+        }
+        impl crate::IsEnum for Cmd {}
         #[doc = "Field `CMD` writer - Key value"]
-        pub type CmdW<'a, REG> = crate::FieldWriter<'a, REG, 16, u16>;
+        pub type CmdW<'a, REG> = crate::FieldWriter<'a, REG, 16, Cmd>;
+        impl<'a, REG> CmdW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u16>,
+        {
+            #[doc = "Enable writes to PSC, RLD and WND"]
+            #[inline(always)]
+            pub fn enable(self) -> &'a mut crate::W<REG> {
+                self.variant(Cmd::Enable)
+            }
+            #[doc = "Reload the watchdog counter"]
+            #[inline(always)]
+            pub fn reset(self) -> &'a mut crate::W<REG> {
+                self.variant(Cmd::Reset)
+            }
+            #[doc = "Start the watchdog"]
+            #[inline(always)]
+            pub fn start(self) -> &'a mut crate::W<REG> {
+                self.variant(Cmd::Start)
+            }
+        }
         impl W {
             #[doc = "Bits 0:15 - Key value"]
             #[inline(always)]
@@ -11630,10 +11672,144 @@ pub mod fwdgt {
         pub type R = crate::R<PscSpec>;
         #[doc = "Register `PSC` writer"]
         pub type W = crate::W<PscSpec>;
+        #[doc = "Prescaler divider\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Psc {
+            #[doc = "0: Divide by 4"]
+            DivideBy4 = 0,
+            #[doc = "1: Divide by 8"]
+            DivideBy8 = 1,
+            #[doc = "2: Divide by 16"]
+            DivideBy16 = 2,
+            #[doc = "3: Divide by 32"]
+            DivideBy32 = 3,
+            #[doc = "4: Divide by 64"]
+            DivideBy64 = 4,
+            #[doc = "5: Divide by 128"]
+            DivideBy128 = 5,
+            #[doc = "6: Divide by 256"]
+            DivideBy256 = 6,
+            #[doc = "7: Divide by 256 (alternate encoding)"]
+            DivideBy256bis = 7,
+        }
+        impl From<Psc> for u8 {
+            #[inline(always)]
+            fn from(variant: Psc) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Psc {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Psc {}
         #[doc = "Field `PSC` reader - Prescaler divider"]
-        pub type PscR = crate::FieldReader;
+        pub type PscR = crate::FieldReader<Psc>;
+        impl PscR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Psc {
+                match self.bits {
+                    0 => Psc::DivideBy4,
+                    1 => Psc::DivideBy8,
+                    2 => Psc::DivideBy16,
+                    3 => Psc::DivideBy32,
+                    4 => Psc::DivideBy64,
+                    5 => Psc::DivideBy128,
+                    6 => Psc::DivideBy256,
+                    7 => Psc::DivideBy256bis,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "Divide by 4"]
+            #[inline(always)]
+            pub fn is_divide_by4(&self) -> bool {
+                *self == Psc::DivideBy4
+            }
+            #[doc = "Divide by 8"]
+            #[inline(always)]
+            pub fn is_divide_by8(&self) -> bool {
+                *self == Psc::DivideBy8
+            }
+            #[doc = "Divide by 16"]
+            #[inline(always)]
+            pub fn is_divide_by16(&self) -> bool {
+                *self == Psc::DivideBy16
+            }
+            #[doc = "Divide by 32"]
+            #[inline(always)]
+            pub fn is_divide_by32(&self) -> bool {
+                *self == Psc::DivideBy32
+            }
+            #[doc = "Divide by 64"]
+            #[inline(always)]
+            pub fn is_divide_by64(&self) -> bool {
+                *self == Psc::DivideBy64
+            }
+            #[doc = "Divide by 128"]
+            #[inline(always)]
+            pub fn is_divide_by128(&self) -> bool {
+                *self == Psc::DivideBy128
+            }
+            #[doc = "Divide by 256"]
+            #[inline(always)]
+            pub fn is_divide_by256(&self) -> bool {
+                *self == Psc::DivideBy256
+            }
+            #[doc = "Divide by 256 (alternate encoding)"]
+            #[inline(always)]
+            pub fn is_divide_by256bis(&self) -> bool {
+                *self == Psc::DivideBy256bis
+            }
+        }
         #[doc = "Field `PSC` writer - Prescaler divider"]
-        pub type PscW<'a, REG> = crate::FieldWriter<'a, REG, 3>;
+        pub type PscW<'a, REG> = crate::FieldWriter<'a, REG, 3, Psc, crate::Safe>;
+        impl<'a, REG> PscW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "Divide by 4"]
+            #[inline(always)]
+            pub fn divide_by4(self) -> &'a mut crate::W<REG> {
+                self.variant(Psc::DivideBy4)
+            }
+            #[doc = "Divide by 8"]
+            #[inline(always)]
+            pub fn divide_by8(self) -> &'a mut crate::W<REG> {
+                self.variant(Psc::DivideBy8)
+            }
+            #[doc = "Divide by 16"]
+            #[inline(always)]
+            pub fn divide_by16(self) -> &'a mut crate::W<REG> {
+                self.variant(Psc::DivideBy16)
+            }
+            #[doc = "Divide by 32"]
+            #[inline(always)]
+            pub fn divide_by32(self) -> &'a mut crate::W<REG> {
+                self.variant(Psc::DivideBy32)
+            }
+            #[doc = "Divide by 64"]
+            #[inline(always)]
+            pub fn divide_by64(self) -> &'a mut crate::W<REG> {
+                self.variant(Psc::DivideBy64)
+            }
+            #[doc = "Divide by 128"]
+            #[inline(always)]
+            pub fn divide_by128(self) -> &'a mut crate::W<REG> {
+                self.variant(Psc::DivideBy128)
+            }
+            #[doc = "Divide by 256"]
+            #[inline(always)]
+            pub fn divide_by256(self) -> &'a mut crate::W<REG> {
+                self.variant(Psc::DivideBy256)
+            }
+            #[doc = "Divide by 256 (alternate encoding)"]
+            #[inline(always)]
+            pub fn divide_by256bis(self) -> &'a mut crate::W<REG> {
+                self.variant(Psc::DivideBy256bis)
+            }
+        }
         impl R {
             #[doc = "Bits 0:2 - Prescaler divider"]
             #[inline(always)]
@@ -11674,7 +11850,7 @@ pub mod fwdgt {
         #[doc = "Field `RLD` reader - Watchdog counter reload value"]
         pub type RldR = crate::FieldReader<u16>;
         #[doc = "Field `RLD` writer - Watchdog counter reload value"]
-        pub type RldW<'a, REG> = crate::FieldWriter<'a, REG, 12, u16>;
+        pub type RldW<'a, REG> = crate::FieldWriter<'a, REG, 12, u16, crate::Safe>;
         impl R {
             #[doc = "Bits 0:11 - Watchdog counter reload value"]
             #[inline(always)]
@@ -11712,12 +11888,46 @@ pub mod fwdgt {
     pub mod stat {
         #[doc = "Register `STAT` reader"]
         pub type R = crate::R<StatSpec>;
+        #[doc = "Watchdog prescaler value update\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Pud {
+            #[doc = "0: Register value is valid"]
+            Valid = 0,
+            #[doc = "1: Register update is in progress"]
+            Ongoing = 1,
+        }
+        impl From<Pud> for bool {
+            #[inline(always)]
+            fn from(variant: Pud) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `PUD` reader - Watchdog prescaler value update"]
-        pub type PudR = crate::BitReader;
+        pub type PudR = crate::BitReader<Pud>;
+        impl PudR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Pud {
+                match self.bits {
+                    false => Pud::Valid,
+                    true => Pud::Ongoing,
+                }
+            }
+            #[doc = "Register value is valid"]
+            #[inline(always)]
+            pub fn is_valid(&self) -> bool {
+                *self == Pud::Valid
+            }
+            #[doc = "Register update is in progress"]
+            #[inline(always)]
+            pub fn is_ongoing(&self) -> bool {
+                *self == Pud::Ongoing
+            }
+        }
         #[doc = "Field `RUD` reader - Watchdog counter reload value update"]
-        pub type RudR = crate::BitReader;
+        pub use PudR as RudR;
         #[doc = "Field `WUD` reader - Watchdog counter window value update"]
-        pub type WudR = crate::BitReader;
+        pub use PudR as WudR;
         impl R {
             #[doc = "Bit 0 - Watchdog prescaler value update"]
             #[inline(always)]
@@ -11757,7 +11967,7 @@ pub mod fwdgt {
         #[doc = "Field `WND` reader - Watchdog counter window value"]
         pub type WndR = crate::FieldReader<u16>;
         #[doc = "Field `WND` writer - Watchdog counter window value"]
-        pub type WndW<'a, REG> = crate::FieldWriter<'a, REG, 12, u16>;
+        pub type WndW<'a, REG> = crate::FieldWriter<'a, REG, 12, u16, crate::Safe>;
         impl R {
             #[doc = "Bits 0:11 - Watchdog counter window value"]
             #[inline(always)]
@@ -28905,11 +29115,67 @@ pub mod wwdgt {
         #[doc = "Field `CNT` reader - 7-bit counter"]
         pub type CntR = crate::FieldReader;
         #[doc = "Field `CNT` writer - 7-bit counter"]
-        pub type CntW<'a, REG> = crate::FieldWriter<'a, REG, 7>;
+        pub type CntW<'a, REG> = crate::FieldWriter<'a, REG, 7, u8, crate::Safe>;
+        #[doc = "Activation bit\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Wdgtenr {
+            #[doc = "0: Watchdog disabled"]
+            Disabled = 0,
+            #[doc = "1: Watchdog enabled"]
+            Enabled = 1,
+        }
+        impl From<Wdgtenr> for bool {
+            #[inline(always)]
+            fn from(variant: Wdgtenr) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `WDGTEN` reader - Activation bit"]
-        pub type WdgtenR = crate::BitReader;
+        pub type WdgtenR = crate::BitReader<Wdgtenr>;
+        impl WdgtenR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Wdgtenr {
+                match self.bits {
+                    false => Wdgtenr::Disabled,
+                    true => Wdgtenr::Enabled,
+                }
+            }
+            #[doc = "Watchdog disabled"]
+            #[inline(always)]
+            pub fn is_disabled(&self) -> bool {
+                *self == Wdgtenr::Disabled
+            }
+            #[doc = "Watchdog enabled"]
+            #[inline(always)]
+            pub fn is_enabled(&self) -> bool {
+                *self == Wdgtenr::Enabled
+            }
+        }
+        #[doc = "Activation bit\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum WdgtenwWO {
+            #[doc = "1: Start the watchdog"]
+            Enabled = 1,
+        }
+        impl From<WdgtenwWO> for bool {
+            #[inline(always)]
+            fn from(variant: WdgtenwWO) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `WDGTEN` writer - Activation bit"]
-        pub type WdgtenW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type WdgtenW<'a, REG> = crate::BitWriter<'a, REG, WdgtenwWO>;
+        impl<'a, REG> WdgtenW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Start the watchdog"]
+            #[inline(always)]
+            pub fn enabled(self) -> &'a mut crate::W<REG> {
+                self.variant(WdgtenwWO::Enabled)
+            }
+        }
         impl R {
             #[doc = "Bits 0:6 - 7-bit counter"]
             #[inline(always)]
@@ -28962,15 +29228,52 @@ pub mod wwdgt {
         #[doc = "Field `WIN` reader - 7-bit window value"]
         pub type WinR = crate::FieldReader;
         #[doc = "Field `WIN` writer - 7-bit window value"]
-        pub type WinW<'a, REG> = crate::FieldWriter<'a, REG, 7>;
+        pub type WinW<'a, REG> = crate::FieldWriter<'a, REG, 7, u8, crate::Safe>;
         #[doc = "Field `PSC_0_1` reader - Prescaler"]
         pub type Psc0_1R = crate::FieldReader;
         #[doc = "Field `PSC_0_1` writer - Prescaler"]
         pub type Psc0_1W<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        #[doc = "Early wakeup interrupt\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Ewiew {
+            #[doc = "1: Enable the early wakeup interrupt"]
+            Enable = 1,
+        }
+        impl From<Ewiew> for bool {
+            #[inline(always)]
+            fn from(variant: Ewiew) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `EWIE` reader - Early wakeup interrupt"]
-        pub type EwieR = crate::BitReader;
+        pub type EwieR = crate::BitReader<Ewiew>;
+        impl EwieR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Option<Ewiew> {
+                match self.bits {
+                    true => Some(Ewiew::Enable),
+                    _ => None,
+                }
+            }
+            #[doc = "Enable the early wakeup interrupt"]
+            #[inline(always)]
+            pub fn is_enable(&self) -> bool {
+                *self == Ewiew::Enable
+            }
+        }
         #[doc = "Field `EWIE` writer - Early wakeup interrupt"]
-        pub type EwieW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type EwieW<'a, REG> = crate::BitWriter<'a, REG, Ewiew>;
+        impl<'a, REG> EwieW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Enable the early wakeup interrupt"]
+            #[inline(always)]
+            pub fn enable(self) -> &'a mut crate::W<REG> {
+                self.variant(Ewiew::Enable)
+            }
+        }
         #[doc = "Field `PSC_2_3` reader - Prescaler"]
         pub type Psc2_3R = crate::FieldReader;
         #[doc = "Field `PSC_2_3` writer - Prescaler"]
@@ -29044,10 +29347,66 @@ pub mod wwdgt {
         pub type R = crate::R<StatSpec>;
         #[doc = "Register `STAT` writer"]
         pub type W = crate::W<StatSpec>;
+        #[doc = "Early wakeup interrupt flag\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Ewifr {
+            #[doc = "0: Early wakeup interrupt is not pending"]
+            Finished = 0,
+            #[doc = "1: Early wakeup interrupt is pending"]
+            Pending = 1,
+        }
+        impl From<Ewifr> for bool {
+            #[inline(always)]
+            fn from(variant: Ewifr) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `EWIF` reader - Early wakeup interrupt flag"]
-        pub type EwifR = crate::BitReader;
+        pub type EwifR = crate::BitReader<Ewifr>;
+        impl EwifR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Ewifr {
+                match self.bits {
+                    false => Ewifr::Finished,
+                    true => Ewifr::Pending,
+                }
+            }
+            #[doc = "Early wakeup interrupt is not pending"]
+            #[inline(always)]
+            pub fn is_finished(&self) -> bool {
+                *self == Ewifr::Finished
+            }
+            #[doc = "Early wakeup interrupt is pending"]
+            #[inline(always)]
+            pub fn is_pending(&self) -> bool {
+                *self == Ewifr::Pending
+            }
+        }
+        #[doc = "Early wakeup interrupt flag\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum EwifwWO {
+            #[doc = "0: Clear the early wakeup interrupt flag"]
+            Finished = 0,
+        }
+        impl From<EwifwWO> for bool {
+            #[inline(always)]
+            fn from(variant: EwifwWO) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `EWIF` writer - Early wakeup interrupt flag"]
-        pub type EwifW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type EwifW<'a, REG> = crate::BitWriter0C<'a, REG, EwifwWO>;
+        impl<'a, REG> EwifW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Clear the early wakeup interrupt flag"]
+            #[inline(always)]
+            pub fn finished(self) -> &'a mut crate::W<REG> {
+                self.variant(EwifwWO::Finished)
+            }
+        }
         impl R {
             #[doc = "Bit 0 - Early wakeup interrupt flag"]
             #[inline(always)]
@@ -29072,6 +29431,7 @@ pub mod wwdgt {
         #[doc = "`write(|w| ..)` method takes [`stat::W`](W) writer structure"]
         impl crate::Writable for StatSpec {
             type Safety = crate::Unsafe;
+            const ZERO_TO_MODIFY_FIELDS_BITMAP: u32 = 0x01;
         }
         #[doc = "`reset()` method sets STAT to value 0"]
         impl crate::Resettable for StatSpec {}

@@ -1,0 +1,25 @@
+# GD32L23x User Manual Rev2.6, section 16.1.
+FWDGT:
+  CTL:
+    CMD:
+      Enable: [0x5555, "Enable writes to PSC, RLD and WND"]
+      Reset: [0xAAAA, "Reload the watchdog counter"]
+      Start: [0xCCCC, "Start the watchdog"]
+  PSC:
+    PSC:
+      DivideBy4: [0, "Divide by 4"]
+      DivideBy8: [1, "Divide by 8"]
+      DivideBy16: [2, "Divide by 16"]
+      DivideBy32: [3, "Divide by 32"]
+      DivideBy64: [4, "Divide by 64"]
+      DivideBy128: [5, "Divide by 128"]
+      DivideBy256: [6, "Divide by 256"]
+      DivideBy256bis: [7, "Divide by 256 (alternate encoding)"]
+  RLD:
+    RLD: [0, 4095]
+  STAT:
+    "[PRW]UD":
+      Valid: [0, "Register value is valid"]
+      Ongoing: [1, "Register update is in progress"]
+  WND:
+    WND: [0, 4095]

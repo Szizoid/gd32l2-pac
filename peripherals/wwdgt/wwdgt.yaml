@@ -1,0 +1,25 @@
+# GD32L23x User Manual Rev2.6, section 16.2.
+WWDGT:
+  CTL:
+    WDGTEN:
+      _read:
+        Disabled: [0, "Watchdog disabled"]
+        Enabled: [1, "Watchdog enabled"]
+      _write:
+        Enabled: [1, "Start the watchdog"]
+    CNT: [0, 127]
+  CFG:
+    WIN: [0, 127]
+    EWIE:
+      _write:
+        Enable: [1, "Enable the early wakeup interrupt"]
+  STAT:
+    _modify:
+      EWIF:
+        modifiedWriteValues: zeroToClear
+    EWIF:
+      _read:
+        Finished: [0, "Early wakeup interrupt is not pending"]
+        Pending: [1, "Early wakeup interrupt is pending"]
+      _write:
+        Finished: [0, "Clear the early wakeup interrupt flag"]
