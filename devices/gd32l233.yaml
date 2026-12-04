@@ -16,6 +16,7 @@ _include:
   - ../peripherals/pmu/pmu_controls.yaml
   - ../peripherals/rcu/rcu_controls.yaml
   - ../peripherals/rcu/rcu_l2.yaml
+  - ../peripherals/rtc/rtc_controls.yaml
   - ../peripherals/spi/spi_controls.yaml
   - ../peripherals/syscfg/syscfg.yaml
   - ../peripherals/timer/timer_controls.yaml

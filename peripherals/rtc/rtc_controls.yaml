@@ -1,0 +1,31 @@
+# GD32L23x User Manual Rev2.6 and Device Firmware Pack 1.0.3.
+RTC:
+  CTL:
+    WTEN:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+    WTIE:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+    ALRM0EN:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+    ALRM1EN:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+    ALRM0IE:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+    ALRM1IE:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+    CS:
+      Hour24: [0, "Hour24"]
+      Hour12: [1, "Hour12"]
+    WTCS:
+      Div16: [0, "Div16"]
+      Div8: [1, "Div8"]
+      Div4: [2, "Div4"]
+      Div2: [3, "Div2"]
+      Ckspre: [4, "Ckspre"]
+      CkspreExtended: [6, "CkspreExtended"]
