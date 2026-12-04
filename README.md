@@ -46,6 +46,12 @@ fn read_gpioa() -> Option<u32> {
 
 The generated API includes clock and power control, Flash, GPIO, interrupts and DMA, serial interfaces, timers and watchdogs, ADC and DAC, analog comparators and voltage reference, RTC, clock trimming, USB device registers, segment LCD, TRNG, and the cryptographic accelerator. Register-level patches cover typed configuration and flag access. The USB API exposes controller and endpoint registers. USB packet-memory management belongs in the driver.
 
+### Linking an application
+
+Enable `gd32l233` and `rt`, use `cortex-m-rt`, and build for `thumbv8m.base-none-eabi` with `-Tlink.x`. Put `memory.x` on the linker search path in your application. For the GD32L233RCT6, use 256 KiB of Flash at `0x08000000` and 32 KiB of SRAM at `0x20000000`. The PAC supplies `device.x` and the device interrupt table. See the [CI firmware fixture](https://github.com/Szizoid/gd32l2-pac/tree/main/.github/package-smoke) for a complete minimal example.
+
+CI builds the crate archive, links that firmware against its contents, and checks the USART0 and default-handler entries in the ELF vector table. The register definitions are still awaiting hardware validation. Open register questions include the EXTI trigger and pending bits for lines 18 and 20, the DMAMUX request-ID width, and the ADC injected-conversion fields. See the [GD32L23x user manual](https://www.gd32mcu.com/data/documents/userManual/GD32L23x_User_Manual_Rev2.6.pdf) and [GD32L233 errata](https://www.gd32mcu.com/download/down/document_id/419/path_type/1).
+
 ### Regenerating the PAC
 
 The original `svd/vendor/GD32L23x.svd` comes from [GigaDevice's GD32L23x Device Family Pack 1.0.3](https://www.keil.arm.com/packs/gd32l23x_dfp-gigadevice/versions/).
@@ -93,6 +99,12 @@ fn read_gpioa() -> Option<u32> {
 ### Покрытие регистров
 
 В PAC доступны тактирование и питание, Flash, GPIO, прерывания и DMA, последовательные интерфейсы, таймеры и watchdog, АЦП и ЦАП, компараторы и опорное напряжение, RTC, подстройка частоты, регистры USB Device, сегментный ЖК-контроллер, TRNG и криптоускоритель. Патчи добавляют типизированные настройки и уточняют доступ к флагам. PAC предоставляет регистры USB-контроллера и конечных точек. Память пакетов настраивает USB-драйвер.
+
+### Линковка приложения
+
+Включи `gd32l233` и `rt`, подключи `cortex-m-rt` и собирай приложение для `thumbv8m.base-none-eabi` с `-Tlink.x`. Добавь `memory.x` приложения в путь поиска линковщика. Для GD32L233RCT6 укажи 256 КиБ Flash по адресу `0x08000000` и 32 КиБ SRAM по адресу `0x20000000`. PAC предоставляет `device.x` и таблицу прерываний микроконтроллера. Полный минимальный пример есть в [проекте прошивки для CI](https://github.com/Szizoid/gd32l2-pac/tree/main/.github/package-smoke).
+
+CI собирает архив крейта, линкует прошивку с его содержимым и сверяет записи USART0 и обработчика по умолчанию в таблице векторов ELF. Определения регистров ещё предстоит проверить на плате. Открытые вопросы касаются битов триггера и ожидания для линий EXTI 18 и 20, ширины идентификатора запроса DMAMUX и полей инжектированных преобразований ADC. См. [руководство GD32L23x](https://www.gd32mcu.com/data/documents/userManual/GD32L23x_User_Manual_Rev2.6.pdf) и [errata GD32L233](https://www.gd32mcu.com/download/down/document_id/419/path_type/1).
 
 ### Генерация PAC
 
