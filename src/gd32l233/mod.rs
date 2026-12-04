@@ -466,14 +466,88 @@ pub mod adc {
         pub type R = crate::R<StatSpec>;
         #[doc = "Register `STAT` writer"]
         pub type W = crate::W<StatSpec>;
+        #[doc = "Analog watchdog event flag\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Wdew {
+            #[doc = "0: Clear the flag"]
+            Clear = 0,
+        }
+        impl From<Wdew> for bool {
+            #[inline(always)]
+            fn from(variant: Wdew) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `WDE` reader - Analog watchdog event flag"]
-        pub type WdeR = crate::BitReader;
+        pub type WdeR = crate::BitReader<Wdew>;
+        impl WdeR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Option<Wdew> {
+                match self.bits {
+                    false => Some(Wdew::Clear),
+                    _ => None,
+                }
+            }
+            #[doc = "Clear the flag"]
+            #[inline(always)]
+            pub fn is_clear(&self) -> bool {
+                *self == Wdew::Clear
+            }
+        }
         #[doc = "Field `WDE` writer - Analog watchdog event flag"]
-        pub type WdeW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type WdeW<'a, REG> = crate::BitWriter0C<'a, REG, Wdew>;
+        impl<'a, REG> WdeW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Clear the flag"]
+            #[inline(always)]
+            pub fn clear(self) -> &'a mut crate::W<REG> {
+                self.variant(Wdew::Clear)
+            }
+        }
+        #[doc = "End of group conversion flag\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Eocw {
+            #[doc = "0: Clear the flag"]
+            Clear = 0,
+        }
+        impl From<Eocw> for bool {
+            #[inline(always)]
+            fn from(variant: Eocw) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `EOC` reader - End of group conversion flag"]
-        pub type EocR = crate::BitReader;
+        pub type EocR = crate::BitReader<Eocw>;
+        impl EocR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Option<Eocw> {
+                match self.bits {
+                    false => Some(Eocw::Clear),
+                    _ => None,
+                }
+            }
+            #[doc = "Clear the flag"]
+            #[inline(always)]
+            pub fn is_clear(&self) -> bool {
+                *self == Eocw::Clear
+            }
+        }
         #[doc = "Field `EOC` writer - End of group conversion flag"]
-        pub type EocW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type EocW<'a, REG> = crate::BitWriter0C<'a, REG, Eocw>;
+        impl<'a, REG> EocW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Clear the flag"]
+            #[inline(always)]
+            pub fn clear(self) -> &'a mut crate::W<REG> {
+                self.variant(Eocw::Clear)
+            }
+        }
         #[doc = "Field `EOIC` reader - End of inserted group conversion flag"]
         pub type EoicR = crate::BitReader;
         #[doc = "Field `EOIC` writer - End of inserted group conversion flag"]
@@ -482,10 +556,47 @@ pub mod adc {
         pub type SticR = crate::BitReader;
         #[doc = "Field `STIC` writer - Start flag of inserted channel group"]
         pub type SticW<'a, REG> = crate::BitWriter<'a, REG>;
+        #[doc = "Start flag of regular channel group\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Strcw {
+            #[doc = "0: Clear the flag"]
+            Clear = 0,
+        }
+        impl From<Strcw> for bool {
+            #[inline(always)]
+            fn from(variant: Strcw) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `STRC` reader - Start flag of regular channel group"]
-        pub type StrcR = crate::BitReader;
+        pub type StrcR = crate::BitReader<Strcw>;
+        impl StrcR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Option<Strcw> {
+                match self.bits {
+                    false => Some(Strcw::Clear),
+                    _ => None,
+                }
+            }
+            #[doc = "Clear the flag"]
+            #[inline(always)]
+            pub fn is_clear(&self) -> bool {
+                *self == Strcw::Clear
+            }
+        }
         #[doc = "Field `STRC` writer - Start flag of regular channel group"]
-        pub type StrcW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type StrcW<'a, REG> = crate::BitWriter0C<'a, REG, Strcw>;
+        impl<'a, REG> StrcW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Clear the flag"]
+            #[inline(always)]
+            pub fn clear(self) -> &'a mut crate::W<REG> {
+                self.variant(Strcw::Clear)
+            }
+        }
         impl R {
             #[doc = "Bit 0 - Analog watchdog event flag"]
             #[inline(always)]
@@ -550,6 +661,7 @@ pub mod adc {
         #[doc = "`write(|w| ..)` method takes [`stat::W`](W) writer structure"]
         impl crate::Writable for StatSpec {
             type Safety = crate::Unsafe;
+            const ZERO_TO_MODIFY_FIELDS_BITMAP: u32 = 0x13;
         }
         #[doc = "`reset()` method sets STAT to value 0"]
         impl crate::Resettable for StatSpec {}
@@ -1082,14 +1194,184 @@ pub mod adc {
         pub type EteicR = crate::BitReader;
         #[doc = "Field `ETEIC` writer - External trigger enable for inserted channels"]
         pub type EteicW<'a, REG> = crate::BitWriter<'a, REG>;
+        #[doc = "External trigger select for regular channel\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Etsrc {
+            #[doc = "0: Timer8Ch0"]
+            Timer8ch0 = 0,
+            #[doc = "1: Timer8Ch1"]
+            Timer8ch1 = 1,
+            #[doc = "3: Timer1Ch1"]
+            Timer1ch1 = 3,
+            #[doc = "4: Timer2Trgo"]
+            Timer2trgo = 4,
+            #[doc = "5: Timer11Ch0"]
+            Timer11ch0 = 5,
+            #[doc = "6: Exti11"]
+            Exti11 = 6,
+            #[doc = "7: Software"]
+            Software = 7,
+        }
+        impl From<Etsrc> for u8 {
+            #[inline(always)]
+            fn from(variant: Etsrc) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Etsrc {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Etsrc {}
         #[doc = "Field `ETSRC` reader - External trigger select for regular channel"]
-        pub type EtsrcR = crate::FieldReader;
+        pub type EtsrcR = crate::FieldReader<Etsrc>;
+        impl EtsrcR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Option<Etsrc> {
+                match self.bits {
+                    0 => Some(Etsrc::Timer8ch0),
+                    1 => Some(Etsrc::Timer8ch1),
+                    3 => Some(Etsrc::Timer1ch1),
+                    4 => Some(Etsrc::Timer2trgo),
+                    5 => Some(Etsrc::Timer11ch0),
+                    6 => Some(Etsrc::Exti11),
+                    7 => Some(Etsrc::Software),
+                    _ => None,
+                }
+            }
+            #[doc = "Timer8Ch0"]
+            #[inline(always)]
+            pub fn is_timer8ch0(&self) -> bool {
+                *self == Etsrc::Timer8ch0
+            }
+            #[doc = "Timer8Ch1"]
+            #[inline(always)]
+            pub fn is_timer8ch1(&self) -> bool {
+                *self == Etsrc::Timer8ch1
+            }
+            #[doc = "Timer1Ch1"]
+            #[inline(always)]
+            pub fn is_timer1ch1(&self) -> bool {
+                *self == Etsrc::Timer1ch1
+            }
+            #[doc = "Timer2Trgo"]
+            #[inline(always)]
+            pub fn is_timer2trgo(&self) -> bool {
+                *self == Etsrc::Timer2trgo
+            }
+            #[doc = "Timer11Ch0"]
+            #[inline(always)]
+            pub fn is_timer11ch0(&self) -> bool {
+                *self == Etsrc::Timer11ch0
+            }
+            #[doc = "Exti11"]
+            #[inline(always)]
+            pub fn is_exti11(&self) -> bool {
+                *self == Etsrc::Exti11
+            }
+            #[doc = "Software"]
+            #[inline(always)]
+            pub fn is_software(&self) -> bool {
+                *self == Etsrc::Software
+            }
+        }
         #[doc = "Field `ETSRC` writer - External trigger select for regular channel"]
-        pub type EtsrcW<'a, REG> = crate::FieldWriter<'a, REG, 3>;
+        pub type EtsrcW<'a, REG> = crate::FieldWriter<'a, REG, 3, Etsrc>;
+        impl<'a, REG> EtsrcW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "Timer8Ch0"]
+            #[inline(always)]
+            pub fn timer8ch0(self) -> &'a mut crate::W<REG> {
+                self.variant(Etsrc::Timer8ch0)
+            }
+            #[doc = "Timer8Ch1"]
+            #[inline(always)]
+            pub fn timer8ch1(self) -> &'a mut crate::W<REG> {
+                self.variant(Etsrc::Timer8ch1)
+            }
+            #[doc = "Timer1Ch1"]
+            #[inline(always)]
+            pub fn timer1ch1(self) -> &'a mut crate::W<REG> {
+                self.variant(Etsrc::Timer1ch1)
+            }
+            #[doc = "Timer2Trgo"]
+            #[inline(always)]
+            pub fn timer2trgo(self) -> &'a mut crate::W<REG> {
+                self.variant(Etsrc::Timer2trgo)
+            }
+            #[doc = "Timer11Ch0"]
+            #[inline(always)]
+            pub fn timer11ch0(self) -> &'a mut crate::W<REG> {
+                self.variant(Etsrc::Timer11ch0)
+            }
+            #[doc = "Exti11"]
+            #[inline(always)]
+            pub fn exti11(self) -> &'a mut crate::W<REG> {
+                self.variant(Etsrc::Exti11)
+            }
+            #[doc = "Software"]
+            #[inline(always)]
+            pub fn software(self) -> &'a mut crate::W<REG> {
+                self.variant(Etsrc::Software)
+            }
+        }
+        #[doc = "External trigger enable for regular channel\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Eterc {
+            #[doc = "0: Disabled"]
+            Disabled = 0,
+            #[doc = "1: Enabled"]
+            Enabled = 1,
+        }
+        impl From<Eterc> for bool {
+            #[inline(always)]
+            fn from(variant: Eterc) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `ETERC` reader - External trigger enable for regular channel"]
-        pub type EtercR = crate::BitReader;
+        pub type EtercR = crate::BitReader<Eterc>;
+        impl EtercR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Eterc {
+                match self.bits {
+                    false => Eterc::Disabled,
+                    true => Eterc::Enabled,
+                }
+            }
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn is_disabled(&self) -> bool {
+                *self == Eterc::Disabled
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn is_enabled(&self) -> bool {
+                *self == Eterc::Enabled
+            }
+        }
         #[doc = "Field `ETERC` writer - External trigger enable for regular channel"]
-        pub type EtercW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type EtercW<'a, REG> = crate::BitWriter<'a, REG, Eterc>;
+        impl<'a, REG> EtercW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn disabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Eterc::Disabled)
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn enabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Eterc::Enabled)
+            }
+        }
         #[doc = "Field `SWICST` reader - Start on inserted channel"]
         pub type SwicstR = crate::BitReader;
         #[doc = "Field `SWICST` writer - Start on inserted channel"]
@@ -1301,46 +1583,180 @@ pub mod adc {
         pub type R = crate::R<Sampt0Spec>;
         #[doc = "Register `SAMPT0` writer"]
         pub type W = crate::W<Sampt0Spec>;
+        #[doc = "Channel 10 sample time selection\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Spt10 {
+            #[doc = "0: 2.5 ADC clock cycles"]
+            Cycles2p5 = 0,
+            #[doc = "1: 7.5 ADC clock cycles"]
+            Cycles7p5 = 1,
+            #[doc = "2: 13.5 ADC clock cycles"]
+            Cycles13p5 = 2,
+            #[doc = "3: 28.5 ADC clock cycles"]
+            Cycles28p5 = 3,
+            #[doc = "4: 41.5 ADC clock cycles"]
+            Cycles41p5 = 4,
+            #[doc = "5: 55.5 ADC clock cycles"]
+            Cycles55p5 = 5,
+            #[doc = "6: 71.5 ADC clock cycles"]
+            Cycles71p5 = 6,
+            #[doc = "7: 239.5 ADC clock cycles"]
+            Cycles239p5 = 7,
+        }
+        impl From<Spt10> for u8 {
+            #[inline(always)]
+            fn from(variant: Spt10) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Spt10 {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Spt10 {}
         #[doc = "Field `SPT10` reader - Channel 10 sample time selection"]
-        pub type Spt10R = crate::FieldReader;
+        pub type Spt10R = crate::FieldReader<Spt10>;
+        impl Spt10R {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Spt10 {
+                match self.bits {
+                    0 => Spt10::Cycles2p5,
+                    1 => Spt10::Cycles7p5,
+                    2 => Spt10::Cycles13p5,
+                    3 => Spt10::Cycles28p5,
+                    4 => Spt10::Cycles41p5,
+                    5 => Spt10::Cycles55p5,
+                    6 => Spt10::Cycles71p5,
+                    7 => Spt10::Cycles239p5,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "2.5 ADC clock cycles"]
+            #[inline(always)]
+            pub fn is_cycles2p5(&self) -> bool {
+                *self == Spt10::Cycles2p5
+            }
+            #[doc = "7.5 ADC clock cycles"]
+            #[inline(always)]
+            pub fn is_cycles7p5(&self) -> bool {
+                *self == Spt10::Cycles7p5
+            }
+            #[doc = "13.5 ADC clock cycles"]
+            #[inline(always)]
+            pub fn is_cycles13p5(&self) -> bool {
+                *self == Spt10::Cycles13p5
+            }
+            #[doc = "28.5 ADC clock cycles"]
+            #[inline(always)]
+            pub fn is_cycles28p5(&self) -> bool {
+                *self == Spt10::Cycles28p5
+            }
+            #[doc = "41.5 ADC clock cycles"]
+            #[inline(always)]
+            pub fn is_cycles41p5(&self) -> bool {
+                *self == Spt10::Cycles41p5
+            }
+            #[doc = "55.5 ADC clock cycles"]
+            #[inline(always)]
+            pub fn is_cycles55p5(&self) -> bool {
+                *self == Spt10::Cycles55p5
+            }
+            #[doc = "71.5 ADC clock cycles"]
+            #[inline(always)]
+            pub fn is_cycles71p5(&self) -> bool {
+                *self == Spt10::Cycles71p5
+            }
+            #[doc = "239.5 ADC clock cycles"]
+            #[inline(always)]
+            pub fn is_cycles239p5(&self) -> bool {
+                *self == Spt10::Cycles239p5
+            }
+        }
         #[doc = "Field `SPT10` writer - Channel 10 sample time selection"]
-        pub type Spt10W<'a, REG> = crate::FieldWriter<'a, REG, 3>;
+        pub type Spt10W<'a, REG> = crate::FieldWriter<'a, REG, 3, Spt10, crate::Safe>;
+        impl<'a, REG> Spt10W<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "2.5 ADC clock cycles"]
+            #[inline(always)]
+            pub fn cycles2p5(self) -> &'a mut crate::W<REG> {
+                self.variant(Spt10::Cycles2p5)
+            }
+            #[doc = "7.5 ADC clock cycles"]
+            #[inline(always)]
+            pub fn cycles7p5(self) -> &'a mut crate::W<REG> {
+                self.variant(Spt10::Cycles7p5)
+            }
+            #[doc = "13.5 ADC clock cycles"]
+            #[inline(always)]
+            pub fn cycles13p5(self) -> &'a mut crate::W<REG> {
+                self.variant(Spt10::Cycles13p5)
+            }
+            #[doc = "28.5 ADC clock cycles"]
+            #[inline(always)]
+            pub fn cycles28p5(self) -> &'a mut crate::W<REG> {
+                self.variant(Spt10::Cycles28p5)
+            }
+            #[doc = "41.5 ADC clock cycles"]
+            #[inline(always)]
+            pub fn cycles41p5(self) -> &'a mut crate::W<REG> {
+                self.variant(Spt10::Cycles41p5)
+            }
+            #[doc = "55.5 ADC clock cycles"]
+            #[inline(always)]
+            pub fn cycles55p5(self) -> &'a mut crate::W<REG> {
+                self.variant(Spt10::Cycles55p5)
+            }
+            #[doc = "71.5 ADC clock cycles"]
+            #[inline(always)]
+            pub fn cycles71p5(self) -> &'a mut crate::W<REG> {
+                self.variant(Spt10::Cycles71p5)
+            }
+            #[doc = "239.5 ADC clock cycles"]
+            #[inline(always)]
+            pub fn cycles239p5(self) -> &'a mut crate::W<REG> {
+                self.variant(Spt10::Cycles239p5)
+            }
+        }
         #[doc = "Field `SPT11` reader - Channel 11 sample time selection"]
-        pub type Spt11R = crate::FieldReader;
-        #[doc = "Field `SPT11` writer - Channel 11 sample time selection"]
-        pub type Spt11W<'a, REG> = crate::FieldWriter<'a, REG, 3>;
+        pub use Spt10R as Spt11R;
         #[doc = "Field `SPT12` reader - Channel 12 sample time selection"]
-        pub type Spt12R = crate::FieldReader;
-        #[doc = "Field `SPT12` writer - Channel 12 sample time selection"]
-        pub type Spt12W<'a, REG> = crate::FieldWriter<'a, REG, 3>;
+        pub use Spt10R as Spt12R;
         #[doc = "Field `SPT13` reader - Channel 13 sample time selection"]
-        pub type Spt13R = crate::FieldReader;
-        #[doc = "Field `SPT13` writer - Channel 13 sample time selection"]
-        pub type Spt13W<'a, REG> = crate::FieldWriter<'a, REG, 3>;
+        pub use Spt10R as Spt13R;
         #[doc = "Field `SPT14` reader - Channel 14 sample time selection"]
-        pub type Spt14R = crate::FieldReader;
-        #[doc = "Field `SPT14` writer - Channel 14 sample time selection"]
-        pub type Spt14W<'a, REG> = crate::FieldWriter<'a, REG, 3>;
+        pub use Spt10R as Spt14R;
         #[doc = "Field `SPT15` reader - Channel 15 sample time selection"]
-        pub type Spt15R = crate::FieldReader;
-        #[doc = "Field `SPT15` writer - Channel 15 sample time selection"]
-        pub type Spt15W<'a, REG> = crate::FieldWriter<'a, REG, 3>;
+        pub use Spt10R as Spt15R;
         #[doc = "Field `SPT16` reader - Channel 16 sample time selection"]
-        pub type Spt16R = crate::FieldReader;
-        #[doc = "Field `SPT16` writer - Channel 16 sample time selection"]
-        pub type Spt16W<'a, REG> = crate::FieldWriter<'a, REG, 3>;
+        pub use Spt10R as Spt16R;
         #[doc = "Field `SPT17` reader - Channel 17 sample time selection"]
-        pub type Spt17R = crate::FieldReader;
-        #[doc = "Field `SPT17` writer - Channel 17 sample time selection"]
-        pub type Spt17W<'a, REG> = crate::FieldWriter<'a, REG, 3>;
+        pub use Spt10R as Spt17R;
         #[doc = "Field `SPT18` reader - Channel 18 sample time selection"]
-        pub type Spt18R = crate::FieldReader;
-        #[doc = "Field `SPT18` writer - Channel 18 sample time selection"]
-        pub type Spt18W<'a, REG> = crate::FieldWriter<'a, REG, 3>;
+        pub use Spt10R as Spt18R;
         #[doc = "Field `SPT19` reader - Channel 19 sample time selection"]
-        pub type Spt19R = crate::FieldReader;
+        pub use Spt10R as Spt19R;
+        #[doc = "Field `SPT11` writer - Channel 11 sample time selection"]
+        pub use Spt10W as Spt11W;
+        #[doc = "Field `SPT12` writer - Channel 12 sample time selection"]
+        pub use Spt10W as Spt12W;
+        #[doc = "Field `SPT13` writer - Channel 13 sample time selection"]
+        pub use Spt10W as Spt13W;
+        #[doc = "Field `SPT14` writer - Channel 14 sample time selection"]
+        pub use Spt10W as Spt14W;
+        #[doc = "Field `SPT15` writer - Channel 15 sample time selection"]
+        pub use Spt10W as Spt15W;
+        #[doc = "Field `SPT16` writer - Channel 16 sample time selection"]
+        pub use Spt10W as Spt16W;
+        #[doc = "Field `SPT17` writer - Channel 17 sample time selection"]
+        pub use Spt10W as Spt17W;
+        #[doc = "Field `SPT18` writer - Channel 18 sample time selection"]
+        pub use Spt10W as Spt18W;
         #[doc = "Field `SPT19` writer - Channel 19 sample time selection"]
-        pub type Spt19W<'a, REG> = crate::FieldWriter<'a, REG, 3>;
+        pub use Spt10W as Spt19W;
         impl R {
             #[doc = "Bits 0:2 - Channel 10 sample time selection"]
             #[inline(always)]
@@ -1468,46 +1884,180 @@ pub mod adc {
         pub type R = crate::R<Sampt1Spec>;
         #[doc = "Register `SAMPT1` writer"]
         pub type W = crate::W<Sampt1Spec>;
+        #[doc = "Channel 0 sample time selection\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Spt0 {
+            #[doc = "0: 2.5 ADC clock cycles"]
+            Cycles2p5 = 0,
+            #[doc = "1: 7.5 ADC clock cycles"]
+            Cycles7p5 = 1,
+            #[doc = "2: 13.5 ADC clock cycles"]
+            Cycles13p5 = 2,
+            #[doc = "3: 28.5 ADC clock cycles"]
+            Cycles28p5 = 3,
+            #[doc = "4: 41.5 ADC clock cycles"]
+            Cycles41p5 = 4,
+            #[doc = "5: 55.5 ADC clock cycles"]
+            Cycles55p5 = 5,
+            #[doc = "6: 71.5 ADC clock cycles"]
+            Cycles71p5 = 6,
+            #[doc = "7: 239.5 ADC clock cycles"]
+            Cycles239p5 = 7,
+        }
+        impl From<Spt0> for u8 {
+            #[inline(always)]
+            fn from(variant: Spt0) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Spt0 {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Spt0 {}
         #[doc = "Field `SPT0` reader - Channel 0 sample time selection"]
-        pub type Spt0R = crate::FieldReader;
+        pub type Spt0R = crate::FieldReader<Spt0>;
+        impl Spt0R {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Spt0 {
+                match self.bits {
+                    0 => Spt0::Cycles2p5,
+                    1 => Spt0::Cycles7p5,
+                    2 => Spt0::Cycles13p5,
+                    3 => Spt0::Cycles28p5,
+                    4 => Spt0::Cycles41p5,
+                    5 => Spt0::Cycles55p5,
+                    6 => Spt0::Cycles71p5,
+                    7 => Spt0::Cycles239p5,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "2.5 ADC clock cycles"]
+            #[inline(always)]
+            pub fn is_cycles2p5(&self) -> bool {
+                *self == Spt0::Cycles2p5
+            }
+            #[doc = "7.5 ADC clock cycles"]
+            #[inline(always)]
+            pub fn is_cycles7p5(&self) -> bool {
+                *self == Spt0::Cycles7p5
+            }
+            #[doc = "13.5 ADC clock cycles"]
+            #[inline(always)]
+            pub fn is_cycles13p5(&self) -> bool {
+                *self == Spt0::Cycles13p5
+            }
+            #[doc = "28.5 ADC clock cycles"]
+            #[inline(always)]
+            pub fn is_cycles28p5(&self) -> bool {
+                *self == Spt0::Cycles28p5
+            }
+            #[doc = "41.5 ADC clock cycles"]
+            #[inline(always)]
+            pub fn is_cycles41p5(&self) -> bool {
+                *self == Spt0::Cycles41p5
+            }
+            #[doc = "55.5 ADC clock cycles"]
+            #[inline(always)]
+            pub fn is_cycles55p5(&self) -> bool {
+                *self == Spt0::Cycles55p5
+            }
+            #[doc = "71.5 ADC clock cycles"]
+            #[inline(always)]
+            pub fn is_cycles71p5(&self) -> bool {
+                *self == Spt0::Cycles71p5
+            }
+            #[doc = "239.5 ADC clock cycles"]
+            #[inline(always)]
+            pub fn is_cycles239p5(&self) -> bool {
+                *self == Spt0::Cycles239p5
+            }
+        }
         #[doc = "Field `SPT0` writer - Channel 0 sample time selection"]
-        pub type Spt0W<'a, REG> = crate::FieldWriter<'a, REG, 3>;
+        pub type Spt0W<'a, REG> = crate::FieldWriter<'a, REG, 3, Spt0, crate::Safe>;
+        impl<'a, REG> Spt0W<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "2.5 ADC clock cycles"]
+            #[inline(always)]
+            pub fn cycles2p5(self) -> &'a mut crate::W<REG> {
+                self.variant(Spt0::Cycles2p5)
+            }
+            #[doc = "7.5 ADC clock cycles"]
+            #[inline(always)]
+            pub fn cycles7p5(self) -> &'a mut crate::W<REG> {
+                self.variant(Spt0::Cycles7p5)
+            }
+            #[doc = "13.5 ADC clock cycles"]
+            #[inline(always)]
+            pub fn cycles13p5(self) -> &'a mut crate::W<REG> {
+                self.variant(Spt0::Cycles13p5)
+            }
+            #[doc = "28.5 ADC clock cycles"]
+            #[inline(always)]
+            pub fn cycles28p5(self) -> &'a mut crate::W<REG> {
+                self.variant(Spt0::Cycles28p5)
+            }
+            #[doc = "41.5 ADC clock cycles"]
+            #[inline(always)]
+            pub fn cycles41p5(self) -> &'a mut crate::W<REG> {
+                self.variant(Spt0::Cycles41p5)
+            }
+            #[doc = "55.5 ADC clock cycles"]
+            #[inline(always)]
+            pub fn cycles55p5(self) -> &'a mut crate::W<REG> {
+                self.variant(Spt0::Cycles55p5)
+            }
+            #[doc = "71.5 ADC clock cycles"]
+            #[inline(always)]
+            pub fn cycles71p5(self) -> &'a mut crate::W<REG> {
+                self.variant(Spt0::Cycles71p5)
+            }
+            #[doc = "239.5 ADC clock cycles"]
+            #[inline(always)]
+            pub fn cycles239p5(self) -> &'a mut crate::W<REG> {
+                self.variant(Spt0::Cycles239p5)
+            }
+        }
         #[doc = "Field `SPT1` reader - Channel 1 sample time selection"]
-        pub type Spt1R = crate::FieldReader;
-        #[doc = "Field `SPT1` writer - Channel 1 sample time selection"]
-        pub type Spt1W<'a, REG> = crate::FieldWriter<'a, REG, 3>;
+        pub use Spt0R as Spt1R;
         #[doc = "Field `SPT2` reader - Channel 2 sample time selection"]
-        pub type Spt2R = crate::FieldReader;
-        #[doc = "Field `SPT2` writer - Channel 2 sample time selection"]
-        pub type Spt2W<'a, REG> = crate::FieldWriter<'a, REG, 3>;
+        pub use Spt0R as Spt2R;
         #[doc = "Field `SPT3` reader - Channel 3 sample time selection"]
-        pub type Spt3R = crate::FieldReader;
-        #[doc = "Field `SPT3` writer - Channel 3 sample time selection"]
-        pub type Spt3W<'a, REG> = crate::FieldWriter<'a, REG, 3>;
+        pub use Spt0R as Spt3R;
         #[doc = "Field `SPT4` reader - Channel 4 sample time selection"]
-        pub type Spt4R = crate::FieldReader;
-        #[doc = "Field `SPT4` writer - Channel 4 sample time selection"]
-        pub type Spt4W<'a, REG> = crate::FieldWriter<'a, REG, 3>;
+        pub use Spt0R as Spt4R;
         #[doc = "Field `SPT5` reader - Channel 5 sample time selection"]
-        pub type Spt5R = crate::FieldReader;
-        #[doc = "Field `SPT5` writer - Channel 5 sample time selection"]
-        pub type Spt5W<'a, REG> = crate::FieldWriter<'a, REG, 3>;
+        pub use Spt0R as Spt5R;
         #[doc = "Field `SPT6` reader - Channel 6 sample time selection"]
-        pub type Spt6R = crate::FieldReader;
-        #[doc = "Field `SPT6` writer - Channel 6 sample time selection"]
-        pub type Spt6W<'a, REG> = crate::FieldWriter<'a, REG, 3>;
+        pub use Spt0R as Spt6R;
         #[doc = "Field `SPT7` reader - Channel 7 sample time selection"]
-        pub type Spt7R = crate::FieldReader;
-        #[doc = "Field `SPT7` writer - Channel 7 sample time selection"]
-        pub type Spt7W<'a, REG> = crate::FieldWriter<'a, REG, 3>;
+        pub use Spt0R as Spt7R;
         #[doc = "Field `SPT8` reader - Channel 8 sample time selection"]
-        pub type Spt8R = crate::FieldReader;
-        #[doc = "Field `SPT8` writer - Channel 8 sample time selection"]
-        pub type Spt8W<'a, REG> = crate::FieldWriter<'a, REG, 3>;
+        pub use Spt0R as Spt8R;
         #[doc = "Field `SPT9` reader - Channel 9 sample time selection"]
-        pub type Spt9R = crate::FieldReader;
+        pub use Spt0R as Spt9R;
+        #[doc = "Field `SPT1` writer - Channel 1 sample time selection"]
+        pub use Spt0W as Spt1W;
+        #[doc = "Field `SPT2` writer - Channel 2 sample time selection"]
+        pub use Spt0W as Spt2W;
+        #[doc = "Field `SPT3` writer - Channel 3 sample time selection"]
+        pub use Spt0W as Spt3W;
+        #[doc = "Field `SPT4` writer - Channel 4 sample time selection"]
+        pub use Spt0W as Spt4W;
+        #[doc = "Field `SPT5` writer - Channel 5 sample time selection"]
+        pub use Spt0W as Spt5W;
+        #[doc = "Field `SPT6` writer - Channel 6 sample time selection"]
+        pub use Spt0W as Spt6W;
+        #[doc = "Field `SPT7` writer - Channel 7 sample time selection"]
+        pub use Spt0W as Spt7W;
+        #[doc = "Field `SPT8` writer - Channel 8 sample time selection"]
+        pub use Spt0W as Spt8W;
         #[doc = "Field `SPT9` writer - Channel 9 sample time selection"]
-        pub type Spt9W<'a, REG> = crate::FieldWriter<'a, REG, 3>;
+        pub use Spt0W as Spt9W;
         impl R {
             #[doc = "Bits 0:2 - Channel 0 sample time selection"]
             #[inline(always)]

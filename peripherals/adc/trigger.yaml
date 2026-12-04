@@ -1,0 +1,51 @@
+# GD32L23x User Manual Rev2.6, chapter 14.
+ADC:
+  STAT:
+    STRC:
+      _write:
+        Clear: [0, "Clear the flag"]
+    EOC:
+      _write:
+        Clear: [0, "Clear the flag"]
+    WDE:
+      _write:
+        Clear: [0, "Clear the flag"]
+    _modify:
+      STRC:
+        modifiedWriteValues: "zeroToClear"
+      EOC:
+        modifiedWriteValues: "zeroToClear"
+      WDE:
+        modifiedWriteValues: "zeroToClear"
+  CTL1:
+    ETSRC:
+      Timer8Ch0: [0, "Timer8Ch0"]
+      Timer8Ch1: [1, "Timer8Ch1"]
+      Timer1Ch1: [3, "Timer1Ch1"]
+      Timer2Trgo: [4, "Timer2Trgo"]
+      Timer11Ch0: [5, "Timer11Ch0"]
+      Exti11: [6, "Exti11"]
+      Software: [7, "Software"]
+    ETERC:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+  SAMPT0:
+    "SPT*":
+      Cycles2p5: [0, "2.5 ADC clock cycles"]
+      Cycles7p5: [1, "7.5 ADC clock cycles"]
+      Cycles13p5: [2, "13.5 ADC clock cycles"]
+      Cycles28p5: [3, "28.5 ADC clock cycles"]
+      Cycles41p5: [4, "41.5 ADC clock cycles"]
+      Cycles55p5: [5, "55.5 ADC clock cycles"]
+      Cycles71p5: [6, "71.5 ADC clock cycles"]
+      Cycles239p5: [7, "239.5 ADC clock cycles"]
+  SAMPT1:
+    "SPT*":
+      Cycles2p5: [0, "2.5 ADC clock cycles"]
+      Cycles7p5: [1, "7.5 ADC clock cycles"]
+      Cycles13p5: [2, "13.5 ADC clock cycles"]
+      Cycles28p5: [3, "28.5 ADC clock cycles"]
+      Cycles41p5: [4, "41.5 ADC clock cycles"]
+      Cycles55p5: [5, "55.5 ADC clock cycles"]
+      Cycles71p5: [6, "71.5 ADC clock cycles"]
+      Cycles239p5: [7, "239.5 ADC clock cycles"]
