@@ -1,0 +1,57 @@
+# GD32L23x User Manual Rev2.6, chapter 10.
+CAU:
+  CTL:
+    CAUEN:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+    CAUDIR:
+      Encrypt: [0, "Encrypt"]
+      Decrypt: [1, "Decrypt"]
+    DATAM:
+      NoSwap: [0, "NoSwap"]
+      HalfWordSwap: [1, "HalfWordSwap"]
+      ByteSwap: [2, "ByteSwap"]
+      BitSwap: [3, "BitSwap"]
+    GCM_CCMPH:
+      Prepare: [0, "Prepare"]
+      Aad: [1, "Aad"]
+      Payload: [2, "Payload"]
+      Tag: [3, "Tag"]
+    FFLUSH:
+      _write:
+        Flush: [1, "Flush the input and output FIFOs"]
+    _modify:
+      ALGM:
+        description: "Algorithm bits 2:0. Combine with ALGM_3 to select the algorithm."
+      ALGM_3:
+        description: "Algorithm bit 3. Combine with ALGM to select the algorithm."
+  DMAEN:
+    DMAOEN:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+    DMAIEN:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+  INTEN:
+    OINTEN:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+    IINTEN:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+  STAT0:
+    BUSY:
+      Idle: [0, "Idle"]
+      Busy: [1, "Busy"]
+    IEM:
+      NotEmpty: [0, "NotEmpty"]
+      Empty: [1, "Empty"]
+    ONE:
+      Empty: [0, "Empty"]
+      NotEmpty: [1, "NotEmpty"]
+    OFU:
+      NotFull: [0, "NotFull"]
+      Full: [1, "Full"]
+    INF:
+      Full: [0, "Full"]
+      NotFull: [1, "NotFull"]

@@ -3,6 +3,7 @@ _svd: ../target/generate/GD32L23x.svd
 _include:
   - ../peripherals/adc/adc_controls.yaml
   - ../peripherals/adc/trigger.yaml
+  - ../peripherals/cau/cau.yaml
   - ../peripherals/cmp/cmp.yaml
   - ../peripherals/crc/crc.yaml
   - ../peripherals/ctc/ctc.yaml
