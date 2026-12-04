@@ -1,0 +1,62 @@
+# GD32L23x User Manual Rev2.6, chapter 17.
+RTC:
+  STAT:
+    ITSF:
+      _write:
+        Clear: [0, "Clear the flag"]
+    TP2F:
+      _write:
+        Clear: [0, "Clear the flag"]
+    TP1F:
+      _write:
+        Clear: [0, "Clear the flag"]
+    TP0F:
+      _write:
+        Clear: [0, "Clear the flag"]
+    TSOVRF:
+      _write:
+        Clear: [0, "Clear the flag"]
+    TSF:
+      _write:
+        Clear: [0, "Clear the flag"]
+    WTF:
+      _write:
+        Clear: [0, "Clear the flag"]
+    ALRM1F:
+      _write:
+        Clear: [0, "Clear the flag"]
+    ALRM0F:
+      _write:
+        Clear: [0, "Clear the flag"]
+    RSYNF:
+      _write:
+        Clear: [0, "Clear the flag"]
+    _modify:
+      ITSF:
+        modifiedWriteValues: "zeroToClear"
+        access: "read-write"
+        description: "Internal timestamp flag. Clear together with TSF in the same write."
+      TP2F:
+        modifiedWriteValues: "zeroToClear"
+      TP1F:
+        modifiedWriteValues: "zeroToClear"
+      TP0F:
+        modifiedWriteValues: "zeroToClear"
+      TSOVRF:
+        modifiedWriteValues: "zeroToClear"
+      TSF:
+        modifiedWriteValues: "zeroToClear"
+      WTF:
+        modifiedWriteValues: "zeroToClear"
+      ALRM1F:
+        modifiedWriteValues: "zeroToClear"
+      ALRM0F:
+        modifiedWriteValues: "zeroToClear"
+      RSYNF:
+        modifiedWriteValues: "zeroToClear"
+    INITM:
+      FreeRunning: [0, "FreeRunning"]
+      Initialization: [1, "Initialization"]
+    INITF:
+      NotReady: [0, "NotReady"]
+      Ready: [1, "Ready"]

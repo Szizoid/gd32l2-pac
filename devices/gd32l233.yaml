@@ -19,6 +19,7 @@ _include:
   - ../peripherals/rcu/rcu_controls.yaml
   - ../peripherals/rcu/rcu_l2.yaml
   - ../peripherals/rtc/rtc_controls.yaml
+  - ../peripherals/rtc/status.yaml
   - ../peripherals/spi/spi_controls.yaml
   - ../peripherals/syscfg/syscfg.yaml
   - ../peripherals/timer/channels.yaml
