@@ -1,0 +1,21 @@
+# GD32L23x User Manual Rev2.6 and Device Firmware Pack 1.0.3.
+ADC:
+  CTL0:
+    DRES:
+      Bit12: [0, "Bit12"]
+      Bit10: [1, "Bit10"]
+      Bit8: [2, "Bit8"]
+      Bit6: [3, "Bit6"]
+  CTL1:
+    ADCON:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+    DMA:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+    CTN:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+    DAL:
+      Right: [0, "Right"]
+      Left: [1, "Left"]
