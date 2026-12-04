@@ -52,6 +52,6 @@ CAU:
     OFU:
       NotFull: [0, "NotFull"]
       Full: [1, "Full"]
-    INF:
+    "INF":
       Full: [0, "Full"]
       NotFull: [1, "NotFull"]
