@@ -18,6 +18,8 @@ FMC:
       Enabled: [1, "Enabled"]
   STAT:
     _modify:
+      FSTAT:
+        access: read-only
       PGERR:
         modifiedWriteValues: "oneToClear"
       PGAERR:

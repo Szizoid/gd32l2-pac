@@ -15571,8 +15571,6 @@ pub mod fmc {
         }
         #[doc = "Field `FSTAT` reader - Flash status"]
         pub type FstatR = crate::BitReader;
-        #[doc = "Field `FSTAT` writer - Flash status"]
-        pub type FstatW<'a, REG> = crate::BitWriter<'a, REG>;
         impl R {
             #[doc = "Bit 0 - The flash is busy bit"]
             #[inline(always)]
@@ -15625,11 +15623,6 @@ pub mod fmc {
             #[inline(always)]
             pub fn endf(&mut self) -> EndfW<'_, StatSpec> {
                 EndfW::new(self, 5)
-            }
-            #[doc = "Bit 15 - Flash status"]
-            #[inline(always)]
-            pub fn fstat(&mut self) -> FstatW<'_, StatSpec> {
-                FstatW::new(self, 15)
             }
         }
         #[doc = "Status register\n\nYou can [`read`](crate::Reg::read) this register and get [`stat::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`stat::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
