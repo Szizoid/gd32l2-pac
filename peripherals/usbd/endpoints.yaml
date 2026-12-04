@@ -1,0 +1,43 @@
+# GD32L23x User Manual Rev2.6, chapter 28.
+USBD:
+  "EP[0-7]CS":
+    _modify:
+      TX_STA:
+        modifiedWriteValues: "oneToToggle"
+        description: "Transmit status. Write the XOR of the current and desired states to toggle selected bits."
+      RX_STA:
+        modifiedWriteValues: "oneToToggle"
+        description: "Receive status. Write the XOR of the current and desired states to toggle selected bits."
+      TX_DTG:
+        modifiedWriteValues: "oneToToggle"
+      RX_DTG:
+        modifiedWriteValues: "oneToToggle"
+      TX_ST:
+        modifiedWriteValues: "zeroToClear"
+      RX_ST:
+        modifiedWriteValues: "zeroToClear"
+      SETUP:
+        access: "read-only"
+    TX_STA:
+      _read:
+        Disabled: [0, "Disabled"]
+        Stall: [1, "Stall"]
+        Nak: [2, "Nak"]
+        Valid: [3, "Valid"]
+    RX_STA:
+      _read:
+        Disabled: [0, "Disabled"]
+        Stall: [1, "Stall"]
+        Nak: [2, "Nak"]
+        Valid: [3, "Valid"]
+    EP_CTL:
+      Bulk: [0, "Bulk"]
+      Control: [1, "Control"]
+      Isochronous: [2, "Isochronous"]
+      Interrupt: [3, "Interrupt"]
+    TX_ST:
+      _write:
+        Clear: [0, "Clear the successful transfer flag"]
+    RX_ST:
+      _write:
+        Clear: [0, "Clear the successful transfer flag"]

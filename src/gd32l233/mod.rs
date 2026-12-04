@@ -81678,47 +81678,367 @@ pub mod usbd {
         pub type EpAddrR = crate::FieldReader;
         #[doc = "Field `EP_ADDR` writer - Endpoint address"]
         pub type EpAddrW<'a, REG> = crate::FieldWriter<'a, REG, 4>;
-        #[doc = "Field `TX_STA` reader - Status bits, for transmission transfers"]
-        pub type TxStaR = crate::FieldReader;
-        #[doc = "Field `TX_STA` writer - Status bits, for transmission transfers"]
-        pub type TxStaW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        #[doc = "Transmit status. Write the XOR of the current and desired states to toggle selected bits.\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum TxStar {
+            #[doc = "0: Disabled"]
+            Disabled = 0,
+            #[doc = "1: Stall"]
+            Stall = 1,
+            #[doc = "2: Nak"]
+            Nak = 2,
+            #[doc = "3: Valid"]
+            Valid = 3,
+        }
+        impl From<TxStar> for u8 {
+            #[inline(always)]
+            fn from(variant: TxStar) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for TxStar {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for TxStar {}
+        #[doc = "Field `TX_STA` reader - Transmit status. Write the XOR of the current and desired states to toggle selected bits."]
+        pub type TxStaR = crate::FieldReader<TxStar>;
+        impl TxStaR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> TxStar {
+                match self.bits {
+                    0 => TxStar::Disabled,
+                    1 => TxStar::Stall,
+                    2 => TxStar::Nak,
+                    3 => TxStar::Valid,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn is_disabled(&self) -> bool {
+                *self == TxStar::Disabled
+            }
+            #[doc = "Stall"]
+            #[inline(always)]
+            pub fn is_stall(&self) -> bool {
+                *self == TxStar::Stall
+            }
+            #[doc = "Nak"]
+            #[inline(always)]
+            pub fn is_nak(&self) -> bool {
+                *self == TxStar::Nak
+            }
+            #[doc = "Valid"]
+            #[inline(always)]
+            pub fn is_valid(&self) -> bool {
+                *self == TxStar::Valid
+            }
+        }
+        #[doc = "Field `TX_STA` writer - Transmit status. Write the XOR of the current and desired states to toggle selected bits."]
+        pub type TxStaW<'a, REG> = crate::FieldWriter<'a, REG, 2, TxStar, crate::Safe>;
+        impl<'a, REG> TxStaW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn disabled(self) -> &'a mut crate::W<REG> {
+                self.variant(TxStar::Disabled)
+            }
+            #[doc = "Stall"]
+            #[inline(always)]
+            pub fn stall(self) -> &'a mut crate::W<REG> {
+                self.variant(TxStar::Stall)
+            }
+            #[doc = "Nak"]
+            #[inline(always)]
+            pub fn nak(self) -> &'a mut crate::W<REG> {
+                self.variant(TxStar::Nak)
+            }
+            #[doc = "Valid"]
+            #[inline(always)]
+            pub fn valid(self) -> &'a mut crate::W<REG> {
+                self.variant(TxStar::Valid)
+            }
+        }
         #[doc = "Field `TX_DTG` reader - Transmission Data PID Toggle"]
         pub type TxDtgR = crate::BitReader;
         #[doc = "Field `TX_DTG` writer - Transmission Data PID Toggle"]
-        pub type TxDtgW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type TxDtgW<'a, REG> = crate::BitWriter1T<'a, REG>;
+        #[doc = "Transmission Successful Transfer\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum TxStw {
+            #[doc = "0: Clear the successful transfer flag"]
+            Clear = 0,
+        }
+        impl From<TxStw> for bool {
+            #[inline(always)]
+            fn from(variant: TxStw) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `TX_ST` reader - Transmission Successful Transfer"]
-        pub type TxStR = crate::BitReader;
+        pub type TxStR = crate::BitReader<TxStw>;
+        impl TxStR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Option<TxStw> {
+                match self.bits {
+                    false => Some(TxStw::Clear),
+                    _ => None,
+                }
+            }
+            #[doc = "Clear the successful transfer flag"]
+            #[inline(always)]
+            pub fn is_clear(&self) -> bool {
+                *self == TxStw::Clear
+            }
+        }
         #[doc = "Field `TX_ST` writer - Transmission Successful Transfer"]
-        pub type TxStW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type TxStW<'a, REG> = crate::BitWriter0C<'a, REG, TxStw>;
+        impl<'a, REG> TxStW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Clear the successful transfer flag"]
+            #[inline(always)]
+            pub fn clear(self) -> &'a mut crate::W<REG> {
+                self.variant(TxStw::Clear)
+            }
+        }
         #[doc = "Field `EP_KCTL` reader - Endpoint kind control"]
         pub type EpKctlR = crate::BitReader;
         #[doc = "Field `EP_KCTL` writer - Endpoint kind control"]
         pub type EpKctlW<'a, REG> = crate::BitWriter<'a, REG>;
+        #[doc = "Endpoint type control\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum EpCtl {
+            #[doc = "0: Bulk"]
+            Bulk = 0,
+            #[doc = "1: Control"]
+            Control = 1,
+            #[doc = "2: Isochronous"]
+            Isochronous = 2,
+            #[doc = "3: Interrupt"]
+            Interrupt = 3,
+        }
+        impl From<EpCtl> for u8 {
+            #[inline(always)]
+            fn from(variant: EpCtl) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for EpCtl {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for EpCtl {}
         #[doc = "Field `EP_CTL` reader - Endpoint type control"]
-        pub type EpCtlR = crate::FieldReader;
+        pub type EpCtlR = crate::FieldReader<EpCtl>;
+        impl EpCtlR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> EpCtl {
+                match self.bits {
+                    0 => EpCtl::Bulk,
+                    1 => EpCtl::Control,
+                    2 => EpCtl::Isochronous,
+                    3 => EpCtl::Interrupt,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "Bulk"]
+            #[inline(always)]
+            pub fn is_bulk(&self) -> bool {
+                *self == EpCtl::Bulk
+            }
+            #[doc = "Control"]
+            #[inline(always)]
+            pub fn is_control(&self) -> bool {
+                *self == EpCtl::Control
+            }
+            #[doc = "Isochronous"]
+            #[inline(always)]
+            pub fn is_isochronous(&self) -> bool {
+                *self == EpCtl::Isochronous
+            }
+            #[doc = "Interrupt"]
+            #[inline(always)]
+            pub fn is_interrupt(&self) -> bool {
+                *self == EpCtl::Interrupt
+            }
+        }
         #[doc = "Field `EP_CTL` writer - Endpoint type control"]
-        pub type EpCtlW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub type EpCtlW<'a, REG> = crate::FieldWriter<'a, REG, 2, EpCtl, crate::Safe>;
+        impl<'a, REG> EpCtlW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "Bulk"]
+            #[inline(always)]
+            pub fn bulk(self) -> &'a mut crate::W<REG> {
+                self.variant(EpCtl::Bulk)
+            }
+            #[doc = "Control"]
+            #[inline(always)]
+            pub fn control(self) -> &'a mut crate::W<REG> {
+                self.variant(EpCtl::Control)
+            }
+            #[doc = "Isochronous"]
+            #[inline(always)]
+            pub fn isochronous(self) -> &'a mut crate::W<REG> {
+                self.variant(EpCtl::Isochronous)
+            }
+            #[doc = "Interrupt"]
+            #[inline(always)]
+            pub fn interrupt(self) -> &'a mut crate::W<REG> {
+                self.variant(EpCtl::Interrupt)
+            }
+        }
         #[doc = "Field `SETUP` reader - Setup transaction completed"]
         pub type SetupR = crate::BitReader;
-        #[doc = "Field `RX_STA` reader - Reception status bits"]
-        pub type RxStaR = crate::FieldReader;
-        #[doc = "Field `RX_STA` writer - Reception status bits"]
-        pub type RxStaW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        #[doc = "Receive status. Write the XOR of the current and desired states to toggle selected bits.\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum RxStar {
+            #[doc = "0: Disabled"]
+            Disabled = 0,
+            #[doc = "1: Stall"]
+            Stall = 1,
+            #[doc = "2: Nak"]
+            Nak = 2,
+            #[doc = "3: Valid"]
+            Valid = 3,
+        }
+        impl From<RxStar> for u8 {
+            #[inline(always)]
+            fn from(variant: RxStar) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for RxStar {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for RxStar {}
+        #[doc = "Field `RX_STA` reader - Receive status. Write the XOR of the current and desired states to toggle selected bits."]
+        pub type RxStaR = crate::FieldReader<RxStar>;
+        impl RxStaR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> RxStar {
+                match self.bits {
+                    0 => RxStar::Disabled,
+                    1 => RxStar::Stall,
+                    2 => RxStar::Nak,
+                    3 => RxStar::Valid,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn is_disabled(&self) -> bool {
+                *self == RxStar::Disabled
+            }
+            #[doc = "Stall"]
+            #[inline(always)]
+            pub fn is_stall(&self) -> bool {
+                *self == RxStar::Stall
+            }
+            #[doc = "Nak"]
+            #[inline(always)]
+            pub fn is_nak(&self) -> bool {
+                *self == RxStar::Nak
+            }
+            #[doc = "Valid"]
+            #[inline(always)]
+            pub fn is_valid(&self) -> bool {
+                *self == RxStar::Valid
+            }
+        }
+        #[doc = "Field `RX_STA` writer - Receive status. Write the XOR of the current and desired states to toggle selected bits."]
+        pub type RxStaW<'a, REG> = crate::FieldWriter<'a, REG, 2, RxStar, crate::Safe>;
+        impl<'a, REG> RxStaW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn disabled(self) -> &'a mut crate::W<REG> {
+                self.variant(RxStar::Disabled)
+            }
+            #[doc = "Stall"]
+            #[inline(always)]
+            pub fn stall(self) -> &'a mut crate::W<REG> {
+                self.variant(RxStar::Stall)
+            }
+            #[doc = "Nak"]
+            #[inline(always)]
+            pub fn nak(self) -> &'a mut crate::W<REG> {
+                self.variant(RxStar::Nak)
+            }
+            #[doc = "Valid"]
+            #[inline(always)]
+            pub fn valid(self) -> &'a mut crate::W<REG> {
+                self.variant(RxStar::Valid)
+            }
+        }
         #[doc = "Field `RX_DTG` reader - Reception Data PID Toggle"]
         pub type RxDtgR = crate::BitReader;
         #[doc = "Field `RX_DTG` writer - Reception Data PID Toggle"]
-        pub type RxDtgW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type RxDtgW<'a, REG> = crate::BitWriter1T<'a, REG>;
+        #[doc = "Reception Successful Transferred\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum RxStw {
+            #[doc = "0: Clear the successful transfer flag"]
+            Clear = 0,
+        }
+        impl From<RxStw> for bool {
+            #[inline(always)]
+            fn from(variant: RxStw) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `RX_ST` reader - Reception Successful Transferred"]
-        pub type RxStR = crate::BitReader;
+        pub type RxStR = crate::BitReader<RxStw>;
+        impl RxStR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Option<RxStw> {
+                match self.bits {
+                    false => Some(RxStw::Clear),
+                    _ => None,
+                }
+            }
+            #[doc = "Clear the successful transfer flag"]
+            #[inline(always)]
+            pub fn is_clear(&self) -> bool {
+                *self == RxStw::Clear
+            }
+        }
         #[doc = "Field `RX_ST` writer - Reception Successful Transferred"]
-        pub type RxStW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type RxStW<'a, REG> = crate::BitWriter0C<'a, REG, RxStw>;
+        impl<'a, REG> RxStW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Clear the successful transfer flag"]
+            #[inline(always)]
+            pub fn clear(self) -> &'a mut crate::W<REG> {
+                self.variant(RxStw::Clear)
+            }
+        }
         impl R {
             #[doc = "Bits 0:3 - Endpoint address"]
             #[inline(always)]
             pub fn ep_addr(&self) -> EpAddrR {
                 EpAddrR::new((self.bits & 0x0f) as u8)
             }
-            #[doc = "Bits 4:5 - Status bits, for transmission transfers"]
+            #[doc = "Bits 4:5 - Transmit status. Write the XOR of the current and desired states to toggle selected bits."]
             #[inline(always)]
             pub fn tx_sta(&self) -> TxStaR {
                 TxStaR::new(((self.bits >> 4) & 3) as u8)
@@ -81748,7 +82068,7 @@ pub mod usbd {
             pub fn setup(&self) -> SetupR {
                 SetupR::new(((self.bits >> 11) & 1) != 0)
             }
-            #[doc = "Bits 12:13 - Reception status bits"]
+            #[doc = "Bits 12:13 - Receive status. Write the XOR of the current and desired states to toggle selected bits."]
             #[inline(always)]
             pub fn rx_sta(&self) -> RxStaR {
                 RxStaR::new(((self.bits >> 12) & 3) as u8)
@@ -81770,7 +82090,7 @@ pub mod usbd {
             pub fn ep_addr(&mut self) -> EpAddrW<'_, Ep0csSpec> {
                 EpAddrW::new(self, 0)
             }
-            #[doc = "Bits 4:5 - Status bits, for transmission transfers"]
+            #[doc = "Bits 4:5 - Transmit status. Write the XOR of the current and desired states to toggle selected bits."]
             #[inline(always)]
             pub fn tx_sta(&mut self) -> TxStaW<'_, Ep0csSpec> {
                 TxStaW::new(self, 4)
@@ -81795,7 +82115,7 @@ pub mod usbd {
             pub fn ep_ctl(&mut self) -> EpCtlW<'_, Ep0csSpec> {
                 EpCtlW::new(self, 9)
             }
-            #[doc = "Bits 12:13 - Reception status bits"]
+            #[doc = "Bits 12:13 - Receive status. Write the XOR of the current and desired states to toggle selected bits."]
             #[inline(always)]
             pub fn rx_sta(&mut self) -> RxStaW<'_, Ep0csSpec> {
                 RxStaW::new(self, 12)
@@ -81821,6 +82141,8 @@ pub mod usbd {
         #[doc = "`write(|w| ..)` method takes [`ep0cs::W`](W) writer structure"]
         impl crate::Writable for Ep0csSpec {
             type Safety = crate::Unsafe;
+            const ZERO_TO_MODIFY_FIELDS_BITMAP: u32 = 0x8080;
+            const ONE_TO_MODIFY_FIELDS_BITMAP: u32 = 0x7070;
         }
         #[doc = "`reset()` method sets EP0CS to value 0"]
         impl crate::Resettable for Ep0csSpec {}
@@ -81838,47 +82160,367 @@ pub mod usbd {
         pub type EpAddrR = crate::FieldReader;
         #[doc = "Field `EP_ADDR` writer - Endpoint address"]
         pub type EpAddrW<'a, REG> = crate::FieldWriter<'a, REG, 4>;
-        #[doc = "Field `TX_STA` reader - Status bits, for transmission transfers"]
-        pub type TxStaR = crate::FieldReader;
-        #[doc = "Field `TX_STA` writer - Status bits, for transmission transfers"]
-        pub type TxStaW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        #[doc = "Transmit status. Write the XOR of the current and desired states to toggle selected bits.\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum TxStar {
+            #[doc = "0: Disabled"]
+            Disabled = 0,
+            #[doc = "1: Stall"]
+            Stall = 1,
+            #[doc = "2: Nak"]
+            Nak = 2,
+            #[doc = "3: Valid"]
+            Valid = 3,
+        }
+        impl From<TxStar> for u8 {
+            #[inline(always)]
+            fn from(variant: TxStar) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for TxStar {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for TxStar {}
+        #[doc = "Field `TX_STA` reader - Transmit status. Write the XOR of the current and desired states to toggle selected bits."]
+        pub type TxStaR = crate::FieldReader<TxStar>;
+        impl TxStaR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> TxStar {
+                match self.bits {
+                    0 => TxStar::Disabled,
+                    1 => TxStar::Stall,
+                    2 => TxStar::Nak,
+                    3 => TxStar::Valid,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn is_disabled(&self) -> bool {
+                *self == TxStar::Disabled
+            }
+            #[doc = "Stall"]
+            #[inline(always)]
+            pub fn is_stall(&self) -> bool {
+                *self == TxStar::Stall
+            }
+            #[doc = "Nak"]
+            #[inline(always)]
+            pub fn is_nak(&self) -> bool {
+                *self == TxStar::Nak
+            }
+            #[doc = "Valid"]
+            #[inline(always)]
+            pub fn is_valid(&self) -> bool {
+                *self == TxStar::Valid
+            }
+        }
+        #[doc = "Field `TX_STA` writer - Transmit status. Write the XOR of the current and desired states to toggle selected bits."]
+        pub type TxStaW<'a, REG> = crate::FieldWriter<'a, REG, 2, TxStar, crate::Safe>;
+        impl<'a, REG> TxStaW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn disabled(self) -> &'a mut crate::W<REG> {
+                self.variant(TxStar::Disabled)
+            }
+            #[doc = "Stall"]
+            #[inline(always)]
+            pub fn stall(self) -> &'a mut crate::W<REG> {
+                self.variant(TxStar::Stall)
+            }
+            #[doc = "Nak"]
+            #[inline(always)]
+            pub fn nak(self) -> &'a mut crate::W<REG> {
+                self.variant(TxStar::Nak)
+            }
+            #[doc = "Valid"]
+            #[inline(always)]
+            pub fn valid(self) -> &'a mut crate::W<REG> {
+                self.variant(TxStar::Valid)
+            }
+        }
         #[doc = "Field `TX_DTG` reader - Transmission Data PID Toggle"]
         pub type TxDtgR = crate::BitReader;
         #[doc = "Field `TX_DTG` writer - Transmission Data PID Toggle"]
-        pub type TxDtgW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type TxDtgW<'a, REG> = crate::BitWriter1T<'a, REG>;
+        #[doc = "Transmission Successful Transfer\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum TxStw {
+            #[doc = "0: Clear the successful transfer flag"]
+            Clear = 0,
+        }
+        impl From<TxStw> for bool {
+            #[inline(always)]
+            fn from(variant: TxStw) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `TX_ST` reader - Transmission Successful Transfer"]
-        pub type TxStR = crate::BitReader;
+        pub type TxStR = crate::BitReader<TxStw>;
+        impl TxStR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Option<TxStw> {
+                match self.bits {
+                    false => Some(TxStw::Clear),
+                    _ => None,
+                }
+            }
+            #[doc = "Clear the successful transfer flag"]
+            #[inline(always)]
+            pub fn is_clear(&self) -> bool {
+                *self == TxStw::Clear
+            }
+        }
         #[doc = "Field `TX_ST` writer - Transmission Successful Transfer"]
-        pub type TxStW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type TxStW<'a, REG> = crate::BitWriter0C<'a, REG, TxStw>;
+        impl<'a, REG> TxStW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Clear the successful transfer flag"]
+            #[inline(always)]
+            pub fn clear(self) -> &'a mut crate::W<REG> {
+                self.variant(TxStw::Clear)
+            }
+        }
         #[doc = "Field `EP_KCTL` reader - Endpoint kind control"]
         pub type EpKctlR = crate::BitReader;
         #[doc = "Field `EP_KCTL` writer - Endpoint kind control"]
         pub type EpKctlW<'a, REG> = crate::BitWriter<'a, REG>;
+        #[doc = "Endpoint type control\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum EpCtl {
+            #[doc = "0: Bulk"]
+            Bulk = 0,
+            #[doc = "1: Control"]
+            Control = 1,
+            #[doc = "2: Isochronous"]
+            Isochronous = 2,
+            #[doc = "3: Interrupt"]
+            Interrupt = 3,
+        }
+        impl From<EpCtl> for u8 {
+            #[inline(always)]
+            fn from(variant: EpCtl) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for EpCtl {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for EpCtl {}
         #[doc = "Field `EP_CTL` reader - Endpoint type control"]
-        pub type EpCtlR = crate::FieldReader;
+        pub type EpCtlR = crate::FieldReader<EpCtl>;
+        impl EpCtlR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> EpCtl {
+                match self.bits {
+                    0 => EpCtl::Bulk,
+                    1 => EpCtl::Control,
+                    2 => EpCtl::Isochronous,
+                    3 => EpCtl::Interrupt,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "Bulk"]
+            #[inline(always)]
+            pub fn is_bulk(&self) -> bool {
+                *self == EpCtl::Bulk
+            }
+            #[doc = "Control"]
+            #[inline(always)]
+            pub fn is_control(&self) -> bool {
+                *self == EpCtl::Control
+            }
+            #[doc = "Isochronous"]
+            #[inline(always)]
+            pub fn is_isochronous(&self) -> bool {
+                *self == EpCtl::Isochronous
+            }
+            #[doc = "Interrupt"]
+            #[inline(always)]
+            pub fn is_interrupt(&self) -> bool {
+                *self == EpCtl::Interrupt
+            }
+        }
         #[doc = "Field `EP_CTL` writer - Endpoint type control"]
-        pub type EpCtlW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub type EpCtlW<'a, REG> = crate::FieldWriter<'a, REG, 2, EpCtl, crate::Safe>;
+        impl<'a, REG> EpCtlW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "Bulk"]
+            #[inline(always)]
+            pub fn bulk(self) -> &'a mut crate::W<REG> {
+                self.variant(EpCtl::Bulk)
+            }
+            #[doc = "Control"]
+            #[inline(always)]
+            pub fn control(self) -> &'a mut crate::W<REG> {
+                self.variant(EpCtl::Control)
+            }
+            #[doc = "Isochronous"]
+            #[inline(always)]
+            pub fn isochronous(self) -> &'a mut crate::W<REG> {
+                self.variant(EpCtl::Isochronous)
+            }
+            #[doc = "Interrupt"]
+            #[inline(always)]
+            pub fn interrupt(self) -> &'a mut crate::W<REG> {
+                self.variant(EpCtl::Interrupt)
+            }
+        }
         #[doc = "Field `SETUP` reader - Setup transaction completed"]
         pub type SetupR = crate::BitReader;
-        #[doc = "Field `RX_STA` reader - Reception status bits"]
-        pub type RxStaR = crate::FieldReader;
-        #[doc = "Field `RX_STA` writer - Reception status bits"]
-        pub type RxStaW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        #[doc = "Receive status. Write the XOR of the current and desired states to toggle selected bits.\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum RxStar {
+            #[doc = "0: Disabled"]
+            Disabled = 0,
+            #[doc = "1: Stall"]
+            Stall = 1,
+            #[doc = "2: Nak"]
+            Nak = 2,
+            #[doc = "3: Valid"]
+            Valid = 3,
+        }
+        impl From<RxStar> for u8 {
+            #[inline(always)]
+            fn from(variant: RxStar) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for RxStar {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for RxStar {}
+        #[doc = "Field `RX_STA` reader - Receive status. Write the XOR of the current and desired states to toggle selected bits."]
+        pub type RxStaR = crate::FieldReader<RxStar>;
+        impl RxStaR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> RxStar {
+                match self.bits {
+                    0 => RxStar::Disabled,
+                    1 => RxStar::Stall,
+                    2 => RxStar::Nak,
+                    3 => RxStar::Valid,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn is_disabled(&self) -> bool {
+                *self == RxStar::Disabled
+            }
+            #[doc = "Stall"]
+            #[inline(always)]
+            pub fn is_stall(&self) -> bool {
+                *self == RxStar::Stall
+            }
+            #[doc = "Nak"]
+            #[inline(always)]
+            pub fn is_nak(&self) -> bool {
+                *self == RxStar::Nak
+            }
+            #[doc = "Valid"]
+            #[inline(always)]
+            pub fn is_valid(&self) -> bool {
+                *self == RxStar::Valid
+            }
+        }
+        #[doc = "Field `RX_STA` writer - Receive status. Write the XOR of the current and desired states to toggle selected bits."]
+        pub type RxStaW<'a, REG> = crate::FieldWriter<'a, REG, 2, RxStar, crate::Safe>;
+        impl<'a, REG> RxStaW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn disabled(self) -> &'a mut crate::W<REG> {
+                self.variant(RxStar::Disabled)
+            }
+            #[doc = "Stall"]
+            #[inline(always)]
+            pub fn stall(self) -> &'a mut crate::W<REG> {
+                self.variant(RxStar::Stall)
+            }
+            #[doc = "Nak"]
+            #[inline(always)]
+            pub fn nak(self) -> &'a mut crate::W<REG> {
+                self.variant(RxStar::Nak)
+            }
+            #[doc = "Valid"]
+            #[inline(always)]
+            pub fn valid(self) -> &'a mut crate::W<REG> {
+                self.variant(RxStar::Valid)
+            }
+        }
         #[doc = "Field `RX_DTG` reader - Reception Data PID Toggle"]
         pub type RxDtgR = crate::BitReader;
         #[doc = "Field `RX_DTG` writer - Reception Data PID Toggle"]
-        pub type RxDtgW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type RxDtgW<'a, REG> = crate::BitWriter1T<'a, REG>;
+        #[doc = "Reception Successful Transferred\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum RxStw {
+            #[doc = "0: Clear the successful transfer flag"]
+            Clear = 0,
+        }
+        impl From<RxStw> for bool {
+            #[inline(always)]
+            fn from(variant: RxStw) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `RX_ST` reader - Reception Successful Transferred"]
-        pub type RxStR = crate::BitReader;
+        pub type RxStR = crate::BitReader<RxStw>;
+        impl RxStR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Option<RxStw> {
+                match self.bits {
+                    false => Some(RxStw::Clear),
+                    _ => None,
+                }
+            }
+            #[doc = "Clear the successful transfer flag"]
+            #[inline(always)]
+            pub fn is_clear(&self) -> bool {
+                *self == RxStw::Clear
+            }
+        }
         #[doc = "Field `RX_ST` writer - Reception Successful Transferred"]
-        pub type RxStW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type RxStW<'a, REG> = crate::BitWriter0C<'a, REG, RxStw>;
+        impl<'a, REG> RxStW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Clear the successful transfer flag"]
+            #[inline(always)]
+            pub fn clear(self) -> &'a mut crate::W<REG> {
+                self.variant(RxStw::Clear)
+            }
+        }
         impl R {
             #[doc = "Bits 0:3 - Endpoint address"]
             #[inline(always)]
             pub fn ep_addr(&self) -> EpAddrR {
                 EpAddrR::new((self.bits & 0x0f) as u8)
             }
-            #[doc = "Bits 4:5 - Status bits, for transmission transfers"]
+            #[doc = "Bits 4:5 - Transmit status. Write the XOR of the current and desired states to toggle selected bits."]
             #[inline(always)]
             pub fn tx_sta(&self) -> TxStaR {
                 TxStaR::new(((self.bits >> 4) & 3) as u8)
@@ -81908,7 +82550,7 @@ pub mod usbd {
             pub fn setup(&self) -> SetupR {
                 SetupR::new(((self.bits >> 11) & 1) != 0)
             }
-            #[doc = "Bits 12:13 - Reception status bits"]
+            #[doc = "Bits 12:13 - Receive status. Write the XOR of the current and desired states to toggle selected bits."]
             #[inline(always)]
             pub fn rx_sta(&self) -> RxStaR {
                 RxStaR::new(((self.bits >> 12) & 3) as u8)
@@ -81930,7 +82572,7 @@ pub mod usbd {
             pub fn ep_addr(&mut self) -> EpAddrW<'_, Ep1csSpec> {
                 EpAddrW::new(self, 0)
             }
-            #[doc = "Bits 4:5 - Status bits, for transmission transfers"]
+            #[doc = "Bits 4:5 - Transmit status. Write the XOR of the current and desired states to toggle selected bits."]
             #[inline(always)]
             pub fn tx_sta(&mut self) -> TxStaW<'_, Ep1csSpec> {
                 TxStaW::new(self, 4)
@@ -81955,7 +82597,7 @@ pub mod usbd {
             pub fn ep_ctl(&mut self) -> EpCtlW<'_, Ep1csSpec> {
                 EpCtlW::new(self, 9)
             }
-            #[doc = "Bits 12:13 - Reception status bits"]
+            #[doc = "Bits 12:13 - Receive status. Write the XOR of the current and desired states to toggle selected bits."]
             #[inline(always)]
             pub fn rx_sta(&mut self) -> RxStaW<'_, Ep1csSpec> {
                 RxStaW::new(self, 12)
@@ -81981,6 +82623,8 @@ pub mod usbd {
         #[doc = "`write(|w| ..)` method takes [`ep1cs::W`](W) writer structure"]
         impl crate::Writable for Ep1csSpec {
             type Safety = crate::Unsafe;
+            const ZERO_TO_MODIFY_FIELDS_BITMAP: u32 = 0x8080;
+            const ONE_TO_MODIFY_FIELDS_BITMAP: u32 = 0x7070;
         }
         #[doc = "`reset()` method sets EP1CS to value 0"]
         impl crate::Resettable for Ep1csSpec {}
@@ -81998,47 +82642,367 @@ pub mod usbd {
         pub type EpAddrR = crate::FieldReader;
         #[doc = "Field `EP_ADDR` writer - Endpoint address"]
         pub type EpAddrW<'a, REG> = crate::FieldWriter<'a, REG, 4>;
-        #[doc = "Field `TX_STA` reader - Status bits, for transmission transfers"]
-        pub type TxStaR = crate::FieldReader;
-        #[doc = "Field `TX_STA` writer - Status bits, for transmission transfers"]
-        pub type TxStaW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        #[doc = "Transmit status. Write the XOR of the current and desired states to toggle selected bits.\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum TxStar {
+            #[doc = "0: Disabled"]
+            Disabled = 0,
+            #[doc = "1: Stall"]
+            Stall = 1,
+            #[doc = "2: Nak"]
+            Nak = 2,
+            #[doc = "3: Valid"]
+            Valid = 3,
+        }
+        impl From<TxStar> for u8 {
+            #[inline(always)]
+            fn from(variant: TxStar) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for TxStar {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for TxStar {}
+        #[doc = "Field `TX_STA` reader - Transmit status. Write the XOR of the current and desired states to toggle selected bits."]
+        pub type TxStaR = crate::FieldReader<TxStar>;
+        impl TxStaR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> TxStar {
+                match self.bits {
+                    0 => TxStar::Disabled,
+                    1 => TxStar::Stall,
+                    2 => TxStar::Nak,
+                    3 => TxStar::Valid,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn is_disabled(&self) -> bool {
+                *self == TxStar::Disabled
+            }
+            #[doc = "Stall"]
+            #[inline(always)]
+            pub fn is_stall(&self) -> bool {
+                *self == TxStar::Stall
+            }
+            #[doc = "Nak"]
+            #[inline(always)]
+            pub fn is_nak(&self) -> bool {
+                *self == TxStar::Nak
+            }
+            #[doc = "Valid"]
+            #[inline(always)]
+            pub fn is_valid(&self) -> bool {
+                *self == TxStar::Valid
+            }
+        }
+        #[doc = "Field `TX_STA` writer - Transmit status. Write the XOR of the current and desired states to toggle selected bits."]
+        pub type TxStaW<'a, REG> = crate::FieldWriter<'a, REG, 2, TxStar, crate::Safe>;
+        impl<'a, REG> TxStaW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn disabled(self) -> &'a mut crate::W<REG> {
+                self.variant(TxStar::Disabled)
+            }
+            #[doc = "Stall"]
+            #[inline(always)]
+            pub fn stall(self) -> &'a mut crate::W<REG> {
+                self.variant(TxStar::Stall)
+            }
+            #[doc = "Nak"]
+            #[inline(always)]
+            pub fn nak(self) -> &'a mut crate::W<REG> {
+                self.variant(TxStar::Nak)
+            }
+            #[doc = "Valid"]
+            #[inline(always)]
+            pub fn valid(self) -> &'a mut crate::W<REG> {
+                self.variant(TxStar::Valid)
+            }
+        }
         #[doc = "Field `TX_DTG` reader - Transmission Data PID Toggle"]
         pub type TxDtgR = crate::BitReader;
         #[doc = "Field `TX_DTG` writer - Transmission Data PID Toggle"]
-        pub type TxDtgW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type TxDtgW<'a, REG> = crate::BitWriter1T<'a, REG>;
+        #[doc = "Transmission Successful Transfer\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum TxStw {
+            #[doc = "0: Clear the successful transfer flag"]
+            Clear = 0,
+        }
+        impl From<TxStw> for bool {
+            #[inline(always)]
+            fn from(variant: TxStw) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `TX_ST` reader - Transmission Successful Transfer"]
-        pub type TxStR = crate::BitReader;
+        pub type TxStR = crate::BitReader<TxStw>;
+        impl TxStR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Option<TxStw> {
+                match self.bits {
+                    false => Some(TxStw::Clear),
+                    _ => None,
+                }
+            }
+            #[doc = "Clear the successful transfer flag"]
+            #[inline(always)]
+            pub fn is_clear(&self) -> bool {
+                *self == TxStw::Clear
+            }
+        }
         #[doc = "Field `TX_ST` writer - Transmission Successful Transfer"]
-        pub type TxStW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type TxStW<'a, REG> = crate::BitWriter0C<'a, REG, TxStw>;
+        impl<'a, REG> TxStW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Clear the successful transfer flag"]
+            #[inline(always)]
+            pub fn clear(self) -> &'a mut crate::W<REG> {
+                self.variant(TxStw::Clear)
+            }
+        }
         #[doc = "Field `EP_KCTL` reader - Endpoint kind control"]
         pub type EpKctlR = crate::BitReader;
         #[doc = "Field `EP_KCTL` writer - Endpoint kind control"]
         pub type EpKctlW<'a, REG> = crate::BitWriter<'a, REG>;
+        #[doc = "Endpoint type control\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum EpCtl {
+            #[doc = "0: Bulk"]
+            Bulk = 0,
+            #[doc = "1: Control"]
+            Control = 1,
+            #[doc = "2: Isochronous"]
+            Isochronous = 2,
+            #[doc = "3: Interrupt"]
+            Interrupt = 3,
+        }
+        impl From<EpCtl> for u8 {
+            #[inline(always)]
+            fn from(variant: EpCtl) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for EpCtl {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for EpCtl {}
         #[doc = "Field `EP_CTL` reader - Endpoint type control"]
-        pub type EpCtlR = crate::FieldReader;
+        pub type EpCtlR = crate::FieldReader<EpCtl>;
+        impl EpCtlR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> EpCtl {
+                match self.bits {
+                    0 => EpCtl::Bulk,
+                    1 => EpCtl::Control,
+                    2 => EpCtl::Isochronous,
+                    3 => EpCtl::Interrupt,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "Bulk"]
+            #[inline(always)]
+            pub fn is_bulk(&self) -> bool {
+                *self == EpCtl::Bulk
+            }
+            #[doc = "Control"]
+            #[inline(always)]
+            pub fn is_control(&self) -> bool {
+                *self == EpCtl::Control
+            }
+            #[doc = "Isochronous"]
+            #[inline(always)]
+            pub fn is_isochronous(&self) -> bool {
+                *self == EpCtl::Isochronous
+            }
+            #[doc = "Interrupt"]
+            #[inline(always)]
+            pub fn is_interrupt(&self) -> bool {
+                *self == EpCtl::Interrupt
+            }
+        }
         #[doc = "Field `EP_CTL` writer - Endpoint type control"]
-        pub type EpCtlW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub type EpCtlW<'a, REG> = crate::FieldWriter<'a, REG, 2, EpCtl, crate::Safe>;
+        impl<'a, REG> EpCtlW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "Bulk"]
+            #[inline(always)]
+            pub fn bulk(self) -> &'a mut crate::W<REG> {
+                self.variant(EpCtl::Bulk)
+            }
+            #[doc = "Control"]
+            #[inline(always)]
+            pub fn control(self) -> &'a mut crate::W<REG> {
+                self.variant(EpCtl::Control)
+            }
+            #[doc = "Isochronous"]
+            #[inline(always)]
+            pub fn isochronous(self) -> &'a mut crate::W<REG> {
+                self.variant(EpCtl::Isochronous)
+            }
+            #[doc = "Interrupt"]
+            #[inline(always)]
+            pub fn interrupt(self) -> &'a mut crate::W<REG> {
+                self.variant(EpCtl::Interrupt)
+            }
+        }
         #[doc = "Field `SETUP` reader - Setup transaction completed"]
         pub type SetupR = crate::BitReader;
-        #[doc = "Field `RX_STA` reader - Reception status bits"]
-        pub type RxStaR = crate::FieldReader;
-        #[doc = "Field `RX_STA` writer - Reception status bits"]
-        pub type RxStaW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        #[doc = "Receive status. Write the XOR of the current and desired states to toggle selected bits.\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum RxStar {
+            #[doc = "0: Disabled"]
+            Disabled = 0,
+            #[doc = "1: Stall"]
+            Stall = 1,
+            #[doc = "2: Nak"]
+            Nak = 2,
+            #[doc = "3: Valid"]
+            Valid = 3,
+        }
+        impl From<RxStar> for u8 {
+            #[inline(always)]
+            fn from(variant: RxStar) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for RxStar {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for RxStar {}
+        #[doc = "Field `RX_STA` reader - Receive status. Write the XOR of the current and desired states to toggle selected bits."]
+        pub type RxStaR = crate::FieldReader<RxStar>;
+        impl RxStaR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> RxStar {
+                match self.bits {
+                    0 => RxStar::Disabled,
+                    1 => RxStar::Stall,
+                    2 => RxStar::Nak,
+                    3 => RxStar::Valid,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn is_disabled(&self) -> bool {
+                *self == RxStar::Disabled
+            }
+            #[doc = "Stall"]
+            #[inline(always)]
+            pub fn is_stall(&self) -> bool {
+                *self == RxStar::Stall
+            }
+            #[doc = "Nak"]
+            #[inline(always)]
+            pub fn is_nak(&self) -> bool {
+                *self == RxStar::Nak
+            }
+            #[doc = "Valid"]
+            #[inline(always)]
+            pub fn is_valid(&self) -> bool {
+                *self == RxStar::Valid
+            }
+        }
+        #[doc = "Field `RX_STA` writer - Receive status. Write the XOR of the current and desired states to toggle selected bits."]
+        pub type RxStaW<'a, REG> = crate::FieldWriter<'a, REG, 2, RxStar, crate::Safe>;
+        impl<'a, REG> RxStaW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn disabled(self) -> &'a mut crate::W<REG> {
+                self.variant(RxStar::Disabled)
+            }
+            #[doc = "Stall"]
+            #[inline(always)]
+            pub fn stall(self) -> &'a mut crate::W<REG> {
+                self.variant(RxStar::Stall)
+            }
+            #[doc = "Nak"]
+            #[inline(always)]
+            pub fn nak(self) -> &'a mut crate::W<REG> {
+                self.variant(RxStar::Nak)
+            }
+            #[doc = "Valid"]
+            #[inline(always)]
+            pub fn valid(self) -> &'a mut crate::W<REG> {
+                self.variant(RxStar::Valid)
+            }
+        }
         #[doc = "Field `RX_DTG` reader - Reception Data PID Toggle"]
         pub type RxDtgR = crate::BitReader;
         #[doc = "Field `RX_DTG` writer - Reception Data PID Toggle"]
-        pub type RxDtgW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type RxDtgW<'a, REG> = crate::BitWriter1T<'a, REG>;
+        #[doc = "Reception Successful Transferred\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum RxStw {
+            #[doc = "0: Clear the successful transfer flag"]
+            Clear = 0,
+        }
+        impl From<RxStw> for bool {
+            #[inline(always)]
+            fn from(variant: RxStw) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `RX_ST` reader - Reception Successful Transferred"]
-        pub type RxStR = crate::BitReader;
+        pub type RxStR = crate::BitReader<RxStw>;
+        impl RxStR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Option<RxStw> {
+                match self.bits {
+                    false => Some(RxStw::Clear),
+                    _ => None,
+                }
+            }
+            #[doc = "Clear the successful transfer flag"]
+            #[inline(always)]
+            pub fn is_clear(&self) -> bool {
+                *self == RxStw::Clear
+            }
+        }
         #[doc = "Field `RX_ST` writer - Reception Successful Transferred"]
-        pub type RxStW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type RxStW<'a, REG> = crate::BitWriter0C<'a, REG, RxStw>;
+        impl<'a, REG> RxStW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Clear the successful transfer flag"]
+            #[inline(always)]
+            pub fn clear(self) -> &'a mut crate::W<REG> {
+                self.variant(RxStw::Clear)
+            }
+        }
         impl R {
             #[doc = "Bits 0:3 - Endpoint address"]
             #[inline(always)]
             pub fn ep_addr(&self) -> EpAddrR {
                 EpAddrR::new((self.bits & 0x0f) as u8)
             }
-            #[doc = "Bits 4:5 - Status bits, for transmission transfers"]
+            #[doc = "Bits 4:5 - Transmit status. Write the XOR of the current and desired states to toggle selected bits."]
             #[inline(always)]
             pub fn tx_sta(&self) -> TxStaR {
                 TxStaR::new(((self.bits >> 4) & 3) as u8)
@@ -82068,7 +83032,7 @@ pub mod usbd {
             pub fn setup(&self) -> SetupR {
                 SetupR::new(((self.bits >> 11) & 1) != 0)
             }
-            #[doc = "Bits 12:13 - Reception status bits"]
+            #[doc = "Bits 12:13 - Receive status. Write the XOR of the current and desired states to toggle selected bits."]
             #[inline(always)]
             pub fn rx_sta(&self) -> RxStaR {
                 RxStaR::new(((self.bits >> 12) & 3) as u8)
@@ -82090,7 +83054,7 @@ pub mod usbd {
             pub fn ep_addr(&mut self) -> EpAddrW<'_, Ep2csSpec> {
                 EpAddrW::new(self, 0)
             }
-            #[doc = "Bits 4:5 - Status bits, for transmission transfers"]
+            #[doc = "Bits 4:5 - Transmit status. Write the XOR of the current and desired states to toggle selected bits."]
             #[inline(always)]
             pub fn tx_sta(&mut self) -> TxStaW<'_, Ep2csSpec> {
                 TxStaW::new(self, 4)
@@ -82115,7 +83079,7 @@ pub mod usbd {
             pub fn ep_ctl(&mut self) -> EpCtlW<'_, Ep2csSpec> {
                 EpCtlW::new(self, 9)
             }
-            #[doc = "Bits 12:13 - Reception status bits"]
+            #[doc = "Bits 12:13 - Receive status. Write the XOR of the current and desired states to toggle selected bits."]
             #[inline(always)]
             pub fn rx_sta(&mut self) -> RxStaW<'_, Ep2csSpec> {
                 RxStaW::new(self, 12)
@@ -82141,6 +83105,8 @@ pub mod usbd {
         #[doc = "`write(|w| ..)` method takes [`ep2cs::W`](W) writer structure"]
         impl crate::Writable for Ep2csSpec {
             type Safety = crate::Unsafe;
+            const ZERO_TO_MODIFY_FIELDS_BITMAP: u32 = 0x8080;
+            const ONE_TO_MODIFY_FIELDS_BITMAP: u32 = 0x7070;
         }
         #[doc = "`reset()` method sets EP2CS to value 0"]
         impl crate::Resettable for Ep2csSpec {}
@@ -82158,47 +83124,367 @@ pub mod usbd {
         pub type EpAddrR = crate::FieldReader;
         #[doc = "Field `EP_ADDR` writer - Endpoint address"]
         pub type EpAddrW<'a, REG> = crate::FieldWriter<'a, REG, 4>;
-        #[doc = "Field `TX_STA` reader - Status bits, for transmission transfers"]
-        pub type TxStaR = crate::FieldReader;
-        #[doc = "Field `TX_STA` writer - Status bits, for transmission transfers"]
-        pub type TxStaW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        #[doc = "Transmit status. Write the XOR of the current and desired states to toggle selected bits.\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum TxStar {
+            #[doc = "0: Disabled"]
+            Disabled = 0,
+            #[doc = "1: Stall"]
+            Stall = 1,
+            #[doc = "2: Nak"]
+            Nak = 2,
+            #[doc = "3: Valid"]
+            Valid = 3,
+        }
+        impl From<TxStar> for u8 {
+            #[inline(always)]
+            fn from(variant: TxStar) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for TxStar {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for TxStar {}
+        #[doc = "Field `TX_STA` reader - Transmit status. Write the XOR of the current and desired states to toggle selected bits."]
+        pub type TxStaR = crate::FieldReader<TxStar>;
+        impl TxStaR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> TxStar {
+                match self.bits {
+                    0 => TxStar::Disabled,
+                    1 => TxStar::Stall,
+                    2 => TxStar::Nak,
+                    3 => TxStar::Valid,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn is_disabled(&self) -> bool {
+                *self == TxStar::Disabled
+            }
+            #[doc = "Stall"]
+            #[inline(always)]
+            pub fn is_stall(&self) -> bool {
+                *self == TxStar::Stall
+            }
+            #[doc = "Nak"]
+            #[inline(always)]
+            pub fn is_nak(&self) -> bool {
+                *self == TxStar::Nak
+            }
+            #[doc = "Valid"]
+            #[inline(always)]
+            pub fn is_valid(&self) -> bool {
+                *self == TxStar::Valid
+            }
+        }
+        #[doc = "Field `TX_STA` writer - Transmit status. Write the XOR of the current and desired states to toggle selected bits."]
+        pub type TxStaW<'a, REG> = crate::FieldWriter<'a, REG, 2, TxStar, crate::Safe>;
+        impl<'a, REG> TxStaW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn disabled(self) -> &'a mut crate::W<REG> {
+                self.variant(TxStar::Disabled)
+            }
+            #[doc = "Stall"]
+            #[inline(always)]
+            pub fn stall(self) -> &'a mut crate::W<REG> {
+                self.variant(TxStar::Stall)
+            }
+            #[doc = "Nak"]
+            #[inline(always)]
+            pub fn nak(self) -> &'a mut crate::W<REG> {
+                self.variant(TxStar::Nak)
+            }
+            #[doc = "Valid"]
+            #[inline(always)]
+            pub fn valid(self) -> &'a mut crate::W<REG> {
+                self.variant(TxStar::Valid)
+            }
+        }
         #[doc = "Field `TX_DTG` reader - Transmission Data PID Toggle"]
         pub type TxDtgR = crate::BitReader;
         #[doc = "Field `TX_DTG` writer - Transmission Data PID Toggle"]
-        pub type TxDtgW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type TxDtgW<'a, REG> = crate::BitWriter1T<'a, REG>;
+        #[doc = "Transmission Successful Transfer\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum TxStw {
+            #[doc = "0: Clear the successful transfer flag"]
+            Clear = 0,
+        }
+        impl From<TxStw> for bool {
+            #[inline(always)]
+            fn from(variant: TxStw) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `TX_ST` reader - Transmission Successful Transfer"]
-        pub type TxStR = crate::BitReader;
+        pub type TxStR = crate::BitReader<TxStw>;
+        impl TxStR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Option<TxStw> {
+                match self.bits {
+                    false => Some(TxStw::Clear),
+                    _ => None,
+                }
+            }
+            #[doc = "Clear the successful transfer flag"]
+            #[inline(always)]
+            pub fn is_clear(&self) -> bool {
+                *self == TxStw::Clear
+            }
+        }
         #[doc = "Field `TX_ST` writer - Transmission Successful Transfer"]
-        pub type TxStW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type TxStW<'a, REG> = crate::BitWriter0C<'a, REG, TxStw>;
+        impl<'a, REG> TxStW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Clear the successful transfer flag"]
+            #[inline(always)]
+            pub fn clear(self) -> &'a mut crate::W<REG> {
+                self.variant(TxStw::Clear)
+            }
+        }
         #[doc = "Field `EP_KCTL` reader - Endpoint kind control"]
         pub type EpKctlR = crate::BitReader;
         #[doc = "Field `EP_KCTL` writer - Endpoint kind control"]
         pub type EpKctlW<'a, REG> = crate::BitWriter<'a, REG>;
+        #[doc = "Endpoint type control\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum EpCtl {
+            #[doc = "0: Bulk"]
+            Bulk = 0,
+            #[doc = "1: Control"]
+            Control = 1,
+            #[doc = "2: Isochronous"]
+            Isochronous = 2,
+            #[doc = "3: Interrupt"]
+            Interrupt = 3,
+        }
+        impl From<EpCtl> for u8 {
+            #[inline(always)]
+            fn from(variant: EpCtl) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for EpCtl {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for EpCtl {}
         #[doc = "Field `EP_CTL` reader - Endpoint type control"]
-        pub type EpCtlR = crate::FieldReader;
+        pub type EpCtlR = crate::FieldReader<EpCtl>;
+        impl EpCtlR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> EpCtl {
+                match self.bits {
+                    0 => EpCtl::Bulk,
+                    1 => EpCtl::Control,
+                    2 => EpCtl::Isochronous,
+                    3 => EpCtl::Interrupt,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "Bulk"]
+            #[inline(always)]
+            pub fn is_bulk(&self) -> bool {
+                *self == EpCtl::Bulk
+            }
+            #[doc = "Control"]
+            #[inline(always)]
+            pub fn is_control(&self) -> bool {
+                *self == EpCtl::Control
+            }
+            #[doc = "Isochronous"]
+            #[inline(always)]
+            pub fn is_isochronous(&self) -> bool {
+                *self == EpCtl::Isochronous
+            }
+            #[doc = "Interrupt"]
+            #[inline(always)]
+            pub fn is_interrupt(&self) -> bool {
+                *self == EpCtl::Interrupt
+            }
+        }
         #[doc = "Field `EP_CTL` writer - Endpoint type control"]
-        pub type EpCtlW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub type EpCtlW<'a, REG> = crate::FieldWriter<'a, REG, 2, EpCtl, crate::Safe>;
+        impl<'a, REG> EpCtlW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "Bulk"]
+            #[inline(always)]
+            pub fn bulk(self) -> &'a mut crate::W<REG> {
+                self.variant(EpCtl::Bulk)
+            }
+            #[doc = "Control"]
+            #[inline(always)]
+            pub fn control(self) -> &'a mut crate::W<REG> {
+                self.variant(EpCtl::Control)
+            }
+            #[doc = "Isochronous"]
+            #[inline(always)]
+            pub fn isochronous(self) -> &'a mut crate::W<REG> {
+                self.variant(EpCtl::Isochronous)
+            }
+            #[doc = "Interrupt"]
+            #[inline(always)]
+            pub fn interrupt(self) -> &'a mut crate::W<REG> {
+                self.variant(EpCtl::Interrupt)
+            }
+        }
         #[doc = "Field `SETUP` reader - Setup transaction completed"]
         pub type SetupR = crate::BitReader;
-        #[doc = "Field `RX_STA` reader - Reception status bits"]
-        pub type RxStaR = crate::FieldReader;
-        #[doc = "Field `RX_STA` writer - Reception status bits"]
-        pub type RxStaW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        #[doc = "Receive status. Write the XOR of the current and desired states to toggle selected bits.\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum RxStar {
+            #[doc = "0: Disabled"]
+            Disabled = 0,
+            #[doc = "1: Stall"]
+            Stall = 1,
+            #[doc = "2: Nak"]
+            Nak = 2,
+            #[doc = "3: Valid"]
+            Valid = 3,
+        }
+        impl From<RxStar> for u8 {
+            #[inline(always)]
+            fn from(variant: RxStar) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for RxStar {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for RxStar {}
+        #[doc = "Field `RX_STA` reader - Receive status. Write the XOR of the current and desired states to toggle selected bits."]
+        pub type RxStaR = crate::FieldReader<RxStar>;
+        impl RxStaR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> RxStar {
+                match self.bits {
+                    0 => RxStar::Disabled,
+                    1 => RxStar::Stall,
+                    2 => RxStar::Nak,
+                    3 => RxStar::Valid,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn is_disabled(&self) -> bool {
+                *self == RxStar::Disabled
+            }
+            #[doc = "Stall"]
+            #[inline(always)]
+            pub fn is_stall(&self) -> bool {
+                *self == RxStar::Stall
+            }
+            #[doc = "Nak"]
+            #[inline(always)]
+            pub fn is_nak(&self) -> bool {
+                *self == RxStar::Nak
+            }
+            #[doc = "Valid"]
+            #[inline(always)]
+            pub fn is_valid(&self) -> bool {
+                *self == RxStar::Valid
+            }
+        }
+        #[doc = "Field `RX_STA` writer - Receive status. Write the XOR of the current and desired states to toggle selected bits."]
+        pub type RxStaW<'a, REG> = crate::FieldWriter<'a, REG, 2, RxStar, crate::Safe>;
+        impl<'a, REG> RxStaW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn disabled(self) -> &'a mut crate::W<REG> {
+                self.variant(RxStar::Disabled)
+            }
+            #[doc = "Stall"]
+            #[inline(always)]
+            pub fn stall(self) -> &'a mut crate::W<REG> {
+                self.variant(RxStar::Stall)
+            }
+            #[doc = "Nak"]
+            #[inline(always)]
+            pub fn nak(self) -> &'a mut crate::W<REG> {
+                self.variant(RxStar::Nak)
+            }
+            #[doc = "Valid"]
+            #[inline(always)]
+            pub fn valid(self) -> &'a mut crate::W<REG> {
+                self.variant(RxStar::Valid)
+            }
+        }
         #[doc = "Field `RX_DTG` reader - Reception Data PID Toggle"]
         pub type RxDtgR = crate::BitReader;
         #[doc = "Field `RX_DTG` writer - Reception Data PID Toggle"]
-        pub type RxDtgW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type RxDtgW<'a, REG> = crate::BitWriter1T<'a, REG>;
+        #[doc = "Reception Successful Transferred\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum RxStw {
+            #[doc = "0: Clear the successful transfer flag"]
+            Clear = 0,
+        }
+        impl From<RxStw> for bool {
+            #[inline(always)]
+            fn from(variant: RxStw) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `RX_ST` reader - Reception Successful Transferred"]
-        pub type RxStR = crate::BitReader;
+        pub type RxStR = crate::BitReader<RxStw>;
+        impl RxStR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Option<RxStw> {
+                match self.bits {
+                    false => Some(RxStw::Clear),
+                    _ => None,
+                }
+            }
+            #[doc = "Clear the successful transfer flag"]
+            #[inline(always)]
+            pub fn is_clear(&self) -> bool {
+                *self == RxStw::Clear
+            }
+        }
         #[doc = "Field `RX_ST` writer - Reception Successful Transferred"]
-        pub type RxStW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type RxStW<'a, REG> = crate::BitWriter0C<'a, REG, RxStw>;
+        impl<'a, REG> RxStW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Clear the successful transfer flag"]
+            #[inline(always)]
+            pub fn clear(self) -> &'a mut crate::W<REG> {
+                self.variant(RxStw::Clear)
+            }
+        }
         impl R {
             #[doc = "Bits 0:3 - Endpoint address"]
             #[inline(always)]
             pub fn ep_addr(&self) -> EpAddrR {
                 EpAddrR::new((self.bits & 0x0f) as u8)
             }
-            #[doc = "Bits 4:5 - Status bits, for transmission transfers"]
+            #[doc = "Bits 4:5 - Transmit status. Write the XOR of the current and desired states to toggle selected bits."]
             #[inline(always)]
             pub fn tx_sta(&self) -> TxStaR {
                 TxStaR::new(((self.bits >> 4) & 3) as u8)
@@ -82228,7 +83514,7 @@ pub mod usbd {
             pub fn setup(&self) -> SetupR {
                 SetupR::new(((self.bits >> 11) & 1) != 0)
             }
-            #[doc = "Bits 12:13 - Reception status bits"]
+            #[doc = "Bits 12:13 - Receive status. Write the XOR of the current and desired states to toggle selected bits."]
             #[inline(always)]
             pub fn rx_sta(&self) -> RxStaR {
                 RxStaR::new(((self.bits >> 12) & 3) as u8)
@@ -82250,7 +83536,7 @@ pub mod usbd {
             pub fn ep_addr(&mut self) -> EpAddrW<'_, Ep3csSpec> {
                 EpAddrW::new(self, 0)
             }
-            #[doc = "Bits 4:5 - Status bits, for transmission transfers"]
+            #[doc = "Bits 4:5 - Transmit status. Write the XOR of the current and desired states to toggle selected bits."]
             #[inline(always)]
             pub fn tx_sta(&mut self) -> TxStaW<'_, Ep3csSpec> {
                 TxStaW::new(self, 4)
@@ -82275,7 +83561,7 @@ pub mod usbd {
             pub fn ep_ctl(&mut self) -> EpCtlW<'_, Ep3csSpec> {
                 EpCtlW::new(self, 9)
             }
-            #[doc = "Bits 12:13 - Reception status bits"]
+            #[doc = "Bits 12:13 - Receive status. Write the XOR of the current and desired states to toggle selected bits."]
             #[inline(always)]
             pub fn rx_sta(&mut self) -> RxStaW<'_, Ep3csSpec> {
                 RxStaW::new(self, 12)
@@ -82301,6 +83587,8 @@ pub mod usbd {
         #[doc = "`write(|w| ..)` method takes [`ep3cs::W`](W) writer structure"]
         impl crate::Writable for Ep3csSpec {
             type Safety = crate::Unsafe;
+            const ZERO_TO_MODIFY_FIELDS_BITMAP: u32 = 0x8080;
+            const ONE_TO_MODIFY_FIELDS_BITMAP: u32 = 0x7070;
         }
         #[doc = "`reset()` method sets EP3CS to value 0"]
         impl crate::Resettable for Ep3csSpec {}
@@ -82318,47 +83606,367 @@ pub mod usbd {
         pub type EpAddrR = crate::FieldReader;
         #[doc = "Field `EP_ADDR` writer - Endpoint address"]
         pub type EpAddrW<'a, REG> = crate::FieldWriter<'a, REG, 4>;
-        #[doc = "Field `TX_STA` reader - Status bits, for transmission transfers"]
-        pub type TxStaR = crate::FieldReader;
-        #[doc = "Field `TX_STA` writer - Status bits, for transmission transfers"]
-        pub type TxStaW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        #[doc = "Transmit status. Write the XOR of the current and desired states to toggle selected bits.\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum TxStar {
+            #[doc = "0: Disabled"]
+            Disabled = 0,
+            #[doc = "1: Stall"]
+            Stall = 1,
+            #[doc = "2: Nak"]
+            Nak = 2,
+            #[doc = "3: Valid"]
+            Valid = 3,
+        }
+        impl From<TxStar> for u8 {
+            #[inline(always)]
+            fn from(variant: TxStar) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for TxStar {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for TxStar {}
+        #[doc = "Field `TX_STA` reader - Transmit status. Write the XOR of the current and desired states to toggle selected bits."]
+        pub type TxStaR = crate::FieldReader<TxStar>;
+        impl TxStaR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> TxStar {
+                match self.bits {
+                    0 => TxStar::Disabled,
+                    1 => TxStar::Stall,
+                    2 => TxStar::Nak,
+                    3 => TxStar::Valid,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn is_disabled(&self) -> bool {
+                *self == TxStar::Disabled
+            }
+            #[doc = "Stall"]
+            #[inline(always)]
+            pub fn is_stall(&self) -> bool {
+                *self == TxStar::Stall
+            }
+            #[doc = "Nak"]
+            #[inline(always)]
+            pub fn is_nak(&self) -> bool {
+                *self == TxStar::Nak
+            }
+            #[doc = "Valid"]
+            #[inline(always)]
+            pub fn is_valid(&self) -> bool {
+                *self == TxStar::Valid
+            }
+        }
+        #[doc = "Field `TX_STA` writer - Transmit status. Write the XOR of the current and desired states to toggle selected bits."]
+        pub type TxStaW<'a, REG> = crate::FieldWriter<'a, REG, 2, TxStar, crate::Safe>;
+        impl<'a, REG> TxStaW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn disabled(self) -> &'a mut crate::W<REG> {
+                self.variant(TxStar::Disabled)
+            }
+            #[doc = "Stall"]
+            #[inline(always)]
+            pub fn stall(self) -> &'a mut crate::W<REG> {
+                self.variant(TxStar::Stall)
+            }
+            #[doc = "Nak"]
+            #[inline(always)]
+            pub fn nak(self) -> &'a mut crate::W<REG> {
+                self.variant(TxStar::Nak)
+            }
+            #[doc = "Valid"]
+            #[inline(always)]
+            pub fn valid(self) -> &'a mut crate::W<REG> {
+                self.variant(TxStar::Valid)
+            }
+        }
         #[doc = "Field `TX_DTG` reader - Transmission Data PID Toggle"]
         pub type TxDtgR = crate::BitReader;
         #[doc = "Field `TX_DTG` writer - Transmission Data PID Toggle"]
-        pub type TxDtgW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type TxDtgW<'a, REG> = crate::BitWriter1T<'a, REG>;
+        #[doc = "Transmission Successful Transfer\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum TxStw {
+            #[doc = "0: Clear the successful transfer flag"]
+            Clear = 0,
+        }
+        impl From<TxStw> for bool {
+            #[inline(always)]
+            fn from(variant: TxStw) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `TX_ST` reader - Transmission Successful Transfer"]
-        pub type TxStR = crate::BitReader;
+        pub type TxStR = crate::BitReader<TxStw>;
+        impl TxStR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Option<TxStw> {
+                match self.bits {
+                    false => Some(TxStw::Clear),
+                    _ => None,
+                }
+            }
+            #[doc = "Clear the successful transfer flag"]
+            #[inline(always)]
+            pub fn is_clear(&self) -> bool {
+                *self == TxStw::Clear
+            }
+        }
         #[doc = "Field `TX_ST` writer - Transmission Successful Transfer"]
-        pub type TxStW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type TxStW<'a, REG> = crate::BitWriter0C<'a, REG, TxStw>;
+        impl<'a, REG> TxStW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Clear the successful transfer flag"]
+            #[inline(always)]
+            pub fn clear(self) -> &'a mut crate::W<REG> {
+                self.variant(TxStw::Clear)
+            }
+        }
         #[doc = "Field `EP_KCTL` reader - Endpoint kind control"]
         pub type EpKctlR = crate::BitReader;
         #[doc = "Field `EP_KCTL` writer - Endpoint kind control"]
         pub type EpKctlW<'a, REG> = crate::BitWriter<'a, REG>;
+        #[doc = "Endpoint type control\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum EpCtl {
+            #[doc = "0: Bulk"]
+            Bulk = 0,
+            #[doc = "1: Control"]
+            Control = 1,
+            #[doc = "2: Isochronous"]
+            Isochronous = 2,
+            #[doc = "3: Interrupt"]
+            Interrupt = 3,
+        }
+        impl From<EpCtl> for u8 {
+            #[inline(always)]
+            fn from(variant: EpCtl) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for EpCtl {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for EpCtl {}
         #[doc = "Field `EP_CTL` reader - Endpoint type control"]
-        pub type EpCtlR = crate::FieldReader;
+        pub type EpCtlR = crate::FieldReader<EpCtl>;
+        impl EpCtlR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> EpCtl {
+                match self.bits {
+                    0 => EpCtl::Bulk,
+                    1 => EpCtl::Control,
+                    2 => EpCtl::Isochronous,
+                    3 => EpCtl::Interrupt,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "Bulk"]
+            #[inline(always)]
+            pub fn is_bulk(&self) -> bool {
+                *self == EpCtl::Bulk
+            }
+            #[doc = "Control"]
+            #[inline(always)]
+            pub fn is_control(&self) -> bool {
+                *self == EpCtl::Control
+            }
+            #[doc = "Isochronous"]
+            #[inline(always)]
+            pub fn is_isochronous(&self) -> bool {
+                *self == EpCtl::Isochronous
+            }
+            #[doc = "Interrupt"]
+            #[inline(always)]
+            pub fn is_interrupt(&self) -> bool {
+                *self == EpCtl::Interrupt
+            }
+        }
         #[doc = "Field `EP_CTL` writer - Endpoint type control"]
-        pub type EpCtlW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub type EpCtlW<'a, REG> = crate::FieldWriter<'a, REG, 2, EpCtl, crate::Safe>;
+        impl<'a, REG> EpCtlW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "Bulk"]
+            #[inline(always)]
+            pub fn bulk(self) -> &'a mut crate::W<REG> {
+                self.variant(EpCtl::Bulk)
+            }
+            #[doc = "Control"]
+            #[inline(always)]
+            pub fn control(self) -> &'a mut crate::W<REG> {
+                self.variant(EpCtl::Control)
+            }
+            #[doc = "Isochronous"]
+            #[inline(always)]
+            pub fn isochronous(self) -> &'a mut crate::W<REG> {
+                self.variant(EpCtl::Isochronous)
+            }
+            #[doc = "Interrupt"]
+            #[inline(always)]
+            pub fn interrupt(self) -> &'a mut crate::W<REG> {
+                self.variant(EpCtl::Interrupt)
+            }
+        }
         #[doc = "Field `SETUP` reader - Setup transaction completed"]
         pub type SetupR = crate::BitReader;
-        #[doc = "Field `RX_STA` reader - Reception status bits"]
-        pub type RxStaR = crate::FieldReader;
-        #[doc = "Field `RX_STA` writer - Reception status bits"]
-        pub type RxStaW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        #[doc = "Receive status. Write the XOR of the current and desired states to toggle selected bits.\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum RxStar {
+            #[doc = "0: Disabled"]
+            Disabled = 0,
+            #[doc = "1: Stall"]
+            Stall = 1,
+            #[doc = "2: Nak"]
+            Nak = 2,
+            #[doc = "3: Valid"]
+            Valid = 3,
+        }
+        impl From<RxStar> for u8 {
+            #[inline(always)]
+            fn from(variant: RxStar) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for RxStar {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for RxStar {}
+        #[doc = "Field `RX_STA` reader - Receive status. Write the XOR of the current and desired states to toggle selected bits."]
+        pub type RxStaR = crate::FieldReader<RxStar>;
+        impl RxStaR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> RxStar {
+                match self.bits {
+                    0 => RxStar::Disabled,
+                    1 => RxStar::Stall,
+                    2 => RxStar::Nak,
+                    3 => RxStar::Valid,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn is_disabled(&self) -> bool {
+                *self == RxStar::Disabled
+            }
+            #[doc = "Stall"]
+            #[inline(always)]
+            pub fn is_stall(&self) -> bool {
+                *self == RxStar::Stall
+            }
+            #[doc = "Nak"]
+            #[inline(always)]
+            pub fn is_nak(&self) -> bool {
+                *self == RxStar::Nak
+            }
+            #[doc = "Valid"]
+            #[inline(always)]
+            pub fn is_valid(&self) -> bool {
+                *self == RxStar::Valid
+            }
+        }
+        #[doc = "Field `RX_STA` writer - Receive status. Write the XOR of the current and desired states to toggle selected bits."]
+        pub type RxStaW<'a, REG> = crate::FieldWriter<'a, REG, 2, RxStar, crate::Safe>;
+        impl<'a, REG> RxStaW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn disabled(self) -> &'a mut crate::W<REG> {
+                self.variant(RxStar::Disabled)
+            }
+            #[doc = "Stall"]
+            #[inline(always)]
+            pub fn stall(self) -> &'a mut crate::W<REG> {
+                self.variant(RxStar::Stall)
+            }
+            #[doc = "Nak"]
+            #[inline(always)]
+            pub fn nak(self) -> &'a mut crate::W<REG> {
+                self.variant(RxStar::Nak)
+            }
+            #[doc = "Valid"]
+            #[inline(always)]
+            pub fn valid(self) -> &'a mut crate::W<REG> {
+                self.variant(RxStar::Valid)
+            }
+        }
         #[doc = "Field `RX_DTG` reader - Reception Data PID Toggle"]
         pub type RxDtgR = crate::BitReader;
         #[doc = "Field `RX_DTG` writer - Reception Data PID Toggle"]
-        pub type RxDtgW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type RxDtgW<'a, REG> = crate::BitWriter1T<'a, REG>;
+        #[doc = "Reception Successful Transferred\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum RxStw {
+            #[doc = "0: Clear the successful transfer flag"]
+            Clear = 0,
+        }
+        impl From<RxStw> for bool {
+            #[inline(always)]
+            fn from(variant: RxStw) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `RX_ST` reader - Reception Successful Transferred"]
-        pub type RxStR = crate::BitReader;
+        pub type RxStR = crate::BitReader<RxStw>;
+        impl RxStR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Option<RxStw> {
+                match self.bits {
+                    false => Some(RxStw::Clear),
+                    _ => None,
+                }
+            }
+            #[doc = "Clear the successful transfer flag"]
+            #[inline(always)]
+            pub fn is_clear(&self) -> bool {
+                *self == RxStw::Clear
+            }
+        }
         #[doc = "Field `RX_ST` writer - Reception Successful Transferred"]
-        pub type RxStW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type RxStW<'a, REG> = crate::BitWriter0C<'a, REG, RxStw>;
+        impl<'a, REG> RxStW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Clear the successful transfer flag"]
+            #[inline(always)]
+            pub fn clear(self) -> &'a mut crate::W<REG> {
+                self.variant(RxStw::Clear)
+            }
+        }
         impl R {
             #[doc = "Bits 0:3 - Endpoint address"]
             #[inline(always)]
             pub fn ep_addr(&self) -> EpAddrR {
                 EpAddrR::new((self.bits & 0x0f) as u8)
             }
-            #[doc = "Bits 4:5 - Status bits, for transmission transfers"]
+            #[doc = "Bits 4:5 - Transmit status. Write the XOR of the current and desired states to toggle selected bits."]
             #[inline(always)]
             pub fn tx_sta(&self) -> TxStaR {
                 TxStaR::new(((self.bits >> 4) & 3) as u8)
@@ -82388,7 +83996,7 @@ pub mod usbd {
             pub fn setup(&self) -> SetupR {
                 SetupR::new(((self.bits >> 11) & 1) != 0)
             }
-            #[doc = "Bits 12:13 - Reception status bits"]
+            #[doc = "Bits 12:13 - Receive status. Write the XOR of the current and desired states to toggle selected bits."]
             #[inline(always)]
             pub fn rx_sta(&self) -> RxStaR {
                 RxStaR::new(((self.bits >> 12) & 3) as u8)
@@ -82410,7 +84018,7 @@ pub mod usbd {
             pub fn ep_addr(&mut self) -> EpAddrW<'_, Ep4csSpec> {
                 EpAddrW::new(self, 0)
             }
-            #[doc = "Bits 4:5 - Status bits, for transmission transfers"]
+            #[doc = "Bits 4:5 - Transmit status. Write the XOR of the current and desired states to toggle selected bits."]
             #[inline(always)]
             pub fn tx_sta(&mut self) -> TxStaW<'_, Ep4csSpec> {
                 TxStaW::new(self, 4)
@@ -82435,7 +84043,7 @@ pub mod usbd {
             pub fn ep_ctl(&mut self) -> EpCtlW<'_, Ep4csSpec> {
                 EpCtlW::new(self, 9)
             }
-            #[doc = "Bits 12:13 - Reception status bits"]
+            #[doc = "Bits 12:13 - Receive status. Write the XOR of the current and desired states to toggle selected bits."]
             #[inline(always)]
             pub fn rx_sta(&mut self) -> RxStaW<'_, Ep4csSpec> {
                 RxStaW::new(self, 12)
@@ -82461,6 +84069,8 @@ pub mod usbd {
         #[doc = "`write(|w| ..)` method takes [`ep4cs::W`](W) writer structure"]
         impl crate::Writable for Ep4csSpec {
             type Safety = crate::Unsafe;
+            const ZERO_TO_MODIFY_FIELDS_BITMAP: u32 = 0x8080;
+            const ONE_TO_MODIFY_FIELDS_BITMAP: u32 = 0x7070;
         }
         #[doc = "`reset()` method sets EP4CS to value 0"]
         impl crate::Resettable for Ep4csSpec {}
@@ -82478,47 +84088,367 @@ pub mod usbd {
         pub type EpAddrR = crate::FieldReader;
         #[doc = "Field `EP_ADDR` writer - Endpoint address"]
         pub type EpAddrW<'a, REG> = crate::FieldWriter<'a, REG, 4>;
-        #[doc = "Field `TX_STA` reader - Status bits, for transmission transfers"]
-        pub type TxStaR = crate::FieldReader;
-        #[doc = "Field `TX_STA` writer - Status bits, for transmission transfers"]
-        pub type TxStaW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        #[doc = "Transmit status. Write the XOR of the current and desired states to toggle selected bits.\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum TxStar {
+            #[doc = "0: Disabled"]
+            Disabled = 0,
+            #[doc = "1: Stall"]
+            Stall = 1,
+            #[doc = "2: Nak"]
+            Nak = 2,
+            #[doc = "3: Valid"]
+            Valid = 3,
+        }
+        impl From<TxStar> for u8 {
+            #[inline(always)]
+            fn from(variant: TxStar) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for TxStar {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for TxStar {}
+        #[doc = "Field `TX_STA` reader - Transmit status. Write the XOR of the current and desired states to toggle selected bits."]
+        pub type TxStaR = crate::FieldReader<TxStar>;
+        impl TxStaR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> TxStar {
+                match self.bits {
+                    0 => TxStar::Disabled,
+                    1 => TxStar::Stall,
+                    2 => TxStar::Nak,
+                    3 => TxStar::Valid,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn is_disabled(&self) -> bool {
+                *self == TxStar::Disabled
+            }
+            #[doc = "Stall"]
+            #[inline(always)]
+            pub fn is_stall(&self) -> bool {
+                *self == TxStar::Stall
+            }
+            #[doc = "Nak"]
+            #[inline(always)]
+            pub fn is_nak(&self) -> bool {
+                *self == TxStar::Nak
+            }
+            #[doc = "Valid"]
+            #[inline(always)]
+            pub fn is_valid(&self) -> bool {
+                *self == TxStar::Valid
+            }
+        }
+        #[doc = "Field `TX_STA` writer - Transmit status. Write the XOR of the current and desired states to toggle selected bits."]
+        pub type TxStaW<'a, REG> = crate::FieldWriter<'a, REG, 2, TxStar, crate::Safe>;
+        impl<'a, REG> TxStaW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn disabled(self) -> &'a mut crate::W<REG> {
+                self.variant(TxStar::Disabled)
+            }
+            #[doc = "Stall"]
+            #[inline(always)]
+            pub fn stall(self) -> &'a mut crate::W<REG> {
+                self.variant(TxStar::Stall)
+            }
+            #[doc = "Nak"]
+            #[inline(always)]
+            pub fn nak(self) -> &'a mut crate::W<REG> {
+                self.variant(TxStar::Nak)
+            }
+            #[doc = "Valid"]
+            #[inline(always)]
+            pub fn valid(self) -> &'a mut crate::W<REG> {
+                self.variant(TxStar::Valid)
+            }
+        }
         #[doc = "Field `TX_DTG` reader - Transmission Data PID Toggle"]
         pub type TxDtgR = crate::BitReader;
         #[doc = "Field `TX_DTG` writer - Transmission Data PID Toggle"]
-        pub type TxDtgW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type TxDtgW<'a, REG> = crate::BitWriter1T<'a, REG>;
+        #[doc = "Transmission Successful Transfer\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum TxStw {
+            #[doc = "0: Clear the successful transfer flag"]
+            Clear = 0,
+        }
+        impl From<TxStw> for bool {
+            #[inline(always)]
+            fn from(variant: TxStw) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `TX_ST` reader - Transmission Successful Transfer"]
-        pub type TxStR = crate::BitReader;
+        pub type TxStR = crate::BitReader<TxStw>;
+        impl TxStR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Option<TxStw> {
+                match self.bits {
+                    false => Some(TxStw::Clear),
+                    _ => None,
+                }
+            }
+            #[doc = "Clear the successful transfer flag"]
+            #[inline(always)]
+            pub fn is_clear(&self) -> bool {
+                *self == TxStw::Clear
+            }
+        }
         #[doc = "Field `TX_ST` writer - Transmission Successful Transfer"]
-        pub type TxStW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type TxStW<'a, REG> = crate::BitWriter0C<'a, REG, TxStw>;
+        impl<'a, REG> TxStW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Clear the successful transfer flag"]
+            #[inline(always)]
+            pub fn clear(self) -> &'a mut crate::W<REG> {
+                self.variant(TxStw::Clear)
+            }
+        }
         #[doc = "Field `EP_KCTL` reader - Endpoint kind control"]
         pub type EpKctlR = crate::BitReader;
         #[doc = "Field `EP_KCTL` writer - Endpoint kind control"]
         pub type EpKctlW<'a, REG> = crate::BitWriter<'a, REG>;
+        #[doc = "Endpoint type control\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum EpCtl {
+            #[doc = "0: Bulk"]
+            Bulk = 0,
+            #[doc = "1: Control"]
+            Control = 1,
+            #[doc = "2: Isochronous"]
+            Isochronous = 2,
+            #[doc = "3: Interrupt"]
+            Interrupt = 3,
+        }
+        impl From<EpCtl> for u8 {
+            #[inline(always)]
+            fn from(variant: EpCtl) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for EpCtl {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for EpCtl {}
         #[doc = "Field `EP_CTL` reader - Endpoint type control"]
-        pub type EpCtlR = crate::FieldReader;
+        pub type EpCtlR = crate::FieldReader<EpCtl>;
+        impl EpCtlR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> EpCtl {
+                match self.bits {
+                    0 => EpCtl::Bulk,
+                    1 => EpCtl::Control,
+                    2 => EpCtl::Isochronous,
+                    3 => EpCtl::Interrupt,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "Bulk"]
+            #[inline(always)]
+            pub fn is_bulk(&self) -> bool {
+                *self == EpCtl::Bulk
+            }
+            #[doc = "Control"]
+            #[inline(always)]
+            pub fn is_control(&self) -> bool {
+                *self == EpCtl::Control
+            }
+            #[doc = "Isochronous"]
+            #[inline(always)]
+            pub fn is_isochronous(&self) -> bool {
+                *self == EpCtl::Isochronous
+            }
+            #[doc = "Interrupt"]
+            #[inline(always)]
+            pub fn is_interrupt(&self) -> bool {
+                *self == EpCtl::Interrupt
+            }
+        }
         #[doc = "Field `EP_CTL` writer - Endpoint type control"]
-        pub type EpCtlW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub type EpCtlW<'a, REG> = crate::FieldWriter<'a, REG, 2, EpCtl, crate::Safe>;
+        impl<'a, REG> EpCtlW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "Bulk"]
+            #[inline(always)]
+            pub fn bulk(self) -> &'a mut crate::W<REG> {
+                self.variant(EpCtl::Bulk)
+            }
+            #[doc = "Control"]
+            #[inline(always)]
+            pub fn control(self) -> &'a mut crate::W<REG> {
+                self.variant(EpCtl::Control)
+            }
+            #[doc = "Isochronous"]
+            #[inline(always)]
+            pub fn isochronous(self) -> &'a mut crate::W<REG> {
+                self.variant(EpCtl::Isochronous)
+            }
+            #[doc = "Interrupt"]
+            #[inline(always)]
+            pub fn interrupt(self) -> &'a mut crate::W<REG> {
+                self.variant(EpCtl::Interrupt)
+            }
+        }
         #[doc = "Field `SETUP` reader - Setup transaction completed"]
         pub type SetupR = crate::BitReader;
-        #[doc = "Field `RX_STA` reader - Reception status bits"]
-        pub type RxStaR = crate::FieldReader;
-        #[doc = "Field `RX_STA` writer - Reception status bits"]
-        pub type RxStaW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        #[doc = "Receive status. Write the XOR of the current and desired states to toggle selected bits.\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum RxStar {
+            #[doc = "0: Disabled"]
+            Disabled = 0,
+            #[doc = "1: Stall"]
+            Stall = 1,
+            #[doc = "2: Nak"]
+            Nak = 2,
+            #[doc = "3: Valid"]
+            Valid = 3,
+        }
+        impl From<RxStar> for u8 {
+            #[inline(always)]
+            fn from(variant: RxStar) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for RxStar {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for RxStar {}
+        #[doc = "Field `RX_STA` reader - Receive status. Write the XOR of the current and desired states to toggle selected bits."]
+        pub type RxStaR = crate::FieldReader<RxStar>;
+        impl RxStaR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> RxStar {
+                match self.bits {
+                    0 => RxStar::Disabled,
+                    1 => RxStar::Stall,
+                    2 => RxStar::Nak,
+                    3 => RxStar::Valid,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn is_disabled(&self) -> bool {
+                *self == RxStar::Disabled
+            }
+            #[doc = "Stall"]
+            #[inline(always)]
+            pub fn is_stall(&self) -> bool {
+                *self == RxStar::Stall
+            }
+            #[doc = "Nak"]
+            #[inline(always)]
+            pub fn is_nak(&self) -> bool {
+                *self == RxStar::Nak
+            }
+            #[doc = "Valid"]
+            #[inline(always)]
+            pub fn is_valid(&self) -> bool {
+                *self == RxStar::Valid
+            }
+        }
+        #[doc = "Field `RX_STA` writer - Receive status. Write the XOR of the current and desired states to toggle selected bits."]
+        pub type RxStaW<'a, REG> = crate::FieldWriter<'a, REG, 2, RxStar, crate::Safe>;
+        impl<'a, REG> RxStaW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn disabled(self) -> &'a mut crate::W<REG> {
+                self.variant(RxStar::Disabled)
+            }
+            #[doc = "Stall"]
+            #[inline(always)]
+            pub fn stall(self) -> &'a mut crate::W<REG> {
+                self.variant(RxStar::Stall)
+            }
+            #[doc = "Nak"]
+            #[inline(always)]
+            pub fn nak(self) -> &'a mut crate::W<REG> {
+                self.variant(RxStar::Nak)
+            }
+            #[doc = "Valid"]
+            #[inline(always)]
+            pub fn valid(self) -> &'a mut crate::W<REG> {
+                self.variant(RxStar::Valid)
+            }
+        }
         #[doc = "Field `RX_DTG` reader - Reception Data PID Toggle"]
         pub type RxDtgR = crate::BitReader;
         #[doc = "Field `RX_DTG` writer - Reception Data PID Toggle"]
-        pub type RxDtgW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type RxDtgW<'a, REG> = crate::BitWriter1T<'a, REG>;
+        #[doc = "Reception Successful Transferred\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum RxStw {
+            #[doc = "0: Clear the successful transfer flag"]
+            Clear = 0,
+        }
+        impl From<RxStw> for bool {
+            #[inline(always)]
+            fn from(variant: RxStw) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `RX_ST` reader - Reception Successful Transferred"]
-        pub type RxStR = crate::BitReader;
+        pub type RxStR = crate::BitReader<RxStw>;
+        impl RxStR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Option<RxStw> {
+                match self.bits {
+                    false => Some(RxStw::Clear),
+                    _ => None,
+                }
+            }
+            #[doc = "Clear the successful transfer flag"]
+            #[inline(always)]
+            pub fn is_clear(&self) -> bool {
+                *self == RxStw::Clear
+            }
+        }
         #[doc = "Field `RX_ST` writer - Reception Successful Transferred"]
-        pub type RxStW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type RxStW<'a, REG> = crate::BitWriter0C<'a, REG, RxStw>;
+        impl<'a, REG> RxStW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Clear the successful transfer flag"]
+            #[inline(always)]
+            pub fn clear(self) -> &'a mut crate::W<REG> {
+                self.variant(RxStw::Clear)
+            }
+        }
         impl R {
             #[doc = "Bits 0:3 - Endpoint address"]
             #[inline(always)]
             pub fn ep_addr(&self) -> EpAddrR {
                 EpAddrR::new((self.bits & 0x0f) as u8)
             }
-            #[doc = "Bits 4:5 - Status bits, for transmission transfers"]
+            #[doc = "Bits 4:5 - Transmit status. Write the XOR of the current and desired states to toggle selected bits."]
             #[inline(always)]
             pub fn tx_sta(&self) -> TxStaR {
                 TxStaR::new(((self.bits >> 4) & 3) as u8)
@@ -82548,7 +84478,7 @@ pub mod usbd {
             pub fn setup(&self) -> SetupR {
                 SetupR::new(((self.bits >> 11) & 1) != 0)
             }
-            #[doc = "Bits 12:13 - Reception status bits"]
+            #[doc = "Bits 12:13 - Receive status. Write the XOR of the current and desired states to toggle selected bits."]
             #[inline(always)]
             pub fn rx_sta(&self) -> RxStaR {
                 RxStaR::new(((self.bits >> 12) & 3) as u8)
@@ -82570,7 +84500,7 @@ pub mod usbd {
             pub fn ep_addr(&mut self) -> EpAddrW<'_, Ep5csSpec> {
                 EpAddrW::new(self, 0)
             }
-            #[doc = "Bits 4:5 - Status bits, for transmission transfers"]
+            #[doc = "Bits 4:5 - Transmit status. Write the XOR of the current and desired states to toggle selected bits."]
             #[inline(always)]
             pub fn tx_sta(&mut self) -> TxStaW<'_, Ep5csSpec> {
                 TxStaW::new(self, 4)
@@ -82595,7 +84525,7 @@ pub mod usbd {
             pub fn ep_ctl(&mut self) -> EpCtlW<'_, Ep5csSpec> {
                 EpCtlW::new(self, 9)
             }
-            #[doc = "Bits 12:13 - Reception status bits"]
+            #[doc = "Bits 12:13 - Receive status. Write the XOR of the current and desired states to toggle selected bits."]
             #[inline(always)]
             pub fn rx_sta(&mut self) -> RxStaW<'_, Ep5csSpec> {
                 RxStaW::new(self, 12)
@@ -82621,6 +84551,8 @@ pub mod usbd {
         #[doc = "`write(|w| ..)` method takes [`ep5cs::W`](W) writer structure"]
         impl crate::Writable for Ep5csSpec {
             type Safety = crate::Unsafe;
+            const ZERO_TO_MODIFY_FIELDS_BITMAP: u32 = 0x8080;
+            const ONE_TO_MODIFY_FIELDS_BITMAP: u32 = 0x7070;
         }
         #[doc = "`reset()` method sets EP5CS to value 0"]
         impl crate::Resettable for Ep5csSpec {}
@@ -82638,47 +84570,367 @@ pub mod usbd {
         pub type EpAddrR = crate::FieldReader;
         #[doc = "Field `EP_ADDR` writer - Endpoint address"]
         pub type EpAddrW<'a, REG> = crate::FieldWriter<'a, REG, 4>;
-        #[doc = "Field `TX_STA` reader - Status bits, for transmission transfers"]
-        pub type TxStaR = crate::FieldReader;
-        #[doc = "Field `TX_STA` writer - Status bits, for transmission transfers"]
-        pub type TxStaW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        #[doc = "Transmit status. Write the XOR of the current and desired states to toggle selected bits.\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum TxStar {
+            #[doc = "0: Disabled"]
+            Disabled = 0,
+            #[doc = "1: Stall"]
+            Stall = 1,
+            #[doc = "2: Nak"]
+            Nak = 2,
+            #[doc = "3: Valid"]
+            Valid = 3,
+        }
+        impl From<TxStar> for u8 {
+            #[inline(always)]
+            fn from(variant: TxStar) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for TxStar {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for TxStar {}
+        #[doc = "Field `TX_STA` reader - Transmit status. Write the XOR of the current and desired states to toggle selected bits."]
+        pub type TxStaR = crate::FieldReader<TxStar>;
+        impl TxStaR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> TxStar {
+                match self.bits {
+                    0 => TxStar::Disabled,
+                    1 => TxStar::Stall,
+                    2 => TxStar::Nak,
+                    3 => TxStar::Valid,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn is_disabled(&self) -> bool {
+                *self == TxStar::Disabled
+            }
+            #[doc = "Stall"]
+            #[inline(always)]
+            pub fn is_stall(&self) -> bool {
+                *self == TxStar::Stall
+            }
+            #[doc = "Nak"]
+            #[inline(always)]
+            pub fn is_nak(&self) -> bool {
+                *self == TxStar::Nak
+            }
+            #[doc = "Valid"]
+            #[inline(always)]
+            pub fn is_valid(&self) -> bool {
+                *self == TxStar::Valid
+            }
+        }
+        #[doc = "Field `TX_STA` writer - Transmit status. Write the XOR of the current and desired states to toggle selected bits."]
+        pub type TxStaW<'a, REG> = crate::FieldWriter<'a, REG, 2, TxStar, crate::Safe>;
+        impl<'a, REG> TxStaW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn disabled(self) -> &'a mut crate::W<REG> {
+                self.variant(TxStar::Disabled)
+            }
+            #[doc = "Stall"]
+            #[inline(always)]
+            pub fn stall(self) -> &'a mut crate::W<REG> {
+                self.variant(TxStar::Stall)
+            }
+            #[doc = "Nak"]
+            #[inline(always)]
+            pub fn nak(self) -> &'a mut crate::W<REG> {
+                self.variant(TxStar::Nak)
+            }
+            #[doc = "Valid"]
+            #[inline(always)]
+            pub fn valid(self) -> &'a mut crate::W<REG> {
+                self.variant(TxStar::Valid)
+            }
+        }
         #[doc = "Field `TX_DTG` reader - Transmission Data PID Toggle"]
         pub type TxDtgR = crate::BitReader;
         #[doc = "Field `TX_DTG` writer - Transmission Data PID Toggle"]
-        pub type TxDtgW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type TxDtgW<'a, REG> = crate::BitWriter1T<'a, REG>;
+        #[doc = "Transmission Successful Transfer\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum TxStw {
+            #[doc = "0: Clear the successful transfer flag"]
+            Clear = 0,
+        }
+        impl From<TxStw> for bool {
+            #[inline(always)]
+            fn from(variant: TxStw) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `TX_ST` reader - Transmission Successful Transfer"]
-        pub type TxStR = crate::BitReader;
+        pub type TxStR = crate::BitReader<TxStw>;
+        impl TxStR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Option<TxStw> {
+                match self.bits {
+                    false => Some(TxStw::Clear),
+                    _ => None,
+                }
+            }
+            #[doc = "Clear the successful transfer flag"]
+            #[inline(always)]
+            pub fn is_clear(&self) -> bool {
+                *self == TxStw::Clear
+            }
+        }
         #[doc = "Field `TX_ST` writer - Transmission Successful Transfer"]
-        pub type TxStW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type TxStW<'a, REG> = crate::BitWriter0C<'a, REG, TxStw>;
+        impl<'a, REG> TxStW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Clear the successful transfer flag"]
+            #[inline(always)]
+            pub fn clear(self) -> &'a mut crate::W<REG> {
+                self.variant(TxStw::Clear)
+            }
+        }
         #[doc = "Field `EP_KCTL` reader - Endpoint kind control"]
         pub type EpKctlR = crate::BitReader;
         #[doc = "Field `EP_KCTL` writer - Endpoint kind control"]
         pub type EpKctlW<'a, REG> = crate::BitWriter<'a, REG>;
+        #[doc = "Endpoint type control\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum EpCtl {
+            #[doc = "0: Bulk"]
+            Bulk = 0,
+            #[doc = "1: Control"]
+            Control = 1,
+            #[doc = "2: Isochronous"]
+            Isochronous = 2,
+            #[doc = "3: Interrupt"]
+            Interrupt = 3,
+        }
+        impl From<EpCtl> for u8 {
+            #[inline(always)]
+            fn from(variant: EpCtl) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for EpCtl {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for EpCtl {}
         #[doc = "Field `EP_CTL` reader - Endpoint type control"]
-        pub type EpCtlR = crate::FieldReader;
+        pub type EpCtlR = crate::FieldReader<EpCtl>;
+        impl EpCtlR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> EpCtl {
+                match self.bits {
+                    0 => EpCtl::Bulk,
+                    1 => EpCtl::Control,
+                    2 => EpCtl::Isochronous,
+                    3 => EpCtl::Interrupt,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "Bulk"]
+            #[inline(always)]
+            pub fn is_bulk(&self) -> bool {
+                *self == EpCtl::Bulk
+            }
+            #[doc = "Control"]
+            #[inline(always)]
+            pub fn is_control(&self) -> bool {
+                *self == EpCtl::Control
+            }
+            #[doc = "Isochronous"]
+            #[inline(always)]
+            pub fn is_isochronous(&self) -> bool {
+                *self == EpCtl::Isochronous
+            }
+            #[doc = "Interrupt"]
+            #[inline(always)]
+            pub fn is_interrupt(&self) -> bool {
+                *self == EpCtl::Interrupt
+            }
+        }
         #[doc = "Field `EP_CTL` writer - Endpoint type control"]
-        pub type EpCtlW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub type EpCtlW<'a, REG> = crate::FieldWriter<'a, REG, 2, EpCtl, crate::Safe>;
+        impl<'a, REG> EpCtlW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "Bulk"]
+            #[inline(always)]
+            pub fn bulk(self) -> &'a mut crate::W<REG> {
+                self.variant(EpCtl::Bulk)
+            }
+            #[doc = "Control"]
+            #[inline(always)]
+            pub fn control(self) -> &'a mut crate::W<REG> {
+                self.variant(EpCtl::Control)
+            }
+            #[doc = "Isochronous"]
+            #[inline(always)]
+            pub fn isochronous(self) -> &'a mut crate::W<REG> {
+                self.variant(EpCtl::Isochronous)
+            }
+            #[doc = "Interrupt"]
+            #[inline(always)]
+            pub fn interrupt(self) -> &'a mut crate::W<REG> {
+                self.variant(EpCtl::Interrupt)
+            }
+        }
         #[doc = "Field `SETUP` reader - Setup transaction completed"]
         pub type SetupR = crate::BitReader;
-        #[doc = "Field `RX_STA` reader - Reception status bits"]
-        pub type RxStaR = crate::FieldReader;
-        #[doc = "Field `RX_STA` writer - Reception status bits"]
-        pub type RxStaW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        #[doc = "Receive status. Write the XOR of the current and desired states to toggle selected bits.\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum RxStar {
+            #[doc = "0: Disabled"]
+            Disabled = 0,
+            #[doc = "1: Stall"]
+            Stall = 1,
+            #[doc = "2: Nak"]
+            Nak = 2,
+            #[doc = "3: Valid"]
+            Valid = 3,
+        }
+        impl From<RxStar> for u8 {
+            #[inline(always)]
+            fn from(variant: RxStar) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for RxStar {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for RxStar {}
+        #[doc = "Field `RX_STA` reader - Receive status. Write the XOR of the current and desired states to toggle selected bits."]
+        pub type RxStaR = crate::FieldReader<RxStar>;
+        impl RxStaR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> RxStar {
+                match self.bits {
+                    0 => RxStar::Disabled,
+                    1 => RxStar::Stall,
+                    2 => RxStar::Nak,
+                    3 => RxStar::Valid,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn is_disabled(&self) -> bool {
+                *self == RxStar::Disabled
+            }
+            #[doc = "Stall"]
+            #[inline(always)]
+            pub fn is_stall(&self) -> bool {
+                *self == RxStar::Stall
+            }
+            #[doc = "Nak"]
+            #[inline(always)]
+            pub fn is_nak(&self) -> bool {
+                *self == RxStar::Nak
+            }
+            #[doc = "Valid"]
+            #[inline(always)]
+            pub fn is_valid(&self) -> bool {
+                *self == RxStar::Valid
+            }
+        }
+        #[doc = "Field `RX_STA` writer - Receive status. Write the XOR of the current and desired states to toggle selected bits."]
+        pub type RxStaW<'a, REG> = crate::FieldWriter<'a, REG, 2, RxStar, crate::Safe>;
+        impl<'a, REG> RxStaW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn disabled(self) -> &'a mut crate::W<REG> {
+                self.variant(RxStar::Disabled)
+            }
+            #[doc = "Stall"]
+            #[inline(always)]
+            pub fn stall(self) -> &'a mut crate::W<REG> {
+                self.variant(RxStar::Stall)
+            }
+            #[doc = "Nak"]
+            #[inline(always)]
+            pub fn nak(self) -> &'a mut crate::W<REG> {
+                self.variant(RxStar::Nak)
+            }
+            #[doc = "Valid"]
+            #[inline(always)]
+            pub fn valid(self) -> &'a mut crate::W<REG> {
+                self.variant(RxStar::Valid)
+            }
+        }
         #[doc = "Field `RX_DTG` reader - Reception Data PID Toggle"]
         pub type RxDtgR = crate::BitReader;
         #[doc = "Field `RX_DTG` writer - Reception Data PID Toggle"]
-        pub type RxDtgW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type RxDtgW<'a, REG> = crate::BitWriter1T<'a, REG>;
+        #[doc = "Reception Successful Transferred\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum RxStw {
+            #[doc = "0: Clear the successful transfer flag"]
+            Clear = 0,
+        }
+        impl From<RxStw> for bool {
+            #[inline(always)]
+            fn from(variant: RxStw) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `RX_ST` reader - Reception Successful Transferred"]
-        pub type RxStR = crate::BitReader;
+        pub type RxStR = crate::BitReader<RxStw>;
+        impl RxStR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Option<RxStw> {
+                match self.bits {
+                    false => Some(RxStw::Clear),
+                    _ => None,
+                }
+            }
+            #[doc = "Clear the successful transfer flag"]
+            #[inline(always)]
+            pub fn is_clear(&self) -> bool {
+                *self == RxStw::Clear
+            }
+        }
         #[doc = "Field `RX_ST` writer - Reception Successful Transferred"]
-        pub type RxStW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type RxStW<'a, REG> = crate::BitWriter0C<'a, REG, RxStw>;
+        impl<'a, REG> RxStW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Clear the successful transfer flag"]
+            #[inline(always)]
+            pub fn clear(self) -> &'a mut crate::W<REG> {
+                self.variant(RxStw::Clear)
+            }
+        }
         impl R {
             #[doc = "Bits 0:3 - Endpoint address"]
             #[inline(always)]
             pub fn ep_addr(&self) -> EpAddrR {
                 EpAddrR::new((self.bits & 0x0f) as u8)
             }
-            #[doc = "Bits 4:5 - Status bits, for transmission transfers"]
+            #[doc = "Bits 4:5 - Transmit status. Write the XOR of the current and desired states to toggle selected bits."]
             #[inline(always)]
             pub fn tx_sta(&self) -> TxStaR {
                 TxStaR::new(((self.bits >> 4) & 3) as u8)
@@ -82708,7 +84960,7 @@ pub mod usbd {
             pub fn setup(&self) -> SetupR {
                 SetupR::new(((self.bits >> 11) & 1) != 0)
             }
-            #[doc = "Bits 12:13 - Reception status bits"]
+            #[doc = "Bits 12:13 - Receive status. Write the XOR of the current and desired states to toggle selected bits."]
             #[inline(always)]
             pub fn rx_sta(&self) -> RxStaR {
                 RxStaR::new(((self.bits >> 12) & 3) as u8)
@@ -82730,7 +84982,7 @@ pub mod usbd {
             pub fn ep_addr(&mut self) -> EpAddrW<'_, Ep6csSpec> {
                 EpAddrW::new(self, 0)
             }
-            #[doc = "Bits 4:5 - Status bits, for transmission transfers"]
+            #[doc = "Bits 4:5 - Transmit status. Write the XOR of the current and desired states to toggle selected bits."]
             #[inline(always)]
             pub fn tx_sta(&mut self) -> TxStaW<'_, Ep6csSpec> {
                 TxStaW::new(self, 4)
@@ -82755,7 +85007,7 @@ pub mod usbd {
             pub fn ep_ctl(&mut self) -> EpCtlW<'_, Ep6csSpec> {
                 EpCtlW::new(self, 9)
             }
-            #[doc = "Bits 12:13 - Reception status bits"]
+            #[doc = "Bits 12:13 - Receive status. Write the XOR of the current and desired states to toggle selected bits."]
             #[inline(always)]
             pub fn rx_sta(&mut self) -> RxStaW<'_, Ep6csSpec> {
                 RxStaW::new(self, 12)
@@ -82781,6 +85033,8 @@ pub mod usbd {
         #[doc = "`write(|w| ..)` method takes [`ep6cs::W`](W) writer structure"]
         impl crate::Writable for Ep6csSpec {
             type Safety = crate::Unsafe;
+            const ZERO_TO_MODIFY_FIELDS_BITMAP: u32 = 0x8080;
+            const ONE_TO_MODIFY_FIELDS_BITMAP: u32 = 0x7070;
         }
         #[doc = "`reset()` method sets EP6CS to value 0"]
         impl crate::Resettable for Ep6csSpec {}
@@ -82798,47 +85052,367 @@ pub mod usbd {
         pub type EpAddrR = crate::FieldReader;
         #[doc = "Field `EP_ADDR` writer - Endpoint address"]
         pub type EpAddrW<'a, REG> = crate::FieldWriter<'a, REG, 4>;
-        #[doc = "Field `TX_STA` reader - Status bits, for transmission transfers"]
-        pub type TxStaR = crate::FieldReader;
-        #[doc = "Field `TX_STA` writer - Status bits, for transmission transfers"]
-        pub type TxStaW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        #[doc = "Transmit status. Write the XOR of the current and desired states to toggle selected bits.\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum TxStar {
+            #[doc = "0: Disabled"]
+            Disabled = 0,
+            #[doc = "1: Stall"]
+            Stall = 1,
+            #[doc = "2: Nak"]
+            Nak = 2,
+            #[doc = "3: Valid"]
+            Valid = 3,
+        }
+        impl From<TxStar> for u8 {
+            #[inline(always)]
+            fn from(variant: TxStar) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for TxStar {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for TxStar {}
+        #[doc = "Field `TX_STA` reader - Transmit status. Write the XOR of the current and desired states to toggle selected bits."]
+        pub type TxStaR = crate::FieldReader<TxStar>;
+        impl TxStaR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> TxStar {
+                match self.bits {
+                    0 => TxStar::Disabled,
+                    1 => TxStar::Stall,
+                    2 => TxStar::Nak,
+                    3 => TxStar::Valid,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn is_disabled(&self) -> bool {
+                *self == TxStar::Disabled
+            }
+            #[doc = "Stall"]
+            #[inline(always)]
+            pub fn is_stall(&self) -> bool {
+                *self == TxStar::Stall
+            }
+            #[doc = "Nak"]
+            #[inline(always)]
+            pub fn is_nak(&self) -> bool {
+                *self == TxStar::Nak
+            }
+            #[doc = "Valid"]
+            #[inline(always)]
+            pub fn is_valid(&self) -> bool {
+                *self == TxStar::Valid
+            }
+        }
+        #[doc = "Field `TX_STA` writer - Transmit status. Write the XOR of the current and desired states to toggle selected bits."]
+        pub type TxStaW<'a, REG> = crate::FieldWriter<'a, REG, 2, TxStar, crate::Safe>;
+        impl<'a, REG> TxStaW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn disabled(self) -> &'a mut crate::W<REG> {
+                self.variant(TxStar::Disabled)
+            }
+            #[doc = "Stall"]
+            #[inline(always)]
+            pub fn stall(self) -> &'a mut crate::W<REG> {
+                self.variant(TxStar::Stall)
+            }
+            #[doc = "Nak"]
+            #[inline(always)]
+            pub fn nak(self) -> &'a mut crate::W<REG> {
+                self.variant(TxStar::Nak)
+            }
+            #[doc = "Valid"]
+            #[inline(always)]
+            pub fn valid(self) -> &'a mut crate::W<REG> {
+                self.variant(TxStar::Valid)
+            }
+        }
         #[doc = "Field `TX_DTG` reader - Transmission Data PID Toggle"]
         pub type TxDtgR = crate::BitReader;
         #[doc = "Field `TX_DTG` writer - Transmission Data PID Toggle"]
-        pub type TxDtgW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type TxDtgW<'a, REG> = crate::BitWriter1T<'a, REG>;
+        #[doc = "Transmission Successful Transfer\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum TxStw {
+            #[doc = "0: Clear the successful transfer flag"]
+            Clear = 0,
+        }
+        impl From<TxStw> for bool {
+            #[inline(always)]
+            fn from(variant: TxStw) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `TX_ST` reader - Transmission Successful Transfer"]
-        pub type TxStR = crate::BitReader;
+        pub type TxStR = crate::BitReader<TxStw>;
+        impl TxStR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Option<TxStw> {
+                match self.bits {
+                    false => Some(TxStw::Clear),
+                    _ => None,
+                }
+            }
+            #[doc = "Clear the successful transfer flag"]
+            #[inline(always)]
+            pub fn is_clear(&self) -> bool {
+                *self == TxStw::Clear
+            }
+        }
         #[doc = "Field `TX_ST` writer - Transmission Successful Transfer"]
-        pub type TxStW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type TxStW<'a, REG> = crate::BitWriter0C<'a, REG, TxStw>;
+        impl<'a, REG> TxStW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Clear the successful transfer flag"]
+            #[inline(always)]
+            pub fn clear(self) -> &'a mut crate::W<REG> {
+                self.variant(TxStw::Clear)
+            }
+        }
         #[doc = "Field `EP_KCTL` reader - Endpoint kind control"]
         pub type EpKctlR = crate::BitReader;
         #[doc = "Field `EP_KCTL` writer - Endpoint kind control"]
         pub type EpKctlW<'a, REG> = crate::BitWriter<'a, REG>;
+        #[doc = "Endpoint type control\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum EpCtl {
+            #[doc = "0: Bulk"]
+            Bulk = 0,
+            #[doc = "1: Control"]
+            Control = 1,
+            #[doc = "2: Isochronous"]
+            Isochronous = 2,
+            #[doc = "3: Interrupt"]
+            Interrupt = 3,
+        }
+        impl From<EpCtl> for u8 {
+            #[inline(always)]
+            fn from(variant: EpCtl) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for EpCtl {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for EpCtl {}
         #[doc = "Field `EP_CTL` reader - Endpoint type control"]
-        pub type EpCtlR = crate::FieldReader;
+        pub type EpCtlR = crate::FieldReader<EpCtl>;
+        impl EpCtlR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> EpCtl {
+                match self.bits {
+                    0 => EpCtl::Bulk,
+                    1 => EpCtl::Control,
+                    2 => EpCtl::Isochronous,
+                    3 => EpCtl::Interrupt,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "Bulk"]
+            #[inline(always)]
+            pub fn is_bulk(&self) -> bool {
+                *self == EpCtl::Bulk
+            }
+            #[doc = "Control"]
+            #[inline(always)]
+            pub fn is_control(&self) -> bool {
+                *self == EpCtl::Control
+            }
+            #[doc = "Isochronous"]
+            #[inline(always)]
+            pub fn is_isochronous(&self) -> bool {
+                *self == EpCtl::Isochronous
+            }
+            #[doc = "Interrupt"]
+            #[inline(always)]
+            pub fn is_interrupt(&self) -> bool {
+                *self == EpCtl::Interrupt
+            }
+        }
         #[doc = "Field `EP_CTL` writer - Endpoint type control"]
-        pub type EpCtlW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub type EpCtlW<'a, REG> = crate::FieldWriter<'a, REG, 2, EpCtl, crate::Safe>;
+        impl<'a, REG> EpCtlW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "Bulk"]
+            #[inline(always)]
+            pub fn bulk(self) -> &'a mut crate::W<REG> {
+                self.variant(EpCtl::Bulk)
+            }
+            #[doc = "Control"]
+            #[inline(always)]
+            pub fn control(self) -> &'a mut crate::W<REG> {
+                self.variant(EpCtl::Control)
+            }
+            #[doc = "Isochronous"]
+            #[inline(always)]
+            pub fn isochronous(self) -> &'a mut crate::W<REG> {
+                self.variant(EpCtl::Isochronous)
+            }
+            #[doc = "Interrupt"]
+            #[inline(always)]
+            pub fn interrupt(self) -> &'a mut crate::W<REG> {
+                self.variant(EpCtl::Interrupt)
+            }
+        }
         #[doc = "Field `SETUP` reader - Setup transaction completed"]
         pub type SetupR = crate::BitReader;
-        #[doc = "Field `RX_STA` reader - Reception status bits"]
-        pub type RxStaR = crate::FieldReader;
-        #[doc = "Field `RX_STA` writer - Reception status bits"]
-        pub type RxStaW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        #[doc = "Receive status. Write the XOR of the current and desired states to toggle selected bits.\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum RxStar {
+            #[doc = "0: Disabled"]
+            Disabled = 0,
+            #[doc = "1: Stall"]
+            Stall = 1,
+            #[doc = "2: Nak"]
+            Nak = 2,
+            #[doc = "3: Valid"]
+            Valid = 3,
+        }
+        impl From<RxStar> for u8 {
+            #[inline(always)]
+            fn from(variant: RxStar) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for RxStar {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for RxStar {}
+        #[doc = "Field `RX_STA` reader - Receive status. Write the XOR of the current and desired states to toggle selected bits."]
+        pub type RxStaR = crate::FieldReader<RxStar>;
+        impl RxStaR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> RxStar {
+                match self.bits {
+                    0 => RxStar::Disabled,
+                    1 => RxStar::Stall,
+                    2 => RxStar::Nak,
+                    3 => RxStar::Valid,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn is_disabled(&self) -> bool {
+                *self == RxStar::Disabled
+            }
+            #[doc = "Stall"]
+            #[inline(always)]
+            pub fn is_stall(&self) -> bool {
+                *self == RxStar::Stall
+            }
+            #[doc = "Nak"]
+            #[inline(always)]
+            pub fn is_nak(&self) -> bool {
+                *self == RxStar::Nak
+            }
+            #[doc = "Valid"]
+            #[inline(always)]
+            pub fn is_valid(&self) -> bool {
+                *self == RxStar::Valid
+            }
+        }
+        #[doc = "Field `RX_STA` writer - Receive status. Write the XOR of the current and desired states to toggle selected bits."]
+        pub type RxStaW<'a, REG> = crate::FieldWriter<'a, REG, 2, RxStar, crate::Safe>;
+        impl<'a, REG> RxStaW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn disabled(self) -> &'a mut crate::W<REG> {
+                self.variant(RxStar::Disabled)
+            }
+            #[doc = "Stall"]
+            #[inline(always)]
+            pub fn stall(self) -> &'a mut crate::W<REG> {
+                self.variant(RxStar::Stall)
+            }
+            #[doc = "Nak"]
+            #[inline(always)]
+            pub fn nak(self) -> &'a mut crate::W<REG> {
+                self.variant(RxStar::Nak)
+            }
+            #[doc = "Valid"]
+            #[inline(always)]
+            pub fn valid(self) -> &'a mut crate::W<REG> {
+                self.variant(RxStar::Valid)
+            }
+        }
         #[doc = "Field `RX_DTG` reader - Reception Data PID Toggle"]
         pub type RxDtgR = crate::BitReader;
         #[doc = "Field `RX_DTG` writer - Reception Data PID Toggle"]
-        pub type RxDtgW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type RxDtgW<'a, REG> = crate::BitWriter1T<'a, REG>;
+        #[doc = "Reception Successful Transferred\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum RxStw {
+            #[doc = "0: Clear the successful transfer flag"]
+            Clear = 0,
+        }
+        impl From<RxStw> for bool {
+            #[inline(always)]
+            fn from(variant: RxStw) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `RX_ST` reader - Reception Successful Transferred"]
-        pub type RxStR = crate::BitReader;
+        pub type RxStR = crate::BitReader<RxStw>;
+        impl RxStR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Option<RxStw> {
+                match self.bits {
+                    false => Some(RxStw::Clear),
+                    _ => None,
+                }
+            }
+            #[doc = "Clear the successful transfer flag"]
+            #[inline(always)]
+            pub fn is_clear(&self) -> bool {
+                *self == RxStw::Clear
+            }
+        }
         #[doc = "Field `RX_ST` writer - Reception Successful Transferred"]
-        pub type RxStW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type RxStW<'a, REG> = crate::BitWriter0C<'a, REG, RxStw>;
+        impl<'a, REG> RxStW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Clear the successful transfer flag"]
+            #[inline(always)]
+            pub fn clear(self) -> &'a mut crate::W<REG> {
+                self.variant(RxStw::Clear)
+            }
+        }
         impl R {
             #[doc = "Bits 0:3 - Endpoint address"]
             #[inline(always)]
             pub fn ep_addr(&self) -> EpAddrR {
                 EpAddrR::new((self.bits & 0x0f) as u8)
             }
-            #[doc = "Bits 4:5 - Status bits, for transmission transfers"]
+            #[doc = "Bits 4:5 - Transmit status. Write the XOR of the current and desired states to toggle selected bits."]
             #[inline(always)]
             pub fn tx_sta(&self) -> TxStaR {
                 TxStaR::new(((self.bits >> 4) & 3) as u8)
@@ -82868,7 +85442,7 @@ pub mod usbd {
             pub fn setup(&self) -> SetupR {
                 SetupR::new(((self.bits >> 11) & 1) != 0)
             }
-            #[doc = "Bits 12:13 - Reception status bits"]
+            #[doc = "Bits 12:13 - Receive status. Write the XOR of the current and desired states to toggle selected bits."]
             #[inline(always)]
             pub fn rx_sta(&self) -> RxStaR {
                 RxStaR::new(((self.bits >> 12) & 3) as u8)
@@ -82890,7 +85464,7 @@ pub mod usbd {
             pub fn ep_addr(&mut self) -> EpAddrW<'_, Ep7csSpec> {
                 EpAddrW::new(self, 0)
             }
-            #[doc = "Bits 4:5 - Status bits, for transmission transfers"]
+            #[doc = "Bits 4:5 - Transmit status. Write the XOR of the current and desired states to toggle selected bits."]
             #[inline(always)]
             pub fn tx_sta(&mut self) -> TxStaW<'_, Ep7csSpec> {
                 TxStaW::new(self, 4)
@@ -82915,7 +85489,7 @@ pub mod usbd {
             pub fn ep_ctl(&mut self) -> EpCtlW<'_, Ep7csSpec> {
                 EpCtlW::new(self, 9)
             }
-            #[doc = "Bits 12:13 - Reception status bits"]
+            #[doc = "Bits 12:13 - Receive status. Write the XOR of the current and desired states to toggle selected bits."]
             #[inline(always)]
             pub fn rx_sta(&mut self) -> RxStaW<'_, Ep7csSpec> {
                 RxStaW::new(self, 12)
@@ -82941,6 +85515,8 @@ pub mod usbd {
         #[doc = "`write(|w| ..)` method takes [`ep7cs::W`](W) writer structure"]
         impl crate::Writable for Ep7csSpec {
             type Safety = crate::Unsafe;
+            const ZERO_TO_MODIFY_FIELDS_BITMAP: u32 = 0x8080;
+            const ONE_TO_MODIFY_FIELDS_BITMAP: u32 = 0x7070;
         }
         #[doc = "`reset()` method sets EP7CS to value 0"]
         impl crate::Resettable for Ep7csSpec {}

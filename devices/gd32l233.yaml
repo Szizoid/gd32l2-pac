@@ -34,6 +34,7 @@ _include:
   - ../peripherals/usart/events.yaml
   - ../peripherals/usart/usart_controls.yaml
   - ../peripherals/usbd/control.yaml
+  - ../peripherals/usbd/endpoints.yaml
   - ../peripherals/vref/vref.yaml
   - ../peripherals/wwdgt/wwdgt.yaml
   - gd32l233/interrupts.yaml
