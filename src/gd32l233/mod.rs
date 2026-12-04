@@ -82978,42 +82978,483 @@ pub mod usbd {
         pub type L1rsreqR = crate::BitReader;
         #[doc = "Field `L1RSREQ` writer - LPM L1 resume request"]
         pub type L1rsreqW<'a, REG> = crate::BitWriter<'a, REG>;
+        #[doc = "LPM L1 state request interrupt enable\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum L1reqie {
+            #[doc = "0: Disabled"]
+            Disabled = 0,
+            #[doc = "1: Enabled"]
+            Enabled = 1,
+        }
+        impl From<L1reqie> for bool {
+            #[inline(always)]
+            fn from(variant: L1reqie) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `L1REQIE` reader - LPM L1 state request interrupt enable"]
-        pub type L1reqieR = crate::BitReader;
+        pub type L1reqieR = crate::BitReader<L1reqie>;
+        impl L1reqieR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> L1reqie {
+                match self.bits {
+                    false => L1reqie::Disabled,
+                    true => L1reqie::Enabled,
+                }
+            }
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn is_disabled(&self) -> bool {
+                *self == L1reqie::Disabled
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn is_enabled(&self) -> bool {
+                *self == L1reqie::Enabled
+            }
+        }
         #[doc = "Field `L1REQIE` writer - LPM L1 state request interrupt enable"]
-        pub type L1reqieW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type L1reqieW<'a, REG> = crate::BitWriter<'a, REG, L1reqie>;
+        impl<'a, REG> L1reqieW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn disabled(self) -> &'a mut crate::W<REG> {
+                self.variant(L1reqie::Disabled)
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn enabled(self) -> &'a mut crate::W<REG> {
+                self.variant(L1reqie::Enabled)
+            }
+        }
+        #[doc = "Expected start of frame interrupt enable\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Esofie {
+            #[doc = "0: Disabled"]
+            Disabled = 0,
+            #[doc = "1: Enabled"]
+            Enabled = 1,
+        }
+        impl From<Esofie> for bool {
+            #[inline(always)]
+            fn from(variant: Esofie) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `ESOFIE` reader - Expected start of frame interrupt enable"]
-        pub type EsofieR = crate::BitReader;
+        pub type EsofieR = crate::BitReader<Esofie>;
+        impl EsofieR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Esofie {
+                match self.bits {
+                    false => Esofie::Disabled,
+                    true => Esofie::Enabled,
+                }
+            }
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn is_disabled(&self) -> bool {
+                *self == Esofie::Disabled
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn is_enabled(&self) -> bool {
+                *self == Esofie::Enabled
+            }
+        }
         #[doc = "Field `ESOFIE` writer - Expected start of frame interrupt enable"]
-        pub type EsofieW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type EsofieW<'a, REG> = crate::BitWriter<'a, REG, Esofie>;
+        impl<'a, REG> EsofieW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn disabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Esofie::Disabled)
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn enabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Esofie::Enabled)
+            }
+        }
+        #[doc = "Start of frame interrupt enable\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Sofie {
+            #[doc = "0: Disabled"]
+            Disabled = 0,
+            #[doc = "1: Enabled"]
+            Enabled = 1,
+        }
+        impl From<Sofie> for bool {
+            #[inline(always)]
+            fn from(variant: Sofie) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `SOFIE` reader - Start of frame interrupt enable"]
-        pub type SofieR = crate::BitReader;
+        pub type SofieR = crate::BitReader<Sofie>;
+        impl SofieR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Sofie {
+                match self.bits {
+                    false => Sofie::Disabled,
+                    true => Sofie::Enabled,
+                }
+            }
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn is_disabled(&self) -> bool {
+                *self == Sofie::Disabled
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn is_enabled(&self) -> bool {
+                *self == Sofie::Enabled
+            }
+        }
         #[doc = "Field `SOFIE` writer - Start of frame interrupt enable"]
-        pub type SofieW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type SofieW<'a, REG> = crate::BitWriter<'a, REG, Sofie>;
+        impl<'a, REG> SofieW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn disabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Sofie::Disabled)
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn enabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Sofie::Enabled)
+            }
+        }
+        #[doc = "USB reset interrupt enable\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Rstie {
+            #[doc = "0: Disabled"]
+            Disabled = 0,
+            #[doc = "1: Enabled"]
+            Enabled = 1,
+        }
+        impl From<Rstie> for bool {
+            #[inline(always)]
+            fn from(variant: Rstie) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `RSTIE` reader - USB reset interrupt enable"]
-        pub type RstieR = crate::BitReader;
+        pub type RstieR = crate::BitReader<Rstie>;
+        impl RstieR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Rstie {
+                match self.bits {
+                    false => Rstie::Disabled,
+                    true => Rstie::Enabled,
+                }
+            }
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn is_disabled(&self) -> bool {
+                *self == Rstie::Disabled
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn is_enabled(&self) -> bool {
+                *self == Rstie::Enabled
+            }
+        }
         #[doc = "Field `RSTIE` writer - USB reset interrupt enable"]
-        pub type RstieW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type RstieW<'a, REG> = crate::BitWriter<'a, REG, Rstie>;
+        impl<'a, REG> RstieW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn disabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Rstie::Disabled)
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn enabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Rstie::Enabled)
+            }
+        }
+        #[doc = "Suspend state interrupt enable\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Spsie {
+            #[doc = "0: Disabled"]
+            Disabled = 0,
+            #[doc = "1: Enabled"]
+            Enabled = 1,
+        }
+        impl From<Spsie> for bool {
+            #[inline(always)]
+            fn from(variant: Spsie) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `SPSIE` reader - Suspend state interrupt enable"]
-        pub type SpsieR = crate::BitReader;
+        pub type SpsieR = crate::BitReader<Spsie>;
+        impl SpsieR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Spsie {
+                match self.bits {
+                    false => Spsie::Disabled,
+                    true => Spsie::Enabled,
+                }
+            }
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn is_disabled(&self) -> bool {
+                *self == Spsie::Disabled
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn is_enabled(&self) -> bool {
+                *self == Spsie::Enabled
+            }
+        }
         #[doc = "Field `SPSIE` writer - Suspend state interrupt enable"]
-        pub type SpsieW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type SpsieW<'a, REG> = crate::BitWriter<'a, REG, Spsie>;
+        impl<'a, REG> SpsieW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn disabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Spsie::Disabled)
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn enabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Spsie::Enabled)
+            }
+        }
+        #[doc = "Wakeup interrupt mask\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Wkupie {
+            #[doc = "0: Disabled"]
+            Disabled = 0,
+            #[doc = "1: Enabled"]
+            Enabled = 1,
+        }
+        impl From<Wkupie> for bool {
+            #[inline(always)]
+            fn from(variant: Wkupie) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `WKUPIE` reader - Wakeup interrupt mask"]
-        pub type WkupieR = crate::BitReader;
+        pub type WkupieR = crate::BitReader<Wkupie>;
+        impl WkupieR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Wkupie {
+                match self.bits {
+                    false => Wkupie::Disabled,
+                    true => Wkupie::Enabled,
+                }
+            }
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn is_disabled(&self) -> bool {
+                *self == Wkupie::Disabled
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn is_enabled(&self) -> bool {
+                *self == Wkupie::Enabled
+            }
+        }
         #[doc = "Field `WKUPIE` writer - Wakeup interrupt mask"]
-        pub type WkupieW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type WkupieW<'a, REG> = crate::BitWriter<'a, REG, Wkupie>;
+        impl<'a, REG> WkupieW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn disabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Wkupie::Disabled)
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn enabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Wkupie::Enabled)
+            }
+        }
+        #[doc = "Error interrupt mask\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Errie {
+            #[doc = "0: Disabled"]
+            Disabled = 0,
+            #[doc = "1: Enabled"]
+            Enabled = 1,
+        }
+        impl From<Errie> for bool {
+            #[inline(always)]
+            fn from(variant: Errie) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `ERRIE` reader - Error interrupt mask"]
-        pub type ErrieR = crate::BitReader;
+        pub type ErrieR = crate::BitReader<Errie>;
+        impl ErrieR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Errie {
+                match self.bits {
+                    false => Errie::Disabled,
+                    true => Errie::Enabled,
+                }
+            }
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn is_disabled(&self) -> bool {
+                *self == Errie::Disabled
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn is_enabled(&self) -> bool {
+                *self == Errie::Enabled
+            }
+        }
         #[doc = "Field `ERRIE` writer - Error interrupt mask"]
-        pub type ErrieW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type ErrieW<'a, REG> = crate::BitWriter<'a, REG, Errie>;
+        impl<'a, REG> ErrieW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn disabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Errie::Disabled)
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn enabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Errie::Enabled)
+            }
+        }
+        #[doc = "Packet memory overrun / underrun interrupt enable\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Pmouie {
+            #[doc = "0: Disabled"]
+            Disabled = 0,
+            #[doc = "1: Enabled"]
+            Enabled = 1,
+        }
+        impl From<Pmouie> for bool {
+            #[inline(always)]
+            fn from(variant: Pmouie) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `PMOUIE` reader - Packet memory overrun / underrun interrupt enable"]
-        pub type PmouieR = crate::BitReader;
+        pub type PmouieR = crate::BitReader<Pmouie>;
+        impl PmouieR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Pmouie {
+                match self.bits {
+                    false => Pmouie::Disabled,
+                    true => Pmouie::Enabled,
+                }
+            }
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn is_disabled(&self) -> bool {
+                *self == Pmouie::Disabled
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn is_enabled(&self) -> bool {
+                *self == Pmouie::Enabled
+            }
+        }
         #[doc = "Field `PMOUIE` writer - Packet memory overrun / underrun interrupt enable"]
-        pub type PmouieW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type PmouieW<'a, REG> = crate::BitWriter<'a, REG, Pmouie>;
+        impl<'a, REG> PmouieW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn disabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Pmouie::Disabled)
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn enabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Pmouie::Enabled)
+            }
+        }
+        #[doc = "Successful transfer interrupt enable\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Stie {
+            #[doc = "0: Disabled"]
+            Disabled = 0,
+            #[doc = "1: Enabled"]
+            Enabled = 1,
+        }
+        impl From<Stie> for bool {
+            #[inline(always)]
+            fn from(variant: Stie) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `STIE` reader - Successful transfer interrupt enable"]
-        pub type StieR = crate::BitReader;
+        pub type StieR = crate::BitReader<Stie>;
+        impl StieR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Stie {
+                match self.bits {
+                    false => Stie::Disabled,
+                    true => Stie::Enabled,
+                }
+            }
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn is_disabled(&self) -> bool {
+                *self == Stie::Disabled
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn is_enabled(&self) -> bool {
+                *self == Stie::Enabled
+            }
+        }
         #[doc = "Field `STIE` writer - Successful transfer interrupt enable"]
-        pub type StieW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type StieW<'a, REG> = crate::BitWriter<'a, REG, Stie>;
+        impl<'a, REG> StieW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn disabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Stie::Disabled)
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn enabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Stie::Enabled)
+            }
+        }
         impl R {
             #[doc = "Bit 0 - USB Reset"]
             #[inline(always)]
@@ -83197,38 +83638,334 @@ pub mod usbd {
         pub type EpnumR = crate::FieldReader;
         #[doc = "Field `DIR` reader - Direction of transaction"]
         pub type DirR = crate::BitReader;
+        #[doc = "LPM L1 transaction is successfully received and acknowledged\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum L1reqw {
+            #[doc = "0: Clear the flag"]
+            Clear = 0,
+        }
+        impl From<L1reqw> for bool {
+            #[inline(always)]
+            fn from(variant: L1reqw) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `L1REQ` reader - LPM L1 transaction is successfully received and acknowledged"]
-        pub type L1reqR = crate::BitReader;
+        pub type L1reqR = crate::BitReader<L1reqw>;
+        impl L1reqR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Option<L1reqw> {
+                match self.bits {
+                    false => Some(L1reqw::Clear),
+                    _ => None,
+                }
+            }
+            #[doc = "Clear the flag"]
+            #[inline(always)]
+            pub fn is_clear(&self) -> bool {
+                *self == L1reqw::Clear
+            }
+        }
         #[doc = "Field `L1REQ` writer - LPM L1 transaction is successfully received and acknowledged"]
-        pub type L1reqW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type L1reqW<'a, REG> = crate::BitWriter0C<'a, REG, L1reqw>;
+        impl<'a, REG> L1reqW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Clear the flag"]
+            #[inline(always)]
+            pub fn clear(self) -> &'a mut crate::W<REG> {
+                self.variant(L1reqw::Clear)
+            }
+        }
+        #[doc = "Expected start of frame interrupt flag\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Esofifw {
+            #[doc = "0: Clear the flag"]
+            Clear = 0,
+        }
+        impl From<Esofifw> for bool {
+            #[inline(always)]
+            fn from(variant: Esofifw) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `ESOFIF` reader - Expected start of frame interrupt flag"]
-        pub type EsofifR = crate::BitReader;
+        pub type EsofifR = crate::BitReader<Esofifw>;
+        impl EsofifR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Option<Esofifw> {
+                match self.bits {
+                    false => Some(Esofifw::Clear),
+                    _ => None,
+                }
+            }
+            #[doc = "Clear the flag"]
+            #[inline(always)]
+            pub fn is_clear(&self) -> bool {
+                *self == Esofifw::Clear
+            }
+        }
         #[doc = "Field `ESOFIF` writer - Expected start of frame interrupt flag"]
-        pub type EsofifW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type EsofifW<'a, REG> = crate::BitWriter0C<'a, REG, Esofifw>;
+        impl<'a, REG> EsofifW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Clear the flag"]
+            #[inline(always)]
+            pub fn clear(self) -> &'a mut crate::W<REG> {
+                self.variant(Esofifw::Clear)
+            }
+        }
+        #[doc = "Start of frame interrupt flag\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Sofifw {
+            #[doc = "0: Clear the flag"]
+            Clear = 0,
+        }
+        impl From<Sofifw> for bool {
+            #[inline(always)]
+            fn from(variant: Sofifw) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `SOFIF` reader - Start of frame interrupt flag"]
-        pub type SofifR = crate::BitReader;
+        pub type SofifR = crate::BitReader<Sofifw>;
+        impl SofifR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Option<Sofifw> {
+                match self.bits {
+                    false => Some(Sofifw::Clear),
+                    _ => None,
+                }
+            }
+            #[doc = "Clear the flag"]
+            #[inline(always)]
+            pub fn is_clear(&self) -> bool {
+                *self == Sofifw::Clear
+            }
+        }
         #[doc = "Field `SOFIF` writer - Start of frame interrupt flag"]
-        pub type SofifW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type SofifW<'a, REG> = crate::BitWriter0C<'a, REG, Sofifw>;
+        impl<'a, REG> SofifW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Clear the flag"]
+            #[inline(always)]
+            pub fn clear(self) -> &'a mut crate::W<REG> {
+                self.variant(Sofifw::Clear)
+            }
+        }
+        #[doc = "USB reset interrupt flag\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Rstifw {
+            #[doc = "0: Clear the flag"]
+            Clear = 0,
+        }
+        impl From<Rstifw> for bool {
+            #[inline(always)]
+            fn from(variant: Rstifw) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `RSTIF` reader - USB reset interrupt flag"]
-        pub type RstifR = crate::BitReader;
+        pub type RstifR = crate::BitReader<Rstifw>;
+        impl RstifR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Option<Rstifw> {
+                match self.bits {
+                    false => Some(Rstifw::Clear),
+                    _ => None,
+                }
+            }
+            #[doc = "Clear the flag"]
+            #[inline(always)]
+            pub fn is_clear(&self) -> bool {
+                *self == Rstifw::Clear
+            }
+        }
         #[doc = "Field `RSTIF` writer - USB reset interrupt flag"]
-        pub type RstifW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type RstifW<'a, REG> = crate::BitWriter0C<'a, REG, Rstifw>;
+        impl<'a, REG> RstifW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Clear the flag"]
+            #[inline(always)]
+            pub fn clear(self) -> &'a mut crate::W<REG> {
+                self.variant(Rstifw::Clear)
+            }
+        }
+        #[doc = "Suspend state interrupt flag\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Spsifw {
+            #[doc = "0: Clear the flag"]
+            Clear = 0,
+        }
+        impl From<Spsifw> for bool {
+            #[inline(always)]
+            fn from(variant: Spsifw) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `SPSIF` reader - Suspend state interrupt flag"]
-        pub type SpsifR = crate::BitReader;
+        pub type SpsifR = crate::BitReader<Spsifw>;
+        impl SpsifR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Option<Spsifw> {
+                match self.bits {
+                    false => Some(Spsifw::Clear),
+                    _ => None,
+                }
+            }
+            #[doc = "Clear the flag"]
+            #[inline(always)]
+            pub fn is_clear(&self) -> bool {
+                *self == Spsifw::Clear
+            }
+        }
         #[doc = "Field `SPSIF` writer - Suspend state interrupt flag"]
-        pub type SpsifW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type SpsifW<'a, REG> = crate::BitWriter0C<'a, REG, Spsifw>;
+        impl<'a, REG> SpsifW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Clear the flag"]
+            #[inline(always)]
+            pub fn clear(self) -> &'a mut crate::W<REG> {
+                self.variant(Spsifw::Clear)
+            }
+        }
+        #[doc = "Wakeup interrupt flag\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Wkupifw {
+            #[doc = "0: Clear the flag"]
+            Clear = 0,
+        }
+        impl From<Wkupifw> for bool {
+            #[inline(always)]
+            fn from(variant: Wkupifw) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `WKUPIF` reader - Wakeup interrupt flag"]
-        pub type WkupifR = crate::BitReader;
+        pub type WkupifR = crate::BitReader<Wkupifw>;
+        impl WkupifR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Option<Wkupifw> {
+                match self.bits {
+                    false => Some(Wkupifw::Clear),
+                    _ => None,
+                }
+            }
+            #[doc = "Clear the flag"]
+            #[inline(always)]
+            pub fn is_clear(&self) -> bool {
+                *self == Wkupifw::Clear
+            }
+        }
         #[doc = "Field `WKUPIF` writer - Wakeup interrupt flag"]
-        pub type WkupifW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type WkupifW<'a, REG> = crate::BitWriter0C<'a, REG, Wkupifw>;
+        impl<'a, REG> WkupifW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Clear the flag"]
+            #[inline(always)]
+            pub fn clear(self) -> &'a mut crate::W<REG> {
+                self.variant(Wkupifw::Clear)
+            }
+        }
+        #[doc = "Error interrupt flag\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Errifw {
+            #[doc = "0: Clear the flag"]
+            Clear = 0,
+        }
+        impl From<Errifw> for bool {
+            #[inline(always)]
+            fn from(variant: Errifw) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `ERRIF` reader - Error interrupt flag"]
-        pub type ErrifR = crate::BitReader;
+        pub type ErrifR = crate::BitReader<Errifw>;
+        impl ErrifR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Option<Errifw> {
+                match self.bits {
+                    false => Some(Errifw::Clear),
+                    _ => None,
+                }
+            }
+            #[doc = "Clear the flag"]
+            #[inline(always)]
+            pub fn is_clear(&self) -> bool {
+                *self == Errifw::Clear
+            }
+        }
         #[doc = "Field `ERRIF` writer - Error interrupt flag"]
-        pub type ErrifW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type ErrifW<'a, REG> = crate::BitWriter0C<'a, REG, Errifw>;
+        impl<'a, REG> ErrifW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Clear the flag"]
+            #[inline(always)]
+            pub fn clear(self) -> &'a mut crate::W<REG> {
+                self.variant(Errifw::Clear)
+            }
+        }
+        #[doc = "Packet memory overrun / underrun interrupt flag\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Pmouifw {
+            #[doc = "0: Clear the flag"]
+            Clear = 0,
+        }
+        impl From<Pmouifw> for bool {
+            #[inline(always)]
+            fn from(variant: Pmouifw) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `PMOUIF` reader - Packet memory overrun / underrun interrupt flag"]
-        pub type PmouifR = crate::BitReader;
+        pub type PmouifR = crate::BitReader<Pmouifw>;
+        impl PmouifR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Option<Pmouifw> {
+                match self.bits {
+                    false => Some(Pmouifw::Clear),
+                    _ => None,
+                }
+            }
+            #[doc = "Clear the flag"]
+            #[inline(always)]
+            pub fn is_clear(&self) -> bool {
+                *self == Pmouifw::Clear
+            }
+        }
         #[doc = "Field `PMOUIF` writer - Packet memory overrun / underrun interrupt flag"]
-        pub type PmouifW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type PmouifW<'a, REG> = crate::BitWriter0C<'a, REG, Pmouifw>;
+        impl<'a, REG> PmouifW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Clear the flag"]
+            #[inline(always)]
+            pub fn clear(self) -> &'a mut crate::W<REG> {
+                self.variant(Pmouifw::Clear)
+            }
+        }
         #[doc = "Field `STIF` reader - Successful transfer interrupt flag"]
         pub type StifR = crate::BitReader;
         impl R {
@@ -83340,6 +84077,7 @@ pub mod usbd {
         #[doc = "`write(|w| ..)` method takes [`intf::W`](W) writer structure"]
         impl crate::Writable for IntfSpec {
             type Safety = crate::Unsafe;
+            const ZERO_TO_MODIFY_FIELDS_BITMAP: u32 = 0x7f80;
         }
         #[doc = "`reset()` method sets INTF to value 0"]
         impl crate::Resettable for IntfSpec {}
@@ -83411,10 +84149,59 @@ pub mod usbd {
         pub type UsbaddrR = crate::FieldReader;
         #[doc = "Field `USBADDR` writer - USB device address"]
         pub type UsbaddrW<'a, REG> = crate::FieldWriter<'a, REG, 7>;
+        #[doc = "USB device enable\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Usben {
+            #[doc = "0: Disabled"]
+            Disabled = 0,
+            #[doc = "1: Enabled"]
+            Enabled = 1,
+        }
+        impl From<Usben> for bool {
+            #[inline(always)]
+            fn from(variant: Usben) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `USBEN` reader - USB device enable"]
-        pub type UsbenR = crate::BitReader;
+        pub type UsbenR = crate::BitReader<Usben>;
+        impl UsbenR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Usben {
+                match self.bits {
+                    false => Usben::Disabled,
+                    true => Usben::Enabled,
+                }
+            }
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn is_disabled(&self) -> bool {
+                *self == Usben::Disabled
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn is_enabled(&self) -> bool {
+                *self == Usben::Enabled
+            }
+        }
         #[doc = "Field `USBEN` writer - USB device enable"]
-        pub type UsbenW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type UsbenW<'a, REG> = crate::BitWriter<'a, REG, Usben>;
+        impl<'a, REG> UsbenW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn disabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Usben::Disabled)
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn enabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Usben::Enabled)
+            }
+        }
         impl R {
             #[doc = "Bits 0:6 - USB device address"]
             #[inline(always)]

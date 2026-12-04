@@ -1,0 +1,76 @@
+# GD32L23x User Manual Rev2.6, chapter 28.
+USBD:
+  CTL:
+    STIE:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+    PMOUIE:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+    ERRIE:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+    WKUPIE:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+    SPSIE:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+    RSTIE:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+    SOFIE:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+    ESOFIE:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+    L1REQIE:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+  INTF:
+    PMOUIF:
+      _write:
+        Clear: [0, "Clear the flag"]
+    ERRIF:
+      _write:
+        Clear: [0, "Clear the flag"]
+    WKUPIF:
+      _write:
+        Clear: [0, "Clear the flag"]
+    SPSIF:
+      _write:
+        Clear: [0, "Clear the flag"]
+    RSTIF:
+      _write:
+        Clear: [0, "Clear the flag"]
+    SOFIF:
+      _write:
+        Clear: [0, "Clear the flag"]
+    ESOFIF:
+      _write:
+        Clear: [0, "Clear the flag"]
+    L1REQ:
+      _write:
+        Clear: [0, "Clear the flag"]
+    _modify:
+      PMOUIF:
+        modifiedWriteValues: "zeroToClear"
+      ERRIF:
+        modifiedWriteValues: "zeroToClear"
+      WKUPIF:
+        modifiedWriteValues: "zeroToClear"
+      SPSIF:
+        modifiedWriteValues: "zeroToClear"
+      RSTIF:
+        modifiedWriteValues: "zeroToClear"
+      SOFIF:
+        modifiedWriteValues: "zeroToClear"
+      ESOFIF:
+        modifiedWriteValues: "zeroToClear"
+      L1REQ:
+        modifiedWriteValues: "zeroToClear"
+  DADDR:
+    USBEN:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
