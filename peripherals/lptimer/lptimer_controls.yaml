@@ -1,5 +1,10 @@
 # GD32L23x User Manual Rev2.6 and Device Firmware Pack 1.0.3.
 LPTIMER:
+  _modify:
+    INTF:
+      access: read-only
+    INTC:
+      access: write-only
   CTL0:
     PSC:
       Div1: [0, "Divide by 1"]
@@ -14,3 +19,83 @@ LPTIMER:
     LPTEN:
       Disabled: [0, "Disabled"]
       Enabled: [1, "Enabled"]
+  INTC:
+    _modify:
+      IN1EIC:
+        access: write-only
+        modifiedWriteValues: oneToClear
+      IN0EIC:
+        access: write-only
+        modifiedWriteValues: oneToClear
+      INRFOEIC:
+        access: write-only
+        modifiedWriteValues: oneToClear
+      INHLOEIC:
+        access: write-only
+        modifiedWriteValues: oneToClear
+      INHLCOIC:
+        access: write-only
+        modifiedWriteValues: oneToClear
+      HLCMVUPIC:
+        access: write-only
+        modifiedWriteValues: oneToClear
+      DOWNIC:
+        access: write-only
+        modifiedWriteValues: oneToClear
+      UPIC:
+        access: write-only
+        modifiedWriteValues: oneToClear
+      CARUPIC:
+        access: write-only
+        modifiedWriteValues: oneToClear
+      CMPVUPIC:
+        access: write-only
+        modifiedWriteValues: oneToClear
+      ETEDEVIC:
+        access: write-only
+        modifiedWriteValues: oneToClear
+      CARMIC:
+        access: write-only
+        modifiedWriteValues: oneToClear
+      CMPVMIC:
+        access: write-only
+        modifiedWriteValues: oneToClear
+    IN1EIC:
+      _write:
+        Clear: [1, "Clear the interrupt flag"]
+    IN0EIC:
+      _write:
+        Clear: [1, "Clear the interrupt flag"]
+    INRFOEIC:
+      _write:
+        Clear: [1, "Clear the interrupt flag"]
+    INHLOEIC:
+      _write:
+        Clear: [1, "Clear the interrupt flag"]
+    INHLCOIC:
+      _write:
+        Clear: [1, "Clear the interrupt flag"]
+    HLCMVUPIC:
+      _write:
+        Clear: [1, "Clear the interrupt flag"]
+    DOWNIC:
+      _write:
+        Clear: [1, "Clear the interrupt flag"]
+    UPIC:
+      _write:
+        Clear: [1, "Clear the interrupt flag"]
+    CARUPIC:
+      _write:
+        Clear: [1, "Clear the interrupt flag"]
+    CMPVUPIC:
+      _write:
+        Clear: [1, "Clear the interrupt flag"]
+    ETEDEVIC:
+      _write:
+        Clear: [1, "Clear the interrupt flag"]
+    CARMIC:
+      _write:
+        Clear: [1, "Clear the interrupt flag"]
+    CMPVMIC:
+      _write:
+        Clear: [1, "Clear the interrupt flag"]

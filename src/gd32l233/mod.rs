@@ -53336,32 +53336,318 @@ pub mod lptimer {
     pub mod intc {
         #[doc = "Register `INTC` writer"]
         pub type W = crate::W<IntcSpec>;
+        #[doc = "Compare value register match interrupt flag clear bit\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Cmpvmicw {
+            #[doc = "1: Clear the interrupt flag"]
+            Clear = 1,
+        }
+        impl From<Cmpvmicw> for bool {
+            #[inline(always)]
+            fn from(variant: Cmpvmicw) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `CMPVMIC` writer - Compare value register match interrupt flag clear bit"]
-        pub type CmpvmicW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type CmpvmicW<'a, REG> = crate::BitWriter1C<'a, REG, Cmpvmicw>;
+        impl<'a, REG> CmpvmicW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Clear the interrupt flag"]
+            #[inline(always)]
+            pub fn clear(self) -> &'a mut crate::W<REG> {
+                self.variant(Cmpvmicw::Clear)
+            }
+        }
+        #[doc = "Counter auto reload register match interrupt flag clear bit\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Carmicw {
+            #[doc = "1: Clear the interrupt flag"]
+            Clear = 1,
+        }
+        impl From<Carmicw> for bool {
+            #[inline(always)]
+            fn from(variant: Carmicw) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `CARMIC` writer - Counter auto reload register match interrupt flag clear bit"]
-        pub type CarmicW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type CarmicW<'a, REG> = crate::BitWriter1C<'a, REG, Carmicw>;
+        impl<'a, REG> CarmicW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Clear the interrupt flag"]
+            #[inline(always)]
+            pub fn clear(self) -> &'a mut crate::W<REG> {
+                self.variant(Carmicw::Clear)
+            }
+        }
+        #[doc = "External trigger edge event interrupt flag clear bit\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Etedevicw {
+            #[doc = "1: Clear the interrupt flag"]
+            Clear = 1,
+        }
+        impl From<Etedevicw> for bool {
+            #[inline(always)]
+            fn from(variant: Etedevicw) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `ETEDEVIC` writer - External trigger edge event interrupt flag clear bit"]
-        pub type EtedevicW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type EtedevicW<'a, REG> = crate::BitWriter1C<'a, REG, Etedevicw>;
+        impl<'a, REG> EtedevicW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Clear the interrupt flag"]
+            #[inline(always)]
+            pub fn clear(self) -> &'a mut crate::W<REG> {
+                self.variant(Etedevicw::Clear)
+            }
+        }
+        #[doc = "Compare value register update interrupt flag clear bit\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Cmpvupicw {
+            #[doc = "1: Clear the interrupt flag"]
+            Clear = 1,
+        }
+        impl From<Cmpvupicw> for bool {
+            #[inline(always)]
+            fn from(variant: Cmpvupicw) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `CMPVUPIC` writer - Compare value register update interrupt flag clear bit"]
-        pub type CmpvupicW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type CmpvupicW<'a, REG> = crate::BitWriter1C<'a, REG, Cmpvupicw>;
+        impl<'a, REG> CmpvupicW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Clear the interrupt flag"]
+            #[inline(always)]
+            pub fn clear(self) -> &'a mut crate::W<REG> {
+                self.variant(Cmpvupicw::Clear)
+            }
+        }
+        #[doc = "Counter auto reload register update interrupt flag clear bit\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Carupicw {
+            #[doc = "1: Clear the interrupt flag"]
+            Clear = 1,
+        }
+        impl From<Carupicw> for bool {
+            #[inline(always)]
+            fn from(variant: Carupicw) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `CARUPIC` writer - Counter auto reload register update interrupt flag clear bit"]
-        pub type CarupicW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type CarupicW<'a, REG> = crate::BitWriter1C<'a, REG, Carupicw>;
+        impl<'a, REG> CarupicW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Clear the interrupt flag"]
+            #[inline(always)]
+            pub fn clear(self) -> &'a mut crate::W<REG> {
+                self.variant(Carupicw::Clear)
+            }
+        }
+        #[doc = "LPTIMER counter direction change down to up interrupt flag clear bit\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Upicw {
+            #[doc = "1: Clear the interrupt flag"]
+            Clear = 1,
+        }
+        impl From<Upicw> for bool {
+            #[inline(always)]
+            fn from(variant: Upicw) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `UPIC` writer - LPTIMER counter direction change down to up interrupt flag clear bit"]
-        pub type UpicW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type UpicW<'a, REG> = crate::BitWriter1C<'a, REG, Upicw>;
+        impl<'a, REG> UpicW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Clear the interrupt flag"]
+            #[inline(always)]
+            pub fn clear(self) -> &'a mut crate::W<REG> {
+                self.variant(Upicw::Clear)
+            }
+        }
+        #[doc = "LPTIMER counter direction change up to down interrupt flag clear bit\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Downicw {
+            #[doc = "1: Clear the interrupt flag"]
+            Clear = 1,
+        }
+        impl From<Downicw> for bool {
+            #[inline(always)]
+            fn from(variant: Downicw) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `DOWNIC` writer - LPTIMER counter direction change up to down interrupt flag clear bit"]
-        pub type DownicW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type DownicW<'a, REG> = crate::BitWriter1C<'a, REG, Downicw>;
+        impl<'a, REG> DownicW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Clear the interrupt flag"]
+            #[inline(always)]
+            pub fn clear(self) -> &'a mut crate::W<REG> {
+                self.variant(Downicw::Clear)
+            }
+        }
+        #[doc = "Input high level counter max value register update interrupt flag clear bit\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Hlcmvupicw {
+            #[doc = "1: Clear the interrupt flag"]
+            Clear = 1,
+        }
+        impl From<Hlcmvupicw> for bool {
+            #[inline(always)]
+            fn from(variant: Hlcmvupicw) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `HLCMVUPIC` writer - Input high level counter max value register update interrupt flag clear bit"]
-        pub type HlcmvupicW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type HlcmvupicW<'a, REG> = crate::BitWriter1C<'a, REG, Hlcmvupicw>;
+        impl<'a, REG> HlcmvupicW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Clear the interrupt flag"]
+            #[inline(always)]
+            pub fn clear(self) -> &'a mut crate::W<REG> {
+                self.variant(Hlcmvupicw::Clear)
+            }
+        }
+        #[doc = "LPTIMER_INx(x=0, 1) high level counter overflow interrupt flag clear bit\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Inhlcoicw {
+            #[doc = "1: Clear the interrupt flag"]
+            Clear = 1,
+        }
+        impl From<Inhlcoicw> for bool {
+            #[inline(always)]
+            fn from(variant: Inhlcoicw) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `INHLCOIC` writer - LPTIMER_INx(x=0, 1) high level counter overflow interrupt flag clear bit"]
-        pub type InhlcoicW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type InhlcoicW<'a, REG> = crate::BitWriter1C<'a, REG, Inhlcoicw>;
+        impl<'a, REG> InhlcoicW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Clear the interrupt flag"]
+            #[inline(always)]
+            pub fn clear(self) -> &'a mut crate::W<REG> {
+                self.variant(Inhlcoicw::Clear)
+            }
+        }
+        #[doc = "The high level of LPTIMER_IN0 and LPTIMER_IN1 overlap error interrupt flag clear bit\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Inhloeicw {
+            #[doc = "1: Clear the interrupt flag"]
+            Clear = 1,
+        }
+        impl From<Inhloeicw> for bool {
+            #[inline(always)]
+            fn from(variant: Inhloeicw) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `INHLOEIC` writer - The high level of LPTIMER_IN0 and LPTIMER_IN1 overlap error interrupt flag clear bit"]
-        pub type InhloeicW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type InhloeicW<'a, REG> = crate::BitWriter1C<'a, REG, Inhloeicw>;
+        impl<'a, REG> InhloeicW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Clear the interrupt flag"]
+            #[inline(always)]
+            pub fn clear(self) -> &'a mut crate::W<REG> {
+                self.variant(Inhloeicw::Clear)
+            }
+        }
+        #[doc = "The falling and rising edges of LPTIMER_IN0 and LPTIMER_IN1 overlap error interrupt flag clear bit\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Inrfoeicw {
+            #[doc = "1: Clear the interrupt flag"]
+            Clear = 1,
+        }
+        impl From<Inrfoeicw> for bool {
+            #[inline(always)]
+            fn from(variant: Inrfoeicw) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `INRFOEIC` writer - The falling and rising edges of LPTIMER_IN0 and LPTIMER_IN1 overlap error interrupt flag clear bit"]
-        pub type InrfoeicW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type InrfoeicW<'a, REG> = crate::BitWriter1C<'a, REG, Inrfoeicw>;
+        impl<'a, REG> InrfoeicW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Clear the interrupt flag"]
+            #[inline(always)]
+            pub fn clear(self) -> &'a mut crate::W<REG> {
+                self.variant(Inrfoeicw::Clear)
+            }
+        }
+        #[doc = "LPTIMER_IN0 error interrupt flag clear bit\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum In0eicw {
+            #[doc = "1: Clear the interrupt flag"]
+            Clear = 1,
+        }
+        impl From<In0eicw> for bool {
+            #[inline(always)]
+            fn from(variant: In0eicw) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `IN0EIC` writer - LPTIMER_IN0 error interrupt flag clear bit"]
-        pub type In0eicW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type In0eicW<'a, REG> = crate::BitWriter1C<'a, REG, In0eicw>;
+        impl<'a, REG> In0eicW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Clear the interrupt flag"]
+            #[inline(always)]
+            pub fn clear(self) -> &'a mut crate::W<REG> {
+                self.variant(In0eicw::Clear)
+            }
+        }
+        #[doc = "LPTIMER_IN1 error interrupt flag clear bit\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum In1eicw {
+            #[doc = "1: Clear the interrupt flag"]
+            Clear = 1,
+        }
+        impl From<In1eicw> for bool {
+            #[inline(always)]
+            fn from(variant: In1eicw) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `IN1EIC` writer - LPTIMER_IN1 error interrupt flag clear bit"]
-        pub type In1eicW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type In1eicW<'a, REG> = crate::BitWriter1C<'a, REG, In1eicw>;
+        impl<'a, REG> In1eicW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Clear the interrupt flag"]
+            #[inline(always)]
+            pub fn clear(self) -> &'a mut crate::W<REG> {
+                self.variant(In1eicw::Clear)
+            }
+        }
         impl W {
             #[doc = "Bit 0 - Compare value register match interrupt flag clear bit"]
             #[inline(always)]
@@ -53437,6 +53723,7 @@ pub mod lptimer {
         #[doc = "`write(|w| ..)` method takes [`intc::W`](W) writer structure"]
         impl crate::Writable for IntcSpec {
             type Safety = crate::Unsafe;
+            const ONE_TO_MODIFY_FIELDS_BITMAP: u32 = 0xfc00_007f;
         }
         #[doc = "`reset()` method sets INTC to value 0"]
         impl crate::Resettable for IntcSpec {}
