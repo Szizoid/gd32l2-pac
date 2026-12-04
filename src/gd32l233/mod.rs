@@ -79430,16 +79430,148 @@ pub mod vref {
         pub type R = crate::R<CsSpec>;
         #[doc = "Register `CS` writer"]
         pub type W = crate::W<CsSpec>;
+        #[doc = "VREF enable\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Vrefen {
+            #[doc = "0: Disabled"]
+            Disabled = 0,
+            #[doc = "1: Enabled"]
+            Enabled = 1,
+        }
+        impl From<Vrefen> for bool {
+            #[inline(always)]
+            fn from(variant: Vrefen) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `VREFEN` reader - VREF enable"]
-        pub type VrefenR = crate::BitReader;
+        pub type VrefenR = crate::BitReader<Vrefen>;
+        impl VrefenR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Vrefen {
+                match self.bits {
+                    false => Vrefen::Disabled,
+                    true => Vrefen::Enabled,
+                }
+            }
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn is_disabled(&self) -> bool {
+                *self == Vrefen::Disabled
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn is_enabled(&self) -> bool {
+                *self == Vrefen::Enabled
+            }
+        }
         #[doc = "Field `VREFEN` writer - VREF enable"]
-        pub type VrefenW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type VrefenW<'a, REG> = crate::BitWriter<'a, REG, Vrefen>;
+        impl<'a, REG> VrefenW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn disabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Vrefen::Disabled)
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn enabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Vrefen::Enabled)
+            }
+        }
+        #[doc = "High impedance mode\n\nValue on reset: 1"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Hipm {
+            #[doc = "0: Normal"]
+            Normal = 0,
+            #[doc = "1: HighImpedance"]
+            HighImpedance = 1,
+        }
+        impl From<Hipm> for bool {
+            #[inline(always)]
+            fn from(variant: Hipm) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `HIPM` reader - High impedance mode"]
-        pub type HipmR = crate::BitReader;
+        pub type HipmR = crate::BitReader<Hipm>;
+        impl HipmR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Hipm {
+                match self.bits {
+                    false => Hipm::Normal,
+                    true => Hipm::HighImpedance,
+                }
+            }
+            #[doc = "Normal"]
+            #[inline(always)]
+            pub fn is_normal(&self) -> bool {
+                *self == Hipm::Normal
+            }
+            #[doc = "HighImpedance"]
+            #[inline(always)]
+            pub fn is_high_impedance(&self) -> bool {
+                *self == Hipm::HighImpedance
+            }
+        }
         #[doc = "Field `HIPM` writer - High impedance mode"]
-        pub type HipmW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type HipmW<'a, REG> = crate::BitWriter<'a, REG, Hipm>;
+        impl<'a, REG> HipmW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Normal"]
+            #[inline(always)]
+            pub fn normal(self) -> &'a mut crate::W<REG> {
+                self.variant(Hipm::Normal)
+            }
+            #[doc = "HighImpedance"]
+            #[inline(always)]
+            pub fn high_impedance(self) -> &'a mut crate::W<REG> {
+                self.variant(Hipm::HighImpedance)
+            }
+        }
+        #[doc = "VREF ready\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Vrefrdy {
+            #[doc = "0: NotReady"]
+            NotReady = 0,
+            #[doc = "1: Ready"]
+            Ready = 1,
+        }
+        impl From<Vrefrdy> for bool {
+            #[inline(always)]
+            fn from(variant: Vrefrdy) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `VREFRDY` reader - VREF ready"]
-        pub type VrefrdyR = crate::BitReader;
+        pub type VrefrdyR = crate::BitReader<Vrefrdy>;
+        impl VrefrdyR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Vrefrdy {
+                match self.bits {
+                    false => Vrefrdy::NotReady,
+                    true => Vrefrdy::Ready,
+                }
+            }
+            #[doc = "NotReady"]
+            #[inline(always)]
+            pub fn is_not_ready(&self) -> bool {
+                *self == Vrefrdy::NotReady
+            }
+            #[doc = "Ready"]
+            #[inline(always)]
+            pub fn is_ready(&self) -> bool {
+                *self == Vrefrdy::Ready
+            }
+        }
         impl R {
             #[doc = "Bit 0 - VREF enable"]
             #[inline(always)]
@@ -79497,7 +79629,7 @@ pub mod vref {
         #[doc = "Field `VREFCAL` reader - VREF calibration"]
         pub type VrefcalR = crate::FieldReader;
         #[doc = "Field `VREFCAL` writer - VREF calibration"]
-        pub type VrefcalW<'a, REG> = crate::FieldWriter<'a, REG, 6>;
+        pub type VrefcalW<'a, REG> = crate::FieldWriter<'a, REG, 6, u8, crate::Safe>;
         impl R {
             #[doc = "Bits 0:5 - VREF calibration"]
             #[inline(always)]

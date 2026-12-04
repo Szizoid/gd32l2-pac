@@ -1,0 +1,17 @@
+# GD32L23x User Manual Rev2.6, chapter 24.
+VREF:
+  CS:
+    _modify:
+      VREFRDY:
+        access: "read-only"
+    VREFEN:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+    VREFRDY:
+      NotReady: [0, "NotReady"]
+      Ready: [1, "Ready"]
+    HIPM:
+      Normal: [0, "Normal"]
+      HighImpedance: [1, "HighImpedance"]
+  CALIB:
+    VREFCAL: [0, 63]
