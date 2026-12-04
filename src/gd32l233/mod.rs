@@ -37749,44 +37749,533 @@ pub mod cmp {
         pub type R = crate::R<Cmp0CsSpec>;
         #[doc = "Register `CMP0_CS` writer"]
         pub type W = crate::W<Cmp0CsSpec>;
+        #[doc = "Comparator 0 enable\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum En {
+            #[doc = "0: Disabled"]
+            Disabled = 0,
+            #[doc = "1: Enabled"]
+            Enabled = 1,
+        }
+        impl From<En> for bool {
+            #[inline(always)]
+            fn from(variant: En) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `EN` reader - Comparator 0 enable"]
-        pub type EnR = crate::BitReader;
+        pub type EnR = crate::BitReader<En>;
+        impl EnR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> En {
+                match self.bits {
+                    false => En::Disabled,
+                    true => En::Enabled,
+                }
+            }
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn is_disabled(&self) -> bool {
+                *self == En::Disabled
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn is_enabled(&self) -> bool {
+                *self == En::Enabled
+            }
+        }
         #[doc = "Field `EN` writer - Comparator 0 enable"]
-        pub type EnW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type EnW<'a, REG> = crate::BitWriter<'a, REG, En>;
+        impl<'a, REG> EnW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn disabled(self) -> &'a mut crate::W<REG> {
+                self.variant(En::Disabled)
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn enabled(self) -> &'a mut crate::W<REG> {
+                self.variant(En::Enabled)
+            }
+        }
+        #[doc = "CMP0 power mode\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Pm {
+            #[doc = "0: HighSpeed"]
+            HighSpeed = 0,
+            #[doc = "1: MediumSpeed"]
+            MediumSpeed = 1,
+            #[doc = "3: LowSpeed"]
+            LowSpeed = 3,
+        }
+        impl From<Pm> for u8 {
+            #[inline(always)]
+            fn from(variant: Pm) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Pm {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Pm {}
         #[doc = "Field `PM` reader - CMP0 power mode"]
-        pub type PmR = crate::FieldReader;
+        pub type PmR = crate::FieldReader<Pm>;
+        impl PmR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Option<Pm> {
+                match self.bits {
+                    0 => Some(Pm::HighSpeed),
+                    1 => Some(Pm::MediumSpeed),
+                    3 => Some(Pm::LowSpeed),
+                    _ => None,
+                }
+            }
+            #[doc = "HighSpeed"]
+            #[inline(always)]
+            pub fn is_high_speed(&self) -> bool {
+                *self == Pm::HighSpeed
+            }
+            #[doc = "MediumSpeed"]
+            #[inline(always)]
+            pub fn is_medium_speed(&self) -> bool {
+                *self == Pm::MediumSpeed
+            }
+            #[doc = "LowSpeed"]
+            #[inline(always)]
+            pub fn is_low_speed(&self) -> bool {
+                *self == Pm::LowSpeed
+            }
+        }
         #[doc = "Field `PM` writer - CMP0 power mode"]
-        pub type PmW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub type PmW<'a, REG> = crate::FieldWriter<'a, REG, 2, Pm>;
+        impl<'a, REG> PmW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "HighSpeed"]
+            #[inline(always)]
+            pub fn high_speed(self) -> &'a mut crate::W<REG> {
+                self.variant(Pm::HighSpeed)
+            }
+            #[doc = "MediumSpeed"]
+            #[inline(always)]
+            pub fn medium_speed(self) -> &'a mut crate::W<REG> {
+                self.variant(Pm::MediumSpeed)
+            }
+            #[doc = "LowSpeed"]
+            #[inline(always)]
+            pub fn low_speed(self) -> &'a mut crate::W<REG> {
+                self.variant(Pm::LowSpeed)
+            }
+        }
+        #[doc = "Comparator 0 input selection\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Msel {
+            #[doc = "0: QuarterVrefint"]
+            QuarterVrefint = 0,
+            #[doc = "1: HalfVrefint"]
+            HalfVrefint = 1,
+            #[doc = "2: ThreeQuartersVrefint"]
+            ThreeQuartersVrefint = 2,
+            #[doc = "3: Vrefint"]
+            Vrefint = 3,
+            #[doc = "4: Pa0"]
+            Pa0 = 4,
+            #[doc = "5: DacOut"]
+            DacOut = 5,
+        }
+        impl From<Msel> for u8 {
+            #[inline(always)]
+            fn from(variant: Msel) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Msel {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Msel {}
         #[doc = "Field `MSEL` reader - Comparator 0 input selection"]
-        pub type MselR = crate::FieldReader;
+        pub type MselR = crate::FieldReader<Msel>;
+        impl MselR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Option<Msel> {
+                match self.bits {
+                    0 => Some(Msel::QuarterVrefint),
+                    1 => Some(Msel::HalfVrefint),
+                    2 => Some(Msel::ThreeQuartersVrefint),
+                    3 => Some(Msel::Vrefint),
+                    4 => Some(Msel::Pa0),
+                    5 => Some(Msel::DacOut),
+                    _ => None,
+                }
+            }
+            #[doc = "QuarterVrefint"]
+            #[inline(always)]
+            pub fn is_quarter_vrefint(&self) -> bool {
+                *self == Msel::QuarterVrefint
+            }
+            #[doc = "HalfVrefint"]
+            #[inline(always)]
+            pub fn is_half_vrefint(&self) -> bool {
+                *self == Msel::HalfVrefint
+            }
+            #[doc = "ThreeQuartersVrefint"]
+            #[inline(always)]
+            pub fn is_three_quarters_vrefint(&self) -> bool {
+                *self == Msel::ThreeQuartersVrefint
+            }
+            #[doc = "Vrefint"]
+            #[inline(always)]
+            pub fn is_vrefint(&self) -> bool {
+                *self == Msel::Vrefint
+            }
+            #[doc = "Pa0"]
+            #[inline(always)]
+            pub fn is_pa0(&self) -> bool {
+                *self == Msel::Pa0
+            }
+            #[doc = "DacOut"]
+            #[inline(always)]
+            pub fn is_dac_out(&self) -> bool {
+                *self == Msel::DacOut
+            }
+        }
         #[doc = "Field `MSEL` writer - Comparator 0 input selection"]
-        pub type MselW<'a, REG> = crate::FieldWriter<'a, REG, 3>;
+        pub type MselW<'a, REG> = crate::FieldWriter<'a, REG, 3, Msel>;
+        impl<'a, REG> MselW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "QuarterVrefint"]
+            #[inline(always)]
+            pub fn quarter_vrefint(self) -> &'a mut crate::W<REG> {
+                self.variant(Msel::QuarterVrefint)
+            }
+            #[doc = "HalfVrefint"]
+            #[inline(always)]
+            pub fn half_vrefint(self) -> &'a mut crate::W<REG> {
+                self.variant(Msel::HalfVrefint)
+            }
+            #[doc = "ThreeQuartersVrefint"]
+            #[inline(always)]
+            pub fn three_quarters_vrefint(self) -> &'a mut crate::W<REG> {
+                self.variant(Msel::ThreeQuartersVrefint)
+            }
+            #[doc = "Vrefint"]
+            #[inline(always)]
+            pub fn vrefint(self) -> &'a mut crate::W<REG> {
+                self.variant(Msel::Vrefint)
+            }
+            #[doc = "Pa0"]
+            #[inline(always)]
+            pub fn pa0(self) -> &'a mut crate::W<REG> {
+                self.variant(Msel::Pa0)
+            }
+            #[doc = "DacOut"]
+            #[inline(always)]
+            pub fn dac_out(self) -> &'a mut crate::W<REG> {
+                self.variant(Msel::DacOut)
+            }
+        }
         #[doc = "Field `OSEL` reader - Comparator 0 output selection"]
         pub type OselR = crate::FieldReader;
         #[doc = "Field `OSEL` writer - Comparator 0 output selection"]
         pub type OselW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        #[doc = "Polarity of comparator 0 output\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Pl {
+            #[doc = "0: NonInverted"]
+            NonInverted = 0,
+            #[doc = "1: Inverted"]
+            Inverted = 1,
+        }
+        impl From<Pl> for bool {
+            #[inline(always)]
+            fn from(variant: Pl) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `PL` reader - Polarity of comparator 0 output"]
-        pub type PlR = crate::BitReader;
+        pub type PlR = crate::BitReader<Pl>;
+        impl PlR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Pl {
+                match self.bits {
+                    false => Pl::NonInverted,
+                    true => Pl::Inverted,
+                }
+            }
+            #[doc = "NonInverted"]
+            #[inline(always)]
+            pub fn is_non_inverted(&self) -> bool {
+                *self == Pl::NonInverted
+            }
+            #[doc = "Inverted"]
+            #[inline(always)]
+            pub fn is_inverted(&self) -> bool {
+                *self == Pl::Inverted
+            }
+        }
         #[doc = "Field `PL` writer - Polarity of comparator 0 output"]
-        pub type PlW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type PlW<'a, REG> = crate::BitWriter<'a, REG, Pl>;
+        impl<'a, REG> PlW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "NonInverted"]
+            #[inline(always)]
+            pub fn non_inverted(self) -> &'a mut crate::W<REG> {
+                self.variant(Pl::NonInverted)
+            }
+            #[doc = "Inverted"]
+            #[inline(always)]
+            pub fn inverted(self) -> &'a mut crate::W<REG> {
+                self.variant(Pl::Inverted)
+            }
+        }
+        #[doc = "CMP0 hysteresis\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Hst {
+            #[doc = "0: None"]
+            None = 0,
+            #[doc = "1: Low"]
+            Low = 1,
+            #[doc = "2: Medium"]
+            Medium = 2,
+            #[doc = "3: High"]
+            High = 3,
+        }
+        impl From<Hst> for u8 {
+            #[inline(always)]
+            fn from(variant: Hst) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Hst {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Hst {}
         #[doc = "Field `HST` reader - CMP0 hysteresis"]
-        pub type HstR = crate::FieldReader;
+        pub type HstR = crate::FieldReader<Hst>;
+        impl HstR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Hst {
+                match self.bits {
+                    0 => Hst::None,
+                    1 => Hst::Low,
+                    2 => Hst::Medium,
+                    3 => Hst::High,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "None"]
+            #[inline(always)]
+            pub fn is_none(&self) -> bool {
+                *self == Hst::None
+            }
+            #[doc = "Low"]
+            #[inline(always)]
+            pub fn is_low(&self) -> bool {
+                *self == Hst::Low
+            }
+            #[doc = "Medium"]
+            #[inline(always)]
+            pub fn is_medium(&self) -> bool {
+                *self == Hst::Medium
+            }
+            #[doc = "High"]
+            #[inline(always)]
+            pub fn is_high(&self) -> bool {
+                *self == Hst::High
+            }
+        }
         #[doc = "Field `HST` writer - CMP0 hysteresis"]
-        pub type HstW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub type HstW<'a, REG> = crate::FieldWriter<'a, REG, 2, Hst, crate::Safe>;
+        impl<'a, REG> HstW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "None"]
+            #[inline(always)]
+            pub fn none(self) -> &'a mut crate::W<REG> {
+                self.variant(Hst::None)
+            }
+            #[doc = "Low"]
+            #[inline(always)]
+            pub fn low(self) -> &'a mut crate::W<REG> {
+                self.variant(Hst::Low)
+            }
+            #[doc = "Medium"]
+            #[inline(always)]
+            pub fn medium(self) -> &'a mut crate::W<REG> {
+                self.variant(Hst::Medium)
+            }
+            #[doc = "High"]
+            #[inline(always)]
+            pub fn high(self) -> &'a mut crate::W<REG> {
+                self.variant(Hst::High)
+            }
+        }
         #[doc = "Field `BLK` reader - CMP0 output blanking source"]
         pub type BlkR = crate::FieldReader;
         #[doc = "Field `BLK` writer - CMP0 output blanking source"]
         pub type BlkW<'a, REG> = crate::FieldWriter<'a, REG, 3>;
+        #[doc = "Scaler bridge enable bit\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Ben {
+            #[doc = "0: Disabled"]
+            Disabled = 0,
+            #[doc = "1: Enabled"]
+            Enabled = 1,
+        }
+        impl From<Ben> for bool {
+            #[inline(always)]
+            fn from(variant: Ben) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `BEN` reader - Scaler bridge enable bit"]
-        pub type BenR = crate::BitReader;
+        pub type BenR = crate::BitReader<Ben>;
+        impl BenR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Ben {
+                match self.bits {
+                    false => Ben::Disabled,
+                    true => Ben::Enabled,
+                }
+            }
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn is_disabled(&self) -> bool {
+                *self == Ben::Disabled
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn is_enabled(&self) -> bool {
+                *self == Ben::Enabled
+            }
+        }
         #[doc = "Field `BEN` writer - Scaler bridge enable bit"]
-        pub type BenW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type BenW<'a, REG> = crate::BitWriter<'a, REG, Ben>;
+        impl<'a, REG> BenW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn disabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Ben::Disabled)
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn enabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Ben::Enabled)
+            }
+        }
+        #[doc = "Voltage scaler enable bit\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Sen {
+            #[doc = "0: Disabled"]
+            Disabled = 0,
+            #[doc = "1: Enabled"]
+            Enabled = 1,
+        }
+        impl From<Sen> for bool {
+            #[inline(always)]
+            fn from(variant: Sen) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `SEN` reader - Voltage scaler enable bit"]
-        pub type SenR = crate::BitReader;
+        pub type SenR = crate::BitReader<Sen>;
+        impl SenR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Sen {
+                match self.bits {
+                    false => Sen::Disabled,
+                    true => Sen::Enabled,
+                }
+            }
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn is_disabled(&self) -> bool {
+                *self == Sen::Disabled
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn is_enabled(&self) -> bool {
+                *self == Sen::Enabled
+            }
+        }
         #[doc = "Field `SEN` writer - Voltage scaler enable bit"]
-        pub type SenW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type SenW<'a, REG> = crate::BitWriter<'a, REG, Sen>;
+        impl<'a, REG> SenW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn disabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Sen::Disabled)
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn enabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Sen::Enabled)
+            }
+        }
+        #[doc = "CMP0 output\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Ot {
+            #[doc = "0: Low"]
+            Low = 0,
+            #[doc = "1: High"]
+            High = 1,
+        }
+        impl From<Ot> for bool {
+            #[inline(always)]
+            fn from(variant: Ot) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `OT` reader - CMP0 output"]
-        pub type OtR = crate::BitReader;
+        pub type OtR = crate::BitReader<Ot>;
+        impl OtR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Ot {
+                match self.bits {
+                    false => Ot::Low,
+                    true => Ot::High,
+                }
+            }
+            #[doc = "Low"]
+            #[inline(always)]
+            pub fn is_low(&self) -> bool {
+                *self == Ot::Low
+            }
+            #[doc = "High"]
+            #[inline(always)]
+            pub fn is_high(&self) -> bool {
+                *self == Ot::High
+            }
+        }
         #[doc = "Field `LK` reader - Comparator 0 lock"]
         pub type LkR = crate::BitReader;
         #[doc = "Field `LK` writer - Comparator 0 lock"]
@@ -37923,52 +38412,698 @@ pub mod cmp {
         pub type R = crate::R<Cmp1CsSpec>;
         #[doc = "Register `CMP1_CS` writer"]
         pub type W = crate::W<Cmp1CsSpec>;
+        #[doc = "Comparator 1 enable\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum En {
+            #[doc = "0: Disabled"]
+            Disabled = 0,
+            #[doc = "1: Enabled"]
+            Enabled = 1,
+        }
+        impl From<En> for bool {
+            #[inline(always)]
+            fn from(variant: En) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `EN` reader - Comparator 1 enable"]
-        pub type EnR = crate::BitReader;
+        pub type EnR = crate::BitReader<En>;
+        impl EnR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> En {
+                match self.bits {
+                    false => En::Disabled,
+                    true => En::Enabled,
+                }
+            }
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn is_disabled(&self) -> bool {
+                *self == En::Disabled
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn is_enabled(&self) -> bool {
+                *self == En::Enabled
+            }
+        }
         #[doc = "Field `EN` writer - Comparator 1 enable"]
-        pub type EnW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type EnW<'a, REG> = crate::BitWriter<'a, REG, En>;
+        impl<'a, REG> EnW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn disabled(self) -> &'a mut crate::W<REG> {
+                self.variant(En::Disabled)
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn enabled(self) -> &'a mut crate::W<REG> {
+                self.variant(En::Enabled)
+            }
+        }
+        #[doc = "Windows mode enable bit\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Wen {
+            #[doc = "0: Disabled"]
+            Disabled = 0,
+            #[doc = "1: Enabled"]
+            Enabled = 1,
+        }
+        impl From<Wen> for bool {
+            #[inline(always)]
+            fn from(variant: Wen) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `WEN` reader - Windows mode enable bit"]
-        pub type WenR = crate::BitReader;
+        pub type WenR = crate::BitReader<Wen>;
+        impl WenR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Wen {
+                match self.bits {
+                    false => Wen::Disabled,
+                    true => Wen::Enabled,
+                }
+            }
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn is_disabled(&self) -> bool {
+                *self == Wen::Disabled
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn is_enabled(&self) -> bool {
+                *self == Wen::Enabled
+            }
+        }
         #[doc = "Field `WEN` writer - Windows mode enable bit"]
-        pub type WenW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type WenW<'a, REG> = crate::BitWriter<'a, REG, Wen>;
+        impl<'a, REG> WenW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn disabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Wen::Disabled)
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn enabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Wen::Enabled)
+            }
+        }
+        #[doc = "CMP1 power mode\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Pm {
+            #[doc = "0: HighSpeed"]
+            HighSpeed = 0,
+            #[doc = "1: MediumSpeed"]
+            MediumSpeed = 1,
+            #[doc = "3: LowSpeed"]
+            LowSpeed = 3,
+        }
+        impl From<Pm> for u8 {
+            #[inline(always)]
+            fn from(variant: Pm) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Pm {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Pm {}
         #[doc = "Field `PM` reader - CMP1 power mode"]
-        pub type PmR = crate::FieldReader;
+        pub type PmR = crate::FieldReader<Pm>;
+        impl PmR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Option<Pm> {
+                match self.bits {
+                    0 => Some(Pm::HighSpeed),
+                    1 => Some(Pm::MediumSpeed),
+                    3 => Some(Pm::LowSpeed),
+                    _ => None,
+                }
+            }
+            #[doc = "HighSpeed"]
+            #[inline(always)]
+            pub fn is_high_speed(&self) -> bool {
+                *self == Pm::HighSpeed
+            }
+            #[doc = "MediumSpeed"]
+            #[inline(always)]
+            pub fn is_medium_speed(&self) -> bool {
+                *self == Pm::MediumSpeed
+            }
+            #[doc = "LowSpeed"]
+            #[inline(always)]
+            pub fn is_low_speed(&self) -> bool {
+                *self == Pm::LowSpeed
+            }
+        }
         #[doc = "Field `PM` writer - CMP1 power mode"]
-        pub type PmW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub type PmW<'a, REG> = crate::FieldWriter<'a, REG, 2, Pm>;
+        impl<'a, REG> PmW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "HighSpeed"]
+            #[inline(always)]
+            pub fn high_speed(self) -> &'a mut crate::W<REG> {
+                self.variant(Pm::HighSpeed)
+            }
+            #[doc = "MediumSpeed"]
+            #[inline(always)]
+            pub fn medium_speed(self) -> &'a mut crate::W<REG> {
+                self.variant(Pm::MediumSpeed)
+            }
+            #[doc = "LowSpeed"]
+            #[inline(always)]
+            pub fn low_speed(self) -> &'a mut crate::W<REG> {
+                self.variant(Pm::LowSpeed)
+            }
+        }
+        #[doc = "Comparator 1 input selection\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Msel {
+            #[doc = "0: QuarterVrefint"]
+            QuarterVrefint = 0,
+            #[doc = "1: HalfVrefint"]
+            HalfVrefint = 1,
+            #[doc = "2: ThreeQuartersVrefint"]
+            ThreeQuartersVrefint = 2,
+            #[doc = "3: Vrefint"]
+            Vrefint = 3,
+            #[doc = "4: Pa2"]
+            Pa2 = 4,
+            #[doc = "5: DacOut"]
+            DacOut = 5,
+            #[doc = "6: Pb3"]
+            Pb3 = 6,
+        }
+        impl From<Msel> for u8 {
+            #[inline(always)]
+            fn from(variant: Msel) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Msel {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Msel {}
         #[doc = "Field `MSEL` reader - Comparator 1 input selection"]
-        pub type MselR = crate::FieldReader;
+        pub type MselR = crate::FieldReader<Msel>;
+        impl MselR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Option<Msel> {
+                match self.bits {
+                    0 => Some(Msel::QuarterVrefint),
+                    1 => Some(Msel::HalfVrefint),
+                    2 => Some(Msel::ThreeQuartersVrefint),
+                    3 => Some(Msel::Vrefint),
+                    4 => Some(Msel::Pa2),
+                    5 => Some(Msel::DacOut),
+                    6 => Some(Msel::Pb3),
+                    _ => None,
+                }
+            }
+            #[doc = "QuarterVrefint"]
+            #[inline(always)]
+            pub fn is_quarter_vrefint(&self) -> bool {
+                *self == Msel::QuarterVrefint
+            }
+            #[doc = "HalfVrefint"]
+            #[inline(always)]
+            pub fn is_half_vrefint(&self) -> bool {
+                *self == Msel::HalfVrefint
+            }
+            #[doc = "ThreeQuartersVrefint"]
+            #[inline(always)]
+            pub fn is_three_quarters_vrefint(&self) -> bool {
+                *self == Msel::ThreeQuartersVrefint
+            }
+            #[doc = "Vrefint"]
+            #[inline(always)]
+            pub fn is_vrefint(&self) -> bool {
+                *self == Msel::Vrefint
+            }
+            #[doc = "Pa2"]
+            #[inline(always)]
+            pub fn is_pa2(&self) -> bool {
+                *self == Msel::Pa2
+            }
+            #[doc = "DacOut"]
+            #[inline(always)]
+            pub fn is_dac_out(&self) -> bool {
+                *self == Msel::DacOut
+            }
+            #[doc = "Pb3"]
+            #[inline(always)]
+            pub fn is_pb3(&self) -> bool {
+                *self == Msel::Pb3
+            }
+        }
         #[doc = "Field `MSEL` writer - Comparator 1 input selection"]
-        pub type MselW<'a, REG> = crate::FieldWriter<'a, REG, 3>;
+        pub type MselW<'a, REG> = crate::FieldWriter<'a, REG, 3, Msel>;
+        impl<'a, REG> MselW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "QuarterVrefint"]
+            #[inline(always)]
+            pub fn quarter_vrefint(self) -> &'a mut crate::W<REG> {
+                self.variant(Msel::QuarterVrefint)
+            }
+            #[doc = "HalfVrefint"]
+            #[inline(always)]
+            pub fn half_vrefint(self) -> &'a mut crate::W<REG> {
+                self.variant(Msel::HalfVrefint)
+            }
+            #[doc = "ThreeQuartersVrefint"]
+            #[inline(always)]
+            pub fn three_quarters_vrefint(self) -> &'a mut crate::W<REG> {
+                self.variant(Msel::ThreeQuartersVrefint)
+            }
+            #[doc = "Vrefint"]
+            #[inline(always)]
+            pub fn vrefint(self) -> &'a mut crate::W<REG> {
+                self.variant(Msel::Vrefint)
+            }
+            #[doc = "Pa2"]
+            #[inline(always)]
+            pub fn pa2(self) -> &'a mut crate::W<REG> {
+                self.variant(Msel::Pa2)
+            }
+            #[doc = "DacOut"]
+            #[inline(always)]
+            pub fn dac_out(self) -> &'a mut crate::W<REG> {
+                self.variant(Msel::DacOut)
+            }
+            #[doc = "Pb3"]
+            #[inline(always)]
+            pub fn pb3(self) -> &'a mut crate::W<REG> {
+                self.variant(Msel::Pb3)
+            }
+        }
+        #[doc = "Comparator 1 input selection\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Psel {
+            #[doc = "0: Pa3"]
+            Pa3 = 0,
+            #[doc = "1: Pb4"]
+            Pb4 = 1,
+            #[doc = "2: Pb5"]
+            Pb5 = 2,
+            #[doc = "3: Pb6"]
+            Pb6 = 3,
+            #[doc = "4: Pb7"]
+            Pb7 = 4,
+        }
+        impl From<Psel> for u8 {
+            #[inline(always)]
+            fn from(variant: Psel) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Psel {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Psel {}
         #[doc = "Field `PSEL` reader - Comparator 1 input selection"]
-        pub type PselR = crate::FieldReader;
+        pub type PselR = crate::FieldReader<Psel>;
+        impl PselR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Option<Psel> {
+                match self.bits {
+                    0 => Some(Psel::Pa3),
+                    1 => Some(Psel::Pb4),
+                    2 => Some(Psel::Pb5),
+                    3 => Some(Psel::Pb6),
+                    4 => Some(Psel::Pb7),
+                    _ => None,
+                }
+            }
+            #[doc = "Pa3"]
+            #[inline(always)]
+            pub fn is_pa3(&self) -> bool {
+                *self == Psel::Pa3
+            }
+            #[doc = "Pb4"]
+            #[inline(always)]
+            pub fn is_pb4(&self) -> bool {
+                *self == Psel::Pb4
+            }
+            #[doc = "Pb5"]
+            #[inline(always)]
+            pub fn is_pb5(&self) -> bool {
+                *self == Psel::Pb5
+            }
+            #[doc = "Pb6"]
+            #[inline(always)]
+            pub fn is_pb6(&self) -> bool {
+                *self == Psel::Pb6
+            }
+            #[doc = "Pb7"]
+            #[inline(always)]
+            pub fn is_pb7(&self) -> bool {
+                *self == Psel::Pb7
+            }
+        }
         #[doc = "Field `PSEL` writer - Comparator 1 input selection"]
-        pub type PselW<'a, REG> = crate::FieldWriter<'a, REG, 3>;
+        pub type PselW<'a, REG> = crate::FieldWriter<'a, REG, 3, Psel>;
+        impl<'a, REG> PselW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "Pa3"]
+            #[inline(always)]
+            pub fn pa3(self) -> &'a mut crate::W<REG> {
+                self.variant(Psel::Pa3)
+            }
+            #[doc = "Pb4"]
+            #[inline(always)]
+            pub fn pb4(self) -> &'a mut crate::W<REG> {
+                self.variant(Psel::Pb4)
+            }
+            #[doc = "Pb5"]
+            #[inline(always)]
+            pub fn pb5(self) -> &'a mut crate::W<REG> {
+                self.variant(Psel::Pb5)
+            }
+            #[doc = "Pb6"]
+            #[inline(always)]
+            pub fn pb6(self) -> &'a mut crate::W<REG> {
+                self.variant(Psel::Pb6)
+            }
+            #[doc = "Pb7"]
+            #[inline(always)]
+            pub fn pb7(self) -> &'a mut crate::W<REG> {
+                self.variant(Psel::Pb7)
+            }
+        }
         #[doc = "Field `OSEL` reader - Windows mode enable"]
         pub type OselR = crate::FieldReader;
         #[doc = "Field `OSEL` writer - Windows mode enable"]
         pub type OselW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        #[doc = "Polarity of comparator 0 output\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Pl {
+            #[doc = "0: NonInverted"]
+            NonInverted = 0,
+            #[doc = "1: Inverted"]
+            Inverted = 1,
+        }
+        impl From<Pl> for bool {
+            #[inline(always)]
+            fn from(variant: Pl) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `PL` reader - Polarity of comparator 0 output"]
-        pub type PlR = crate::BitReader;
+        pub type PlR = crate::BitReader<Pl>;
+        impl PlR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Pl {
+                match self.bits {
+                    false => Pl::NonInverted,
+                    true => Pl::Inverted,
+                }
+            }
+            #[doc = "NonInverted"]
+            #[inline(always)]
+            pub fn is_non_inverted(&self) -> bool {
+                *self == Pl::NonInverted
+            }
+            #[doc = "Inverted"]
+            #[inline(always)]
+            pub fn is_inverted(&self) -> bool {
+                *self == Pl::Inverted
+            }
+        }
         #[doc = "Field `PL` writer - Polarity of comparator 0 output"]
-        pub type PlW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type PlW<'a, REG> = crate::BitWriter<'a, REG, Pl>;
+        impl<'a, REG> PlW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "NonInverted"]
+            #[inline(always)]
+            pub fn non_inverted(self) -> &'a mut crate::W<REG> {
+                self.variant(Pl::NonInverted)
+            }
+            #[doc = "Inverted"]
+            #[inline(always)]
+            pub fn inverted(self) -> &'a mut crate::W<REG> {
+                self.variant(Pl::Inverted)
+            }
+        }
+        #[doc = "CMP1 hysteresis\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Hst {
+            #[doc = "0: None"]
+            None = 0,
+            #[doc = "1: Low"]
+            Low = 1,
+            #[doc = "2: Medium"]
+            Medium = 2,
+            #[doc = "3: High"]
+            High = 3,
+        }
+        impl From<Hst> for u8 {
+            #[inline(always)]
+            fn from(variant: Hst) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Hst {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Hst {}
         #[doc = "Field `HST` reader - CMP1 hysteresis"]
-        pub type HstR = crate::FieldReader;
+        pub type HstR = crate::FieldReader<Hst>;
+        impl HstR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Hst {
+                match self.bits {
+                    0 => Hst::None,
+                    1 => Hst::Low,
+                    2 => Hst::Medium,
+                    3 => Hst::High,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "None"]
+            #[inline(always)]
+            pub fn is_none(&self) -> bool {
+                *self == Hst::None
+            }
+            #[doc = "Low"]
+            #[inline(always)]
+            pub fn is_low(&self) -> bool {
+                *self == Hst::Low
+            }
+            #[doc = "Medium"]
+            #[inline(always)]
+            pub fn is_medium(&self) -> bool {
+                *self == Hst::Medium
+            }
+            #[doc = "High"]
+            #[inline(always)]
+            pub fn is_high(&self) -> bool {
+                *self == Hst::High
+            }
+        }
         #[doc = "Field `HST` writer - CMP1 hysteresis"]
-        pub type HstW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub type HstW<'a, REG> = crate::FieldWriter<'a, REG, 2, Hst, crate::Safe>;
+        impl<'a, REG> HstW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "None"]
+            #[inline(always)]
+            pub fn none(self) -> &'a mut crate::W<REG> {
+                self.variant(Hst::None)
+            }
+            #[doc = "Low"]
+            #[inline(always)]
+            pub fn low(self) -> &'a mut crate::W<REG> {
+                self.variant(Hst::Low)
+            }
+            #[doc = "Medium"]
+            #[inline(always)]
+            pub fn medium(self) -> &'a mut crate::W<REG> {
+                self.variant(Hst::Medium)
+            }
+            #[doc = "High"]
+            #[inline(always)]
+            pub fn high(self) -> &'a mut crate::W<REG> {
+                self.variant(Hst::High)
+            }
+        }
         #[doc = "Field `BLK` reader - CMP1 output blanking source"]
         pub type BlkR = crate::FieldReader;
         #[doc = "Field `BLK` writer - CMP1 output blanking source"]
         pub type BlkW<'a, REG> = crate::FieldWriter<'a, REG, 3>;
+        #[doc = "Scaler bridge enable bit\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Ben {
+            #[doc = "0: Disabled"]
+            Disabled = 0,
+            #[doc = "1: Enabled"]
+            Enabled = 1,
+        }
+        impl From<Ben> for bool {
+            #[inline(always)]
+            fn from(variant: Ben) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `BEN` reader - Scaler bridge enable bit"]
-        pub type BenR = crate::BitReader;
+        pub type BenR = crate::BitReader<Ben>;
+        impl BenR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Ben {
+                match self.bits {
+                    false => Ben::Disabled,
+                    true => Ben::Enabled,
+                }
+            }
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn is_disabled(&self) -> bool {
+                *self == Ben::Disabled
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn is_enabled(&self) -> bool {
+                *self == Ben::Enabled
+            }
+        }
         #[doc = "Field `BEN` writer - Scaler bridge enable bit"]
-        pub type BenW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type BenW<'a, REG> = crate::BitWriter<'a, REG, Ben>;
+        impl<'a, REG> BenW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn disabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Ben::Disabled)
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn enabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Ben::Enabled)
+            }
+        }
+        #[doc = "Voltage scaler enable bit\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Sen {
+            #[doc = "0: Disabled"]
+            Disabled = 0,
+            #[doc = "1: Enabled"]
+            Enabled = 1,
+        }
+        impl From<Sen> for bool {
+            #[inline(always)]
+            fn from(variant: Sen) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `SEN` reader - Voltage scaler enable bit"]
-        pub type SenR = crate::BitReader;
+        pub type SenR = crate::BitReader<Sen>;
+        impl SenR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Sen {
+                match self.bits {
+                    false => Sen::Disabled,
+                    true => Sen::Enabled,
+                }
+            }
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn is_disabled(&self) -> bool {
+                *self == Sen::Disabled
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn is_enabled(&self) -> bool {
+                *self == Sen::Enabled
+            }
+        }
         #[doc = "Field `SEN` writer - Voltage scaler enable bit"]
-        pub type SenW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type SenW<'a, REG> = crate::BitWriter<'a, REG, Sen>;
+        impl<'a, REG> SenW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn disabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Sen::Disabled)
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn enabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Sen::Enabled)
+            }
+        }
+        #[doc = "CMP1 output\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Ot {
+            #[doc = "0: Low"]
+            Low = 0,
+            #[doc = "1: High"]
+            High = 1,
+        }
+        impl From<Ot> for bool {
+            #[inline(always)]
+            fn from(variant: Ot) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `OT` reader - CMP1 output"]
-        pub type OtR = crate::BitReader;
+        pub type OtR = crate::BitReader<Ot>;
+        impl OtR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Ot {
+                match self.bits {
+                    false => Ot::Low,
+                    true => Ot::High,
+                }
+            }
+            #[doc = "Low"]
+            #[inline(always)]
+            pub fn is_low(&self) -> bool {
+                *self == Ot::Low
+            }
+            #[doc = "High"]
+            #[inline(always)]
+            pub fn is_high(&self) -> bool {
+                *self == Ot::High
+            }
+        }
         #[doc = "Field `LK` reader - Comparator 1 lock"]
         pub type LkR = crate::BitReader;
         #[doc = "Field `LK` writer - Comparator 1 lock"]

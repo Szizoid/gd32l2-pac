@@ -1,0 +1,82 @@
+# GD32L23x User Manual Rev2.6, chapter 26.
+CMP:
+  CMP0_CS:
+    _modify:
+      OT:
+        access: "read-only"
+    EN:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+    BEN:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+    SEN:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+    HST:
+      None: [0, "None"]
+      Low: [1, "Low"]
+      Medium: [2, "Medium"]
+      High: [3, "High"]
+    PL:
+      NonInverted: [0, "NonInverted"]
+      Inverted: [1, "Inverted"]
+    OT:
+      Low: [0, "Low"]
+      High: [1, "High"]
+    PM:
+      HighSpeed: [0, "HighSpeed"]
+      MediumSpeed: [1, "MediumSpeed"]
+      LowSpeed: [3, "LowSpeed"]
+    MSEL:
+      QuarterVrefint: [0, "QuarterVrefint"]
+      HalfVrefint: [1, "HalfVrefint"]
+      ThreeQuartersVrefint: [2, "ThreeQuartersVrefint"]
+      Vrefint: [3, "Vrefint"]
+      Pa0: [4, "Pa0"]
+      DacOut: [5, "DacOut"]
+  CMP1_CS:
+    _modify:
+      OT:
+        access: "read-only"
+    EN:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+    BEN:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+    SEN:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+    HST:
+      None: [0, "None"]
+      Low: [1, "Low"]
+      Medium: [2, "Medium"]
+      High: [3, "High"]
+    PL:
+      NonInverted: [0, "NonInverted"]
+      Inverted: [1, "Inverted"]
+    OT:
+      Low: [0, "Low"]
+      High: [1, "High"]
+    PM:
+      HighSpeed: [0, "HighSpeed"]
+      MediumSpeed: [1, "MediumSpeed"]
+      LowSpeed: [3, "LowSpeed"]
+    MSEL:
+      QuarterVrefint: [0, "QuarterVrefint"]
+      HalfVrefint: [1, "HalfVrefint"]
+      ThreeQuartersVrefint: [2, "ThreeQuartersVrefint"]
+      Vrefint: [3, "Vrefint"]
+      Pa2: [4, "Pa2"]
+      DacOut: [5, "DacOut"]
+      Pb3: [6, "Pb3"]
+    PSEL:
+      Pa3: [0, "Pa3"]
+      Pb4: [1, "Pb4"]
+      Pb5: [2, "Pb5"]
+      Pb6: [3, "Pb6"]
+      Pb7: [4, "Pb7"]
+    WEN:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
