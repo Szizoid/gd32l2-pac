@@ -1,0 +1,121 @@
+# GD32L23x User Manual Rev2.6 and Device Firmware Pack 1.0.3.
+USART0:
+  CTL0:
+    UEN:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+    REN:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+    TEN:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+    PCEN:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+    PERRIE:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+    IDLEIE:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+    TCIE:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+    TBEIE:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+    RBNEIE:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+    PM:
+      Even: [0, "Even"]
+      Odd: [1, "Odd"]
+    WL:
+      Bit8: [0, "Bit8"]
+      Bit9: [1, "Bit9"]
+  CTL1:
+    STB:
+      Stop1: [0, "Stop1"]
+      Stop0p5: [1, "Stop0p5"]
+      Stop2: [2, "Stop2"]
+      Stop1p5: [3, "Stop1p5"]
+  CTL2:
+    DENT:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+    DENR:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+    ERRIE:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+    HDEN:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+    RTSEN:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+    CTSEN:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+"UART[34]":
+  CTL0:
+    UEN:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+    REN:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+    TEN:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+    PCEN:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+    PERRIE:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+    IDLEIE:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+    TCIE:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+    TBEIE:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+    RBNEIE:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+    PM:
+      Even: [0, "Even"]
+      Odd: [1, "Odd"]
+    WL:
+      Bit8: [0, "Bit8"]
+      Bit9: [1, "Bit9"]
+  CTL1:
+    STB:
+      Stop1: [0, "Stop1"]
+      Stop0p5: [1, "Stop0p5"]
+      Stop2: [2, "Stop2"]
+      Stop1p5: [3, "Stop1p5"]
+  CTL2:
+    DENT:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+    DENR:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+    ERRIE:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+    HDEN:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+    RTSEN:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+    CTSEN:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
