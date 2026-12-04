@@ -47768,10 +47768,92 @@ pub mod timer1 {
         pub type R = crate::R<Chctl0OutputSpec>;
         #[doc = "Register `CHCTL0_Output` writer"]
         pub type W = crate::W<Chctl0OutputSpec>;
+        #[doc = "Channel 0 mode selection\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Ch0ms {
+            #[doc = "0: Output"]
+            Output = 0,
+            #[doc = "1: DirectInput"]
+            DirectInput = 1,
+            #[doc = "2: IndirectInput"]
+            IndirectInput = 2,
+            #[doc = "3: TriggerInput"]
+            TriggerInput = 3,
+        }
+        impl From<Ch0ms> for u8 {
+            #[inline(always)]
+            fn from(variant: Ch0ms) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Ch0ms {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Ch0ms {}
         #[doc = "Field `CH0MS` reader - Channel 0 mode selection"]
-        pub type Ch0msR = crate::FieldReader;
+        pub type Ch0msR = crate::FieldReader<Ch0ms>;
+        impl Ch0msR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Ch0ms {
+                match self.bits {
+                    0 => Ch0ms::Output,
+                    1 => Ch0ms::DirectInput,
+                    2 => Ch0ms::IndirectInput,
+                    3 => Ch0ms::TriggerInput,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "Output"]
+            #[inline(always)]
+            pub fn is_output(&self) -> bool {
+                *self == Ch0ms::Output
+            }
+            #[doc = "DirectInput"]
+            #[inline(always)]
+            pub fn is_direct_input(&self) -> bool {
+                *self == Ch0ms::DirectInput
+            }
+            #[doc = "IndirectInput"]
+            #[inline(always)]
+            pub fn is_indirect_input(&self) -> bool {
+                *self == Ch0ms::IndirectInput
+            }
+            #[doc = "TriggerInput"]
+            #[inline(always)]
+            pub fn is_trigger_input(&self) -> bool {
+                *self == Ch0ms::TriggerInput
+            }
+        }
         #[doc = "Field `CH0MS` writer - Channel 0 mode selection"]
-        pub type Ch0msW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub type Ch0msW<'a, REG> = crate::FieldWriter<'a, REG, 2, Ch0ms, crate::Safe>;
+        impl<'a, REG> Ch0msW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "Output"]
+            #[inline(always)]
+            pub fn output(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0ms::Output)
+            }
+            #[doc = "DirectInput"]
+            #[inline(always)]
+            pub fn direct_input(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0ms::DirectInput)
+            }
+            #[doc = "IndirectInput"]
+            #[inline(always)]
+            pub fn indirect_input(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0ms::IndirectInput)
+            }
+            #[doc = "TriggerInput"]
+            #[inline(always)]
+            pub fn trigger_input(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0ms::TriggerInput)
+            }
+        }
         #[doc = "Field `CH0COMFEN` reader - Channel 0 output compare fast enable"]
         pub type Ch0comfenR = crate::BitReader;
         #[doc = "Field `CH0COMFEN` writer - Channel 0 output compare fast enable"]
@@ -47780,18 +47862,234 @@ pub mod timer1 {
         pub type Ch0comsenR = crate::BitReader;
         #[doc = "Field `CH0COMSEN` writer - Channel 0 output compare shadow enable"]
         pub type Ch0comsenW<'a, REG> = crate::BitWriter<'a, REG>;
+        #[doc = "Channel 0 compare output control\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Ch0comctl {
+            #[doc = "0: Frozen"]
+            Frozen = 0,
+            #[doc = "1: ActiveOnMatch"]
+            ActiveOnMatch = 1,
+            #[doc = "2: InactiveOnMatch"]
+            InactiveOnMatch = 2,
+            #[doc = "3: Toggle"]
+            Toggle = 3,
+            #[doc = "4: ForceInactive"]
+            ForceInactive = 4,
+            #[doc = "5: ForceActive"]
+            ForceActive = 5,
+            #[doc = "6: Pwm0"]
+            Pwm0 = 6,
+            #[doc = "7: Pwm1"]
+            Pwm1 = 7,
+        }
+        impl From<Ch0comctl> for u8 {
+            #[inline(always)]
+            fn from(variant: Ch0comctl) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Ch0comctl {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Ch0comctl {}
         #[doc = "Field `CH0COMCTL` reader - Channel 0 compare output control"]
-        pub type Ch0comctlR = crate::FieldReader;
+        pub type Ch0comctlR = crate::FieldReader<Ch0comctl>;
+        impl Ch0comctlR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Ch0comctl {
+                match self.bits {
+                    0 => Ch0comctl::Frozen,
+                    1 => Ch0comctl::ActiveOnMatch,
+                    2 => Ch0comctl::InactiveOnMatch,
+                    3 => Ch0comctl::Toggle,
+                    4 => Ch0comctl::ForceInactive,
+                    5 => Ch0comctl::ForceActive,
+                    6 => Ch0comctl::Pwm0,
+                    7 => Ch0comctl::Pwm1,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "Frozen"]
+            #[inline(always)]
+            pub fn is_frozen(&self) -> bool {
+                *self == Ch0comctl::Frozen
+            }
+            #[doc = "ActiveOnMatch"]
+            #[inline(always)]
+            pub fn is_active_on_match(&self) -> bool {
+                *self == Ch0comctl::ActiveOnMatch
+            }
+            #[doc = "InactiveOnMatch"]
+            #[inline(always)]
+            pub fn is_inactive_on_match(&self) -> bool {
+                *self == Ch0comctl::InactiveOnMatch
+            }
+            #[doc = "Toggle"]
+            #[inline(always)]
+            pub fn is_toggle(&self) -> bool {
+                *self == Ch0comctl::Toggle
+            }
+            #[doc = "ForceInactive"]
+            #[inline(always)]
+            pub fn is_force_inactive(&self) -> bool {
+                *self == Ch0comctl::ForceInactive
+            }
+            #[doc = "ForceActive"]
+            #[inline(always)]
+            pub fn is_force_active(&self) -> bool {
+                *self == Ch0comctl::ForceActive
+            }
+            #[doc = "Pwm0"]
+            #[inline(always)]
+            pub fn is_pwm0(&self) -> bool {
+                *self == Ch0comctl::Pwm0
+            }
+            #[doc = "Pwm1"]
+            #[inline(always)]
+            pub fn is_pwm1(&self) -> bool {
+                *self == Ch0comctl::Pwm1
+            }
+        }
         #[doc = "Field `CH0COMCTL` writer - Channel 0 compare output control"]
-        pub type Ch0comctlW<'a, REG> = crate::FieldWriter<'a, REG, 3>;
+        pub type Ch0comctlW<'a, REG> = crate::FieldWriter<'a, REG, 3, Ch0comctl, crate::Safe>;
+        impl<'a, REG> Ch0comctlW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "Frozen"]
+            #[inline(always)]
+            pub fn frozen(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0comctl::Frozen)
+            }
+            #[doc = "ActiveOnMatch"]
+            #[inline(always)]
+            pub fn active_on_match(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0comctl::ActiveOnMatch)
+            }
+            #[doc = "InactiveOnMatch"]
+            #[inline(always)]
+            pub fn inactive_on_match(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0comctl::InactiveOnMatch)
+            }
+            #[doc = "Toggle"]
+            #[inline(always)]
+            pub fn toggle(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0comctl::Toggle)
+            }
+            #[doc = "ForceInactive"]
+            #[inline(always)]
+            pub fn force_inactive(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0comctl::ForceInactive)
+            }
+            #[doc = "ForceActive"]
+            #[inline(always)]
+            pub fn force_active(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0comctl::ForceActive)
+            }
+            #[doc = "Pwm0"]
+            #[inline(always)]
+            pub fn pwm0(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0comctl::Pwm0)
+            }
+            #[doc = "Pwm1"]
+            #[inline(always)]
+            pub fn pwm1(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0comctl::Pwm1)
+            }
+        }
         #[doc = "Field `CH0COMCEN` reader - Channel 0 output compare clear enable"]
         pub type Ch0comcenR = crate::BitReader;
         #[doc = "Field `CH0COMCEN` writer - Channel 0 output compare clear enable"]
         pub type Ch0comcenW<'a, REG> = crate::BitWriter<'a, REG>;
+        #[doc = "Channel 1 mode selection\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Ch1ms {
+            #[doc = "0: Output"]
+            Output = 0,
+            #[doc = "1: DirectInput"]
+            DirectInput = 1,
+            #[doc = "2: IndirectInput"]
+            IndirectInput = 2,
+            #[doc = "3: TriggerInput"]
+            TriggerInput = 3,
+        }
+        impl From<Ch1ms> for u8 {
+            #[inline(always)]
+            fn from(variant: Ch1ms) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Ch1ms {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Ch1ms {}
         #[doc = "Field `CH1MS` reader - Channel 1 mode selection"]
-        pub type Ch1msR = crate::FieldReader;
+        pub type Ch1msR = crate::FieldReader<Ch1ms>;
+        impl Ch1msR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Ch1ms {
+                match self.bits {
+                    0 => Ch1ms::Output,
+                    1 => Ch1ms::DirectInput,
+                    2 => Ch1ms::IndirectInput,
+                    3 => Ch1ms::TriggerInput,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "Output"]
+            #[inline(always)]
+            pub fn is_output(&self) -> bool {
+                *self == Ch1ms::Output
+            }
+            #[doc = "DirectInput"]
+            #[inline(always)]
+            pub fn is_direct_input(&self) -> bool {
+                *self == Ch1ms::DirectInput
+            }
+            #[doc = "IndirectInput"]
+            #[inline(always)]
+            pub fn is_indirect_input(&self) -> bool {
+                *self == Ch1ms::IndirectInput
+            }
+            #[doc = "TriggerInput"]
+            #[inline(always)]
+            pub fn is_trigger_input(&self) -> bool {
+                *self == Ch1ms::TriggerInput
+            }
+        }
         #[doc = "Field `CH1MS` writer - Channel 1 mode selection"]
-        pub type Ch1msW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub type Ch1msW<'a, REG> = crate::FieldWriter<'a, REG, 2, Ch1ms, crate::Safe>;
+        impl<'a, REG> Ch1msW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "Output"]
+            #[inline(always)]
+            pub fn output(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1ms::Output)
+            }
+            #[doc = "DirectInput"]
+            #[inline(always)]
+            pub fn direct_input(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1ms::DirectInput)
+            }
+            #[doc = "IndirectInput"]
+            #[inline(always)]
+            pub fn indirect_input(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1ms::IndirectInput)
+            }
+            #[doc = "TriggerInput"]
+            #[inline(always)]
+            pub fn trigger_input(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1ms::TriggerInput)
+            }
+        }
         #[doc = "Field `CH1COMFEN` reader - Channel 1 output compare fast enable"]
         pub type Ch1comfenR = crate::BitReader;
         #[doc = "Field `CH1COMFEN` writer - Channel 1 output compare fast enable"]
@@ -47800,10 +48098,144 @@ pub mod timer1 {
         pub type Ch1comsenR = crate::BitReader;
         #[doc = "Field `CH1COMSEN` writer - Channel 1 output compare shadow enable"]
         pub type Ch1comsenW<'a, REG> = crate::BitWriter<'a, REG>;
+        #[doc = "Channel 1 output compare mode\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Ch1comctl {
+            #[doc = "0: Frozen"]
+            Frozen = 0,
+            #[doc = "1: ActiveOnMatch"]
+            ActiveOnMatch = 1,
+            #[doc = "2: InactiveOnMatch"]
+            InactiveOnMatch = 2,
+            #[doc = "3: Toggle"]
+            Toggle = 3,
+            #[doc = "4: ForceInactive"]
+            ForceInactive = 4,
+            #[doc = "5: ForceActive"]
+            ForceActive = 5,
+            #[doc = "6: Pwm0"]
+            Pwm0 = 6,
+            #[doc = "7: Pwm1"]
+            Pwm1 = 7,
+        }
+        impl From<Ch1comctl> for u8 {
+            #[inline(always)]
+            fn from(variant: Ch1comctl) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Ch1comctl {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Ch1comctl {}
         #[doc = "Field `CH1COMCTL` reader - Channel 1 output compare mode"]
-        pub type Ch1comctlR = crate::FieldReader;
+        pub type Ch1comctlR = crate::FieldReader<Ch1comctl>;
+        impl Ch1comctlR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Ch1comctl {
+                match self.bits {
+                    0 => Ch1comctl::Frozen,
+                    1 => Ch1comctl::ActiveOnMatch,
+                    2 => Ch1comctl::InactiveOnMatch,
+                    3 => Ch1comctl::Toggle,
+                    4 => Ch1comctl::ForceInactive,
+                    5 => Ch1comctl::ForceActive,
+                    6 => Ch1comctl::Pwm0,
+                    7 => Ch1comctl::Pwm1,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "Frozen"]
+            #[inline(always)]
+            pub fn is_frozen(&self) -> bool {
+                *self == Ch1comctl::Frozen
+            }
+            #[doc = "ActiveOnMatch"]
+            #[inline(always)]
+            pub fn is_active_on_match(&self) -> bool {
+                *self == Ch1comctl::ActiveOnMatch
+            }
+            #[doc = "InactiveOnMatch"]
+            #[inline(always)]
+            pub fn is_inactive_on_match(&self) -> bool {
+                *self == Ch1comctl::InactiveOnMatch
+            }
+            #[doc = "Toggle"]
+            #[inline(always)]
+            pub fn is_toggle(&self) -> bool {
+                *self == Ch1comctl::Toggle
+            }
+            #[doc = "ForceInactive"]
+            #[inline(always)]
+            pub fn is_force_inactive(&self) -> bool {
+                *self == Ch1comctl::ForceInactive
+            }
+            #[doc = "ForceActive"]
+            #[inline(always)]
+            pub fn is_force_active(&self) -> bool {
+                *self == Ch1comctl::ForceActive
+            }
+            #[doc = "Pwm0"]
+            #[inline(always)]
+            pub fn is_pwm0(&self) -> bool {
+                *self == Ch1comctl::Pwm0
+            }
+            #[doc = "Pwm1"]
+            #[inline(always)]
+            pub fn is_pwm1(&self) -> bool {
+                *self == Ch1comctl::Pwm1
+            }
+        }
         #[doc = "Field `CH1COMCTL` writer - Channel 1 output compare mode"]
-        pub type Ch1comctlW<'a, REG> = crate::FieldWriter<'a, REG, 3>;
+        pub type Ch1comctlW<'a, REG> = crate::FieldWriter<'a, REG, 3, Ch1comctl, crate::Safe>;
+        impl<'a, REG> Ch1comctlW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "Frozen"]
+            #[inline(always)]
+            pub fn frozen(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1comctl::Frozen)
+            }
+            #[doc = "ActiveOnMatch"]
+            #[inline(always)]
+            pub fn active_on_match(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1comctl::ActiveOnMatch)
+            }
+            #[doc = "InactiveOnMatch"]
+            #[inline(always)]
+            pub fn inactive_on_match(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1comctl::InactiveOnMatch)
+            }
+            #[doc = "Toggle"]
+            #[inline(always)]
+            pub fn toggle(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1comctl::Toggle)
+            }
+            #[doc = "ForceInactive"]
+            #[inline(always)]
+            pub fn force_inactive(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1comctl::ForceInactive)
+            }
+            #[doc = "ForceActive"]
+            #[inline(always)]
+            pub fn force_active(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1comctl::ForceActive)
+            }
+            #[doc = "Pwm0"]
+            #[inline(always)]
+            pub fn pwm0(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1comctl::Pwm0)
+            }
+            #[doc = "Pwm1"]
+            #[inline(always)]
+            pub fn pwm1(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1comctl::Pwm1)
+            }
+        }
         #[doc = "Field `CH1COMCEN` reader - Channel 1 output compare clear enable"]
         pub type Ch1comcenR = crate::BitReader;
         #[doc = "Field `CH1COMCEN` writer - Channel 1 output compare clear enable"]
@@ -47935,30 +48367,834 @@ pub mod timer1 {
         pub type R = crate::R<Chctl0InputSpec>;
         #[doc = "Register `CHCTL0_Input` writer"]
         pub type W = crate::W<Chctl0InputSpec>;
+        #[doc = "Channel 0 mode selection\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Ch0ms {
+            #[doc = "0: Output"]
+            Output = 0,
+            #[doc = "1: DirectInput"]
+            DirectInput = 1,
+            #[doc = "2: IndirectInput"]
+            IndirectInput = 2,
+            #[doc = "3: TriggerInput"]
+            TriggerInput = 3,
+        }
+        impl From<Ch0ms> for u8 {
+            #[inline(always)]
+            fn from(variant: Ch0ms) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Ch0ms {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Ch0ms {}
         #[doc = "Field `CH0MS` reader - Channel 0 mode selection"]
-        pub type Ch0msR = crate::FieldReader;
+        pub type Ch0msR = crate::FieldReader<Ch0ms>;
+        impl Ch0msR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Ch0ms {
+                match self.bits {
+                    0 => Ch0ms::Output,
+                    1 => Ch0ms::DirectInput,
+                    2 => Ch0ms::IndirectInput,
+                    3 => Ch0ms::TriggerInput,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "Output"]
+            #[inline(always)]
+            pub fn is_output(&self) -> bool {
+                *self == Ch0ms::Output
+            }
+            #[doc = "DirectInput"]
+            #[inline(always)]
+            pub fn is_direct_input(&self) -> bool {
+                *self == Ch0ms::DirectInput
+            }
+            #[doc = "IndirectInput"]
+            #[inline(always)]
+            pub fn is_indirect_input(&self) -> bool {
+                *self == Ch0ms::IndirectInput
+            }
+            #[doc = "TriggerInput"]
+            #[inline(always)]
+            pub fn is_trigger_input(&self) -> bool {
+                *self == Ch0ms::TriggerInput
+            }
+        }
         #[doc = "Field `CH0MS` writer - Channel 0 mode selection"]
-        pub type Ch0msW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub type Ch0msW<'a, REG> = crate::FieldWriter<'a, REG, 2, Ch0ms, crate::Safe>;
+        impl<'a, REG> Ch0msW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "Output"]
+            #[inline(always)]
+            pub fn output(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0ms::Output)
+            }
+            #[doc = "DirectInput"]
+            #[inline(always)]
+            pub fn direct_input(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0ms::DirectInput)
+            }
+            #[doc = "IndirectInput"]
+            #[inline(always)]
+            pub fn indirect_input(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0ms::IndirectInput)
+            }
+            #[doc = "TriggerInput"]
+            #[inline(always)]
+            pub fn trigger_input(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0ms::TriggerInput)
+            }
+        }
+        #[doc = "Channel 0 input capture prescaler\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Ch0cappsc {
+            #[doc = "0: Div1"]
+            Div1 = 0,
+            #[doc = "1: Div2"]
+            Div2 = 1,
+            #[doc = "2: Div4"]
+            Div4 = 2,
+            #[doc = "3: Div8"]
+            Div8 = 3,
+        }
+        impl From<Ch0cappsc> for u8 {
+            #[inline(always)]
+            fn from(variant: Ch0cappsc) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Ch0cappsc {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Ch0cappsc {}
         #[doc = "Field `CH0CAPPSC` reader - Channel 0 input capture prescaler"]
-        pub type Ch0cappscR = crate::FieldReader;
+        pub type Ch0cappscR = crate::FieldReader<Ch0cappsc>;
+        impl Ch0cappscR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Ch0cappsc {
+                match self.bits {
+                    0 => Ch0cappsc::Div1,
+                    1 => Ch0cappsc::Div2,
+                    2 => Ch0cappsc::Div4,
+                    3 => Ch0cappsc::Div8,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "Div1"]
+            #[inline(always)]
+            pub fn is_div1(&self) -> bool {
+                *self == Ch0cappsc::Div1
+            }
+            #[doc = "Div2"]
+            #[inline(always)]
+            pub fn is_div2(&self) -> bool {
+                *self == Ch0cappsc::Div2
+            }
+            #[doc = "Div4"]
+            #[inline(always)]
+            pub fn is_div4(&self) -> bool {
+                *self == Ch0cappsc::Div4
+            }
+            #[doc = "Div8"]
+            #[inline(always)]
+            pub fn is_div8(&self) -> bool {
+                *self == Ch0cappsc::Div8
+            }
+        }
         #[doc = "Field `CH0CAPPSC` writer - Channel 0 input capture prescaler"]
-        pub type Ch0cappscW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub type Ch0cappscW<'a, REG> = crate::FieldWriter<'a, REG, 2, Ch0cappsc, crate::Safe>;
+        impl<'a, REG> Ch0cappscW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "Div1"]
+            #[inline(always)]
+            pub fn div1(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0cappsc::Div1)
+            }
+            #[doc = "Div2"]
+            #[inline(always)]
+            pub fn div2(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0cappsc::Div2)
+            }
+            #[doc = "Div4"]
+            #[inline(always)]
+            pub fn div4(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0cappsc::Div4)
+            }
+            #[doc = "Div8"]
+            #[inline(always)]
+            pub fn div8(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0cappsc::Div8)
+            }
+        }
+        #[doc = "Channel 0 input capture filter control\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Ch0capflt {
+            #[doc = "0: Filter disabled"]
+            Disabled = 0,
+            #[doc = "1: 2 consecutive samples at CK_TIMER"]
+            Div1n2 = 1,
+            #[doc = "2: 4 consecutive samples at CK_TIMER"]
+            Div1n4 = 2,
+            #[doc = "3: 8 consecutive samples at CK_TIMER"]
+            Div1n8 = 3,
+            #[doc = "4: 6 consecutive samples at fDTS divided by 2"]
+            Div2n6 = 4,
+            #[doc = "5: 8 consecutive samples at fDTS divided by 2"]
+            Div2n8 = 5,
+            #[doc = "6: 6 consecutive samples at fDTS divided by 4"]
+            Div4n6 = 6,
+            #[doc = "7: 8 consecutive samples at fDTS divided by 4"]
+            Div4n8 = 7,
+            #[doc = "8: 6 consecutive samples at fDTS divided by 8"]
+            Div8n6 = 8,
+            #[doc = "9: 8 consecutive samples at fDTS divided by 8"]
+            Div8n8 = 9,
+            #[doc = "10: 5 consecutive samples at fDTS divided by 16"]
+            Div16n5 = 10,
+            #[doc = "11: 6 consecutive samples at fDTS divided by 16"]
+            Div16n6 = 11,
+            #[doc = "12: 8 consecutive samples at fDTS divided by 16"]
+            Div16n8 = 12,
+            #[doc = "13: 5 consecutive samples at fDTS divided by 32"]
+            Div32n5 = 13,
+            #[doc = "14: 6 consecutive samples at fDTS divided by 32"]
+            Div32n6 = 14,
+            #[doc = "15: 8 consecutive samples at fDTS divided by 32"]
+            Div32n8 = 15,
+        }
+        impl From<Ch0capflt> for u8 {
+            #[inline(always)]
+            fn from(variant: Ch0capflt) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Ch0capflt {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Ch0capflt {}
         #[doc = "Field `CH0CAPFLT` reader - Channel 0 input capture filter control"]
-        pub type Ch0capfltR = crate::FieldReader;
+        pub type Ch0capfltR = crate::FieldReader<Ch0capflt>;
+        impl Ch0capfltR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Ch0capflt {
+                match self.bits {
+                    0 => Ch0capflt::Disabled,
+                    1 => Ch0capflt::Div1n2,
+                    2 => Ch0capflt::Div1n4,
+                    3 => Ch0capflt::Div1n8,
+                    4 => Ch0capflt::Div2n6,
+                    5 => Ch0capflt::Div2n8,
+                    6 => Ch0capflt::Div4n6,
+                    7 => Ch0capflt::Div4n8,
+                    8 => Ch0capflt::Div8n6,
+                    9 => Ch0capflt::Div8n8,
+                    10 => Ch0capflt::Div16n5,
+                    11 => Ch0capflt::Div16n6,
+                    12 => Ch0capflt::Div16n8,
+                    13 => Ch0capflt::Div32n5,
+                    14 => Ch0capflt::Div32n6,
+                    15 => Ch0capflt::Div32n8,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "Filter disabled"]
+            #[inline(always)]
+            pub fn is_disabled(&self) -> bool {
+                *self == Ch0capflt::Disabled
+            }
+            #[doc = "2 consecutive samples at CK_TIMER"]
+            #[inline(always)]
+            pub fn is_div1n2(&self) -> bool {
+                *self == Ch0capflt::Div1n2
+            }
+            #[doc = "4 consecutive samples at CK_TIMER"]
+            #[inline(always)]
+            pub fn is_div1n4(&self) -> bool {
+                *self == Ch0capflt::Div1n4
+            }
+            #[doc = "8 consecutive samples at CK_TIMER"]
+            #[inline(always)]
+            pub fn is_div1n8(&self) -> bool {
+                *self == Ch0capflt::Div1n8
+            }
+            #[doc = "6 consecutive samples at fDTS divided by 2"]
+            #[inline(always)]
+            pub fn is_div2n6(&self) -> bool {
+                *self == Ch0capflt::Div2n6
+            }
+            #[doc = "8 consecutive samples at fDTS divided by 2"]
+            #[inline(always)]
+            pub fn is_div2n8(&self) -> bool {
+                *self == Ch0capflt::Div2n8
+            }
+            #[doc = "6 consecutive samples at fDTS divided by 4"]
+            #[inline(always)]
+            pub fn is_div4n6(&self) -> bool {
+                *self == Ch0capflt::Div4n6
+            }
+            #[doc = "8 consecutive samples at fDTS divided by 4"]
+            #[inline(always)]
+            pub fn is_div4n8(&self) -> bool {
+                *self == Ch0capflt::Div4n8
+            }
+            #[doc = "6 consecutive samples at fDTS divided by 8"]
+            #[inline(always)]
+            pub fn is_div8n6(&self) -> bool {
+                *self == Ch0capflt::Div8n6
+            }
+            #[doc = "8 consecutive samples at fDTS divided by 8"]
+            #[inline(always)]
+            pub fn is_div8n8(&self) -> bool {
+                *self == Ch0capflt::Div8n8
+            }
+            #[doc = "5 consecutive samples at fDTS divided by 16"]
+            #[inline(always)]
+            pub fn is_div16n5(&self) -> bool {
+                *self == Ch0capflt::Div16n5
+            }
+            #[doc = "6 consecutive samples at fDTS divided by 16"]
+            #[inline(always)]
+            pub fn is_div16n6(&self) -> bool {
+                *self == Ch0capflt::Div16n6
+            }
+            #[doc = "8 consecutive samples at fDTS divided by 16"]
+            #[inline(always)]
+            pub fn is_div16n8(&self) -> bool {
+                *self == Ch0capflt::Div16n8
+            }
+            #[doc = "5 consecutive samples at fDTS divided by 32"]
+            #[inline(always)]
+            pub fn is_div32n5(&self) -> bool {
+                *self == Ch0capflt::Div32n5
+            }
+            #[doc = "6 consecutive samples at fDTS divided by 32"]
+            #[inline(always)]
+            pub fn is_div32n6(&self) -> bool {
+                *self == Ch0capflt::Div32n6
+            }
+            #[doc = "8 consecutive samples at fDTS divided by 32"]
+            #[inline(always)]
+            pub fn is_div32n8(&self) -> bool {
+                *self == Ch0capflt::Div32n8
+            }
+        }
         #[doc = "Field `CH0CAPFLT` writer - Channel 0 input capture filter control"]
-        pub type Ch0capfltW<'a, REG> = crate::FieldWriter<'a, REG, 4>;
+        pub type Ch0capfltW<'a, REG> = crate::FieldWriter<'a, REG, 4, Ch0capflt, crate::Safe>;
+        impl<'a, REG> Ch0capfltW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "Filter disabled"]
+            #[inline(always)]
+            pub fn disabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0capflt::Disabled)
+            }
+            #[doc = "2 consecutive samples at CK_TIMER"]
+            #[inline(always)]
+            pub fn div1n2(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0capflt::Div1n2)
+            }
+            #[doc = "4 consecutive samples at CK_TIMER"]
+            #[inline(always)]
+            pub fn div1n4(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0capflt::Div1n4)
+            }
+            #[doc = "8 consecutive samples at CK_TIMER"]
+            #[inline(always)]
+            pub fn div1n8(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0capflt::Div1n8)
+            }
+            #[doc = "6 consecutive samples at fDTS divided by 2"]
+            #[inline(always)]
+            pub fn div2n6(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0capflt::Div2n6)
+            }
+            #[doc = "8 consecutive samples at fDTS divided by 2"]
+            #[inline(always)]
+            pub fn div2n8(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0capflt::Div2n8)
+            }
+            #[doc = "6 consecutive samples at fDTS divided by 4"]
+            #[inline(always)]
+            pub fn div4n6(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0capflt::Div4n6)
+            }
+            #[doc = "8 consecutive samples at fDTS divided by 4"]
+            #[inline(always)]
+            pub fn div4n8(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0capflt::Div4n8)
+            }
+            #[doc = "6 consecutive samples at fDTS divided by 8"]
+            #[inline(always)]
+            pub fn div8n6(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0capflt::Div8n6)
+            }
+            #[doc = "8 consecutive samples at fDTS divided by 8"]
+            #[inline(always)]
+            pub fn div8n8(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0capflt::Div8n8)
+            }
+            #[doc = "5 consecutive samples at fDTS divided by 16"]
+            #[inline(always)]
+            pub fn div16n5(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0capflt::Div16n5)
+            }
+            #[doc = "6 consecutive samples at fDTS divided by 16"]
+            #[inline(always)]
+            pub fn div16n6(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0capflt::Div16n6)
+            }
+            #[doc = "8 consecutive samples at fDTS divided by 16"]
+            #[inline(always)]
+            pub fn div16n8(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0capflt::Div16n8)
+            }
+            #[doc = "5 consecutive samples at fDTS divided by 32"]
+            #[inline(always)]
+            pub fn div32n5(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0capflt::Div32n5)
+            }
+            #[doc = "6 consecutive samples at fDTS divided by 32"]
+            #[inline(always)]
+            pub fn div32n6(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0capflt::Div32n6)
+            }
+            #[doc = "8 consecutive samples at fDTS divided by 32"]
+            #[inline(always)]
+            pub fn div32n8(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0capflt::Div32n8)
+            }
+        }
+        #[doc = "Channel 1 mode selection\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Ch1ms {
+            #[doc = "0: Output"]
+            Output = 0,
+            #[doc = "1: DirectInput"]
+            DirectInput = 1,
+            #[doc = "2: IndirectInput"]
+            IndirectInput = 2,
+            #[doc = "3: TriggerInput"]
+            TriggerInput = 3,
+        }
+        impl From<Ch1ms> for u8 {
+            #[inline(always)]
+            fn from(variant: Ch1ms) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Ch1ms {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Ch1ms {}
         #[doc = "Field `CH1MS` reader - Channel 1 mode selection"]
-        pub type Ch1msR = crate::FieldReader;
+        pub type Ch1msR = crate::FieldReader<Ch1ms>;
+        impl Ch1msR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Ch1ms {
+                match self.bits {
+                    0 => Ch1ms::Output,
+                    1 => Ch1ms::DirectInput,
+                    2 => Ch1ms::IndirectInput,
+                    3 => Ch1ms::TriggerInput,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "Output"]
+            #[inline(always)]
+            pub fn is_output(&self) -> bool {
+                *self == Ch1ms::Output
+            }
+            #[doc = "DirectInput"]
+            #[inline(always)]
+            pub fn is_direct_input(&self) -> bool {
+                *self == Ch1ms::DirectInput
+            }
+            #[doc = "IndirectInput"]
+            #[inline(always)]
+            pub fn is_indirect_input(&self) -> bool {
+                *self == Ch1ms::IndirectInput
+            }
+            #[doc = "TriggerInput"]
+            #[inline(always)]
+            pub fn is_trigger_input(&self) -> bool {
+                *self == Ch1ms::TriggerInput
+            }
+        }
         #[doc = "Field `CH1MS` writer - Channel 1 mode selection"]
-        pub type Ch1msW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub type Ch1msW<'a, REG> = crate::FieldWriter<'a, REG, 2, Ch1ms, crate::Safe>;
+        impl<'a, REG> Ch1msW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "Output"]
+            #[inline(always)]
+            pub fn output(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1ms::Output)
+            }
+            #[doc = "DirectInput"]
+            #[inline(always)]
+            pub fn direct_input(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1ms::DirectInput)
+            }
+            #[doc = "IndirectInput"]
+            #[inline(always)]
+            pub fn indirect_input(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1ms::IndirectInput)
+            }
+            #[doc = "TriggerInput"]
+            #[inline(always)]
+            pub fn trigger_input(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1ms::TriggerInput)
+            }
+        }
+        #[doc = "Channel 1 input capture prescaler\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Ch1cappsc {
+            #[doc = "0: Div1"]
+            Div1 = 0,
+            #[doc = "1: Div2"]
+            Div2 = 1,
+            #[doc = "2: Div4"]
+            Div4 = 2,
+            #[doc = "3: Div8"]
+            Div8 = 3,
+        }
+        impl From<Ch1cappsc> for u8 {
+            #[inline(always)]
+            fn from(variant: Ch1cappsc) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Ch1cappsc {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Ch1cappsc {}
         #[doc = "Field `CH1CAPPSC` reader - Channel 1 input capture prescaler"]
-        pub type Ch1cappscR = crate::FieldReader;
+        pub type Ch1cappscR = crate::FieldReader<Ch1cappsc>;
+        impl Ch1cappscR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Ch1cappsc {
+                match self.bits {
+                    0 => Ch1cappsc::Div1,
+                    1 => Ch1cappsc::Div2,
+                    2 => Ch1cappsc::Div4,
+                    3 => Ch1cappsc::Div8,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "Div1"]
+            #[inline(always)]
+            pub fn is_div1(&self) -> bool {
+                *self == Ch1cappsc::Div1
+            }
+            #[doc = "Div2"]
+            #[inline(always)]
+            pub fn is_div2(&self) -> bool {
+                *self == Ch1cappsc::Div2
+            }
+            #[doc = "Div4"]
+            #[inline(always)]
+            pub fn is_div4(&self) -> bool {
+                *self == Ch1cappsc::Div4
+            }
+            #[doc = "Div8"]
+            #[inline(always)]
+            pub fn is_div8(&self) -> bool {
+                *self == Ch1cappsc::Div8
+            }
+        }
         #[doc = "Field `CH1CAPPSC` writer - Channel 1 input capture prescaler"]
-        pub type Ch1cappscW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub type Ch1cappscW<'a, REG> = crate::FieldWriter<'a, REG, 2, Ch1cappsc, crate::Safe>;
+        impl<'a, REG> Ch1cappscW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "Div1"]
+            #[inline(always)]
+            pub fn div1(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1cappsc::Div1)
+            }
+            #[doc = "Div2"]
+            #[inline(always)]
+            pub fn div2(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1cappsc::Div2)
+            }
+            #[doc = "Div4"]
+            #[inline(always)]
+            pub fn div4(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1cappsc::Div4)
+            }
+            #[doc = "Div8"]
+            #[inline(always)]
+            pub fn div8(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1cappsc::Div8)
+            }
+        }
+        #[doc = "Channel 1 input capture filter control\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Ch1capflt {
+            #[doc = "0: Filter disabled"]
+            Disabled = 0,
+            #[doc = "1: 2 consecutive samples at CK_TIMER"]
+            Div1n2 = 1,
+            #[doc = "2: 4 consecutive samples at CK_TIMER"]
+            Div1n4 = 2,
+            #[doc = "3: 8 consecutive samples at CK_TIMER"]
+            Div1n8 = 3,
+            #[doc = "4: 6 consecutive samples at fDTS divided by 2"]
+            Div2n6 = 4,
+            #[doc = "5: 8 consecutive samples at fDTS divided by 2"]
+            Div2n8 = 5,
+            #[doc = "6: 6 consecutive samples at fDTS divided by 4"]
+            Div4n6 = 6,
+            #[doc = "7: 8 consecutive samples at fDTS divided by 4"]
+            Div4n8 = 7,
+            #[doc = "8: 6 consecutive samples at fDTS divided by 8"]
+            Div8n6 = 8,
+            #[doc = "9: 8 consecutive samples at fDTS divided by 8"]
+            Div8n8 = 9,
+            #[doc = "10: 5 consecutive samples at fDTS divided by 16"]
+            Div16n5 = 10,
+            #[doc = "11: 6 consecutive samples at fDTS divided by 16"]
+            Div16n6 = 11,
+            #[doc = "12: 8 consecutive samples at fDTS divided by 16"]
+            Div16n8 = 12,
+            #[doc = "13: 5 consecutive samples at fDTS divided by 32"]
+            Div32n5 = 13,
+            #[doc = "14: 6 consecutive samples at fDTS divided by 32"]
+            Div32n6 = 14,
+            #[doc = "15: 8 consecutive samples at fDTS divided by 32"]
+            Div32n8 = 15,
+        }
+        impl From<Ch1capflt> for u8 {
+            #[inline(always)]
+            fn from(variant: Ch1capflt) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Ch1capflt {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Ch1capflt {}
         #[doc = "Field `CH1CAPFLT` reader - Channel 1 input capture filter control"]
-        pub type Ch1capfltR = crate::FieldReader;
+        pub type Ch1capfltR = crate::FieldReader<Ch1capflt>;
+        impl Ch1capfltR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Ch1capflt {
+                match self.bits {
+                    0 => Ch1capflt::Disabled,
+                    1 => Ch1capflt::Div1n2,
+                    2 => Ch1capflt::Div1n4,
+                    3 => Ch1capflt::Div1n8,
+                    4 => Ch1capflt::Div2n6,
+                    5 => Ch1capflt::Div2n8,
+                    6 => Ch1capflt::Div4n6,
+                    7 => Ch1capflt::Div4n8,
+                    8 => Ch1capflt::Div8n6,
+                    9 => Ch1capflt::Div8n8,
+                    10 => Ch1capflt::Div16n5,
+                    11 => Ch1capflt::Div16n6,
+                    12 => Ch1capflt::Div16n8,
+                    13 => Ch1capflt::Div32n5,
+                    14 => Ch1capflt::Div32n6,
+                    15 => Ch1capflt::Div32n8,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "Filter disabled"]
+            #[inline(always)]
+            pub fn is_disabled(&self) -> bool {
+                *self == Ch1capflt::Disabled
+            }
+            #[doc = "2 consecutive samples at CK_TIMER"]
+            #[inline(always)]
+            pub fn is_div1n2(&self) -> bool {
+                *self == Ch1capflt::Div1n2
+            }
+            #[doc = "4 consecutive samples at CK_TIMER"]
+            #[inline(always)]
+            pub fn is_div1n4(&self) -> bool {
+                *self == Ch1capflt::Div1n4
+            }
+            #[doc = "8 consecutive samples at CK_TIMER"]
+            #[inline(always)]
+            pub fn is_div1n8(&self) -> bool {
+                *self == Ch1capflt::Div1n8
+            }
+            #[doc = "6 consecutive samples at fDTS divided by 2"]
+            #[inline(always)]
+            pub fn is_div2n6(&self) -> bool {
+                *self == Ch1capflt::Div2n6
+            }
+            #[doc = "8 consecutive samples at fDTS divided by 2"]
+            #[inline(always)]
+            pub fn is_div2n8(&self) -> bool {
+                *self == Ch1capflt::Div2n8
+            }
+            #[doc = "6 consecutive samples at fDTS divided by 4"]
+            #[inline(always)]
+            pub fn is_div4n6(&self) -> bool {
+                *self == Ch1capflt::Div4n6
+            }
+            #[doc = "8 consecutive samples at fDTS divided by 4"]
+            #[inline(always)]
+            pub fn is_div4n8(&self) -> bool {
+                *self == Ch1capflt::Div4n8
+            }
+            #[doc = "6 consecutive samples at fDTS divided by 8"]
+            #[inline(always)]
+            pub fn is_div8n6(&self) -> bool {
+                *self == Ch1capflt::Div8n6
+            }
+            #[doc = "8 consecutive samples at fDTS divided by 8"]
+            #[inline(always)]
+            pub fn is_div8n8(&self) -> bool {
+                *self == Ch1capflt::Div8n8
+            }
+            #[doc = "5 consecutive samples at fDTS divided by 16"]
+            #[inline(always)]
+            pub fn is_div16n5(&self) -> bool {
+                *self == Ch1capflt::Div16n5
+            }
+            #[doc = "6 consecutive samples at fDTS divided by 16"]
+            #[inline(always)]
+            pub fn is_div16n6(&self) -> bool {
+                *self == Ch1capflt::Div16n6
+            }
+            #[doc = "8 consecutive samples at fDTS divided by 16"]
+            #[inline(always)]
+            pub fn is_div16n8(&self) -> bool {
+                *self == Ch1capflt::Div16n8
+            }
+            #[doc = "5 consecutive samples at fDTS divided by 32"]
+            #[inline(always)]
+            pub fn is_div32n5(&self) -> bool {
+                *self == Ch1capflt::Div32n5
+            }
+            #[doc = "6 consecutive samples at fDTS divided by 32"]
+            #[inline(always)]
+            pub fn is_div32n6(&self) -> bool {
+                *self == Ch1capflt::Div32n6
+            }
+            #[doc = "8 consecutive samples at fDTS divided by 32"]
+            #[inline(always)]
+            pub fn is_div32n8(&self) -> bool {
+                *self == Ch1capflt::Div32n8
+            }
+        }
         #[doc = "Field `CH1CAPFLT` writer - Channel 1 input capture filter control"]
-        pub type Ch1capfltW<'a, REG> = crate::FieldWriter<'a, REG, 4>;
+        pub type Ch1capfltW<'a, REG> = crate::FieldWriter<'a, REG, 4, Ch1capflt, crate::Safe>;
+        impl<'a, REG> Ch1capfltW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "Filter disabled"]
+            #[inline(always)]
+            pub fn disabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1capflt::Disabled)
+            }
+            #[doc = "2 consecutive samples at CK_TIMER"]
+            #[inline(always)]
+            pub fn div1n2(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1capflt::Div1n2)
+            }
+            #[doc = "4 consecutive samples at CK_TIMER"]
+            #[inline(always)]
+            pub fn div1n4(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1capflt::Div1n4)
+            }
+            #[doc = "8 consecutive samples at CK_TIMER"]
+            #[inline(always)]
+            pub fn div1n8(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1capflt::Div1n8)
+            }
+            #[doc = "6 consecutive samples at fDTS divided by 2"]
+            #[inline(always)]
+            pub fn div2n6(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1capflt::Div2n6)
+            }
+            #[doc = "8 consecutive samples at fDTS divided by 2"]
+            #[inline(always)]
+            pub fn div2n8(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1capflt::Div2n8)
+            }
+            #[doc = "6 consecutive samples at fDTS divided by 4"]
+            #[inline(always)]
+            pub fn div4n6(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1capflt::Div4n6)
+            }
+            #[doc = "8 consecutive samples at fDTS divided by 4"]
+            #[inline(always)]
+            pub fn div4n8(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1capflt::Div4n8)
+            }
+            #[doc = "6 consecutive samples at fDTS divided by 8"]
+            #[inline(always)]
+            pub fn div8n6(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1capflt::Div8n6)
+            }
+            #[doc = "8 consecutive samples at fDTS divided by 8"]
+            #[inline(always)]
+            pub fn div8n8(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1capflt::Div8n8)
+            }
+            #[doc = "5 consecutive samples at fDTS divided by 16"]
+            #[inline(always)]
+            pub fn div16n5(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1capflt::Div16n5)
+            }
+            #[doc = "6 consecutive samples at fDTS divided by 16"]
+            #[inline(always)]
+            pub fn div16n6(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1capflt::Div16n6)
+            }
+            #[doc = "8 consecutive samples at fDTS divided by 16"]
+            #[inline(always)]
+            pub fn div16n8(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1capflt::Div16n8)
+            }
+            #[doc = "5 consecutive samples at fDTS divided by 32"]
+            #[inline(always)]
+            pub fn div32n5(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1capflt::Div32n5)
+            }
+            #[doc = "6 consecutive samples at fDTS divided by 32"]
+            #[inline(always)]
+            pub fn div32n6(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1capflt::Div32n6)
+            }
+            #[doc = "8 consecutive samples at fDTS divided by 32"]
+            #[inline(always)]
+            pub fn div32n8(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1capflt::Div32n8)
+            }
+        }
         impl R {
             #[doc = "Bits 0:1 - Channel 0 mode selection"]
             #[inline(always)]
@@ -48046,10 +49282,92 @@ pub mod timer1 {
         pub type R = crate::R<Chctl1OutputSpec>;
         #[doc = "Register `CHCTL1_Output` writer"]
         pub type W = crate::W<Chctl1OutputSpec>;
+        #[doc = "Channel 2 mode selection\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Ch2ms {
+            #[doc = "0: Output"]
+            Output = 0,
+            #[doc = "1: DirectInput"]
+            DirectInput = 1,
+            #[doc = "2: IndirectInput"]
+            IndirectInput = 2,
+            #[doc = "3: TriggerInput"]
+            TriggerInput = 3,
+        }
+        impl From<Ch2ms> for u8 {
+            #[inline(always)]
+            fn from(variant: Ch2ms) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Ch2ms {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Ch2ms {}
         #[doc = "Field `CH2MS` reader - Channel 2 mode selection"]
-        pub type Ch2msR = crate::FieldReader;
+        pub type Ch2msR = crate::FieldReader<Ch2ms>;
+        impl Ch2msR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Ch2ms {
+                match self.bits {
+                    0 => Ch2ms::Output,
+                    1 => Ch2ms::DirectInput,
+                    2 => Ch2ms::IndirectInput,
+                    3 => Ch2ms::TriggerInput,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "Output"]
+            #[inline(always)]
+            pub fn is_output(&self) -> bool {
+                *self == Ch2ms::Output
+            }
+            #[doc = "DirectInput"]
+            #[inline(always)]
+            pub fn is_direct_input(&self) -> bool {
+                *self == Ch2ms::DirectInput
+            }
+            #[doc = "IndirectInput"]
+            #[inline(always)]
+            pub fn is_indirect_input(&self) -> bool {
+                *self == Ch2ms::IndirectInput
+            }
+            #[doc = "TriggerInput"]
+            #[inline(always)]
+            pub fn is_trigger_input(&self) -> bool {
+                *self == Ch2ms::TriggerInput
+            }
+        }
         #[doc = "Field `CH2MS` writer - Channel 2 mode selection"]
-        pub type Ch2msW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub type Ch2msW<'a, REG> = crate::FieldWriter<'a, REG, 2, Ch2ms, crate::Safe>;
+        impl<'a, REG> Ch2msW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "Output"]
+            #[inline(always)]
+            pub fn output(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch2ms::Output)
+            }
+            #[doc = "DirectInput"]
+            #[inline(always)]
+            pub fn direct_input(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch2ms::DirectInput)
+            }
+            #[doc = "IndirectInput"]
+            #[inline(always)]
+            pub fn indirect_input(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch2ms::IndirectInput)
+            }
+            #[doc = "TriggerInput"]
+            #[inline(always)]
+            pub fn trigger_input(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch2ms::TriggerInput)
+            }
+        }
         #[doc = "Field `CH2COMFEN` reader - Channel 2 output compare fast enable"]
         pub type Ch2comfenR = crate::BitReader;
         #[doc = "Field `CH2COMFEN` writer - Channel 2 output compare fast enable"]
@@ -48058,18 +49376,234 @@ pub mod timer1 {
         pub type Ch2comsenR = crate::BitReader;
         #[doc = "Field `CH2COMSEN` writer - Channel 2 output compare shadow enable"]
         pub type Ch2comsenW<'a, REG> = crate::BitWriter<'a, REG>;
+        #[doc = "Channel 2 compare output control\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Ch2comctl {
+            #[doc = "0: Frozen"]
+            Frozen = 0,
+            #[doc = "1: ActiveOnMatch"]
+            ActiveOnMatch = 1,
+            #[doc = "2: InactiveOnMatch"]
+            InactiveOnMatch = 2,
+            #[doc = "3: Toggle"]
+            Toggle = 3,
+            #[doc = "4: ForceInactive"]
+            ForceInactive = 4,
+            #[doc = "5: ForceActive"]
+            ForceActive = 5,
+            #[doc = "6: Pwm0"]
+            Pwm0 = 6,
+            #[doc = "7: Pwm1"]
+            Pwm1 = 7,
+        }
+        impl From<Ch2comctl> for u8 {
+            #[inline(always)]
+            fn from(variant: Ch2comctl) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Ch2comctl {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Ch2comctl {}
         #[doc = "Field `CH2COMCTL` reader - Channel 2 compare output control"]
-        pub type Ch2comctlR = crate::FieldReader;
+        pub type Ch2comctlR = crate::FieldReader<Ch2comctl>;
+        impl Ch2comctlR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Ch2comctl {
+                match self.bits {
+                    0 => Ch2comctl::Frozen,
+                    1 => Ch2comctl::ActiveOnMatch,
+                    2 => Ch2comctl::InactiveOnMatch,
+                    3 => Ch2comctl::Toggle,
+                    4 => Ch2comctl::ForceInactive,
+                    5 => Ch2comctl::ForceActive,
+                    6 => Ch2comctl::Pwm0,
+                    7 => Ch2comctl::Pwm1,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "Frozen"]
+            #[inline(always)]
+            pub fn is_frozen(&self) -> bool {
+                *self == Ch2comctl::Frozen
+            }
+            #[doc = "ActiveOnMatch"]
+            #[inline(always)]
+            pub fn is_active_on_match(&self) -> bool {
+                *self == Ch2comctl::ActiveOnMatch
+            }
+            #[doc = "InactiveOnMatch"]
+            #[inline(always)]
+            pub fn is_inactive_on_match(&self) -> bool {
+                *self == Ch2comctl::InactiveOnMatch
+            }
+            #[doc = "Toggle"]
+            #[inline(always)]
+            pub fn is_toggle(&self) -> bool {
+                *self == Ch2comctl::Toggle
+            }
+            #[doc = "ForceInactive"]
+            #[inline(always)]
+            pub fn is_force_inactive(&self) -> bool {
+                *self == Ch2comctl::ForceInactive
+            }
+            #[doc = "ForceActive"]
+            #[inline(always)]
+            pub fn is_force_active(&self) -> bool {
+                *self == Ch2comctl::ForceActive
+            }
+            #[doc = "Pwm0"]
+            #[inline(always)]
+            pub fn is_pwm0(&self) -> bool {
+                *self == Ch2comctl::Pwm0
+            }
+            #[doc = "Pwm1"]
+            #[inline(always)]
+            pub fn is_pwm1(&self) -> bool {
+                *self == Ch2comctl::Pwm1
+            }
+        }
         #[doc = "Field `CH2COMCTL` writer - Channel 2 compare output control"]
-        pub type Ch2comctlW<'a, REG> = crate::FieldWriter<'a, REG, 3>;
+        pub type Ch2comctlW<'a, REG> = crate::FieldWriter<'a, REG, 3, Ch2comctl, crate::Safe>;
+        impl<'a, REG> Ch2comctlW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "Frozen"]
+            #[inline(always)]
+            pub fn frozen(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch2comctl::Frozen)
+            }
+            #[doc = "ActiveOnMatch"]
+            #[inline(always)]
+            pub fn active_on_match(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch2comctl::ActiveOnMatch)
+            }
+            #[doc = "InactiveOnMatch"]
+            #[inline(always)]
+            pub fn inactive_on_match(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch2comctl::InactiveOnMatch)
+            }
+            #[doc = "Toggle"]
+            #[inline(always)]
+            pub fn toggle(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch2comctl::Toggle)
+            }
+            #[doc = "ForceInactive"]
+            #[inline(always)]
+            pub fn force_inactive(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch2comctl::ForceInactive)
+            }
+            #[doc = "ForceActive"]
+            #[inline(always)]
+            pub fn force_active(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch2comctl::ForceActive)
+            }
+            #[doc = "Pwm0"]
+            #[inline(always)]
+            pub fn pwm0(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch2comctl::Pwm0)
+            }
+            #[doc = "Pwm1"]
+            #[inline(always)]
+            pub fn pwm1(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch2comctl::Pwm1)
+            }
+        }
         #[doc = "Field `CH2COMCEN` reader - Channel 2 output compare clear enable"]
         pub type Ch2comcenR = crate::BitReader;
         #[doc = "Field `CH2COMCEN` writer - Channel 2 output compare clear enable"]
         pub type Ch2comcenW<'a, REG> = crate::BitWriter<'a, REG>;
+        #[doc = "Channel 3 mode selection\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Ch3ms {
+            #[doc = "0: Output"]
+            Output = 0,
+            #[doc = "1: DirectInput"]
+            DirectInput = 1,
+            #[doc = "2: IndirectInput"]
+            IndirectInput = 2,
+            #[doc = "3: TriggerInput"]
+            TriggerInput = 3,
+        }
+        impl From<Ch3ms> for u8 {
+            #[inline(always)]
+            fn from(variant: Ch3ms) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Ch3ms {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Ch3ms {}
         #[doc = "Field `CH3MS` reader - Channel 3 mode selection"]
-        pub type Ch3msR = crate::FieldReader;
+        pub type Ch3msR = crate::FieldReader<Ch3ms>;
+        impl Ch3msR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Ch3ms {
+                match self.bits {
+                    0 => Ch3ms::Output,
+                    1 => Ch3ms::DirectInput,
+                    2 => Ch3ms::IndirectInput,
+                    3 => Ch3ms::TriggerInput,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "Output"]
+            #[inline(always)]
+            pub fn is_output(&self) -> bool {
+                *self == Ch3ms::Output
+            }
+            #[doc = "DirectInput"]
+            #[inline(always)]
+            pub fn is_direct_input(&self) -> bool {
+                *self == Ch3ms::DirectInput
+            }
+            #[doc = "IndirectInput"]
+            #[inline(always)]
+            pub fn is_indirect_input(&self) -> bool {
+                *self == Ch3ms::IndirectInput
+            }
+            #[doc = "TriggerInput"]
+            #[inline(always)]
+            pub fn is_trigger_input(&self) -> bool {
+                *self == Ch3ms::TriggerInput
+            }
+        }
         #[doc = "Field `CH3MS` writer - Channel 3 mode selection"]
-        pub type Ch3msW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub type Ch3msW<'a, REG> = crate::FieldWriter<'a, REG, 2, Ch3ms, crate::Safe>;
+        impl<'a, REG> Ch3msW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "Output"]
+            #[inline(always)]
+            pub fn output(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch3ms::Output)
+            }
+            #[doc = "DirectInput"]
+            #[inline(always)]
+            pub fn direct_input(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch3ms::DirectInput)
+            }
+            #[doc = "IndirectInput"]
+            #[inline(always)]
+            pub fn indirect_input(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch3ms::IndirectInput)
+            }
+            #[doc = "TriggerInput"]
+            #[inline(always)]
+            pub fn trigger_input(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch3ms::TriggerInput)
+            }
+        }
         #[doc = "Field `CH3COMFEN` reader - Channel 3 output compare fast enable"]
         pub type Ch3comfenR = crate::BitReader;
         #[doc = "Field `CH3COMFEN` writer - Channel 3 output compare fast enable"]
@@ -48078,10 +49612,144 @@ pub mod timer1 {
         pub type Ch3comsenR = crate::BitReader;
         #[doc = "Field `CH3COMSEN` writer - Channel 3 compare output control"]
         pub type Ch3comsenW<'a, REG> = crate::BitWriter<'a, REG>;
+        #[doc = "Channel 3 compare output control\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Ch3comctl {
+            #[doc = "0: Frozen"]
+            Frozen = 0,
+            #[doc = "1: ActiveOnMatch"]
+            ActiveOnMatch = 1,
+            #[doc = "2: InactiveOnMatch"]
+            InactiveOnMatch = 2,
+            #[doc = "3: Toggle"]
+            Toggle = 3,
+            #[doc = "4: ForceInactive"]
+            ForceInactive = 4,
+            #[doc = "5: ForceActive"]
+            ForceActive = 5,
+            #[doc = "6: Pwm0"]
+            Pwm0 = 6,
+            #[doc = "7: Pwm1"]
+            Pwm1 = 7,
+        }
+        impl From<Ch3comctl> for u8 {
+            #[inline(always)]
+            fn from(variant: Ch3comctl) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Ch3comctl {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Ch3comctl {}
         #[doc = "Field `CH3COMCTL` reader - Channel 3 compare output control"]
-        pub type Ch3comctlR = crate::FieldReader;
+        pub type Ch3comctlR = crate::FieldReader<Ch3comctl>;
+        impl Ch3comctlR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Ch3comctl {
+                match self.bits {
+                    0 => Ch3comctl::Frozen,
+                    1 => Ch3comctl::ActiveOnMatch,
+                    2 => Ch3comctl::InactiveOnMatch,
+                    3 => Ch3comctl::Toggle,
+                    4 => Ch3comctl::ForceInactive,
+                    5 => Ch3comctl::ForceActive,
+                    6 => Ch3comctl::Pwm0,
+                    7 => Ch3comctl::Pwm1,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "Frozen"]
+            #[inline(always)]
+            pub fn is_frozen(&self) -> bool {
+                *self == Ch3comctl::Frozen
+            }
+            #[doc = "ActiveOnMatch"]
+            #[inline(always)]
+            pub fn is_active_on_match(&self) -> bool {
+                *self == Ch3comctl::ActiveOnMatch
+            }
+            #[doc = "InactiveOnMatch"]
+            #[inline(always)]
+            pub fn is_inactive_on_match(&self) -> bool {
+                *self == Ch3comctl::InactiveOnMatch
+            }
+            #[doc = "Toggle"]
+            #[inline(always)]
+            pub fn is_toggle(&self) -> bool {
+                *self == Ch3comctl::Toggle
+            }
+            #[doc = "ForceInactive"]
+            #[inline(always)]
+            pub fn is_force_inactive(&self) -> bool {
+                *self == Ch3comctl::ForceInactive
+            }
+            #[doc = "ForceActive"]
+            #[inline(always)]
+            pub fn is_force_active(&self) -> bool {
+                *self == Ch3comctl::ForceActive
+            }
+            #[doc = "Pwm0"]
+            #[inline(always)]
+            pub fn is_pwm0(&self) -> bool {
+                *self == Ch3comctl::Pwm0
+            }
+            #[doc = "Pwm1"]
+            #[inline(always)]
+            pub fn is_pwm1(&self) -> bool {
+                *self == Ch3comctl::Pwm1
+            }
+        }
         #[doc = "Field `CH3COMCTL` writer - Channel 3 compare output control"]
-        pub type Ch3comctlW<'a, REG> = crate::FieldWriter<'a, REG, 3>;
+        pub type Ch3comctlW<'a, REG> = crate::FieldWriter<'a, REG, 3, Ch3comctl, crate::Safe>;
+        impl<'a, REG> Ch3comctlW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "Frozen"]
+            #[inline(always)]
+            pub fn frozen(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch3comctl::Frozen)
+            }
+            #[doc = "ActiveOnMatch"]
+            #[inline(always)]
+            pub fn active_on_match(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch3comctl::ActiveOnMatch)
+            }
+            #[doc = "InactiveOnMatch"]
+            #[inline(always)]
+            pub fn inactive_on_match(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch3comctl::InactiveOnMatch)
+            }
+            #[doc = "Toggle"]
+            #[inline(always)]
+            pub fn toggle(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch3comctl::Toggle)
+            }
+            #[doc = "ForceInactive"]
+            #[inline(always)]
+            pub fn force_inactive(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch3comctl::ForceInactive)
+            }
+            #[doc = "ForceActive"]
+            #[inline(always)]
+            pub fn force_active(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch3comctl::ForceActive)
+            }
+            #[doc = "Pwm0"]
+            #[inline(always)]
+            pub fn pwm0(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch3comctl::Pwm0)
+            }
+            #[doc = "Pwm1"]
+            #[inline(always)]
+            pub fn pwm1(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch3comctl::Pwm1)
+            }
+        }
         #[doc = "Field `CH3COMCEN` reader - Channel 3 output compare clear enable"]
         pub type Ch3comcenR = crate::BitReader;
         #[doc = "Field `CH3COMCEN` writer - Channel 3 output compare clear enable"]
@@ -48213,30 +49881,834 @@ pub mod timer1 {
         pub type R = crate::R<Chctl1InputSpec>;
         #[doc = "Register `CHCTL1_Input` writer"]
         pub type W = crate::W<Chctl1InputSpec>;
+        #[doc = "Channel 2 mode selection\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Ch2ms {
+            #[doc = "0: Output"]
+            Output = 0,
+            #[doc = "1: DirectInput"]
+            DirectInput = 1,
+            #[doc = "2: IndirectInput"]
+            IndirectInput = 2,
+            #[doc = "3: TriggerInput"]
+            TriggerInput = 3,
+        }
+        impl From<Ch2ms> for u8 {
+            #[inline(always)]
+            fn from(variant: Ch2ms) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Ch2ms {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Ch2ms {}
         #[doc = "Field `CH2MS` reader - Channel 2 mode selection"]
-        pub type Ch2msR = crate::FieldReader;
+        pub type Ch2msR = crate::FieldReader<Ch2ms>;
+        impl Ch2msR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Ch2ms {
+                match self.bits {
+                    0 => Ch2ms::Output,
+                    1 => Ch2ms::DirectInput,
+                    2 => Ch2ms::IndirectInput,
+                    3 => Ch2ms::TriggerInput,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "Output"]
+            #[inline(always)]
+            pub fn is_output(&self) -> bool {
+                *self == Ch2ms::Output
+            }
+            #[doc = "DirectInput"]
+            #[inline(always)]
+            pub fn is_direct_input(&self) -> bool {
+                *self == Ch2ms::DirectInput
+            }
+            #[doc = "IndirectInput"]
+            #[inline(always)]
+            pub fn is_indirect_input(&self) -> bool {
+                *self == Ch2ms::IndirectInput
+            }
+            #[doc = "TriggerInput"]
+            #[inline(always)]
+            pub fn is_trigger_input(&self) -> bool {
+                *self == Ch2ms::TriggerInput
+            }
+        }
         #[doc = "Field `CH2MS` writer - Channel 2 mode selection"]
-        pub type Ch2msW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub type Ch2msW<'a, REG> = crate::FieldWriter<'a, REG, 2, Ch2ms, crate::Safe>;
+        impl<'a, REG> Ch2msW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "Output"]
+            #[inline(always)]
+            pub fn output(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch2ms::Output)
+            }
+            #[doc = "DirectInput"]
+            #[inline(always)]
+            pub fn direct_input(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch2ms::DirectInput)
+            }
+            #[doc = "IndirectInput"]
+            #[inline(always)]
+            pub fn indirect_input(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch2ms::IndirectInput)
+            }
+            #[doc = "TriggerInput"]
+            #[inline(always)]
+            pub fn trigger_input(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch2ms::TriggerInput)
+            }
+        }
+        #[doc = "Channel 2 input capture prescaler\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Ch2cappsc {
+            #[doc = "0: Div1"]
+            Div1 = 0,
+            #[doc = "1: Div2"]
+            Div2 = 1,
+            #[doc = "2: Div4"]
+            Div4 = 2,
+            #[doc = "3: Div8"]
+            Div8 = 3,
+        }
+        impl From<Ch2cappsc> for u8 {
+            #[inline(always)]
+            fn from(variant: Ch2cappsc) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Ch2cappsc {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Ch2cappsc {}
         #[doc = "Field `CH2CAPPSC` reader - Channel 2 input capture prescaler"]
-        pub type Ch2cappscR = crate::FieldReader;
+        pub type Ch2cappscR = crate::FieldReader<Ch2cappsc>;
+        impl Ch2cappscR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Ch2cappsc {
+                match self.bits {
+                    0 => Ch2cappsc::Div1,
+                    1 => Ch2cappsc::Div2,
+                    2 => Ch2cappsc::Div4,
+                    3 => Ch2cappsc::Div8,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "Div1"]
+            #[inline(always)]
+            pub fn is_div1(&self) -> bool {
+                *self == Ch2cappsc::Div1
+            }
+            #[doc = "Div2"]
+            #[inline(always)]
+            pub fn is_div2(&self) -> bool {
+                *self == Ch2cappsc::Div2
+            }
+            #[doc = "Div4"]
+            #[inline(always)]
+            pub fn is_div4(&self) -> bool {
+                *self == Ch2cappsc::Div4
+            }
+            #[doc = "Div8"]
+            #[inline(always)]
+            pub fn is_div8(&self) -> bool {
+                *self == Ch2cappsc::Div8
+            }
+        }
         #[doc = "Field `CH2CAPPSC` writer - Channel 2 input capture prescaler"]
-        pub type Ch2cappscW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub type Ch2cappscW<'a, REG> = crate::FieldWriter<'a, REG, 2, Ch2cappsc, crate::Safe>;
+        impl<'a, REG> Ch2cappscW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "Div1"]
+            #[inline(always)]
+            pub fn div1(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch2cappsc::Div1)
+            }
+            #[doc = "Div2"]
+            #[inline(always)]
+            pub fn div2(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch2cappsc::Div2)
+            }
+            #[doc = "Div4"]
+            #[inline(always)]
+            pub fn div4(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch2cappsc::Div4)
+            }
+            #[doc = "Div8"]
+            #[inline(always)]
+            pub fn div8(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch2cappsc::Div8)
+            }
+        }
+        #[doc = "Channel 2 input capture filter control\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Ch2capflt {
+            #[doc = "0: Filter disabled"]
+            Disabled = 0,
+            #[doc = "1: 2 consecutive samples at CK_TIMER"]
+            Div1n2 = 1,
+            #[doc = "2: 4 consecutive samples at CK_TIMER"]
+            Div1n4 = 2,
+            #[doc = "3: 8 consecutive samples at CK_TIMER"]
+            Div1n8 = 3,
+            #[doc = "4: 6 consecutive samples at fDTS divided by 2"]
+            Div2n6 = 4,
+            #[doc = "5: 8 consecutive samples at fDTS divided by 2"]
+            Div2n8 = 5,
+            #[doc = "6: 6 consecutive samples at fDTS divided by 4"]
+            Div4n6 = 6,
+            #[doc = "7: 8 consecutive samples at fDTS divided by 4"]
+            Div4n8 = 7,
+            #[doc = "8: 6 consecutive samples at fDTS divided by 8"]
+            Div8n6 = 8,
+            #[doc = "9: 8 consecutive samples at fDTS divided by 8"]
+            Div8n8 = 9,
+            #[doc = "10: 5 consecutive samples at fDTS divided by 16"]
+            Div16n5 = 10,
+            #[doc = "11: 6 consecutive samples at fDTS divided by 16"]
+            Div16n6 = 11,
+            #[doc = "12: 8 consecutive samples at fDTS divided by 16"]
+            Div16n8 = 12,
+            #[doc = "13: 5 consecutive samples at fDTS divided by 32"]
+            Div32n5 = 13,
+            #[doc = "14: 6 consecutive samples at fDTS divided by 32"]
+            Div32n6 = 14,
+            #[doc = "15: 8 consecutive samples at fDTS divided by 32"]
+            Div32n8 = 15,
+        }
+        impl From<Ch2capflt> for u8 {
+            #[inline(always)]
+            fn from(variant: Ch2capflt) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Ch2capflt {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Ch2capflt {}
         #[doc = "Field `CH2CAPFLT` reader - Channel 2 input capture filter control"]
-        pub type Ch2capfltR = crate::FieldReader;
+        pub type Ch2capfltR = crate::FieldReader<Ch2capflt>;
+        impl Ch2capfltR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Ch2capflt {
+                match self.bits {
+                    0 => Ch2capflt::Disabled,
+                    1 => Ch2capflt::Div1n2,
+                    2 => Ch2capflt::Div1n4,
+                    3 => Ch2capflt::Div1n8,
+                    4 => Ch2capflt::Div2n6,
+                    5 => Ch2capflt::Div2n8,
+                    6 => Ch2capflt::Div4n6,
+                    7 => Ch2capflt::Div4n8,
+                    8 => Ch2capflt::Div8n6,
+                    9 => Ch2capflt::Div8n8,
+                    10 => Ch2capflt::Div16n5,
+                    11 => Ch2capflt::Div16n6,
+                    12 => Ch2capflt::Div16n8,
+                    13 => Ch2capflt::Div32n5,
+                    14 => Ch2capflt::Div32n6,
+                    15 => Ch2capflt::Div32n8,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "Filter disabled"]
+            #[inline(always)]
+            pub fn is_disabled(&self) -> bool {
+                *self == Ch2capflt::Disabled
+            }
+            #[doc = "2 consecutive samples at CK_TIMER"]
+            #[inline(always)]
+            pub fn is_div1n2(&self) -> bool {
+                *self == Ch2capflt::Div1n2
+            }
+            #[doc = "4 consecutive samples at CK_TIMER"]
+            #[inline(always)]
+            pub fn is_div1n4(&self) -> bool {
+                *self == Ch2capflt::Div1n4
+            }
+            #[doc = "8 consecutive samples at CK_TIMER"]
+            #[inline(always)]
+            pub fn is_div1n8(&self) -> bool {
+                *self == Ch2capflt::Div1n8
+            }
+            #[doc = "6 consecutive samples at fDTS divided by 2"]
+            #[inline(always)]
+            pub fn is_div2n6(&self) -> bool {
+                *self == Ch2capflt::Div2n6
+            }
+            #[doc = "8 consecutive samples at fDTS divided by 2"]
+            #[inline(always)]
+            pub fn is_div2n8(&self) -> bool {
+                *self == Ch2capflt::Div2n8
+            }
+            #[doc = "6 consecutive samples at fDTS divided by 4"]
+            #[inline(always)]
+            pub fn is_div4n6(&self) -> bool {
+                *self == Ch2capflt::Div4n6
+            }
+            #[doc = "8 consecutive samples at fDTS divided by 4"]
+            #[inline(always)]
+            pub fn is_div4n8(&self) -> bool {
+                *self == Ch2capflt::Div4n8
+            }
+            #[doc = "6 consecutive samples at fDTS divided by 8"]
+            #[inline(always)]
+            pub fn is_div8n6(&self) -> bool {
+                *self == Ch2capflt::Div8n6
+            }
+            #[doc = "8 consecutive samples at fDTS divided by 8"]
+            #[inline(always)]
+            pub fn is_div8n8(&self) -> bool {
+                *self == Ch2capflt::Div8n8
+            }
+            #[doc = "5 consecutive samples at fDTS divided by 16"]
+            #[inline(always)]
+            pub fn is_div16n5(&self) -> bool {
+                *self == Ch2capflt::Div16n5
+            }
+            #[doc = "6 consecutive samples at fDTS divided by 16"]
+            #[inline(always)]
+            pub fn is_div16n6(&self) -> bool {
+                *self == Ch2capflt::Div16n6
+            }
+            #[doc = "8 consecutive samples at fDTS divided by 16"]
+            #[inline(always)]
+            pub fn is_div16n8(&self) -> bool {
+                *self == Ch2capflt::Div16n8
+            }
+            #[doc = "5 consecutive samples at fDTS divided by 32"]
+            #[inline(always)]
+            pub fn is_div32n5(&self) -> bool {
+                *self == Ch2capflt::Div32n5
+            }
+            #[doc = "6 consecutive samples at fDTS divided by 32"]
+            #[inline(always)]
+            pub fn is_div32n6(&self) -> bool {
+                *self == Ch2capflt::Div32n6
+            }
+            #[doc = "8 consecutive samples at fDTS divided by 32"]
+            #[inline(always)]
+            pub fn is_div32n8(&self) -> bool {
+                *self == Ch2capflt::Div32n8
+            }
+        }
         #[doc = "Field `CH2CAPFLT` writer - Channel 2 input capture filter control"]
-        pub type Ch2capfltW<'a, REG> = crate::FieldWriter<'a, REG, 4>;
+        pub type Ch2capfltW<'a, REG> = crate::FieldWriter<'a, REG, 4, Ch2capflt, crate::Safe>;
+        impl<'a, REG> Ch2capfltW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "Filter disabled"]
+            #[inline(always)]
+            pub fn disabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch2capflt::Disabled)
+            }
+            #[doc = "2 consecutive samples at CK_TIMER"]
+            #[inline(always)]
+            pub fn div1n2(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch2capflt::Div1n2)
+            }
+            #[doc = "4 consecutive samples at CK_TIMER"]
+            #[inline(always)]
+            pub fn div1n4(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch2capflt::Div1n4)
+            }
+            #[doc = "8 consecutive samples at CK_TIMER"]
+            #[inline(always)]
+            pub fn div1n8(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch2capflt::Div1n8)
+            }
+            #[doc = "6 consecutive samples at fDTS divided by 2"]
+            #[inline(always)]
+            pub fn div2n6(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch2capflt::Div2n6)
+            }
+            #[doc = "8 consecutive samples at fDTS divided by 2"]
+            #[inline(always)]
+            pub fn div2n8(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch2capflt::Div2n8)
+            }
+            #[doc = "6 consecutive samples at fDTS divided by 4"]
+            #[inline(always)]
+            pub fn div4n6(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch2capflt::Div4n6)
+            }
+            #[doc = "8 consecutive samples at fDTS divided by 4"]
+            #[inline(always)]
+            pub fn div4n8(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch2capflt::Div4n8)
+            }
+            #[doc = "6 consecutive samples at fDTS divided by 8"]
+            #[inline(always)]
+            pub fn div8n6(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch2capflt::Div8n6)
+            }
+            #[doc = "8 consecutive samples at fDTS divided by 8"]
+            #[inline(always)]
+            pub fn div8n8(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch2capflt::Div8n8)
+            }
+            #[doc = "5 consecutive samples at fDTS divided by 16"]
+            #[inline(always)]
+            pub fn div16n5(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch2capflt::Div16n5)
+            }
+            #[doc = "6 consecutive samples at fDTS divided by 16"]
+            #[inline(always)]
+            pub fn div16n6(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch2capflt::Div16n6)
+            }
+            #[doc = "8 consecutive samples at fDTS divided by 16"]
+            #[inline(always)]
+            pub fn div16n8(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch2capflt::Div16n8)
+            }
+            #[doc = "5 consecutive samples at fDTS divided by 32"]
+            #[inline(always)]
+            pub fn div32n5(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch2capflt::Div32n5)
+            }
+            #[doc = "6 consecutive samples at fDTS divided by 32"]
+            #[inline(always)]
+            pub fn div32n6(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch2capflt::Div32n6)
+            }
+            #[doc = "8 consecutive samples at fDTS divided by 32"]
+            #[inline(always)]
+            pub fn div32n8(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch2capflt::Div32n8)
+            }
+        }
+        #[doc = "Channel 3 mode selection\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Ch3ms {
+            #[doc = "0: Output"]
+            Output = 0,
+            #[doc = "1: DirectInput"]
+            DirectInput = 1,
+            #[doc = "2: IndirectInput"]
+            IndirectInput = 2,
+            #[doc = "3: TriggerInput"]
+            TriggerInput = 3,
+        }
+        impl From<Ch3ms> for u8 {
+            #[inline(always)]
+            fn from(variant: Ch3ms) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Ch3ms {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Ch3ms {}
         #[doc = "Field `CH3MS` reader - Channel 3 mode selection"]
-        pub type Ch3msR = crate::FieldReader;
+        pub type Ch3msR = crate::FieldReader<Ch3ms>;
+        impl Ch3msR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Ch3ms {
+                match self.bits {
+                    0 => Ch3ms::Output,
+                    1 => Ch3ms::DirectInput,
+                    2 => Ch3ms::IndirectInput,
+                    3 => Ch3ms::TriggerInput,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "Output"]
+            #[inline(always)]
+            pub fn is_output(&self) -> bool {
+                *self == Ch3ms::Output
+            }
+            #[doc = "DirectInput"]
+            #[inline(always)]
+            pub fn is_direct_input(&self) -> bool {
+                *self == Ch3ms::DirectInput
+            }
+            #[doc = "IndirectInput"]
+            #[inline(always)]
+            pub fn is_indirect_input(&self) -> bool {
+                *self == Ch3ms::IndirectInput
+            }
+            #[doc = "TriggerInput"]
+            #[inline(always)]
+            pub fn is_trigger_input(&self) -> bool {
+                *self == Ch3ms::TriggerInput
+            }
+        }
         #[doc = "Field `CH3MS` writer - Channel 3 mode selection"]
-        pub type Ch3msW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub type Ch3msW<'a, REG> = crate::FieldWriter<'a, REG, 2, Ch3ms, crate::Safe>;
+        impl<'a, REG> Ch3msW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "Output"]
+            #[inline(always)]
+            pub fn output(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch3ms::Output)
+            }
+            #[doc = "DirectInput"]
+            #[inline(always)]
+            pub fn direct_input(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch3ms::DirectInput)
+            }
+            #[doc = "IndirectInput"]
+            #[inline(always)]
+            pub fn indirect_input(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch3ms::IndirectInput)
+            }
+            #[doc = "TriggerInput"]
+            #[inline(always)]
+            pub fn trigger_input(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch3ms::TriggerInput)
+            }
+        }
+        #[doc = "Channel 3 input capture prescaler\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Ch3cappsc {
+            #[doc = "0: Div1"]
+            Div1 = 0,
+            #[doc = "1: Div2"]
+            Div2 = 1,
+            #[doc = "2: Div4"]
+            Div4 = 2,
+            #[doc = "3: Div8"]
+            Div8 = 3,
+        }
+        impl From<Ch3cappsc> for u8 {
+            #[inline(always)]
+            fn from(variant: Ch3cappsc) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Ch3cappsc {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Ch3cappsc {}
         #[doc = "Field `CH3CAPPSC` reader - Channel 3 input capture prescaler"]
-        pub type Ch3cappscR = crate::FieldReader;
+        pub type Ch3cappscR = crate::FieldReader<Ch3cappsc>;
+        impl Ch3cappscR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Ch3cappsc {
+                match self.bits {
+                    0 => Ch3cappsc::Div1,
+                    1 => Ch3cappsc::Div2,
+                    2 => Ch3cappsc::Div4,
+                    3 => Ch3cappsc::Div8,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "Div1"]
+            #[inline(always)]
+            pub fn is_div1(&self) -> bool {
+                *self == Ch3cappsc::Div1
+            }
+            #[doc = "Div2"]
+            #[inline(always)]
+            pub fn is_div2(&self) -> bool {
+                *self == Ch3cappsc::Div2
+            }
+            #[doc = "Div4"]
+            #[inline(always)]
+            pub fn is_div4(&self) -> bool {
+                *self == Ch3cappsc::Div4
+            }
+            #[doc = "Div8"]
+            #[inline(always)]
+            pub fn is_div8(&self) -> bool {
+                *self == Ch3cappsc::Div8
+            }
+        }
         #[doc = "Field `CH3CAPPSC` writer - Channel 3 input capture prescaler"]
-        pub type Ch3cappscW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub type Ch3cappscW<'a, REG> = crate::FieldWriter<'a, REG, 2, Ch3cappsc, crate::Safe>;
+        impl<'a, REG> Ch3cappscW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "Div1"]
+            #[inline(always)]
+            pub fn div1(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch3cappsc::Div1)
+            }
+            #[doc = "Div2"]
+            #[inline(always)]
+            pub fn div2(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch3cappsc::Div2)
+            }
+            #[doc = "Div4"]
+            #[inline(always)]
+            pub fn div4(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch3cappsc::Div4)
+            }
+            #[doc = "Div8"]
+            #[inline(always)]
+            pub fn div8(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch3cappsc::Div8)
+            }
+        }
+        #[doc = "Channel 3 input capture filter control\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Ch3capflt {
+            #[doc = "0: Filter disabled"]
+            Disabled = 0,
+            #[doc = "1: 2 consecutive samples at CK_TIMER"]
+            Div1n2 = 1,
+            #[doc = "2: 4 consecutive samples at CK_TIMER"]
+            Div1n4 = 2,
+            #[doc = "3: 8 consecutive samples at CK_TIMER"]
+            Div1n8 = 3,
+            #[doc = "4: 6 consecutive samples at fDTS divided by 2"]
+            Div2n6 = 4,
+            #[doc = "5: 8 consecutive samples at fDTS divided by 2"]
+            Div2n8 = 5,
+            #[doc = "6: 6 consecutive samples at fDTS divided by 4"]
+            Div4n6 = 6,
+            #[doc = "7: 8 consecutive samples at fDTS divided by 4"]
+            Div4n8 = 7,
+            #[doc = "8: 6 consecutive samples at fDTS divided by 8"]
+            Div8n6 = 8,
+            #[doc = "9: 8 consecutive samples at fDTS divided by 8"]
+            Div8n8 = 9,
+            #[doc = "10: 5 consecutive samples at fDTS divided by 16"]
+            Div16n5 = 10,
+            #[doc = "11: 6 consecutive samples at fDTS divided by 16"]
+            Div16n6 = 11,
+            #[doc = "12: 8 consecutive samples at fDTS divided by 16"]
+            Div16n8 = 12,
+            #[doc = "13: 5 consecutive samples at fDTS divided by 32"]
+            Div32n5 = 13,
+            #[doc = "14: 6 consecutive samples at fDTS divided by 32"]
+            Div32n6 = 14,
+            #[doc = "15: 8 consecutive samples at fDTS divided by 32"]
+            Div32n8 = 15,
+        }
+        impl From<Ch3capflt> for u8 {
+            #[inline(always)]
+            fn from(variant: Ch3capflt) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Ch3capflt {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Ch3capflt {}
         #[doc = "Field `CH3CAPFLT` reader - Channel 3 input capture filter control"]
-        pub type Ch3capfltR = crate::FieldReader;
+        pub type Ch3capfltR = crate::FieldReader<Ch3capflt>;
+        impl Ch3capfltR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Ch3capflt {
+                match self.bits {
+                    0 => Ch3capflt::Disabled,
+                    1 => Ch3capflt::Div1n2,
+                    2 => Ch3capflt::Div1n4,
+                    3 => Ch3capflt::Div1n8,
+                    4 => Ch3capflt::Div2n6,
+                    5 => Ch3capflt::Div2n8,
+                    6 => Ch3capflt::Div4n6,
+                    7 => Ch3capflt::Div4n8,
+                    8 => Ch3capflt::Div8n6,
+                    9 => Ch3capflt::Div8n8,
+                    10 => Ch3capflt::Div16n5,
+                    11 => Ch3capflt::Div16n6,
+                    12 => Ch3capflt::Div16n8,
+                    13 => Ch3capflt::Div32n5,
+                    14 => Ch3capflt::Div32n6,
+                    15 => Ch3capflt::Div32n8,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "Filter disabled"]
+            #[inline(always)]
+            pub fn is_disabled(&self) -> bool {
+                *self == Ch3capflt::Disabled
+            }
+            #[doc = "2 consecutive samples at CK_TIMER"]
+            #[inline(always)]
+            pub fn is_div1n2(&self) -> bool {
+                *self == Ch3capflt::Div1n2
+            }
+            #[doc = "4 consecutive samples at CK_TIMER"]
+            #[inline(always)]
+            pub fn is_div1n4(&self) -> bool {
+                *self == Ch3capflt::Div1n4
+            }
+            #[doc = "8 consecutive samples at CK_TIMER"]
+            #[inline(always)]
+            pub fn is_div1n8(&self) -> bool {
+                *self == Ch3capflt::Div1n8
+            }
+            #[doc = "6 consecutive samples at fDTS divided by 2"]
+            #[inline(always)]
+            pub fn is_div2n6(&self) -> bool {
+                *self == Ch3capflt::Div2n6
+            }
+            #[doc = "8 consecutive samples at fDTS divided by 2"]
+            #[inline(always)]
+            pub fn is_div2n8(&self) -> bool {
+                *self == Ch3capflt::Div2n8
+            }
+            #[doc = "6 consecutive samples at fDTS divided by 4"]
+            #[inline(always)]
+            pub fn is_div4n6(&self) -> bool {
+                *self == Ch3capflt::Div4n6
+            }
+            #[doc = "8 consecutive samples at fDTS divided by 4"]
+            #[inline(always)]
+            pub fn is_div4n8(&self) -> bool {
+                *self == Ch3capflt::Div4n8
+            }
+            #[doc = "6 consecutive samples at fDTS divided by 8"]
+            #[inline(always)]
+            pub fn is_div8n6(&self) -> bool {
+                *self == Ch3capflt::Div8n6
+            }
+            #[doc = "8 consecutive samples at fDTS divided by 8"]
+            #[inline(always)]
+            pub fn is_div8n8(&self) -> bool {
+                *self == Ch3capflt::Div8n8
+            }
+            #[doc = "5 consecutive samples at fDTS divided by 16"]
+            #[inline(always)]
+            pub fn is_div16n5(&self) -> bool {
+                *self == Ch3capflt::Div16n5
+            }
+            #[doc = "6 consecutive samples at fDTS divided by 16"]
+            #[inline(always)]
+            pub fn is_div16n6(&self) -> bool {
+                *self == Ch3capflt::Div16n6
+            }
+            #[doc = "8 consecutive samples at fDTS divided by 16"]
+            #[inline(always)]
+            pub fn is_div16n8(&self) -> bool {
+                *self == Ch3capflt::Div16n8
+            }
+            #[doc = "5 consecutive samples at fDTS divided by 32"]
+            #[inline(always)]
+            pub fn is_div32n5(&self) -> bool {
+                *self == Ch3capflt::Div32n5
+            }
+            #[doc = "6 consecutive samples at fDTS divided by 32"]
+            #[inline(always)]
+            pub fn is_div32n6(&self) -> bool {
+                *self == Ch3capflt::Div32n6
+            }
+            #[doc = "8 consecutive samples at fDTS divided by 32"]
+            #[inline(always)]
+            pub fn is_div32n8(&self) -> bool {
+                *self == Ch3capflt::Div32n8
+            }
+        }
         #[doc = "Field `CH3CAPFLT` writer - Channel 3 input capture filter control"]
-        pub type Ch3capfltW<'a, REG> = crate::FieldWriter<'a, REG, 4>;
+        pub type Ch3capfltW<'a, REG> = crate::FieldWriter<'a, REG, 4, Ch3capflt, crate::Safe>;
+        impl<'a, REG> Ch3capfltW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "Filter disabled"]
+            #[inline(always)]
+            pub fn disabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch3capflt::Disabled)
+            }
+            #[doc = "2 consecutive samples at CK_TIMER"]
+            #[inline(always)]
+            pub fn div1n2(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch3capflt::Div1n2)
+            }
+            #[doc = "4 consecutive samples at CK_TIMER"]
+            #[inline(always)]
+            pub fn div1n4(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch3capflt::Div1n4)
+            }
+            #[doc = "8 consecutive samples at CK_TIMER"]
+            #[inline(always)]
+            pub fn div1n8(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch3capflt::Div1n8)
+            }
+            #[doc = "6 consecutive samples at fDTS divided by 2"]
+            #[inline(always)]
+            pub fn div2n6(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch3capflt::Div2n6)
+            }
+            #[doc = "8 consecutive samples at fDTS divided by 2"]
+            #[inline(always)]
+            pub fn div2n8(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch3capflt::Div2n8)
+            }
+            #[doc = "6 consecutive samples at fDTS divided by 4"]
+            #[inline(always)]
+            pub fn div4n6(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch3capflt::Div4n6)
+            }
+            #[doc = "8 consecutive samples at fDTS divided by 4"]
+            #[inline(always)]
+            pub fn div4n8(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch3capflt::Div4n8)
+            }
+            #[doc = "6 consecutive samples at fDTS divided by 8"]
+            #[inline(always)]
+            pub fn div8n6(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch3capflt::Div8n6)
+            }
+            #[doc = "8 consecutive samples at fDTS divided by 8"]
+            #[inline(always)]
+            pub fn div8n8(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch3capflt::Div8n8)
+            }
+            #[doc = "5 consecutive samples at fDTS divided by 16"]
+            #[inline(always)]
+            pub fn div16n5(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch3capflt::Div16n5)
+            }
+            #[doc = "6 consecutive samples at fDTS divided by 16"]
+            #[inline(always)]
+            pub fn div16n6(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch3capflt::Div16n6)
+            }
+            #[doc = "8 consecutive samples at fDTS divided by 16"]
+            #[inline(always)]
+            pub fn div16n8(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch3capflt::Div16n8)
+            }
+            #[doc = "5 consecutive samples at fDTS divided by 32"]
+            #[inline(always)]
+            pub fn div32n5(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch3capflt::Div32n5)
+            }
+            #[doc = "6 consecutive samples at fDTS divided by 32"]
+            #[inline(always)]
+            pub fn div32n6(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch3capflt::Div32n6)
+            }
+            #[doc = "8 consecutive samples at fDTS divided by 32"]
+            #[inline(always)]
+            pub fn div32n8(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch3capflt::Div32n8)
+            }
+        }
         impl R {
             #[doc = "Bits 0:1 - Channel 2 mode selection"]
             #[inline(always)]
@@ -50590,10 +53062,92 @@ pub mod timer2 {
         pub type R = crate::R<Chctl0OutputSpec>;
         #[doc = "Register `CHCTL0_Output` writer"]
         pub type W = crate::W<Chctl0OutputSpec>;
+        #[doc = "Capture/Compare 0 selection\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Ch0ms {
+            #[doc = "0: Output"]
+            Output = 0,
+            #[doc = "1: DirectInput"]
+            DirectInput = 1,
+            #[doc = "2: IndirectInput"]
+            IndirectInput = 2,
+            #[doc = "3: TriggerInput"]
+            TriggerInput = 3,
+        }
+        impl From<Ch0ms> for u8 {
+            #[inline(always)]
+            fn from(variant: Ch0ms) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Ch0ms {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Ch0ms {}
         #[doc = "Field `CH0MS` reader - Capture/Compare 0 selection"]
-        pub type Ch0msR = crate::FieldReader;
+        pub type Ch0msR = crate::FieldReader<Ch0ms>;
+        impl Ch0msR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Ch0ms {
+                match self.bits {
+                    0 => Ch0ms::Output,
+                    1 => Ch0ms::DirectInput,
+                    2 => Ch0ms::IndirectInput,
+                    3 => Ch0ms::TriggerInput,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "Output"]
+            #[inline(always)]
+            pub fn is_output(&self) -> bool {
+                *self == Ch0ms::Output
+            }
+            #[doc = "DirectInput"]
+            #[inline(always)]
+            pub fn is_direct_input(&self) -> bool {
+                *self == Ch0ms::DirectInput
+            }
+            #[doc = "IndirectInput"]
+            #[inline(always)]
+            pub fn is_indirect_input(&self) -> bool {
+                *self == Ch0ms::IndirectInput
+            }
+            #[doc = "TriggerInput"]
+            #[inline(always)]
+            pub fn is_trigger_input(&self) -> bool {
+                *self == Ch0ms::TriggerInput
+            }
+        }
         #[doc = "Field `CH0MS` writer - Capture/Compare 0 selection"]
-        pub type Ch0msW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub type Ch0msW<'a, REG> = crate::FieldWriter<'a, REG, 2, Ch0ms, crate::Safe>;
+        impl<'a, REG> Ch0msW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "Output"]
+            #[inline(always)]
+            pub fn output(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0ms::Output)
+            }
+            #[doc = "DirectInput"]
+            #[inline(always)]
+            pub fn direct_input(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0ms::DirectInput)
+            }
+            #[doc = "IndirectInput"]
+            #[inline(always)]
+            pub fn indirect_input(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0ms::IndirectInput)
+            }
+            #[doc = "TriggerInput"]
+            #[inline(always)]
+            pub fn trigger_input(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0ms::TriggerInput)
+            }
+        }
         #[doc = "Field `CH0COMFEN` reader - Output compare 0 fast enable"]
         pub type Ch0comfenR = crate::BitReader;
         #[doc = "Field `CH0COMFEN` writer - Output compare 0 fast enable"]
@@ -50602,18 +53156,234 @@ pub mod timer2 {
         pub type Ch0comsenR = crate::BitReader;
         #[doc = "Field `CH0COMSEN` writer - Output compare 0 preload enable"]
         pub type Ch0comsenW<'a, REG> = crate::BitWriter<'a, REG>;
+        #[doc = "Output compare 0 mode\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Ch0comctl {
+            #[doc = "0: Frozen"]
+            Frozen = 0,
+            #[doc = "1: ActiveOnMatch"]
+            ActiveOnMatch = 1,
+            #[doc = "2: InactiveOnMatch"]
+            InactiveOnMatch = 2,
+            #[doc = "3: Toggle"]
+            Toggle = 3,
+            #[doc = "4: ForceInactive"]
+            ForceInactive = 4,
+            #[doc = "5: ForceActive"]
+            ForceActive = 5,
+            #[doc = "6: Pwm0"]
+            Pwm0 = 6,
+            #[doc = "7: Pwm1"]
+            Pwm1 = 7,
+        }
+        impl From<Ch0comctl> for u8 {
+            #[inline(always)]
+            fn from(variant: Ch0comctl) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Ch0comctl {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Ch0comctl {}
         #[doc = "Field `CH0COMCTL` reader - Output compare 0 mode"]
-        pub type Ch0comctlR = crate::FieldReader;
+        pub type Ch0comctlR = crate::FieldReader<Ch0comctl>;
+        impl Ch0comctlR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Ch0comctl {
+                match self.bits {
+                    0 => Ch0comctl::Frozen,
+                    1 => Ch0comctl::ActiveOnMatch,
+                    2 => Ch0comctl::InactiveOnMatch,
+                    3 => Ch0comctl::Toggle,
+                    4 => Ch0comctl::ForceInactive,
+                    5 => Ch0comctl::ForceActive,
+                    6 => Ch0comctl::Pwm0,
+                    7 => Ch0comctl::Pwm1,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "Frozen"]
+            #[inline(always)]
+            pub fn is_frozen(&self) -> bool {
+                *self == Ch0comctl::Frozen
+            }
+            #[doc = "ActiveOnMatch"]
+            #[inline(always)]
+            pub fn is_active_on_match(&self) -> bool {
+                *self == Ch0comctl::ActiveOnMatch
+            }
+            #[doc = "InactiveOnMatch"]
+            #[inline(always)]
+            pub fn is_inactive_on_match(&self) -> bool {
+                *self == Ch0comctl::InactiveOnMatch
+            }
+            #[doc = "Toggle"]
+            #[inline(always)]
+            pub fn is_toggle(&self) -> bool {
+                *self == Ch0comctl::Toggle
+            }
+            #[doc = "ForceInactive"]
+            #[inline(always)]
+            pub fn is_force_inactive(&self) -> bool {
+                *self == Ch0comctl::ForceInactive
+            }
+            #[doc = "ForceActive"]
+            #[inline(always)]
+            pub fn is_force_active(&self) -> bool {
+                *self == Ch0comctl::ForceActive
+            }
+            #[doc = "Pwm0"]
+            #[inline(always)]
+            pub fn is_pwm0(&self) -> bool {
+                *self == Ch0comctl::Pwm0
+            }
+            #[doc = "Pwm1"]
+            #[inline(always)]
+            pub fn is_pwm1(&self) -> bool {
+                *self == Ch0comctl::Pwm1
+            }
+        }
         #[doc = "Field `CH0COMCTL` writer - Output compare 0 mode"]
-        pub type Ch0comctlW<'a, REG> = crate::FieldWriter<'a, REG, 3>;
+        pub type Ch0comctlW<'a, REG> = crate::FieldWriter<'a, REG, 3, Ch0comctl, crate::Safe>;
+        impl<'a, REG> Ch0comctlW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "Frozen"]
+            #[inline(always)]
+            pub fn frozen(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0comctl::Frozen)
+            }
+            #[doc = "ActiveOnMatch"]
+            #[inline(always)]
+            pub fn active_on_match(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0comctl::ActiveOnMatch)
+            }
+            #[doc = "InactiveOnMatch"]
+            #[inline(always)]
+            pub fn inactive_on_match(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0comctl::InactiveOnMatch)
+            }
+            #[doc = "Toggle"]
+            #[inline(always)]
+            pub fn toggle(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0comctl::Toggle)
+            }
+            #[doc = "ForceInactive"]
+            #[inline(always)]
+            pub fn force_inactive(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0comctl::ForceInactive)
+            }
+            #[doc = "ForceActive"]
+            #[inline(always)]
+            pub fn force_active(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0comctl::ForceActive)
+            }
+            #[doc = "Pwm0"]
+            #[inline(always)]
+            pub fn pwm0(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0comctl::Pwm0)
+            }
+            #[doc = "Pwm1"]
+            #[inline(always)]
+            pub fn pwm1(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0comctl::Pwm1)
+            }
+        }
         #[doc = "Field `CH0COMCEN` reader - Output compare 0 clear enable"]
         pub type Ch0comcenR = crate::BitReader;
         #[doc = "Field `CH0COMCEN` writer - Output compare 0 clear enable"]
         pub type Ch0comcenW<'a, REG> = crate::BitWriter<'a, REG>;
+        #[doc = "Capture/Compare 1 selection\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Ch1ms {
+            #[doc = "0: Output"]
+            Output = 0,
+            #[doc = "1: DirectInput"]
+            DirectInput = 1,
+            #[doc = "2: IndirectInput"]
+            IndirectInput = 2,
+            #[doc = "3: TriggerInput"]
+            TriggerInput = 3,
+        }
+        impl From<Ch1ms> for u8 {
+            #[inline(always)]
+            fn from(variant: Ch1ms) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Ch1ms {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Ch1ms {}
         #[doc = "Field `CH1MS` reader - Capture/Compare 1 selection"]
-        pub type Ch1msR = crate::FieldReader;
+        pub type Ch1msR = crate::FieldReader<Ch1ms>;
+        impl Ch1msR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Ch1ms {
+                match self.bits {
+                    0 => Ch1ms::Output,
+                    1 => Ch1ms::DirectInput,
+                    2 => Ch1ms::IndirectInput,
+                    3 => Ch1ms::TriggerInput,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "Output"]
+            #[inline(always)]
+            pub fn is_output(&self) -> bool {
+                *self == Ch1ms::Output
+            }
+            #[doc = "DirectInput"]
+            #[inline(always)]
+            pub fn is_direct_input(&self) -> bool {
+                *self == Ch1ms::DirectInput
+            }
+            #[doc = "IndirectInput"]
+            #[inline(always)]
+            pub fn is_indirect_input(&self) -> bool {
+                *self == Ch1ms::IndirectInput
+            }
+            #[doc = "TriggerInput"]
+            #[inline(always)]
+            pub fn is_trigger_input(&self) -> bool {
+                *self == Ch1ms::TriggerInput
+            }
+        }
         #[doc = "Field `CH1MS` writer - Capture/Compare 1 selection"]
-        pub type Ch1msW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub type Ch1msW<'a, REG> = crate::FieldWriter<'a, REG, 2, Ch1ms, crate::Safe>;
+        impl<'a, REG> Ch1msW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "Output"]
+            #[inline(always)]
+            pub fn output(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1ms::Output)
+            }
+            #[doc = "DirectInput"]
+            #[inline(always)]
+            pub fn direct_input(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1ms::DirectInput)
+            }
+            #[doc = "IndirectInput"]
+            #[inline(always)]
+            pub fn indirect_input(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1ms::IndirectInput)
+            }
+            #[doc = "TriggerInput"]
+            #[inline(always)]
+            pub fn trigger_input(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1ms::TriggerInput)
+            }
+        }
         #[doc = "Field `CH1COMFEN` reader - Output compare 1 fast enable"]
         pub type Ch1comfenR = crate::BitReader;
         #[doc = "Field `CH1COMFEN` writer - Output compare 1 fast enable"]
@@ -50622,10 +53392,144 @@ pub mod timer2 {
         pub type Ch1comsenR = crate::BitReader;
         #[doc = "Field `CH1COMSEN` writer - Output compare 1 preload enable"]
         pub type Ch1comsenW<'a, REG> = crate::BitWriter<'a, REG>;
+        #[doc = "Output compare 1 mode\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Ch1comctl {
+            #[doc = "0: Frozen"]
+            Frozen = 0,
+            #[doc = "1: ActiveOnMatch"]
+            ActiveOnMatch = 1,
+            #[doc = "2: InactiveOnMatch"]
+            InactiveOnMatch = 2,
+            #[doc = "3: Toggle"]
+            Toggle = 3,
+            #[doc = "4: ForceInactive"]
+            ForceInactive = 4,
+            #[doc = "5: ForceActive"]
+            ForceActive = 5,
+            #[doc = "6: Pwm0"]
+            Pwm0 = 6,
+            #[doc = "7: Pwm1"]
+            Pwm1 = 7,
+        }
+        impl From<Ch1comctl> for u8 {
+            #[inline(always)]
+            fn from(variant: Ch1comctl) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Ch1comctl {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Ch1comctl {}
         #[doc = "Field `CH1COMCTL` reader - Output compare 1 mode"]
-        pub type Ch1comctlR = crate::FieldReader;
+        pub type Ch1comctlR = crate::FieldReader<Ch1comctl>;
+        impl Ch1comctlR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Ch1comctl {
+                match self.bits {
+                    0 => Ch1comctl::Frozen,
+                    1 => Ch1comctl::ActiveOnMatch,
+                    2 => Ch1comctl::InactiveOnMatch,
+                    3 => Ch1comctl::Toggle,
+                    4 => Ch1comctl::ForceInactive,
+                    5 => Ch1comctl::ForceActive,
+                    6 => Ch1comctl::Pwm0,
+                    7 => Ch1comctl::Pwm1,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "Frozen"]
+            #[inline(always)]
+            pub fn is_frozen(&self) -> bool {
+                *self == Ch1comctl::Frozen
+            }
+            #[doc = "ActiveOnMatch"]
+            #[inline(always)]
+            pub fn is_active_on_match(&self) -> bool {
+                *self == Ch1comctl::ActiveOnMatch
+            }
+            #[doc = "InactiveOnMatch"]
+            #[inline(always)]
+            pub fn is_inactive_on_match(&self) -> bool {
+                *self == Ch1comctl::InactiveOnMatch
+            }
+            #[doc = "Toggle"]
+            #[inline(always)]
+            pub fn is_toggle(&self) -> bool {
+                *self == Ch1comctl::Toggle
+            }
+            #[doc = "ForceInactive"]
+            #[inline(always)]
+            pub fn is_force_inactive(&self) -> bool {
+                *self == Ch1comctl::ForceInactive
+            }
+            #[doc = "ForceActive"]
+            #[inline(always)]
+            pub fn is_force_active(&self) -> bool {
+                *self == Ch1comctl::ForceActive
+            }
+            #[doc = "Pwm0"]
+            #[inline(always)]
+            pub fn is_pwm0(&self) -> bool {
+                *self == Ch1comctl::Pwm0
+            }
+            #[doc = "Pwm1"]
+            #[inline(always)]
+            pub fn is_pwm1(&self) -> bool {
+                *self == Ch1comctl::Pwm1
+            }
+        }
         #[doc = "Field `CH1COMCTL` writer - Output compare 1 mode"]
-        pub type Ch1comctlW<'a, REG> = crate::FieldWriter<'a, REG, 3>;
+        pub type Ch1comctlW<'a, REG> = crate::FieldWriter<'a, REG, 3, Ch1comctl, crate::Safe>;
+        impl<'a, REG> Ch1comctlW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "Frozen"]
+            #[inline(always)]
+            pub fn frozen(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1comctl::Frozen)
+            }
+            #[doc = "ActiveOnMatch"]
+            #[inline(always)]
+            pub fn active_on_match(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1comctl::ActiveOnMatch)
+            }
+            #[doc = "InactiveOnMatch"]
+            #[inline(always)]
+            pub fn inactive_on_match(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1comctl::InactiveOnMatch)
+            }
+            #[doc = "Toggle"]
+            #[inline(always)]
+            pub fn toggle(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1comctl::Toggle)
+            }
+            #[doc = "ForceInactive"]
+            #[inline(always)]
+            pub fn force_inactive(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1comctl::ForceInactive)
+            }
+            #[doc = "ForceActive"]
+            #[inline(always)]
+            pub fn force_active(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1comctl::ForceActive)
+            }
+            #[doc = "Pwm0"]
+            #[inline(always)]
+            pub fn pwm0(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1comctl::Pwm0)
+            }
+            #[doc = "Pwm1"]
+            #[inline(always)]
+            pub fn pwm1(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1comctl::Pwm1)
+            }
+        }
         #[doc = "Field `CH1COMCEN` reader - Output compare 1 clear enable"]
         pub type Ch1comcenR = crate::BitReader;
         #[doc = "Field `CH1COMCEN` writer - Output compare 1 clear enable"]
@@ -50757,30 +53661,834 @@ pub mod timer2 {
         pub type R = crate::R<Chctl0InputSpec>;
         #[doc = "Register `CHCTL0_Input` writer"]
         pub type W = crate::W<Chctl0InputSpec>;
+        #[doc = "Capture/Compare 0 selection\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Ch0ms {
+            #[doc = "0: Output"]
+            Output = 0,
+            #[doc = "1: DirectInput"]
+            DirectInput = 1,
+            #[doc = "2: IndirectInput"]
+            IndirectInput = 2,
+            #[doc = "3: TriggerInput"]
+            TriggerInput = 3,
+        }
+        impl From<Ch0ms> for u8 {
+            #[inline(always)]
+            fn from(variant: Ch0ms) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Ch0ms {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Ch0ms {}
         #[doc = "Field `CH0MS` reader - Capture/Compare 0 selection"]
-        pub type Ch0msR = crate::FieldReader;
+        pub type Ch0msR = crate::FieldReader<Ch0ms>;
+        impl Ch0msR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Ch0ms {
+                match self.bits {
+                    0 => Ch0ms::Output,
+                    1 => Ch0ms::DirectInput,
+                    2 => Ch0ms::IndirectInput,
+                    3 => Ch0ms::TriggerInput,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "Output"]
+            #[inline(always)]
+            pub fn is_output(&self) -> bool {
+                *self == Ch0ms::Output
+            }
+            #[doc = "DirectInput"]
+            #[inline(always)]
+            pub fn is_direct_input(&self) -> bool {
+                *self == Ch0ms::DirectInput
+            }
+            #[doc = "IndirectInput"]
+            #[inline(always)]
+            pub fn is_indirect_input(&self) -> bool {
+                *self == Ch0ms::IndirectInput
+            }
+            #[doc = "TriggerInput"]
+            #[inline(always)]
+            pub fn is_trigger_input(&self) -> bool {
+                *self == Ch0ms::TriggerInput
+            }
+        }
         #[doc = "Field `CH0MS` writer - Capture/Compare 0 selection"]
-        pub type Ch0msW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub type Ch0msW<'a, REG> = crate::FieldWriter<'a, REG, 2, Ch0ms, crate::Safe>;
+        impl<'a, REG> Ch0msW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "Output"]
+            #[inline(always)]
+            pub fn output(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0ms::Output)
+            }
+            #[doc = "DirectInput"]
+            #[inline(always)]
+            pub fn direct_input(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0ms::DirectInput)
+            }
+            #[doc = "IndirectInput"]
+            #[inline(always)]
+            pub fn indirect_input(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0ms::IndirectInput)
+            }
+            #[doc = "TriggerInput"]
+            #[inline(always)]
+            pub fn trigger_input(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0ms::TriggerInput)
+            }
+        }
+        #[doc = "Input capture 0 prescaler\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Ch0cappsc {
+            #[doc = "0: Div1"]
+            Div1 = 0,
+            #[doc = "1: Div2"]
+            Div2 = 1,
+            #[doc = "2: Div4"]
+            Div4 = 2,
+            #[doc = "3: Div8"]
+            Div8 = 3,
+        }
+        impl From<Ch0cappsc> for u8 {
+            #[inline(always)]
+            fn from(variant: Ch0cappsc) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Ch0cappsc {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Ch0cappsc {}
         #[doc = "Field `CH0CAPPSC` reader - Input capture 0 prescaler"]
-        pub type Ch0cappscR = crate::FieldReader;
+        pub type Ch0cappscR = crate::FieldReader<Ch0cappsc>;
+        impl Ch0cappscR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Ch0cappsc {
+                match self.bits {
+                    0 => Ch0cappsc::Div1,
+                    1 => Ch0cappsc::Div2,
+                    2 => Ch0cappsc::Div4,
+                    3 => Ch0cappsc::Div8,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "Div1"]
+            #[inline(always)]
+            pub fn is_div1(&self) -> bool {
+                *self == Ch0cappsc::Div1
+            }
+            #[doc = "Div2"]
+            #[inline(always)]
+            pub fn is_div2(&self) -> bool {
+                *self == Ch0cappsc::Div2
+            }
+            #[doc = "Div4"]
+            #[inline(always)]
+            pub fn is_div4(&self) -> bool {
+                *self == Ch0cappsc::Div4
+            }
+            #[doc = "Div8"]
+            #[inline(always)]
+            pub fn is_div8(&self) -> bool {
+                *self == Ch0cappsc::Div8
+            }
+        }
         #[doc = "Field `CH0CAPPSC` writer - Input capture 0 prescaler"]
-        pub type Ch0cappscW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub type Ch0cappscW<'a, REG> = crate::FieldWriter<'a, REG, 2, Ch0cappsc, crate::Safe>;
+        impl<'a, REG> Ch0cappscW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "Div1"]
+            #[inline(always)]
+            pub fn div1(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0cappsc::Div1)
+            }
+            #[doc = "Div2"]
+            #[inline(always)]
+            pub fn div2(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0cappsc::Div2)
+            }
+            #[doc = "Div4"]
+            #[inline(always)]
+            pub fn div4(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0cappsc::Div4)
+            }
+            #[doc = "Div8"]
+            #[inline(always)]
+            pub fn div8(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0cappsc::Div8)
+            }
+        }
+        #[doc = "Input capture 0 filter\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Ch0capflt {
+            #[doc = "0: Filter disabled"]
+            Disabled = 0,
+            #[doc = "1: 2 consecutive samples at CK_TIMER"]
+            Div1n2 = 1,
+            #[doc = "2: 4 consecutive samples at CK_TIMER"]
+            Div1n4 = 2,
+            #[doc = "3: 8 consecutive samples at CK_TIMER"]
+            Div1n8 = 3,
+            #[doc = "4: 6 consecutive samples at fDTS divided by 2"]
+            Div2n6 = 4,
+            #[doc = "5: 8 consecutive samples at fDTS divided by 2"]
+            Div2n8 = 5,
+            #[doc = "6: 6 consecutive samples at fDTS divided by 4"]
+            Div4n6 = 6,
+            #[doc = "7: 8 consecutive samples at fDTS divided by 4"]
+            Div4n8 = 7,
+            #[doc = "8: 6 consecutive samples at fDTS divided by 8"]
+            Div8n6 = 8,
+            #[doc = "9: 8 consecutive samples at fDTS divided by 8"]
+            Div8n8 = 9,
+            #[doc = "10: 5 consecutive samples at fDTS divided by 16"]
+            Div16n5 = 10,
+            #[doc = "11: 6 consecutive samples at fDTS divided by 16"]
+            Div16n6 = 11,
+            #[doc = "12: 8 consecutive samples at fDTS divided by 16"]
+            Div16n8 = 12,
+            #[doc = "13: 5 consecutive samples at fDTS divided by 32"]
+            Div32n5 = 13,
+            #[doc = "14: 6 consecutive samples at fDTS divided by 32"]
+            Div32n6 = 14,
+            #[doc = "15: 8 consecutive samples at fDTS divided by 32"]
+            Div32n8 = 15,
+        }
+        impl From<Ch0capflt> for u8 {
+            #[inline(always)]
+            fn from(variant: Ch0capflt) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Ch0capflt {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Ch0capflt {}
         #[doc = "Field `CH0CAPFLT` reader - Input capture 0 filter"]
-        pub type Ch0capfltR = crate::FieldReader;
+        pub type Ch0capfltR = crate::FieldReader<Ch0capflt>;
+        impl Ch0capfltR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Ch0capflt {
+                match self.bits {
+                    0 => Ch0capflt::Disabled,
+                    1 => Ch0capflt::Div1n2,
+                    2 => Ch0capflt::Div1n4,
+                    3 => Ch0capflt::Div1n8,
+                    4 => Ch0capflt::Div2n6,
+                    5 => Ch0capflt::Div2n8,
+                    6 => Ch0capflt::Div4n6,
+                    7 => Ch0capflt::Div4n8,
+                    8 => Ch0capflt::Div8n6,
+                    9 => Ch0capflt::Div8n8,
+                    10 => Ch0capflt::Div16n5,
+                    11 => Ch0capflt::Div16n6,
+                    12 => Ch0capflt::Div16n8,
+                    13 => Ch0capflt::Div32n5,
+                    14 => Ch0capflt::Div32n6,
+                    15 => Ch0capflt::Div32n8,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "Filter disabled"]
+            #[inline(always)]
+            pub fn is_disabled(&self) -> bool {
+                *self == Ch0capflt::Disabled
+            }
+            #[doc = "2 consecutive samples at CK_TIMER"]
+            #[inline(always)]
+            pub fn is_div1n2(&self) -> bool {
+                *self == Ch0capflt::Div1n2
+            }
+            #[doc = "4 consecutive samples at CK_TIMER"]
+            #[inline(always)]
+            pub fn is_div1n4(&self) -> bool {
+                *self == Ch0capflt::Div1n4
+            }
+            #[doc = "8 consecutive samples at CK_TIMER"]
+            #[inline(always)]
+            pub fn is_div1n8(&self) -> bool {
+                *self == Ch0capflt::Div1n8
+            }
+            #[doc = "6 consecutive samples at fDTS divided by 2"]
+            #[inline(always)]
+            pub fn is_div2n6(&self) -> bool {
+                *self == Ch0capflt::Div2n6
+            }
+            #[doc = "8 consecutive samples at fDTS divided by 2"]
+            #[inline(always)]
+            pub fn is_div2n8(&self) -> bool {
+                *self == Ch0capflt::Div2n8
+            }
+            #[doc = "6 consecutive samples at fDTS divided by 4"]
+            #[inline(always)]
+            pub fn is_div4n6(&self) -> bool {
+                *self == Ch0capflt::Div4n6
+            }
+            #[doc = "8 consecutive samples at fDTS divided by 4"]
+            #[inline(always)]
+            pub fn is_div4n8(&self) -> bool {
+                *self == Ch0capflt::Div4n8
+            }
+            #[doc = "6 consecutive samples at fDTS divided by 8"]
+            #[inline(always)]
+            pub fn is_div8n6(&self) -> bool {
+                *self == Ch0capflt::Div8n6
+            }
+            #[doc = "8 consecutive samples at fDTS divided by 8"]
+            #[inline(always)]
+            pub fn is_div8n8(&self) -> bool {
+                *self == Ch0capflt::Div8n8
+            }
+            #[doc = "5 consecutive samples at fDTS divided by 16"]
+            #[inline(always)]
+            pub fn is_div16n5(&self) -> bool {
+                *self == Ch0capflt::Div16n5
+            }
+            #[doc = "6 consecutive samples at fDTS divided by 16"]
+            #[inline(always)]
+            pub fn is_div16n6(&self) -> bool {
+                *self == Ch0capflt::Div16n6
+            }
+            #[doc = "8 consecutive samples at fDTS divided by 16"]
+            #[inline(always)]
+            pub fn is_div16n8(&self) -> bool {
+                *self == Ch0capflt::Div16n8
+            }
+            #[doc = "5 consecutive samples at fDTS divided by 32"]
+            #[inline(always)]
+            pub fn is_div32n5(&self) -> bool {
+                *self == Ch0capflt::Div32n5
+            }
+            #[doc = "6 consecutive samples at fDTS divided by 32"]
+            #[inline(always)]
+            pub fn is_div32n6(&self) -> bool {
+                *self == Ch0capflt::Div32n6
+            }
+            #[doc = "8 consecutive samples at fDTS divided by 32"]
+            #[inline(always)]
+            pub fn is_div32n8(&self) -> bool {
+                *self == Ch0capflt::Div32n8
+            }
+        }
         #[doc = "Field `CH0CAPFLT` writer - Input capture 0 filter"]
-        pub type Ch0capfltW<'a, REG> = crate::FieldWriter<'a, REG, 4>;
+        pub type Ch0capfltW<'a, REG> = crate::FieldWriter<'a, REG, 4, Ch0capflt, crate::Safe>;
+        impl<'a, REG> Ch0capfltW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "Filter disabled"]
+            #[inline(always)]
+            pub fn disabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0capflt::Disabled)
+            }
+            #[doc = "2 consecutive samples at CK_TIMER"]
+            #[inline(always)]
+            pub fn div1n2(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0capflt::Div1n2)
+            }
+            #[doc = "4 consecutive samples at CK_TIMER"]
+            #[inline(always)]
+            pub fn div1n4(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0capflt::Div1n4)
+            }
+            #[doc = "8 consecutive samples at CK_TIMER"]
+            #[inline(always)]
+            pub fn div1n8(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0capflt::Div1n8)
+            }
+            #[doc = "6 consecutive samples at fDTS divided by 2"]
+            #[inline(always)]
+            pub fn div2n6(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0capflt::Div2n6)
+            }
+            #[doc = "8 consecutive samples at fDTS divided by 2"]
+            #[inline(always)]
+            pub fn div2n8(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0capflt::Div2n8)
+            }
+            #[doc = "6 consecutive samples at fDTS divided by 4"]
+            #[inline(always)]
+            pub fn div4n6(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0capflt::Div4n6)
+            }
+            #[doc = "8 consecutive samples at fDTS divided by 4"]
+            #[inline(always)]
+            pub fn div4n8(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0capflt::Div4n8)
+            }
+            #[doc = "6 consecutive samples at fDTS divided by 8"]
+            #[inline(always)]
+            pub fn div8n6(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0capflt::Div8n6)
+            }
+            #[doc = "8 consecutive samples at fDTS divided by 8"]
+            #[inline(always)]
+            pub fn div8n8(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0capflt::Div8n8)
+            }
+            #[doc = "5 consecutive samples at fDTS divided by 16"]
+            #[inline(always)]
+            pub fn div16n5(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0capflt::Div16n5)
+            }
+            #[doc = "6 consecutive samples at fDTS divided by 16"]
+            #[inline(always)]
+            pub fn div16n6(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0capflt::Div16n6)
+            }
+            #[doc = "8 consecutive samples at fDTS divided by 16"]
+            #[inline(always)]
+            pub fn div16n8(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0capflt::Div16n8)
+            }
+            #[doc = "5 consecutive samples at fDTS divided by 32"]
+            #[inline(always)]
+            pub fn div32n5(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0capflt::Div32n5)
+            }
+            #[doc = "6 consecutive samples at fDTS divided by 32"]
+            #[inline(always)]
+            pub fn div32n6(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0capflt::Div32n6)
+            }
+            #[doc = "8 consecutive samples at fDTS divided by 32"]
+            #[inline(always)]
+            pub fn div32n8(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0capflt::Div32n8)
+            }
+        }
+        #[doc = "Capture/compare 1 selection\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Ch1ms {
+            #[doc = "0: Output"]
+            Output = 0,
+            #[doc = "1: DirectInput"]
+            DirectInput = 1,
+            #[doc = "2: IndirectInput"]
+            IndirectInput = 2,
+            #[doc = "3: TriggerInput"]
+            TriggerInput = 3,
+        }
+        impl From<Ch1ms> for u8 {
+            #[inline(always)]
+            fn from(variant: Ch1ms) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Ch1ms {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Ch1ms {}
         #[doc = "Field `CH1MS` reader - Capture/compare 1 selection"]
-        pub type Ch1msR = crate::FieldReader;
+        pub type Ch1msR = crate::FieldReader<Ch1ms>;
+        impl Ch1msR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Ch1ms {
+                match self.bits {
+                    0 => Ch1ms::Output,
+                    1 => Ch1ms::DirectInput,
+                    2 => Ch1ms::IndirectInput,
+                    3 => Ch1ms::TriggerInput,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "Output"]
+            #[inline(always)]
+            pub fn is_output(&self) -> bool {
+                *self == Ch1ms::Output
+            }
+            #[doc = "DirectInput"]
+            #[inline(always)]
+            pub fn is_direct_input(&self) -> bool {
+                *self == Ch1ms::DirectInput
+            }
+            #[doc = "IndirectInput"]
+            #[inline(always)]
+            pub fn is_indirect_input(&self) -> bool {
+                *self == Ch1ms::IndirectInput
+            }
+            #[doc = "TriggerInput"]
+            #[inline(always)]
+            pub fn is_trigger_input(&self) -> bool {
+                *self == Ch1ms::TriggerInput
+            }
+        }
         #[doc = "Field `CH1MS` writer - Capture/compare 1 selection"]
-        pub type Ch1msW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub type Ch1msW<'a, REG> = crate::FieldWriter<'a, REG, 2, Ch1ms, crate::Safe>;
+        impl<'a, REG> Ch1msW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "Output"]
+            #[inline(always)]
+            pub fn output(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1ms::Output)
+            }
+            #[doc = "DirectInput"]
+            #[inline(always)]
+            pub fn direct_input(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1ms::DirectInput)
+            }
+            #[doc = "IndirectInput"]
+            #[inline(always)]
+            pub fn indirect_input(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1ms::IndirectInput)
+            }
+            #[doc = "TriggerInput"]
+            #[inline(always)]
+            pub fn trigger_input(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1ms::TriggerInput)
+            }
+        }
+        #[doc = "Input capture 1 prescaler\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Ch1cappsc {
+            #[doc = "0: Div1"]
+            Div1 = 0,
+            #[doc = "1: Div2"]
+            Div2 = 1,
+            #[doc = "2: Div4"]
+            Div4 = 2,
+            #[doc = "3: Div8"]
+            Div8 = 3,
+        }
+        impl From<Ch1cappsc> for u8 {
+            #[inline(always)]
+            fn from(variant: Ch1cappsc) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Ch1cappsc {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Ch1cappsc {}
         #[doc = "Field `CH1CAPPSC` reader - Input capture 1 prescaler"]
-        pub type Ch1cappscR = crate::FieldReader;
+        pub type Ch1cappscR = crate::FieldReader<Ch1cappsc>;
+        impl Ch1cappscR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Ch1cappsc {
+                match self.bits {
+                    0 => Ch1cappsc::Div1,
+                    1 => Ch1cappsc::Div2,
+                    2 => Ch1cappsc::Div4,
+                    3 => Ch1cappsc::Div8,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "Div1"]
+            #[inline(always)]
+            pub fn is_div1(&self) -> bool {
+                *self == Ch1cappsc::Div1
+            }
+            #[doc = "Div2"]
+            #[inline(always)]
+            pub fn is_div2(&self) -> bool {
+                *self == Ch1cappsc::Div2
+            }
+            #[doc = "Div4"]
+            #[inline(always)]
+            pub fn is_div4(&self) -> bool {
+                *self == Ch1cappsc::Div4
+            }
+            #[doc = "Div8"]
+            #[inline(always)]
+            pub fn is_div8(&self) -> bool {
+                *self == Ch1cappsc::Div8
+            }
+        }
         #[doc = "Field `CH1CAPPSC` writer - Input capture 1 prescaler"]
-        pub type Ch1cappscW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub type Ch1cappscW<'a, REG> = crate::FieldWriter<'a, REG, 2, Ch1cappsc, crate::Safe>;
+        impl<'a, REG> Ch1cappscW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "Div1"]
+            #[inline(always)]
+            pub fn div1(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1cappsc::Div1)
+            }
+            #[doc = "Div2"]
+            #[inline(always)]
+            pub fn div2(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1cappsc::Div2)
+            }
+            #[doc = "Div4"]
+            #[inline(always)]
+            pub fn div4(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1cappsc::Div4)
+            }
+            #[doc = "Div8"]
+            #[inline(always)]
+            pub fn div8(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1cappsc::Div8)
+            }
+        }
+        #[doc = "Input capture 1 filter\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Ch1capflt {
+            #[doc = "0: Filter disabled"]
+            Disabled = 0,
+            #[doc = "1: 2 consecutive samples at CK_TIMER"]
+            Div1n2 = 1,
+            #[doc = "2: 4 consecutive samples at CK_TIMER"]
+            Div1n4 = 2,
+            #[doc = "3: 8 consecutive samples at CK_TIMER"]
+            Div1n8 = 3,
+            #[doc = "4: 6 consecutive samples at fDTS divided by 2"]
+            Div2n6 = 4,
+            #[doc = "5: 8 consecutive samples at fDTS divided by 2"]
+            Div2n8 = 5,
+            #[doc = "6: 6 consecutive samples at fDTS divided by 4"]
+            Div4n6 = 6,
+            #[doc = "7: 8 consecutive samples at fDTS divided by 4"]
+            Div4n8 = 7,
+            #[doc = "8: 6 consecutive samples at fDTS divided by 8"]
+            Div8n6 = 8,
+            #[doc = "9: 8 consecutive samples at fDTS divided by 8"]
+            Div8n8 = 9,
+            #[doc = "10: 5 consecutive samples at fDTS divided by 16"]
+            Div16n5 = 10,
+            #[doc = "11: 6 consecutive samples at fDTS divided by 16"]
+            Div16n6 = 11,
+            #[doc = "12: 8 consecutive samples at fDTS divided by 16"]
+            Div16n8 = 12,
+            #[doc = "13: 5 consecutive samples at fDTS divided by 32"]
+            Div32n5 = 13,
+            #[doc = "14: 6 consecutive samples at fDTS divided by 32"]
+            Div32n6 = 14,
+            #[doc = "15: 8 consecutive samples at fDTS divided by 32"]
+            Div32n8 = 15,
+        }
+        impl From<Ch1capflt> for u8 {
+            #[inline(always)]
+            fn from(variant: Ch1capflt) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Ch1capflt {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Ch1capflt {}
         #[doc = "Field `CH1CAPFLT` reader - Input capture 1 filter"]
-        pub type Ch1capfltR = crate::FieldReader;
+        pub type Ch1capfltR = crate::FieldReader<Ch1capflt>;
+        impl Ch1capfltR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Ch1capflt {
+                match self.bits {
+                    0 => Ch1capflt::Disabled,
+                    1 => Ch1capflt::Div1n2,
+                    2 => Ch1capflt::Div1n4,
+                    3 => Ch1capflt::Div1n8,
+                    4 => Ch1capflt::Div2n6,
+                    5 => Ch1capflt::Div2n8,
+                    6 => Ch1capflt::Div4n6,
+                    7 => Ch1capflt::Div4n8,
+                    8 => Ch1capflt::Div8n6,
+                    9 => Ch1capflt::Div8n8,
+                    10 => Ch1capflt::Div16n5,
+                    11 => Ch1capflt::Div16n6,
+                    12 => Ch1capflt::Div16n8,
+                    13 => Ch1capflt::Div32n5,
+                    14 => Ch1capflt::Div32n6,
+                    15 => Ch1capflt::Div32n8,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "Filter disabled"]
+            #[inline(always)]
+            pub fn is_disabled(&self) -> bool {
+                *self == Ch1capflt::Disabled
+            }
+            #[doc = "2 consecutive samples at CK_TIMER"]
+            #[inline(always)]
+            pub fn is_div1n2(&self) -> bool {
+                *self == Ch1capflt::Div1n2
+            }
+            #[doc = "4 consecutive samples at CK_TIMER"]
+            #[inline(always)]
+            pub fn is_div1n4(&self) -> bool {
+                *self == Ch1capflt::Div1n4
+            }
+            #[doc = "8 consecutive samples at CK_TIMER"]
+            #[inline(always)]
+            pub fn is_div1n8(&self) -> bool {
+                *self == Ch1capflt::Div1n8
+            }
+            #[doc = "6 consecutive samples at fDTS divided by 2"]
+            #[inline(always)]
+            pub fn is_div2n6(&self) -> bool {
+                *self == Ch1capflt::Div2n6
+            }
+            #[doc = "8 consecutive samples at fDTS divided by 2"]
+            #[inline(always)]
+            pub fn is_div2n8(&self) -> bool {
+                *self == Ch1capflt::Div2n8
+            }
+            #[doc = "6 consecutive samples at fDTS divided by 4"]
+            #[inline(always)]
+            pub fn is_div4n6(&self) -> bool {
+                *self == Ch1capflt::Div4n6
+            }
+            #[doc = "8 consecutive samples at fDTS divided by 4"]
+            #[inline(always)]
+            pub fn is_div4n8(&self) -> bool {
+                *self == Ch1capflt::Div4n8
+            }
+            #[doc = "6 consecutive samples at fDTS divided by 8"]
+            #[inline(always)]
+            pub fn is_div8n6(&self) -> bool {
+                *self == Ch1capflt::Div8n6
+            }
+            #[doc = "8 consecutive samples at fDTS divided by 8"]
+            #[inline(always)]
+            pub fn is_div8n8(&self) -> bool {
+                *self == Ch1capflt::Div8n8
+            }
+            #[doc = "5 consecutive samples at fDTS divided by 16"]
+            #[inline(always)]
+            pub fn is_div16n5(&self) -> bool {
+                *self == Ch1capflt::Div16n5
+            }
+            #[doc = "6 consecutive samples at fDTS divided by 16"]
+            #[inline(always)]
+            pub fn is_div16n6(&self) -> bool {
+                *self == Ch1capflt::Div16n6
+            }
+            #[doc = "8 consecutive samples at fDTS divided by 16"]
+            #[inline(always)]
+            pub fn is_div16n8(&self) -> bool {
+                *self == Ch1capflt::Div16n8
+            }
+            #[doc = "5 consecutive samples at fDTS divided by 32"]
+            #[inline(always)]
+            pub fn is_div32n5(&self) -> bool {
+                *self == Ch1capflt::Div32n5
+            }
+            #[doc = "6 consecutive samples at fDTS divided by 32"]
+            #[inline(always)]
+            pub fn is_div32n6(&self) -> bool {
+                *self == Ch1capflt::Div32n6
+            }
+            #[doc = "8 consecutive samples at fDTS divided by 32"]
+            #[inline(always)]
+            pub fn is_div32n8(&self) -> bool {
+                *self == Ch1capflt::Div32n8
+            }
+        }
         #[doc = "Field `CH1CAPFLT` writer - Input capture 1 filter"]
-        pub type Ch1capfltW<'a, REG> = crate::FieldWriter<'a, REG, 4>;
+        pub type Ch1capfltW<'a, REG> = crate::FieldWriter<'a, REG, 4, Ch1capflt, crate::Safe>;
+        impl<'a, REG> Ch1capfltW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "Filter disabled"]
+            #[inline(always)]
+            pub fn disabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1capflt::Disabled)
+            }
+            #[doc = "2 consecutive samples at CK_TIMER"]
+            #[inline(always)]
+            pub fn div1n2(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1capflt::Div1n2)
+            }
+            #[doc = "4 consecutive samples at CK_TIMER"]
+            #[inline(always)]
+            pub fn div1n4(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1capflt::Div1n4)
+            }
+            #[doc = "8 consecutive samples at CK_TIMER"]
+            #[inline(always)]
+            pub fn div1n8(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1capflt::Div1n8)
+            }
+            #[doc = "6 consecutive samples at fDTS divided by 2"]
+            #[inline(always)]
+            pub fn div2n6(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1capflt::Div2n6)
+            }
+            #[doc = "8 consecutive samples at fDTS divided by 2"]
+            #[inline(always)]
+            pub fn div2n8(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1capflt::Div2n8)
+            }
+            #[doc = "6 consecutive samples at fDTS divided by 4"]
+            #[inline(always)]
+            pub fn div4n6(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1capflt::Div4n6)
+            }
+            #[doc = "8 consecutive samples at fDTS divided by 4"]
+            #[inline(always)]
+            pub fn div4n8(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1capflt::Div4n8)
+            }
+            #[doc = "6 consecutive samples at fDTS divided by 8"]
+            #[inline(always)]
+            pub fn div8n6(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1capflt::Div8n6)
+            }
+            #[doc = "8 consecutive samples at fDTS divided by 8"]
+            #[inline(always)]
+            pub fn div8n8(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1capflt::Div8n8)
+            }
+            #[doc = "5 consecutive samples at fDTS divided by 16"]
+            #[inline(always)]
+            pub fn div16n5(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1capflt::Div16n5)
+            }
+            #[doc = "6 consecutive samples at fDTS divided by 16"]
+            #[inline(always)]
+            pub fn div16n6(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1capflt::Div16n6)
+            }
+            #[doc = "8 consecutive samples at fDTS divided by 16"]
+            #[inline(always)]
+            pub fn div16n8(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1capflt::Div16n8)
+            }
+            #[doc = "5 consecutive samples at fDTS divided by 32"]
+            #[inline(always)]
+            pub fn div32n5(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1capflt::Div32n5)
+            }
+            #[doc = "6 consecutive samples at fDTS divided by 32"]
+            #[inline(always)]
+            pub fn div32n6(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1capflt::Div32n6)
+            }
+            #[doc = "8 consecutive samples at fDTS divided by 32"]
+            #[inline(always)]
+            pub fn div32n8(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1capflt::Div32n8)
+            }
+        }
         impl R {
             #[doc = "Bits 0:1 - Capture/Compare 0 selection"]
             #[inline(always)]
@@ -50868,10 +54576,92 @@ pub mod timer2 {
         pub type R = crate::R<Chctl1OutputSpec>;
         #[doc = "Register `CHCTL1_Output` writer"]
         pub type W = crate::W<Chctl1OutputSpec>;
+        #[doc = "Capture/Compare 2 selection\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Ch2ms {
+            #[doc = "0: Output"]
+            Output = 0,
+            #[doc = "1: DirectInput"]
+            DirectInput = 1,
+            #[doc = "2: IndirectInput"]
+            IndirectInput = 2,
+            #[doc = "3: TriggerInput"]
+            TriggerInput = 3,
+        }
+        impl From<Ch2ms> for u8 {
+            #[inline(always)]
+            fn from(variant: Ch2ms) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Ch2ms {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Ch2ms {}
         #[doc = "Field `CH2MS` reader - Capture/Compare 2 selection"]
-        pub type Ch2msR = crate::FieldReader;
+        pub type Ch2msR = crate::FieldReader<Ch2ms>;
+        impl Ch2msR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Ch2ms {
+                match self.bits {
+                    0 => Ch2ms::Output,
+                    1 => Ch2ms::DirectInput,
+                    2 => Ch2ms::IndirectInput,
+                    3 => Ch2ms::TriggerInput,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "Output"]
+            #[inline(always)]
+            pub fn is_output(&self) -> bool {
+                *self == Ch2ms::Output
+            }
+            #[doc = "DirectInput"]
+            #[inline(always)]
+            pub fn is_direct_input(&self) -> bool {
+                *self == Ch2ms::DirectInput
+            }
+            #[doc = "IndirectInput"]
+            #[inline(always)]
+            pub fn is_indirect_input(&self) -> bool {
+                *self == Ch2ms::IndirectInput
+            }
+            #[doc = "TriggerInput"]
+            #[inline(always)]
+            pub fn is_trigger_input(&self) -> bool {
+                *self == Ch2ms::TriggerInput
+            }
+        }
         #[doc = "Field `CH2MS` writer - Capture/Compare 2 selection"]
-        pub type Ch2msW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub type Ch2msW<'a, REG> = crate::FieldWriter<'a, REG, 2, Ch2ms, crate::Safe>;
+        impl<'a, REG> Ch2msW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "Output"]
+            #[inline(always)]
+            pub fn output(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch2ms::Output)
+            }
+            #[doc = "DirectInput"]
+            #[inline(always)]
+            pub fn direct_input(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch2ms::DirectInput)
+            }
+            #[doc = "IndirectInput"]
+            #[inline(always)]
+            pub fn indirect_input(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch2ms::IndirectInput)
+            }
+            #[doc = "TriggerInput"]
+            #[inline(always)]
+            pub fn trigger_input(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch2ms::TriggerInput)
+            }
+        }
         #[doc = "Field `CH2COMFEN` reader - Output compare 2 fast enable"]
         pub type Ch2comfenR = crate::BitReader;
         #[doc = "Field `CH2COMFEN` writer - Output compare 2 fast enable"]
@@ -50880,18 +54670,234 @@ pub mod timer2 {
         pub type Ch2comsenR = crate::BitReader;
         #[doc = "Field `CH2COMSEN` writer - Output compare 2 preload enable"]
         pub type Ch2comsenW<'a, REG> = crate::BitWriter<'a, REG>;
+        #[doc = "Output compare 2 mode\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Ch2comctl {
+            #[doc = "0: Frozen"]
+            Frozen = 0,
+            #[doc = "1: ActiveOnMatch"]
+            ActiveOnMatch = 1,
+            #[doc = "2: InactiveOnMatch"]
+            InactiveOnMatch = 2,
+            #[doc = "3: Toggle"]
+            Toggle = 3,
+            #[doc = "4: ForceInactive"]
+            ForceInactive = 4,
+            #[doc = "5: ForceActive"]
+            ForceActive = 5,
+            #[doc = "6: Pwm0"]
+            Pwm0 = 6,
+            #[doc = "7: Pwm1"]
+            Pwm1 = 7,
+        }
+        impl From<Ch2comctl> for u8 {
+            #[inline(always)]
+            fn from(variant: Ch2comctl) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Ch2comctl {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Ch2comctl {}
         #[doc = "Field `CH2COMCTL` reader - Output compare 2 mode"]
-        pub type Ch2comctlR = crate::FieldReader;
+        pub type Ch2comctlR = crate::FieldReader<Ch2comctl>;
+        impl Ch2comctlR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Ch2comctl {
+                match self.bits {
+                    0 => Ch2comctl::Frozen,
+                    1 => Ch2comctl::ActiveOnMatch,
+                    2 => Ch2comctl::InactiveOnMatch,
+                    3 => Ch2comctl::Toggle,
+                    4 => Ch2comctl::ForceInactive,
+                    5 => Ch2comctl::ForceActive,
+                    6 => Ch2comctl::Pwm0,
+                    7 => Ch2comctl::Pwm1,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "Frozen"]
+            #[inline(always)]
+            pub fn is_frozen(&self) -> bool {
+                *self == Ch2comctl::Frozen
+            }
+            #[doc = "ActiveOnMatch"]
+            #[inline(always)]
+            pub fn is_active_on_match(&self) -> bool {
+                *self == Ch2comctl::ActiveOnMatch
+            }
+            #[doc = "InactiveOnMatch"]
+            #[inline(always)]
+            pub fn is_inactive_on_match(&self) -> bool {
+                *self == Ch2comctl::InactiveOnMatch
+            }
+            #[doc = "Toggle"]
+            #[inline(always)]
+            pub fn is_toggle(&self) -> bool {
+                *self == Ch2comctl::Toggle
+            }
+            #[doc = "ForceInactive"]
+            #[inline(always)]
+            pub fn is_force_inactive(&self) -> bool {
+                *self == Ch2comctl::ForceInactive
+            }
+            #[doc = "ForceActive"]
+            #[inline(always)]
+            pub fn is_force_active(&self) -> bool {
+                *self == Ch2comctl::ForceActive
+            }
+            #[doc = "Pwm0"]
+            #[inline(always)]
+            pub fn is_pwm0(&self) -> bool {
+                *self == Ch2comctl::Pwm0
+            }
+            #[doc = "Pwm1"]
+            #[inline(always)]
+            pub fn is_pwm1(&self) -> bool {
+                *self == Ch2comctl::Pwm1
+            }
+        }
         #[doc = "Field `CH2COMCTL` writer - Output compare 2 mode"]
-        pub type Ch2comctlW<'a, REG> = crate::FieldWriter<'a, REG, 3>;
+        pub type Ch2comctlW<'a, REG> = crate::FieldWriter<'a, REG, 3, Ch2comctl, crate::Safe>;
+        impl<'a, REG> Ch2comctlW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "Frozen"]
+            #[inline(always)]
+            pub fn frozen(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch2comctl::Frozen)
+            }
+            #[doc = "ActiveOnMatch"]
+            #[inline(always)]
+            pub fn active_on_match(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch2comctl::ActiveOnMatch)
+            }
+            #[doc = "InactiveOnMatch"]
+            #[inline(always)]
+            pub fn inactive_on_match(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch2comctl::InactiveOnMatch)
+            }
+            #[doc = "Toggle"]
+            #[inline(always)]
+            pub fn toggle(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch2comctl::Toggle)
+            }
+            #[doc = "ForceInactive"]
+            #[inline(always)]
+            pub fn force_inactive(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch2comctl::ForceInactive)
+            }
+            #[doc = "ForceActive"]
+            #[inline(always)]
+            pub fn force_active(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch2comctl::ForceActive)
+            }
+            #[doc = "Pwm0"]
+            #[inline(always)]
+            pub fn pwm0(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch2comctl::Pwm0)
+            }
+            #[doc = "Pwm1"]
+            #[inline(always)]
+            pub fn pwm1(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch2comctl::Pwm1)
+            }
+        }
         #[doc = "Field `CH2COMCEN` reader - Output compare 2 clear enable"]
         pub type Ch2comcenR = crate::BitReader;
         #[doc = "Field `CH2COMCEN` writer - Output compare 2 clear enable"]
         pub type Ch2comcenW<'a, REG> = crate::BitWriter<'a, REG>;
+        #[doc = "Capture/Compare 3 selection\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Ch3ms {
+            #[doc = "0: Output"]
+            Output = 0,
+            #[doc = "1: DirectInput"]
+            DirectInput = 1,
+            #[doc = "2: IndirectInput"]
+            IndirectInput = 2,
+            #[doc = "3: TriggerInput"]
+            TriggerInput = 3,
+        }
+        impl From<Ch3ms> for u8 {
+            #[inline(always)]
+            fn from(variant: Ch3ms) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Ch3ms {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Ch3ms {}
         #[doc = "Field `CH3MS` reader - Capture/Compare 3 selection"]
-        pub type Ch3msR = crate::FieldReader;
+        pub type Ch3msR = crate::FieldReader<Ch3ms>;
+        impl Ch3msR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Ch3ms {
+                match self.bits {
+                    0 => Ch3ms::Output,
+                    1 => Ch3ms::DirectInput,
+                    2 => Ch3ms::IndirectInput,
+                    3 => Ch3ms::TriggerInput,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "Output"]
+            #[inline(always)]
+            pub fn is_output(&self) -> bool {
+                *self == Ch3ms::Output
+            }
+            #[doc = "DirectInput"]
+            #[inline(always)]
+            pub fn is_direct_input(&self) -> bool {
+                *self == Ch3ms::DirectInput
+            }
+            #[doc = "IndirectInput"]
+            #[inline(always)]
+            pub fn is_indirect_input(&self) -> bool {
+                *self == Ch3ms::IndirectInput
+            }
+            #[doc = "TriggerInput"]
+            #[inline(always)]
+            pub fn is_trigger_input(&self) -> bool {
+                *self == Ch3ms::TriggerInput
+            }
+        }
         #[doc = "Field `CH3MS` writer - Capture/Compare 3 selection"]
-        pub type Ch3msW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub type Ch3msW<'a, REG> = crate::FieldWriter<'a, REG, 2, Ch3ms, crate::Safe>;
+        impl<'a, REG> Ch3msW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "Output"]
+            #[inline(always)]
+            pub fn output(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch3ms::Output)
+            }
+            #[doc = "DirectInput"]
+            #[inline(always)]
+            pub fn direct_input(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch3ms::DirectInput)
+            }
+            #[doc = "IndirectInput"]
+            #[inline(always)]
+            pub fn indirect_input(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch3ms::IndirectInput)
+            }
+            #[doc = "TriggerInput"]
+            #[inline(always)]
+            pub fn trigger_input(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch3ms::TriggerInput)
+            }
+        }
         #[doc = "Field `CH3COMFEN` reader - Output compare 3 fast enable"]
         pub type Ch3comfenR = crate::BitReader;
         #[doc = "Field `CH3COMFEN` writer - Output compare 3 fast enable"]
@@ -50900,10 +54906,144 @@ pub mod timer2 {
         pub type Ch3comsenR = crate::BitReader;
         #[doc = "Field `CH3COMSEN` writer - Output compare 3 preload enable"]
         pub type Ch3comsenW<'a, REG> = crate::BitWriter<'a, REG>;
+        #[doc = "Output compare 3 mode\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Ch3comctl {
+            #[doc = "0: Frozen"]
+            Frozen = 0,
+            #[doc = "1: ActiveOnMatch"]
+            ActiveOnMatch = 1,
+            #[doc = "2: InactiveOnMatch"]
+            InactiveOnMatch = 2,
+            #[doc = "3: Toggle"]
+            Toggle = 3,
+            #[doc = "4: ForceInactive"]
+            ForceInactive = 4,
+            #[doc = "5: ForceActive"]
+            ForceActive = 5,
+            #[doc = "6: Pwm0"]
+            Pwm0 = 6,
+            #[doc = "7: Pwm1"]
+            Pwm1 = 7,
+        }
+        impl From<Ch3comctl> for u8 {
+            #[inline(always)]
+            fn from(variant: Ch3comctl) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Ch3comctl {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Ch3comctl {}
         #[doc = "Field `CH3COMCTL` reader - Output compare 3 mode"]
-        pub type Ch3comctlR = crate::FieldReader;
+        pub type Ch3comctlR = crate::FieldReader<Ch3comctl>;
+        impl Ch3comctlR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Ch3comctl {
+                match self.bits {
+                    0 => Ch3comctl::Frozen,
+                    1 => Ch3comctl::ActiveOnMatch,
+                    2 => Ch3comctl::InactiveOnMatch,
+                    3 => Ch3comctl::Toggle,
+                    4 => Ch3comctl::ForceInactive,
+                    5 => Ch3comctl::ForceActive,
+                    6 => Ch3comctl::Pwm0,
+                    7 => Ch3comctl::Pwm1,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "Frozen"]
+            #[inline(always)]
+            pub fn is_frozen(&self) -> bool {
+                *self == Ch3comctl::Frozen
+            }
+            #[doc = "ActiveOnMatch"]
+            #[inline(always)]
+            pub fn is_active_on_match(&self) -> bool {
+                *self == Ch3comctl::ActiveOnMatch
+            }
+            #[doc = "InactiveOnMatch"]
+            #[inline(always)]
+            pub fn is_inactive_on_match(&self) -> bool {
+                *self == Ch3comctl::InactiveOnMatch
+            }
+            #[doc = "Toggle"]
+            #[inline(always)]
+            pub fn is_toggle(&self) -> bool {
+                *self == Ch3comctl::Toggle
+            }
+            #[doc = "ForceInactive"]
+            #[inline(always)]
+            pub fn is_force_inactive(&self) -> bool {
+                *self == Ch3comctl::ForceInactive
+            }
+            #[doc = "ForceActive"]
+            #[inline(always)]
+            pub fn is_force_active(&self) -> bool {
+                *self == Ch3comctl::ForceActive
+            }
+            #[doc = "Pwm0"]
+            #[inline(always)]
+            pub fn is_pwm0(&self) -> bool {
+                *self == Ch3comctl::Pwm0
+            }
+            #[doc = "Pwm1"]
+            #[inline(always)]
+            pub fn is_pwm1(&self) -> bool {
+                *self == Ch3comctl::Pwm1
+            }
+        }
         #[doc = "Field `CH3COMCTL` writer - Output compare 3 mode"]
-        pub type Ch3comctlW<'a, REG> = crate::FieldWriter<'a, REG, 3>;
+        pub type Ch3comctlW<'a, REG> = crate::FieldWriter<'a, REG, 3, Ch3comctl, crate::Safe>;
+        impl<'a, REG> Ch3comctlW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "Frozen"]
+            #[inline(always)]
+            pub fn frozen(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch3comctl::Frozen)
+            }
+            #[doc = "ActiveOnMatch"]
+            #[inline(always)]
+            pub fn active_on_match(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch3comctl::ActiveOnMatch)
+            }
+            #[doc = "InactiveOnMatch"]
+            #[inline(always)]
+            pub fn inactive_on_match(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch3comctl::InactiveOnMatch)
+            }
+            #[doc = "Toggle"]
+            #[inline(always)]
+            pub fn toggle(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch3comctl::Toggle)
+            }
+            #[doc = "ForceInactive"]
+            #[inline(always)]
+            pub fn force_inactive(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch3comctl::ForceInactive)
+            }
+            #[doc = "ForceActive"]
+            #[inline(always)]
+            pub fn force_active(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch3comctl::ForceActive)
+            }
+            #[doc = "Pwm0"]
+            #[inline(always)]
+            pub fn pwm0(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch3comctl::Pwm0)
+            }
+            #[doc = "Pwm1"]
+            #[inline(always)]
+            pub fn pwm1(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch3comctl::Pwm1)
+            }
+        }
         #[doc = "Field `CH3COMCEN` reader - Output compare 3 clear enable"]
         pub type Ch3comcenR = crate::BitReader;
         #[doc = "Field `CH3COMCEN` writer - Output compare 3 clear enable"]
@@ -51035,30 +55175,834 @@ pub mod timer2 {
         pub type R = crate::R<Chctl1InputSpec>;
         #[doc = "Register `CHCTL1_Input` writer"]
         pub type W = crate::W<Chctl1InputSpec>;
+        #[doc = "Capture/Compare 2 selection\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Ch2ms {
+            #[doc = "0: Output"]
+            Output = 0,
+            #[doc = "1: DirectInput"]
+            DirectInput = 1,
+            #[doc = "2: IndirectInput"]
+            IndirectInput = 2,
+            #[doc = "3: TriggerInput"]
+            TriggerInput = 3,
+        }
+        impl From<Ch2ms> for u8 {
+            #[inline(always)]
+            fn from(variant: Ch2ms) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Ch2ms {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Ch2ms {}
         #[doc = "Field `CH2MS` reader - Capture/Compare 2 selection"]
-        pub type Ch2msR = crate::FieldReader;
+        pub type Ch2msR = crate::FieldReader<Ch2ms>;
+        impl Ch2msR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Ch2ms {
+                match self.bits {
+                    0 => Ch2ms::Output,
+                    1 => Ch2ms::DirectInput,
+                    2 => Ch2ms::IndirectInput,
+                    3 => Ch2ms::TriggerInput,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "Output"]
+            #[inline(always)]
+            pub fn is_output(&self) -> bool {
+                *self == Ch2ms::Output
+            }
+            #[doc = "DirectInput"]
+            #[inline(always)]
+            pub fn is_direct_input(&self) -> bool {
+                *self == Ch2ms::DirectInput
+            }
+            #[doc = "IndirectInput"]
+            #[inline(always)]
+            pub fn is_indirect_input(&self) -> bool {
+                *self == Ch2ms::IndirectInput
+            }
+            #[doc = "TriggerInput"]
+            #[inline(always)]
+            pub fn is_trigger_input(&self) -> bool {
+                *self == Ch2ms::TriggerInput
+            }
+        }
         #[doc = "Field `CH2MS` writer - Capture/Compare 2 selection"]
-        pub type Ch2msW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub type Ch2msW<'a, REG> = crate::FieldWriter<'a, REG, 2, Ch2ms, crate::Safe>;
+        impl<'a, REG> Ch2msW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "Output"]
+            #[inline(always)]
+            pub fn output(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch2ms::Output)
+            }
+            #[doc = "DirectInput"]
+            #[inline(always)]
+            pub fn direct_input(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch2ms::DirectInput)
+            }
+            #[doc = "IndirectInput"]
+            #[inline(always)]
+            pub fn indirect_input(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch2ms::IndirectInput)
+            }
+            #[doc = "TriggerInput"]
+            #[inline(always)]
+            pub fn trigger_input(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch2ms::TriggerInput)
+            }
+        }
+        #[doc = "Input capture 2 prescaler\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Ch2cappsc {
+            #[doc = "0: Div1"]
+            Div1 = 0,
+            #[doc = "1: Div2"]
+            Div2 = 1,
+            #[doc = "2: Div4"]
+            Div4 = 2,
+            #[doc = "3: Div8"]
+            Div8 = 3,
+        }
+        impl From<Ch2cappsc> for u8 {
+            #[inline(always)]
+            fn from(variant: Ch2cappsc) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Ch2cappsc {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Ch2cappsc {}
         #[doc = "Field `CH2CAPPSC` reader - Input capture 2 prescaler"]
-        pub type Ch2cappscR = crate::FieldReader;
+        pub type Ch2cappscR = crate::FieldReader<Ch2cappsc>;
+        impl Ch2cappscR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Ch2cappsc {
+                match self.bits {
+                    0 => Ch2cappsc::Div1,
+                    1 => Ch2cappsc::Div2,
+                    2 => Ch2cappsc::Div4,
+                    3 => Ch2cappsc::Div8,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "Div1"]
+            #[inline(always)]
+            pub fn is_div1(&self) -> bool {
+                *self == Ch2cappsc::Div1
+            }
+            #[doc = "Div2"]
+            #[inline(always)]
+            pub fn is_div2(&self) -> bool {
+                *self == Ch2cappsc::Div2
+            }
+            #[doc = "Div4"]
+            #[inline(always)]
+            pub fn is_div4(&self) -> bool {
+                *self == Ch2cappsc::Div4
+            }
+            #[doc = "Div8"]
+            #[inline(always)]
+            pub fn is_div8(&self) -> bool {
+                *self == Ch2cappsc::Div8
+            }
+        }
         #[doc = "Field `CH2CAPPSC` writer - Input capture 2 prescaler"]
-        pub type Ch2cappscW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub type Ch2cappscW<'a, REG> = crate::FieldWriter<'a, REG, 2, Ch2cappsc, crate::Safe>;
+        impl<'a, REG> Ch2cappscW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "Div1"]
+            #[inline(always)]
+            pub fn div1(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch2cappsc::Div1)
+            }
+            #[doc = "Div2"]
+            #[inline(always)]
+            pub fn div2(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch2cappsc::Div2)
+            }
+            #[doc = "Div4"]
+            #[inline(always)]
+            pub fn div4(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch2cappsc::Div4)
+            }
+            #[doc = "Div8"]
+            #[inline(always)]
+            pub fn div8(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch2cappsc::Div8)
+            }
+        }
+        #[doc = "Input capture 2 filter\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Ch2capflt {
+            #[doc = "0: Filter disabled"]
+            Disabled = 0,
+            #[doc = "1: 2 consecutive samples at CK_TIMER"]
+            Div1n2 = 1,
+            #[doc = "2: 4 consecutive samples at CK_TIMER"]
+            Div1n4 = 2,
+            #[doc = "3: 8 consecutive samples at CK_TIMER"]
+            Div1n8 = 3,
+            #[doc = "4: 6 consecutive samples at fDTS divided by 2"]
+            Div2n6 = 4,
+            #[doc = "5: 8 consecutive samples at fDTS divided by 2"]
+            Div2n8 = 5,
+            #[doc = "6: 6 consecutive samples at fDTS divided by 4"]
+            Div4n6 = 6,
+            #[doc = "7: 8 consecutive samples at fDTS divided by 4"]
+            Div4n8 = 7,
+            #[doc = "8: 6 consecutive samples at fDTS divided by 8"]
+            Div8n6 = 8,
+            #[doc = "9: 8 consecutive samples at fDTS divided by 8"]
+            Div8n8 = 9,
+            #[doc = "10: 5 consecutive samples at fDTS divided by 16"]
+            Div16n5 = 10,
+            #[doc = "11: 6 consecutive samples at fDTS divided by 16"]
+            Div16n6 = 11,
+            #[doc = "12: 8 consecutive samples at fDTS divided by 16"]
+            Div16n8 = 12,
+            #[doc = "13: 5 consecutive samples at fDTS divided by 32"]
+            Div32n5 = 13,
+            #[doc = "14: 6 consecutive samples at fDTS divided by 32"]
+            Div32n6 = 14,
+            #[doc = "15: 8 consecutive samples at fDTS divided by 32"]
+            Div32n8 = 15,
+        }
+        impl From<Ch2capflt> for u8 {
+            #[inline(always)]
+            fn from(variant: Ch2capflt) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Ch2capflt {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Ch2capflt {}
         #[doc = "Field `CH2CAPFLT` reader - Input capture 2 filter"]
-        pub type Ch2capfltR = crate::FieldReader;
+        pub type Ch2capfltR = crate::FieldReader<Ch2capflt>;
+        impl Ch2capfltR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Ch2capflt {
+                match self.bits {
+                    0 => Ch2capflt::Disabled,
+                    1 => Ch2capflt::Div1n2,
+                    2 => Ch2capflt::Div1n4,
+                    3 => Ch2capflt::Div1n8,
+                    4 => Ch2capflt::Div2n6,
+                    5 => Ch2capflt::Div2n8,
+                    6 => Ch2capflt::Div4n6,
+                    7 => Ch2capflt::Div4n8,
+                    8 => Ch2capflt::Div8n6,
+                    9 => Ch2capflt::Div8n8,
+                    10 => Ch2capflt::Div16n5,
+                    11 => Ch2capflt::Div16n6,
+                    12 => Ch2capflt::Div16n8,
+                    13 => Ch2capflt::Div32n5,
+                    14 => Ch2capflt::Div32n6,
+                    15 => Ch2capflt::Div32n8,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "Filter disabled"]
+            #[inline(always)]
+            pub fn is_disabled(&self) -> bool {
+                *self == Ch2capflt::Disabled
+            }
+            #[doc = "2 consecutive samples at CK_TIMER"]
+            #[inline(always)]
+            pub fn is_div1n2(&self) -> bool {
+                *self == Ch2capflt::Div1n2
+            }
+            #[doc = "4 consecutive samples at CK_TIMER"]
+            #[inline(always)]
+            pub fn is_div1n4(&self) -> bool {
+                *self == Ch2capflt::Div1n4
+            }
+            #[doc = "8 consecutive samples at CK_TIMER"]
+            #[inline(always)]
+            pub fn is_div1n8(&self) -> bool {
+                *self == Ch2capflt::Div1n8
+            }
+            #[doc = "6 consecutive samples at fDTS divided by 2"]
+            #[inline(always)]
+            pub fn is_div2n6(&self) -> bool {
+                *self == Ch2capflt::Div2n6
+            }
+            #[doc = "8 consecutive samples at fDTS divided by 2"]
+            #[inline(always)]
+            pub fn is_div2n8(&self) -> bool {
+                *self == Ch2capflt::Div2n8
+            }
+            #[doc = "6 consecutive samples at fDTS divided by 4"]
+            #[inline(always)]
+            pub fn is_div4n6(&self) -> bool {
+                *self == Ch2capflt::Div4n6
+            }
+            #[doc = "8 consecutive samples at fDTS divided by 4"]
+            #[inline(always)]
+            pub fn is_div4n8(&self) -> bool {
+                *self == Ch2capflt::Div4n8
+            }
+            #[doc = "6 consecutive samples at fDTS divided by 8"]
+            #[inline(always)]
+            pub fn is_div8n6(&self) -> bool {
+                *self == Ch2capflt::Div8n6
+            }
+            #[doc = "8 consecutive samples at fDTS divided by 8"]
+            #[inline(always)]
+            pub fn is_div8n8(&self) -> bool {
+                *self == Ch2capflt::Div8n8
+            }
+            #[doc = "5 consecutive samples at fDTS divided by 16"]
+            #[inline(always)]
+            pub fn is_div16n5(&self) -> bool {
+                *self == Ch2capflt::Div16n5
+            }
+            #[doc = "6 consecutive samples at fDTS divided by 16"]
+            #[inline(always)]
+            pub fn is_div16n6(&self) -> bool {
+                *self == Ch2capflt::Div16n6
+            }
+            #[doc = "8 consecutive samples at fDTS divided by 16"]
+            #[inline(always)]
+            pub fn is_div16n8(&self) -> bool {
+                *self == Ch2capflt::Div16n8
+            }
+            #[doc = "5 consecutive samples at fDTS divided by 32"]
+            #[inline(always)]
+            pub fn is_div32n5(&self) -> bool {
+                *self == Ch2capflt::Div32n5
+            }
+            #[doc = "6 consecutive samples at fDTS divided by 32"]
+            #[inline(always)]
+            pub fn is_div32n6(&self) -> bool {
+                *self == Ch2capflt::Div32n6
+            }
+            #[doc = "8 consecutive samples at fDTS divided by 32"]
+            #[inline(always)]
+            pub fn is_div32n8(&self) -> bool {
+                *self == Ch2capflt::Div32n8
+            }
+        }
         #[doc = "Field `CH2CAPFLT` writer - Input capture 2 filter"]
-        pub type Ch2capfltW<'a, REG> = crate::FieldWriter<'a, REG, 4>;
+        pub type Ch2capfltW<'a, REG> = crate::FieldWriter<'a, REG, 4, Ch2capflt, crate::Safe>;
+        impl<'a, REG> Ch2capfltW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "Filter disabled"]
+            #[inline(always)]
+            pub fn disabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch2capflt::Disabled)
+            }
+            #[doc = "2 consecutive samples at CK_TIMER"]
+            #[inline(always)]
+            pub fn div1n2(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch2capflt::Div1n2)
+            }
+            #[doc = "4 consecutive samples at CK_TIMER"]
+            #[inline(always)]
+            pub fn div1n4(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch2capflt::Div1n4)
+            }
+            #[doc = "8 consecutive samples at CK_TIMER"]
+            #[inline(always)]
+            pub fn div1n8(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch2capflt::Div1n8)
+            }
+            #[doc = "6 consecutive samples at fDTS divided by 2"]
+            #[inline(always)]
+            pub fn div2n6(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch2capflt::Div2n6)
+            }
+            #[doc = "8 consecutive samples at fDTS divided by 2"]
+            #[inline(always)]
+            pub fn div2n8(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch2capflt::Div2n8)
+            }
+            #[doc = "6 consecutive samples at fDTS divided by 4"]
+            #[inline(always)]
+            pub fn div4n6(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch2capflt::Div4n6)
+            }
+            #[doc = "8 consecutive samples at fDTS divided by 4"]
+            #[inline(always)]
+            pub fn div4n8(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch2capflt::Div4n8)
+            }
+            #[doc = "6 consecutive samples at fDTS divided by 8"]
+            #[inline(always)]
+            pub fn div8n6(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch2capflt::Div8n6)
+            }
+            #[doc = "8 consecutive samples at fDTS divided by 8"]
+            #[inline(always)]
+            pub fn div8n8(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch2capflt::Div8n8)
+            }
+            #[doc = "5 consecutive samples at fDTS divided by 16"]
+            #[inline(always)]
+            pub fn div16n5(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch2capflt::Div16n5)
+            }
+            #[doc = "6 consecutive samples at fDTS divided by 16"]
+            #[inline(always)]
+            pub fn div16n6(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch2capflt::Div16n6)
+            }
+            #[doc = "8 consecutive samples at fDTS divided by 16"]
+            #[inline(always)]
+            pub fn div16n8(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch2capflt::Div16n8)
+            }
+            #[doc = "5 consecutive samples at fDTS divided by 32"]
+            #[inline(always)]
+            pub fn div32n5(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch2capflt::Div32n5)
+            }
+            #[doc = "6 consecutive samples at fDTS divided by 32"]
+            #[inline(always)]
+            pub fn div32n6(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch2capflt::Div32n6)
+            }
+            #[doc = "8 consecutive samples at fDTS divided by 32"]
+            #[inline(always)]
+            pub fn div32n8(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch2capflt::Div32n8)
+            }
+        }
+        #[doc = "Capture/Compare 3 selection\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Ch3ms {
+            #[doc = "0: Output"]
+            Output = 0,
+            #[doc = "1: DirectInput"]
+            DirectInput = 1,
+            #[doc = "2: IndirectInput"]
+            IndirectInput = 2,
+            #[doc = "3: TriggerInput"]
+            TriggerInput = 3,
+        }
+        impl From<Ch3ms> for u8 {
+            #[inline(always)]
+            fn from(variant: Ch3ms) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Ch3ms {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Ch3ms {}
         #[doc = "Field `CH3MS` reader - Capture/Compare 3 selection"]
-        pub type Ch3msR = crate::FieldReader;
+        pub type Ch3msR = crate::FieldReader<Ch3ms>;
+        impl Ch3msR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Ch3ms {
+                match self.bits {
+                    0 => Ch3ms::Output,
+                    1 => Ch3ms::DirectInput,
+                    2 => Ch3ms::IndirectInput,
+                    3 => Ch3ms::TriggerInput,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "Output"]
+            #[inline(always)]
+            pub fn is_output(&self) -> bool {
+                *self == Ch3ms::Output
+            }
+            #[doc = "DirectInput"]
+            #[inline(always)]
+            pub fn is_direct_input(&self) -> bool {
+                *self == Ch3ms::DirectInput
+            }
+            #[doc = "IndirectInput"]
+            #[inline(always)]
+            pub fn is_indirect_input(&self) -> bool {
+                *self == Ch3ms::IndirectInput
+            }
+            #[doc = "TriggerInput"]
+            #[inline(always)]
+            pub fn is_trigger_input(&self) -> bool {
+                *self == Ch3ms::TriggerInput
+            }
+        }
         #[doc = "Field `CH3MS` writer - Capture/Compare 3 selection"]
-        pub type Ch3msW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub type Ch3msW<'a, REG> = crate::FieldWriter<'a, REG, 2, Ch3ms, crate::Safe>;
+        impl<'a, REG> Ch3msW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "Output"]
+            #[inline(always)]
+            pub fn output(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch3ms::Output)
+            }
+            #[doc = "DirectInput"]
+            #[inline(always)]
+            pub fn direct_input(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch3ms::DirectInput)
+            }
+            #[doc = "IndirectInput"]
+            #[inline(always)]
+            pub fn indirect_input(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch3ms::IndirectInput)
+            }
+            #[doc = "TriggerInput"]
+            #[inline(always)]
+            pub fn trigger_input(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch3ms::TriggerInput)
+            }
+        }
+        #[doc = "Input capture 3 prescaler\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Ch3cappsc {
+            #[doc = "0: Div1"]
+            Div1 = 0,
+            #[doc = "1: Div2"]
+            Div2 = 1,
+            #[doc = "2: Div4"]
+            Div4 = 2,
+            #[doc = "3: Div8"]
+            Div8 = 3,
+        }
+        impl From<Ch3cappsc> for u8 {
+            #[inline(always)]
+            fn from(variant: Ch3cappsc) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Ch3cappsc {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Ch3cappsc {}
         #[doc = "Field `CH3CAPPSC` reader - Input capture 3 prescaler"]
-        pub type Ch3cappscR = crate::FieldReader;
+        pub type Ch3cappscR = crate::FieldReader<Ch3cappsc>;
+        impl Ch3cappscR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Ch3cappsc {
+                match self.bits {
+                    0 => Ch3cappsc::Div1,
+                    1 => Ch3cappsc::Div2,
+                    2 => Ch3cappsc::Div4,
+                    3 => Ch3cappsc::Div8,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "Div1"]
+            #[inline(always)]
+            pub fn is_div1(&self) -> bool {
+                *self == Ch3cappsc::Div1
+            }
+            #[doc = "Div2"]
+            #[inline(always)]
+            pub fn is_div2(&self) -> bool {
+                *self == Ch3cappsc::Div2
+            }
+            #[doc = "Div4"]
+            #[inline(always)]
+            pub fn is_div4(&self) -> bool {
+                *self == Ch3cappsc::Div4
+            }
+            #[doc = "Div8"]
+            #[inline(always)]
+            pub fn is_div8(&self) -> bool {
+                *self == Ch3cappsc::Div8
+            }
+        }
         #[doc = "Field `CH3CAPPSC` writer - Input capture 3 prescaler"]
-        pub type Ch3cappscW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub type Ch3cappscW<'a, REG> = crate::FieldWriter<'a, REG, 2, Ch3cappsc, crate::Safe>;
+        impl<'a, REG> Ch3cappscW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "Div1"]
+            #[inline(always)]
+            pub fn div1(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch3cappsc::Div1)
+            }
+            #[doc = "Div2"]
+            #[inline(always)]
+            pub fn div2(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch3cappsc::Div2)
+            }
+            #[doc = "Div4"]
+            #[inline(always)]
+            pub fn div4(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch3cappsc::Div4)
+            }
+            #[doc = "Div8"]
+            #[inline(always)]
+            pub fn div8(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch3cappsc::Div8)
+            }
+        }
+        #[doc = "Input capture 3 filter\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Ch3capflt {
+            #[doc = "0: Filter disabled"]
+            Disabled = 0,
+            #[doc = "1: 2 consecutive samples at CK_TIMER"]
+            Div1n2 = 1,
+            #[doc = "2: 4 consecutive samples at CK_TIMER"]
+            Div1n4 = 2,
+            #[doc = "3: 8 consecutive samples at CK_TIMER"]
+            Div1n8 = 3,
+            #[doc = "4: 6 consecutive samples at fDTS divided by 2"]
+            Div2n6 = 4,
+            #[doc = "5: 8 consecutive samples at fDTS divided by 2"]
+            Div2n8 = 5,
+            #[doc = "6: 6 consecutive samples at fDTS divided by 4"]
+            Div4n6 = 6,
+            #[doc = "7: 8 consecutive samples at fDTS divided by 4"]
+            Div4n8 = 7,
+            #[doc = "8: 6 consecutive samples at fDTS divided by 8"]
+            Div8n6 = 8,
+            #[doc = "9: 8 consecutive samples at fDTS divided by 8"]
+            Div8n8 = 9,
+            #[doc = "10: 5 consecutive samples at fDTS divided by 16"]
+            Div16n5 = 10,
+            #[doc = "11: 6 consecutive samples at fDTS divided by 16"]
+            Div16n6 = 11,
+            #[doc = "12: 8 consecutive samples at fDTS divided by 16"]
+            Div16n8 = 12,
+            #[doc = "13: 5 consecutive samples at fDTS divided by 32"]
+            Div32n5 = 13,
+            #[doc = "14: 6 consecutive samples at fDTS divided by 32"]
+            Div32n6 = 14,
+            #[doc = "15: 8 consecutive samples at fDTS divided by 32"]
+            Div32n8 = 15,
+        }
+        impl From<Ch3capflt> for u8 {
+            #[inline(always)]
+            fn from(variant: Ch3capflt) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Ch3capflt {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Ch3capflt {}
         #[doc = "Field `CH3CAPFLT` reader - Input capture 3 filter"]
-        pub type Ch3capfltR = crate::FieldReader;
+        pub type Ch3capfltR = crate::FieldReader<Ch3capflt>;
+        impl Ch3capfltR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Ch3capflt {
+                match self.bits {
+                    0 => Ch3capflt::Disabled,
+                    1 => Ch3capflt::Div1n2,
+                    2 => Ch3capflt::Div1n4,
+                    3 => Ch3capflt::Div1n8,
+                    4 => Ch3capflt::Div2n6,
+                    5 => Ch3capflt::Div2n8,
+                    6 => Ch3capflt::Div4n6,
+                    7 => Ch3capflt::Div4n8,
+                    8 => Ch3capflt::Div8n6,
+                    9 => Ch3capflt::Div8n8,
+                    10 => Ch3capflt::Div16n5,
+                    11 => Ch3capflt::Div16n6,
+                    12 => Ch3capflt::Div16n8,
+                    13 => Ch3capflt::Div32n5,
+                    14 => Ch3capflt::Div32n6,
+                    15 => Ch3capflt::Div32n8,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "Filter disabled"]
+            #[inline(always)]
+            pub fn is_disabled(&self) -> bool {
+                *self == Ch3capflt::Disabled
+            }
+            #[doc = "2 consecutive samples at CK_TIMER"]
+            #[inline(always)]
+            pub fn is_div1n2(&self) -> bool {
+                *self == Ch3capflt::Div1n2
+            }
+            #[doc = "4 consecutive samples at CK_TIMER"]
+            #[inline(always)]
+            pub fn is_div1n4(&self) -> bool {
+                *self == Ch3capflt::Div1n4
+            }
+            #[doc = "8 consecutive samples at CK_TIMER"]
+            #[inline(always)]
+            pub fn is_div1n8(&self) -> bool {
+                *self == Ch3capflt::Div1n8
+            }
+            #[doc = "6 consecutive samples at fDTS divided by 2"]
+            #[inline(always)]
+            pub fn is_div2n6(&self) -> bool {
+                *self == Ch3capflt::Div2n6
+            }
+            #[doc = "8 consecutive samples at fDTS divided by 2"]
+            #[inline(always)]
+            pub fn is_div2n8(&self) -> bool {
+                *self == Ch3capflt::Div2n8
+            }
+            #[doc = "6 consecutive samples at fDTS divided by 4"]
+            #[inline(always)]
+            pub fn is_div4n6(&self) -> bool {
+                *self == Ch3capflt::Div4n6
+            }
+            #[doc = "8 consecutive samples at fDTS divided by 4"]
+            #[inline(always)]
+            pub fn is_div4n8(&self) -> bool {
+                *self == Ch3capflt::Div4n8
+            }
+            #[doc = "6 consecutive samples at fDTS divided by 8"]
+            #[inline(always)]
+            pub fn is_div8n6(&self) -> bool {
+                *self == Ch3capflt::Div8n6
+            }
+            #[doc = "8 consecutive samples at fDTS divided by 8"]
+            #[inline(always)]
+            pub fn is_div8n8(&self) -> bool {
+                *self == Ch3capflt::Div8n8
+            }
+            #[doc = "5 consecutive samples at fDTS divided by 16"]
+            #[inline(always)]
+            pub fn is_div16n5(&self) -> bool {
+                *self == Ch3capflt::Div16n5
+            }
+            #[doc = "6 consecutive samples at fDTS divided by 16"]
+            #[inline(always)]
+            pub fn is_div16n6(&self) -> bool {
+                *self == Ch3capflt::Div16n6
+            }
+            #[doc = "8 consecutive samples at fDTS divided by 16"]
+            #[inline(always)]
+            pub fn is_div16n8(&self) -> bool {
+                *self == Ch3capflt::Div16n8
+            }
+            #[doc = "5 consecutive samples at fDTS divided by 32"]
+            #[inline(always)]
+            pub fn is_div32n5(&self) -> bool {
+                *self == Ch3capflt::Div32n5
+            }
+            #[doc = "6 consecutive samples at fDTS divided by 32"]
+            #[inline(always)]
+            pub fn is_div32n6(&self) -> bool {
+                *self == Ch3capflt::Div32n6
+            }
+            #[doc = "8 consecutive samples at fDTS divided by 32"]
+            #[inline(always)]
+            pub fn is_div32n8(&self) -> bool {
+                *self == Ch3capflt::Div32n8
+            }
+        }
         #[doc = "Field `CH3CAPFLT` writer - Input capture 3 filter"]
-        pub type Ch3capfltW<'a, REG> = crate::FieldWriter<'a, REG, 4>;
+        pub type Ch3capfltW<'a, REG> = crate::FieldWriter<'a, REG, 4, Ch3capflt, crate::Safe>;
+        impl<'a, REG> Ch3capfltW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "Filter disabled"]
+            #[inline(always)]
+            pub fn disabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch3capflt::Disabled)
+            }
+            #[doc = "2 consecutive samples at CK_TIMER"]
+            #[inline(always)]
+            pub fn div1n2(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch3capflt::Div1n2)
+            }
+            #[doc = "4 consecutive samples at CK_TIMER"]
+            #[inline(always)]
+            pub fn div1n4(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch3capflt::Div1n4)
+            }
+            #[doc = "8 consecutive samples at CK_TIMER"]
+            #[inline(always)]
+            pub fn div1n8(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch3capflt::Div1n8)
+            }
+            #[doc = "6 consecutive samples at fDTS divided by 2"]
+            #[inline(always)]
+            pub fn div2n6(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch3capflt::Div2n6)
+            }
+            #[doc = "8 consecutive samples at fDTS divided by 2"]
+            #[inline(always)]
+            pub fn div2n8(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch3capflt::Div2n8)
+            }
+            #[doc = "6 consecutive samples at fDTS divided by 4"]
+            #[inline(always)]
+            pub fn div4n6(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch3capflt::Div4n6)
+            }
+            #[doc = "8 consecutive samples at fDTS divided by 4"]
+            #[inline(always)]
+            pub fn div4n8(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch3capflt::Div4n8)
+            }
+            #[doc = "6 consecutive samples at fDTS divided by 8"]
+            #[inline(always)]
+            pub fn div8n6(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch3capflt::Div8n6)
+            }
+            #[doc = "8 consecutive samples at fDTS divided by 8"]
+            #[inline(always)]
+            pub fn div8n8(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch3capflt::Div8n8)
+            }
+            #[doc = "5 consecutive samples at fDTS divided by 16"]
+            #[inline(always)]
+            pub fn div16n5(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch3capflt::Div16n5)
+            }
+            #[doc = "6 consecutive samples at fDTS divided by 16"]
+            #[inline(always)]
+            pub fn div16n6(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch3capflt::Div16n6)
+            }
+            #[doc = "8 consecutive samples at fDTS divided by 16"]
+            #[inline(always)]
+            pub fn div16n8(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch3capflt::Div16n8)
+            }
+            #[doc = "5 consecutive samples at fDTS divided by 32"]
+            #[inline(always)]
+            pub fn div32n5(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch3capflt::Div32n5)
+            }
+            #[doc = "6 consecutive samples at fDTS divided by 32"]
+            #[inline(always)]
+            pub fn div32n6(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch3capflt::Div32n6)
+            }
+            #[doc = "8 consecutive samples at fDTS divided by 32"]
+            #[inline(always)]
+            pub fn div32n8(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch3capflt::Div32n8)
+            }
+        }
         impl R {
             #[doc = "Bits 0:1 - Capture/Compare 2 selection"]
             #[inline(always)]
@@ -53973,10 +58917,92 @@ pub mod timer8 {
         pub type R = crate::R<Chctl0OutputSpec>;
         #[doc = "Register `CHCTL0_Output` writer"]
         pub type W = crate::W<Chctl0OutputSpec>;
+        #[doc = "Channel 0 I/O mode selection\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Ch0ms {
+            #[doc = "0: Output"]
+            Output = 0,
+            #[doc = "1: DirectInput"]
+            DirectInput = 1,
+            #[doc = "2: IndirectInput"]
+            IndirectInput = 2,
+            #[doc = "3: TriggerInput"]
+            TriggerInput = 3,
+        }
+        impl From<Ch0ms> for u8 {
+            #[inline(always)]
+            fn from(variant: Ch0ms) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Ch0ms {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Ch0ms {}
         #[doc = "Field `CH0MS` reader - Channel 0 I/O mode selection"]
-        pub type Ch0msR = crate::FieldReader;
+        pub type Ch0msR = crate::FieldReader<Ch0ms>;
+        impl Ch0msR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Ch0ms {
+                match self.bits {
+                    0 => Ch0ms::Output,
+                    1 => Ch0ms::DirectInput,
+                    2 => Ch0ms::IndirectInput,
+                    3 => Ch0ms::TriggerInput,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "Output"]
+            #[inline(always)]
+            pub fn is_output(&self) -> bool {
+                *self == Ch0ms::Output
+            }
+            #[doc = "DirectInput"]
+            #[inline(always)]
+            pub fn is_direct_input(&self) -> bool {
+                *self == Ch0ms::DirectInput
+            }
+            #[doc = "IndirectInput"]
+            #[inline(always)]
+            pub fn is_indirect_input(&self) -> bool {
+                *self == Ch0ms::IndirectInput
+            }
+            #[doc = "TriggerInput"]
+            #[inline(always)]
+            pub fn is_trigger_input(&self) -> bool {
+                *self == Ch0ms::TriggerInput
+            }
+        }
         #[doc = "Field `CH0MS` writer - Channel 0 I/O mode selection"]
-        pub type Ch0msW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub type Ch0msW<'a, REG> = crate::FieldWriter<'a, REG, 2, Ch0ms, crate::Safe>;
+        impl<'a, REG> Ch0msW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "Output"]
+            #[inline(always)]
+            pub fn output(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0ms::Output)
+            }
+            #[doc = "DirectInput"]
+            #[inline(always)]
+            pub fn direct_input(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0ms::DirectInput)
+            }
+            #[doc = "IndirectInput"]
+            #[inline(always)]
+            pub fn indirect_input(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0ms::IndirectInput)
+            }
+            #[doc = "TriggerInput"]
+            #[inline(always)]
+            pub fn trigger_input(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0ms::TriggerInput)
+            }
+        }
         #[doc = "Field `CH0COMFEN` reader - Channel 0 output compare fast enable"]
         pub type Ch0comfenR = crate::BitReader;
         #[doc = "Field `CH0COMFEN` writer - Channel 0 output compare fast enable"]
@@ -53985,14 +59011,230 @@ pub mod timer8 {
         pub type Ch0comsenR = crate::BitReader;
         #[doc = "Field `CH0COMSEN` writer - Channel 0 compare output shadow enable"]
         pub type Ch0comsenW<'a, REG> = crate::BitWriter<'a, REG>;
+        #[doc = "Channel 0 compare output control\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Ch0comctl {
+            #[doc = "0: Frozen"]
+            Frozen = 0,
+            #[doc = "1: ActiveOnMatch"]
+            ActiveOnMatch = 1,
+            #[doc = "2: InactiveOnMatch"]
+            InactiveOnMatch = 2,
+            #[doc = "3: Toggle"]
+            Toggle = 3,
+            #[doc = "4: ForceInactive"]
+            ForceInactive = 4,
+            #[doc = "5: ForceActive"]
+            ForceActive = 5,
+            #[doc = "6: Pwm0"]
+            Pwm0 = 6,
+            #[doc = "7: Pwm1"]
+            Pwm1 = 7,
+        }
+        impl From<Ch0comctl> for u8 {
+            #[inline(always)]
+            fn from(variant: Ch0comctl) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Ch0comctl {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Ch0comctl {}
         #[doc = "Field `CH0COMCTL` reader - Channel 0 compare output control"]
-        pub type Ch0comctlR = crate::FieldReader;
+        pub type Ch0comctlR = crate::FieldReader<Ch0comctl>;
+        impl Ch0comctlR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Ch0comctl {
+                match self.bits {
+                    0 => Ch0comctl::Frozen,
+                    1 => Ch0comctl::ActiveOnMatch,
+                    2 => Ch0comctl::InactiveOnMatch,
+                    3 => Ch0comctl::Toggle,
+                    4 => Ch0comctl::ForceInactive,
+                    5 => Ch0comctl::ForceActive,
+                    6 => Ch0comctl::Pwm0,
+                    7 => Ch0comctl::Pwm1,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "Frozen"]
+            #[inline(always)]
+            pub fn is_frozen(&self) -> bool {
+                *self == Ch0comctl::Frozen
+            }
+            #[doc = "ActiveOnMatch"]
+            #[inline(always)]
+            pub fn is_active_on_match(&self) -> bool {
+                *self == Ch0comctl::ActiveOnMatch
+            }
+            #[doc = "InactiveOnMatch"]
+            #[inline(always)]
+            pub fn is_inactive_on_match(&self) -> bool {
+                *self == Ch0comctl::InactiveOnMatch
+            }
+            #[doc = "Toggle"]
+            #[inline(always)]
+            pub fn is_toggle(&self) -> bool {
+                *self == Ch0comctl::Toggle
+            }
+            #[doc = "ForceInactive"]
+            #[inline(always)]
+            pub fn is_force_inactive(&self) -> bool {
+                *self == Ch0comctl::ForceInactive
+            }
+            #[doc = "ForceActive"]
+            #[inline(always)]
+            pub fn is_force_active(&self) -> bool {
+                *self == Ch0comctl::ForceActive
+            }
+            #[doc = "Pwm0"]
+            #[inline(always)]
+            pub fn is_pwm0(&self) -> bool {
+                *self == Ch0comctl::Pwm0
+            }
+            #[doc = "Pwm1"]
+            #[inline(always)]
+            pub fn is_pwm1(&self) -> bool {
+                *self == Ch0comctl::Pwm1
+            }
+        }
         #[doc = "Field `CH0COMCTL` writer - Channel 0 compare output control"]
-        pub type Ch0comctlW<'a, REG> = crate::FieldWriter<'a, REG, 3>;
+        pub type Ch0comctlW<'a, REG> = crate::FieldWriter<'a, REG, 3, Ch0comctl, crate::Safe>;
+        impl<'a, REG> Ch0comctlW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "Frozen"]
+            #[inline(always)]
+            pub fn frozen(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0comctl::Frozen)
+            }
+            #[doc = "ActiveOnMatch"]
+            #[inline(always)]
+            pub fn active_on_match(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0comctl::ActiveOnMatch)
+            }
+            #[doc = "InactiveOnMatch"]
+            #[inline(always)]
+            pub fn inactive_on_match(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0comctl::InactiveOnMatch)
+            }
+            #[doc = "Toggle"]
+            #[inline(always)]
+            pub fn toggle(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0comctl::Toggle)
+            }
+            #[doc = "ForceInactive"]
+            #[inline(always)]
+            pub fn force_inactive(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0comctl::ForceInactive)
+            }
+            #[doc = "ForceActive"]
+            #[inline(always)]
+            pub fn force_active(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0comctl::ForceActive)
+            }
+            #[doc = "Pwm0"]
+            #[inline(always)]
+            pub fn pwm0(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0comctl::Pwm0)
+            }
+            #[doc = "Pwm1"]
+            #[inline(always)]
+            pub fn pwm1(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0comctl::Pwm1)
+            }
+        }
+        #[doc = "Channel 1 mode selection\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Ch1ms {
+            #[doc = "0: Output"]
+            Output = 0,
+            #[doc = "1: DirectInput"]
+            DirectInput = 1,
+            #[doc = "2: IndirectInput"]
+            IndirectInput = 2,
+            #[doc = "3: TriggerInput"]
+            TriggerInput = 3,
+        }
+        impl From<Ch1ms> for u8 {
+            #[inline(always)]
+            fn from(variant: Ch1ms) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Ch1ms {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Ch1ms {}
         #[doc = "Field `CH1MS` reader - Channel 1 mode selection"]
-        pub type Ch1msR = crate::FieldReader;
+        pub type Ch1msR = crate::FieldReader<Ch1ms>;
+        impl Ch1msR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Ch1ms {
+                match self.bits {
+                    0 => Ch1ms::Output,
+                    1 => Ch1ms::DirectInput,
+                    2 => Ch1ms::IndirectInput,
+                    3 => Ch1ms::TriggerInput,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "Output"]
+            #[inline(always)]
+            pub fn is_output(&self) -> bool {
+                *self == Ch1ms::Output
+            }
+            #[doc = "DirectInput"]
+            #[inline(always)]
+            pub fn is_direct_input(&self) -> bool {
+                *self == Ch1ms::DirectInput
+            }
+            #[doc = "IndirectInput"]
+            #[inline(always)]
+            pub fn is_indirect_input(&self) -> bool {
+                *self == Ch1ms::IndirectInput
+            }
+            #[doc = "TriggerInput"]
+            #[inline(always)]
+            pub fn is_trigger_input(&self) -> bool {
+                *self == Ch1ms::TriggerInput
+            }
+        }
         #[doc = "Field `CH1MS` writer - Channel 1 mode selection"]
-        pub type Ch1msW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub type Ch1msW<'a, REG> = crate::FieldWriter<'a, REG, 2, Ch1ms, crate::Safe>;
+        impl<'a, REG> Ch1msW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "Output"]
+            #[inline(always)]
+            pub fn output(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1ms::Output)
+            }
+            #[doc = "DirectInput"]
+            #[inline(always)]
+            pub fn direct_input(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1ms::DirectInput)
+            }
+            #[doc = "IndirectInput"]
+            #[inline(always)]
+            pub fn indirect_input(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1ms::IndirectInput)
+            }
+            #[doc = "TriggerInput"]
+            #[inline(always)]
+            pub fn trigger_input(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1ms::TriggerInput)
+            }
+        }
         #[doc = "Field `CH1COMFEN` reader - Channel 1 output compare fast enable"]
         pub type Ch1comfenR = crate::BitReader;
         #[doc = "Field `CH1COMFEN` writer - Channel 1 output compare fast enable"]
@@ -54001,10 +59243,144 @@ pub mod timer8 {
         pub type Ch1comsenR = crate::BitReader;
         #[doc = "Field `CH1COMSEN` writer - Channel 1 output compare shadow enable"]
         pub type Ch1comsenW<'a, REG> = crate::BitWriter<'a, REG>;
+        #[doc = "Channel 1 compare output control\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Ch1comctl {
+            #[doc = "0: Frozen"]
+            Frozen = 0,
+            #[doc = "1: ActiveOnMatch"]
+            ActiveOnMatch = 1,
+            #[doc = "2: InactiveOnMatch"]
+            InactiveOnMatch = 2,
+            #[doc = "3: Toggle"]
+            Toggle = 3,
+            #[doc = "4: ForceInactive"]
+            ForceInactive = 4,
+            #[doc = "5: ForceActive"]
+            ForceActive = 5,
+            #[doc = "6: Pwm0"]
+            Pwm0 = 6,
+            #[doc = "7: Pwm1"]
+            Pwm1 = 7,
+        }
+        impl From<Ch1comctl> for u8 {
+            #[inline(always)]
+            fn from(variant: Ch1comctl) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Ch1comctl {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Ch1comctl {}
         #[doc = "Field `CH1COMCTL` reader - Channel 1 compare output control"]
-        pub type Ch1comctlR = crate::FieldReader;
+        pub type Ch1comctlR = crate::FieldReader<Ch1comctl>;
+        impl Ch1comctlR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Ch1comctl {
+                match self.bits {
+                    0 => Ch1comctl::Frozen,
+                    1 => Ch1comctl::ActiveOnMatch,
+                    2 => Ch1comctl::InactiveOnMatch,
+                    3 => Ch1comctl::Toggle,
+                    4 => Ch1comctl::ForceInactive,
+                    5 => Ch1comctl::ForceActive,
+                    6 => Ch1comctl::Pwm0,
+                    7 => Ch1comctl::Pwm1,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "Frozen"]
+            #[inline(always)]
+            pub fn is_frozen(&self) -> bool {
+                *self == Ch1comctl::Frozen
+            }
+            #[doc = "ActiveOnMatch"]
+            #[inline(always)]
+            pub fn is_active_on_match(&self) -> bool {
+                *self == Ch1comctl::ActiveOnMatch
+            }
+            #[doc = "InactiveOnMatch"]
+            #[inline(always)]
+            pub fn is_inactive_on_match(&self) -> bool {
+                *self == Ch1comctl::InactiveOnMatch
+            }
+            #[doc = "Toggle"]
+            #[inline(always)]
+            pub fn is_toggle(&self) -> bool {
+                *self == Ch1comctl::Toggle
+            }
+            #[doc = "ForceInactive"]
+            #[inline(always)]
+            pub fn is_force_inactive(&self) -> bool {
+                *self == Ch1comctl::ForceInactive
+            }
+            #[doc = "ForceActive"]
+            #[inline(always)]
+            pub fn is_force_active(&self) -> bool {
+                *self == Ch1comctl::ForceActive
+            }
+            #[doc = "Pwm0"]
+            #[inline(always)]
+            pub fn is_pwm0(&self) -> bool {
+                *self == Ch1comctl::Pwm0
+            }
+            #[doc = "Pwm1"]
+            #[inline(always)]
+            pub fn is_pwm1(&self) -> bool {
+                *self == Ch1comctl::Pwm1
+            }
+        }
         #[doc = "Field `CH1COMCTL` writer - Channel 1 compare output control"]
-        pub type Ch1comctlW<'a, REG> = crate::FieldWriter<'a, REG, 3>;
+        pub type Ch1comctlW<'a, REG> = crate::FieldWriter<'a, REG, 3, Ch1comctl, crate::Safe>;
+        impl<'a, REG> Ch1comctlW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "Frozen"]
+            #[inline(always)]
+            pub fn frozen(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1comctl::Frozen)
+            }
+            #[doc = "ActiveOnMatch"]
+            #[inline(always)]
+            pub fn active_on_match(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1comctl::ActiveOnMatch)
+            }
+            #[doc = "InactiveOnMatch"]
+            #[inline(always)]
+            pub fn inactive_on_match(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1comctl::InactiveOnMatch)
+            }
+            #[doc = "Toggle"]
+            #[inline(always)]
+            pub fn toggle(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1comctl::Toggle)
+            }
+            #[doc = "ForceInactive"]
+            #[inline(always)]
+            pub fn force_inactive(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1comctl::ForceInactive)
+            }
+            #[doc = "ForceActive"]
+            #[inline(always)]
+            pub fn force_active(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1comctl::ForceActive)
+            }
+            #[doc = "Pwm0"]
+            #[inline(always)]
+            pub fn pwm0(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1comctl::Pwm0)
+            }
+            #[doc = "Pwm1"]
+            #[inline(always)]
+            pub fn pwm1(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1comctl::Pwm1)
+            }
+        }
         impl R {
             #[doc = "Bits 0:1 - Channel 0 I/O mode selection"]
             #[inline(always)]
@@ -54112,30 +59488,834 @@ pub mod timer8 {
         pub type R = crate::R<Chctl0InputSpec>;
         #[doc = "Register `CHCTL0_Input` writer"]
         pub type W = crate::W<Chctl0InputSpec>;
+        #[doc = "Channel 0 mode selection\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Ch0ms {
+            #[doc = "0: Output"]
+            Output = 0,
+            #[doc = "1: DirectInput"]
+            DirectInput = 1,
+            #[doc = "2: IndirectInput"]
+            IndirectInput = 2,
+            #[doc = "3: TriggerInput"]
+            TriggerInput = 3,
+        }
+        impl From<Ch0ms> for u8 {
+            #[inline(always)]
+            fn from(variant: Ch0ms) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Ch0ms {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Ch0ms {}
         #[doc = "Field `CH0MS` reader - Channel 0 mode selection"]
-        pub type Ch0msR = crate::FieldReader;
+        pub type Ch0msR = crate::FieldReader<Ch0ms>;
+        impl Ch0msR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Ch0ms {
+                match self.bits {
+                    0 => Ch0ms::Output,
+                    1 => Ch0ms::DirectInput,
+                    2 => Ch0ms::IndirectInput,
+                    3 => Ch0ms::TriggerInput,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "Output"]
+            #[inline(always)]
+            pub fn is_output(&self) -> bool {
+                *self == Ch0ms::Output
+            }
+            #[doc = "DirectInput"]
+            #[inline(always)]
+            pub fn is_direct_input(&self) -> bool {
+                *self == Ch0ms::DirectInput
+            }
+            #[doc = "IndirectInput"]
+            #[inline(always)]
+            pub fn is_indirect_input(&self) -> bool {
+                *self == Ch0ms::IndirectInput
+            }
+            #[doc = "TriggerInput"]
+            #[inline(always)]
+            pub fn is_trigger_input(&self) -> bool {
+                *self == Ch0ms::TriggerInput
+            }
+        }
         #[doc = "Field `CH0MS` writer - Channel 0 mode selection"]
-        pub type Ch0msW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub type Ch0msW<'a, REG> = crate::FieldWriter<'a, REG, 2, Ch0ms, crate::Safe>;
+        impl<'a, REG> Ch0msW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "Output"]
+            #[inline(always)]
+            pub fn output(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0ms::Output)
+            }
+            #[doc = "DirectInput"]
+            #[inline(always)]
+            pub fn direct_input(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0ms::DirectInput)
+            }
+            #[doc = "IndirectInput"]
+            #[inline(always)]
+            pub fn indirect_input(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0ms::IndirectInput)
+            }
+            #[doc = "TriggerInput"]
+            #[inline(always)]
+            pub fn trigger_input(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0ms::TriggerInput)
+            }
+        }
+        #[doc = "Channel 0 input capture prescaler\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Ch0cappsc {
+            #[doc = "0: Div1"]
+            Div1 = 0,
+            #[doc = "1: Div2"]
+            Div2 = 1,
+            #[doc = "2: Div4"]
+            Div4 = 2,
+            #[doc = "3: Div8"]
+            Div8 = 3,
+        }
+        impl From<Ch0cappsc> for u8 {
+            #[inline(always)]
+            fn from(variant: Ch0cappsc) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Ch0cappsc {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Ch0cappsc {}
         #[doc = "Field `CH0CAPPSC` reader - Channel 0 input capture prescaler"]
-        pub type Ch0cappscR = crate::FieldReader;
+        pub type Ch0cappscR = crate::FieldReader<Ch0cappsc>;
+        impl Ch0cappscR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Ch0cappsc {
+                match self.bits {
+                    0 => Ch0cappsc::Div1,
+                    1 => Ch0cappsc::Div2,
+                    2 => Ch0cappsc::Div4,
+                    3 => Ch0cappsc::Div8,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "Div1"]
+            #[inline(always)]
+            pub fn is_div1(&self) -> bool {
+                *self == Ch0cappsc::Div1
+            }
+            #[doc = "Div2"]
+            #[inline(always)]
+            pub fn is_div2(&self) -> bool {
+                *self == Ch0cappsc::Div2
+            }
+            #[doc = "Div4"]
+            #[inline(always)]
+            pub fn is_div4(&self) -> bool {
+                *self == Ch0cappsc::Div4
+            }
+            #[doc = "Div8"]
+            #[inline(always)]
+            pub fn is_div8(&self) -> bool {
+                *self == Ch0cappsc::Div8
+            }
+        }
         #[doc = "Field `CH0CAPPSC` writer - Channel 0 input capture prescaler"]
-        pub type Ch0cappscW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub type Ch0cappscW<'a, REG> = crate::FieldWriter<'a, REG, 2, Ch0cappsc, crate::Safe>;
+        impl<'a, REG> Ch0cappscW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "Div1"]
+            #[inline(always)]
+            pub fn div1(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0cappsc::Div1)
+            }
+            #[doc = "Div2"]
+            #[inline(always)]
+            pub fn div2(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0cappsc::Div2)
+            }
+            #[doc = "Div4"]
+            #[inline(always)]
+            pub fn div4(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0cappsc::Div4)
+            }
+            #[doc = "Div8"]
+            #[inline(always)]
+            pub fn div8(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0cappsc::Div8)
+            }
+        }
+        #[doc = "Channel 0 input capture filter control\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Ch0capflt {
+            #[doc = "0: Filter disabled"]
+            Disabled = 0,
+            #[doc = "1: 2 consecutive samples at CK_TIMER"]
+            Div1n2 = 1,
+            #[doc = "2: 4 consecutive samples at CK_TIMER"]
+            Div1n4 = 2,
+            #[doc = "3: 8 consecutive samples at CK_TIMER"]
+            Div1n8 = 3,
+            #[doc = "4: 6 consecutive samples at fDTS divided by 2"]
+            Div2n6 = 4,
+            #[doc = "5: 8 consecutive samples at fDTS divided by 2"]
+            Div2n8 = 5,
+            #[doc = "6: 6 consecutive samples at fDTS divided by 4"]
+            Div4n6 = 6,
+            #[doc = "7: 8 consecutive samples at fDTS divided by 4"]
+            Div4n8 = 7,
+            #[doc = "8: 6 consecutive samples at fDTS divided by 8"]
+            Div8n6 = 8,
+            #[doc = "9: 8 consecutive samples at fDTS divided by 8"]
+            Div8n8 = 9,
+            #[doc = "10: 5 consecutive samples at fDTS divided by 16"]
+            Div16n5 = 10,
+            #[doc = "11: 6 consecutive samples at fDTS divided by 16"]
+            Div16n6 = 11,
+            #[doc = "12: 8 consecutive samples at fDTS divided by 16"]
+            Div16n8 = 12,
+            #[doc = "13: 5 consecutive samples at fDTS divided by 32"]
+            Div32n5 = 13,
+            #[doc = "14: 6 consecutive samples at fDTS divided by 32"]
+            Div32n6 = 14,
+            #[doc = "15: 8 consecutive samples at fDTS divided by 32"]
+            Div32n8 = 15,
+        }
+        impl From<Ch0capflt> for u8 {
+            #[inline(always)]
+            fn from(variant: Ch0capflt) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Ch0capflt {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Ch0capflt {}
         #[doc = "Field `CH0CAPFLT` reader - Channel 0 input capture filter control"]
-        pub type Ch0capfltR = crate::FieldReader;
+        pub type Ch0capfltR = crate::FieldReader<Ch0capflt>;
+        impl Ch0capfltR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Ch0capflt {
+                match self.bits {
+                    0 => Ch0capflt::Disabled,
+                    1 => Ch0capflt::Div1n2,
+                    2 => Ch0capflt::Div1n4,
+                    3 => Ch0capflt::Div1n8,
+                    4 => Ch0capflt::Div2n6,
+                    5 => Ch0capflt::Div2n8,
+                    6 => Ch0capflt::Div4n6,
+                    7 => Ch0capflt::Div4n8,
+                    8 => Ch0capflt::Div8n6,
+                    9 => Ch0capflt::Div8n8,
+                    10 => Ch0capflt::Div16n5,
+                    11 => Ch0capflt::Div16n6,
+                    12 => Ch0capflt::Div16n8,
+                    13 => Ch0capflt::Div32n5,
+                    14 => Ch0capflt::Div32n6,
+                    15 => Ch0capflt::Div32n8,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "Filter disabled"]
+            #[inline(always)]
+            pub fn is_disabled(&self) -> bool {
+                *self == Ch0capflt::Disabled
+            }
+            #[doc = "2 consecutive samples at CK_TIMER"]
+            #[inline(always)]
+            pub fn is_div1n2(&self) -> bool {
+                *self == Ch0capflt::Div1n2
+            }
+            #[doc = "4 consecutive samples at CK_TIMER"]
+            #[inline(always)]
+            pub fn is_div1n4(&self) -> bool {
+                *self == Ch0capflt::Div1n4
+            }
+            #[doc = "8 consecutive samples at CK_TIMER"]
+            #[inline(always)]
+            pub fn is_div1n8(&self) -> bool {
+                *self == Ch0capflt::Div1n8
+            }
+            #[doc = "6 consecutive samples at fDTS divided by 2"]
+            #[inline(always)]
+            pub fn is_div2n6(&self) -> bool {
+                *self == Ch0capflt::Div2n6
+            }
+            #[doc = "8 consecutive samples at fDTS divided by 2"]
+            #[inline(always)]
+            pub fn is_div2n8(&self) -> bool {
+                *self == Ch0capflt::Div2n8
+            }
+            #[doc = "6 consecutive samples at fDTS divided by 4"]
+            #[inline(always)]
+            pub fn is_div4n6(&self) -> bool {
+                *self == Ch0capflt::Div4n6
+            }
+            #[doc = "8 consecutive samples at fDTS divided by 4"]
+            #[inline(always)]
+            pub fn is_div4n8(&self) -> bool {
+                *self == Ch0capflt::Div4n8
+            }
+            #[doc = "6 consecutive samples at fDTS divided by 8"]
+            #[inline(always)]
+            pub fn is_div8n6(&self) -> bool {
+                *self == Ch0capflt::Div8n6
+            }
+            #[doc = "8 consecutive samples at fDTS divided by 8"]
+            #[inline(always)]
+            pub fn is_div8n8(&self) -> bool {
+                *self == Ch0capflt::Div8n8
+            }
+            #[doc = "5 consecutive samples at fDTS divided by 16"]
+            #[inline(always)]
+            pub fn is_div16n5(&self) -> bool {
+                *self == Ch0capflt::Div16n5
+            }
+            #[doc = "6 consecutive samples at fDTS divided by 16"]
+            #[inline(always)]
+            pub fn is_div16n6(&self) -> bool {
+                *self == Ch0capflt::Div16n6
+            }
+            #[doc = "8 consecutive samples at fDTS divided by 16"]
+            #[inline(always)]
+            pub fn is_div16n8(&self) -> bool {
+                *self == Ch0capflt::Div16n8
+            }
+            #[doc = "5 consecutive samples at fDTS divided by 32"]
+            #[inline(always)]
+            pub fn is_div32n5(&self) -> bool {
+                *self == Ch0capflt::Div32n5
+            }
+            #[doc = "6 consecutive samples at fDTS divided by 32"]
+            #[inline(always)]
+            pub fn is_div32n6(&self) -> bool {
+                *self == Ch0capflt::Div32n6
+            }
+            #[doc = "8 consecutive samples at fDTS divided by 32"]
+            #[inline(always)]
+            pub fn is_div32n8(&self) -> bool {
+                *self == Ch0capflt::Div32n8
+            }
+        }
         #[doc = "Field `CH0CAPFLT` writer - Channel 0 input capture filter control"]
-        pub type Ch0capfltW<'a, REG> = crate::FieldWriter<'a, REG, 4>;
+        pub type Ch0capfltW<'a, REG> = crate::FieldWriter<'a, REG, 4, Ch0capflt, crate::Safe>;
+        impl<'a, REG> Ch0capfltW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "Filter disabled"]
+            #[inline(always)]
+            pub fn disabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0capflt::Disabled)
+            }
+            #[doc = "2 consecutive samples at CK_TIMER"]
+            #[inline(always)]
+            pub fn div1n2(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0capflt::Div1n2)
+            }
+            #[doc = "4 consecutive samples at CK_TIMER"]
+            #[inline(always)]
+            pub fn div1n4(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0capflt::Div1n4)
+            }
+            #[doc = "8 consecutive samples at CK_TIMER"]
+            #[inline(always)]
+            pub fn div1n8(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0capflt::Div1n8)
+            }
+            #[doc = "6 consecutive samples at fDTS divided by 2"]
+            #[inline(always)]
+            pub fn div2n6(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0capflt::Div2n6)
+            }
+            #[doc = "8 consecutive samples at fDTS divided by 2"]
+            #[inline(always)]
+            pub fn div2n8(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0capflt::Div2n8)
+            }
+            #[doc = "6 consecutive samples at fDTS divided by 4"]
+            #[inline(always)]
+            pub fn div4n6(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0capflt::Div4n6)
+            }
+            #[doc = "8 consecutive samples at fDTS divided by 4"]
+            #[inline(always)]
+            pub fn div4n8(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0capflt::Div4n8)
+            }
+            #[doc = "6 consecutive samples at fDTS divided by 8"]
+            #[inline(always)]
+            pub fn div8n6(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0capflt::Div8n6)
+            }
+            #[doc = "8 consecutive samples at fDTS divided by 8"]
+            #[inline(always)]
+            pub fn div8n8(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0capflt::Div8n8)
+            }
+            #[doc = "5 consecutive samples at fDTS divided by 16"]
+            #[inline(always)]
+            pub fn div16n5(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0capflt::Div16n5)
+            }
+            #[doc = "6 consecutive samples at fDTS divided by 16"]
+            #[inline(always)]
+            pub fn div16n6(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0capflt::Div16n6)
+            }
+            #[doc = "8 consecutive samples at fDTS divided by 16"]
+            #[inline(always)]
+            pub fn div16n8(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0capflt::Div16n8)
+            }
+            #[doc = "5 consecutive samples at fDTS divided by 32"]
+            #[inline(always)]
+            pub fn div32n5(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0capflt::Div32n5)
+            }
+            #[doc = "6 consecutive samples at fDTS divided by 32"]
+            #[inline(always)]
+            pub fn div32n6(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0capflt::Div32n6)
+            }
+            #[doc = "8 consecutive samples at fDTS divided by 32"]
+            #[inline(always)]
+            pub fn div32n8(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch0capflt::Div32n8)
+            }
+        }
+        #[doc = "Channel 1 mode selection\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Ch1ms {
+            #[doc = "0: Output"]
+            Output = 0,
+            #[doc = "1: DirectInput"]
+            DirectInput = 1,
+            #[doc = "2: IndirectInput"]
+            IndirectInput = 2,
+            #[doc = "3: TriggerInput"]
+            TriggerInput = 3,
+        }
+        impl From<Ch1ms> for u8 {
+            #[inline(always)]
+            fn from(variant: Ch1ms) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Ch1ms {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Ch1ms {}
         #[doc = "Field `CH1MS` reader - Channel 1 mode selection"]
-        pub type Ch1msR = crate::FieldReader;
+        pub type Ch1msR = crate::FieldReader<Ch1ms>;
+        impl Ch1msR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Ch1ms {
+                match self.bits {
+                    0 => Ch1ms::Output,
+                    1 => Ch1ms::DirectInput,
+                    2 => Ch1ms::IndirectInput,
+                    3 => Ch1ms::TriggerInput,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "Output"]
+            #[inline(always)]
+            pub fn is_output(&self) -> bool {
+                *self == Ch1ms::Output
+            }
+            #[doc = "DirectInput"]
+            #[inline(always)]
+            pub fn is_direct_input(&self) -> bool {
+                *self == Ch1ms::DirectInput
+            }
+            #[doc = "IndirectInput"]
+            #[inline(always)]
+            pub fn is_indirect_input(&self) -> bool {
+                *self == Ch1ms::IndirectInput
+            }
+            #[doc = "TriggerInput"]
+            #[inline(always)]
+            pub fn is_trigger_input(&self) -> bool {
+                *self == Ch1ms::TriggerInput
+            }
+        }
         #[doc = "Field `CH1MS` writer - Channel 1 mode selection"]
-        pub type Ch1msW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub type Ch1msW<'a, REG> = crate::FieldWriter<'a, REG, 2, Ch1ms, crate::Safe>;
+        impl<'a, REG> Ch1msW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "Output"]
+            #[inline(always)]
+            pub fn output(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1ms::Output)
+            }
+            #[doc = "DirectInput"]
+            #[inline(always)]
+            pub fn direct_input(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1ms::DirectInput)
+            }
+            #[doc = "IndirectInput"]
+            #[inline(always)]
+            pub fn indirect_input(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1ms::IndirectInput)
+            }
+            #[doc = "TriggerInput"]
+            #[inline(always)]
+            pub fn trigger_input(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1ms::TriggerInput)
+            }
+        }
+        #[doc = "Channel 1 input capture prescaler\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Ch1cappsc {
+            #[doc = "0: Div1"]
+            Div1 = 0,
+            #[doc = "1: Div2"]
+            Div2 = 1,
+            #[doc = "2: Div4"]
+            Div4 = 2,
+            #[doc = "3: Div8"]
+            Div8 = 3,
+        }
+        impl From<Ch1cappsc> for u8 {
+            #[inline(always)]
+            fn from(variant: Ch1cappsc) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Ch1cappsc {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Ch1cappsc {}
         #[doc = "Field `CH1CAPPSC` reader - Channel 1 input capture prescaler"]
-        pub type Ch1cappscR = crate::FieldReader;
+        pub type Ch1cappscR = crate::FieldReader<Ch1cappsc>;
+        impl Ch1cappscR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Ch1cappsc {
+                match self.bits {
+                    0 => Ch1cappsc::Div1,
+                    1 => Ch1cappsc::Div2,
+                    2 => Ch1cappsc::Div4,
+                    3 => Ch1cappsc::Div8,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "Div1"]
+            #[inline(always)]
+            pub fn is_div1(&self) -> bool {
+                *self == Ch1cappsc::Div1
+            }
+            #[doc = "Div2"]
+            #[inline(always)]
+            pub fn is_div2(&self) -> bool {
+                *self == Ch1cappsc::Div2
+            }
+            #[doc = "Div4"]
+            #[inline(always)]
+            pub fn is_div4(&self) -> bool {
+                *self == Ch1cappsc::Div4
+            }
+            #[doc = "Div8"]
+            #[inline(always)]
+            pub fn is_div8(&self) -> bool {
+                *self == Ch1cappsc::Div8
+            }
+        }
         #[doc = "Field `CH1CAPPSC` writer - Channel 1 input capture prescaler"]
-        pub type Ch1cappscW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub type Ch1cappscW<'a, REG> = crate::FieldWriter<'a, REG, 2, Ch1cappsc, crate::Safe>;
+        impl<'a, REG> Ch1cappscW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "Div1"]
+            #[inline(always)]
+            pub fn div1(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1cappsc::Div1)
+            }
+            #[doc = "Div2"]
+            #[inline(always)]
+            pub fn div2(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1cappsc::Div2)
+            }
+            #[doc = "Div4"]
+            #[inline(always)]
+            pub fn div4(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1cappsc::Div4)
+            }
+            #[doc = "Div8"]
+            #[inline(always)]
+            pub fn div8(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1cappsc::Div8)
+            }
+        }
+        #[doc = "Channel 1 input capture filter control\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Ch1capflt {
+            #[doc = "0: Filter disabled"]
+            Disabled = 0,
+            #[doc = "1: 2 consecutive samples at CK_TIMER"]
+            Div1n2 = 1,
+            #[doc = "2: 4 consecutive samples at CK_TIMER"]
+            Div1n4 = 2,
+            #[doc = "3: 8 consecutive samples at CK_TIMER"]
+            Div1n8 = 3,
+            #[doc = "4: 6 consecutive samples at fDTS divided by 2"]
+            Div2n6 = 4,
+            #[doc = "5: 8 consecutive samples at fDTS divided by 2"]
+            Div2n8 = 5,
+            #[doc = "6: 6 consecutive samples at fDTS divided by 4"]
+            Div4n6 = 6,
+            #[doc = "7: 8 consecutive samples at fDTS divided by 4"]
+            Div4n8 = 7,
+            #[doc = "8: 6 consecutive samples at fDTS divided by 8"]
+            Div8n6 = 8,
+            #[doc = "9: 8 consecutive samples at fDTS divided by 8"]
+            Div8n8 = 9,
+            #[doc = "10: 5 consecutive samples at fDTS divided by 16"]
+            Div16n5 = 10,
+            #[doc = "11: 6 consecutive samples at fDTS divided by 16"]
+            Div16n6 = 11,
+            #[doc = "12: 8 consecutive samples at fDTS divided by 16"]
+            Div16n8 = 12,
+            #[doc = "13: 5 consecutive samples at fDTS divided by 32"]
+            Div32n5 = 13,
+            #[doc = "14: 6 consecutive samples at fDTS divided by 32"]
+            Div32n6 = 14,
+            #[doc = "15: 8 consecutive samples at fDTS divided by 32"]
+            Div32n8 = 15,
+        }
+        impl From<Ch1capflt> for u8 {
+            #[inline(always)]
+            fn from(variant: Ch1capflt) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Ch1capflt {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Ch1capflt {}
         #[doc = "Field `CH1CAPFLT` reader - Channel 1 input capture filter control"]
-        pub type Ch1capfltR = crate::FieldReader;
+        pub type Ch1capfltR = crate::FieldReader<Ch1capflt>;
+        impl Ch1capfltR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Ch1capflt {
+                match self.bits {
+                    0 => Ch1capflt::Disabled,
+                    1 => Ch1capflt::Div1n2,
+                    2 => Ch1capflt::Div1n4,
+                    3 => Ch1capflt::Div1n8,
+                    4 => Ch1capflt::Div2n6,
+                    5 => Ch1capflt::Div2n8,
+                    6 => Ch1capflt::Div4n6,
+                    7 => Ch1capflt::Div4n8,
+                    8 => Ch1capflt::Div8n6,
+                    9 => Ch1capflt::Div8n8,
+                    10 => Ch1capflt::Div16n5,
+                    11 => Ch1capflt::Div16n6,
+                    12 => Ch1capflt::Div16n8,
+                    13 => Ch1capflt::Div32n5,
+                    14 => Ch1capflt::Div32n6,
+                    15 => Ch1capflt::Div32n8,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "Filter disabled"]
+            #[inline(always)]
+            pub fn is_disabled(&self) -> bool {
+                *self == Ch1capflt::Disabled
+            }
+            #[doc = "2 consecutive samples at CK_TIMER"]
+            #[inline(always)]
+            pub fn is_div1n2(&self) -> bool {
+                *self == Ch1capflt::Div1n2
+            }
+            #[doc = "4 consecutive samples at CK_TIMER"]
+            #[inline(always)]
+            pub fn is_div1n4(&self) -> bool {
+                *self == Ch1capflt::Div1n4
+            }
+            #[doc = "8 consecutive samples at CK_TIMER"]
+            #[inline(always)]
+            pub fn is_div1n8(&self) -> bool {
+                *self == Ch1capflt::Div1n8
+            }
+            #[doc = "6 consecutive samples at fDTS divided by 2"]
+            #[inline(always)]
+            pub fn is_div2n6(&self) -> bool {
+                *self == Ch1capflt::Div2n6
+            }
+            #[doc = "8 consecutive samples at fDTS divided by 2"]
+            #[inline(always)]
+            pub fn is_div2n8(&self) -> bool {
+                *self == Ch1capflt::Div2n8
+            }
+            #[doc = "6 consecutive samples at fDTS divided by 4"]
+            #[inline(always)]
+            pub fn is_div4n6(&self) -> bool {
+                *self == Ch1capflt::Div4n6
+            }
+            #[doc = "8 consecutive samples at fDTS divided by 4"]
+            #[inline(always)]
+            pub fn is_div4n8(&self) -> bool {
+                *self == Ch1capflt::Div4n8
+            }
+            #[doc = "6 consecutive samples at fDTS divided by 8"]
+            #[inline(always)]
+            pub fn is_div8n6(&self) -> bool {
+                *self == Ch1capflt::Div8n6
+            }
+            #[doc = "8 consecutive samples at fDTS divided by 8"]
+            #[inline(always)]
+            pub fn is_div8n8(&self) -> bool {
+                *self == Ch1capflt::Div8n8
+            }
+            #[doc = "5 consecutive samples at fDTS divided by 16"]
+            #[inline(always)]
+            pub fn is_div16n5(&self) -> bool {
+                *self == Ch1capflt::Div16n5
+            }
+            #[doc = "6 consecutive samples at fDTS divided by 16"]
+            #[inline(always)]
+            pub fn is_div16n6(&self) -> bool {
+                *self == Ch1capflt::Div16n6
+            }
+            #[doc = "8 consecutive samples at fDTS divided by 16"]
+            #[inline(always)]
+            pub fn is_div16n8(&self) -> bool {
+                *self == Ch1capflt::Div16n8
+            }
+            #[doc = "5 consecutive samples at fDTS divided by 32"]
+            #[inline(always)]
+            pub fn is_div32n5(&self) -> bool {
+                *self == Ch1capflt::Div32n5
+            }
+            #[doc = "6 consecutive samples at fDTS divided by 32"]
+            #[inline(always)]
+            pub fn is_div32n6(&self) -> bool {
+                *self == Ch1capflt::Div32n6
+            }
+            #[doc = "8 consecutive samples at fDTS divided by 32"]
+            #[inline(always)]
+            pub fn is_div32n8(&self) -> bool {
+                *self == Ch1capflt::Div32n8
+            }
+        }
         #[doc = "Field `CH1CAPFLT` writer - Channel 1 input capture filter control"]
-        pub type Ch1capfltW<'a, REG> = crate::FieldWriter<'a, REG, 4>;
+        pub type Ch1capfltW<'a, REG> = crate::FieldWriter<'a, REG, 4, Ch1capflt, crate::Safe>;
+        impl<'a, REG> Ch1capfltW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "Filter disabled"]
+            #[inline(always)]
+            pub fn disabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1capflt::Disabled)
+            }
+            #[doc = "2 consecutive samples at CK_TIMER"]
+            #[inline(always)]
+            pub fn div1n2(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1capflt::Div1n2)
+            }
+            #[doc = "4 consecutive samples at CK_TIMER"]
+            #[inline(always)]
+            pub fn div1n4(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1capflt::Div1n4)
+            }
+            #[doc = "8 consecutive samples at CK_TIMER"]
+            #[inline(always)]
+            pub fn div1n8(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1capflt::Div1n8)
+            }
+            #[doc = "6 consecutive samples at fDTS divided by 2"]
+            #[inline(always)]
+            pub fn div2n6(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1capflt::Div2n6)
+            }
+            #[doc = "8 consecutive samples at fDTS divided by 2"]
+            #[inline(always)]
+            pub fn div2n8(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1capflt::Div2n8)
+            }
+            #[doc = "6 consecutive samples at fDTS divided by 4"]
+            #[inline(always)]
+            pub fn div4n6(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1capflt::Div4n6)
+            }
+            #[doc = "8 consecutive samples at fDTS divided by 4"]
+            #[inline(always)]
+            pub fn div4n8(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1capflt::Div4n8)
+            }
+            #[doc = "6 consecutive samples at fDTS divided by 8"]
+            #[inline(always)]
+            pub fn div8n6(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1capflt::Div8n6)
+            }
+            #[doc = "8 consecutive samples at fDTS divided by 8"]
+            #[inline(always)]
+            pub fn div8n8(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1capflt::Div8n8)
+            }
+            #[doc = "5 consecutive samples at fDTS divided by 16"]
+            #[inline(always)]
+            pub fn div16n5(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1capflt::Div16n5)
+            }
+            #[doc = "6 consecutive samples at fDTS divided by 16"]
+            #[inline(always)]
+            pub fn div16n6(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1capflt::Div16n6)
+            }
+            #[doc = "8 consecutive samples at fDTS divided by 16"]
+            #[inline(always)]
+            pub fn div16n8(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1capflt::Div16n8)
+            }
+            #[doc = "5 consecutive samples at fDTS divided by 32"]
+            #[inline(always)]
+            pub fn div32n5(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1capflt::Div32n5)
+            }
+            #[doc = "6 consecutive samples at fDTS divided by 32"]
+            #[inline(always)]
+            pub fn div32n6(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1capflt::Div32n6)
+            }
+            #[doc = "8 consecutive samples at fDTS divided by 32"]
+            #[inline(always)]
+            pub fn div32n8(self) -> &'a mut crate::W<REG> {
+                self.variant(Ch1capflt::Div32n8)
+            }
+        }
         impl R {
             #[doc = "Bits 0:1 - Channel 0 mode selection"]
             #[inline(always)]
