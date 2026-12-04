@@ -45542,10 +45542,59 @@ pub mod timer1 {
         pub type R = crate::R<Ctl0Spec>;
         #[doc = "Register `CTL0` writer"]
         pub type W = crate::W<Ctl0Spec>;
+        #[doc = "Counter enable\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Cen {
+            #[doc = "0: Disabled"]
+            Disabled = 0,
+            #[doc = "1: Enabled"]
+            Enabled = 1,
+        }
+        impl From<Cen> for bool {
+            #[inline(always)]
+            fn from(variant: Cen) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `CEN` reader - Counter enable"]
-        pub type CenR = crate::BitReader;
+        pub type CenR = crate::BitReader<Cen>;
+        impl CenR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Cen {
+                match self.bits {
+                    false => Cen::Disabled,
+                    true => Cen::Enabled,
+                }
+            }
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn is_disabled(&self) -> bool {
+                *self == Cen::Disabled
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn is_enabled(&self) -> bool {
+                *self == Cen::Enabled
+            }
+        }
         #[doc = "Field `CEN` writer - Counter enable"]
-        pub type CenW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type CenW<'a, REG> = crate::BitWriter<'a, REG, Cen>;
+        impl<'a, REG> CenW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn disabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Cen::Disabled)
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn enabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Cen::Enabled)
+            }
+        }
         #[doc = "Field `UPDIS` reader - Update disable"]
         pub type UpdisR = crate::BitReader;
         #[doc = "Field `UPDIS` writer - Update disable"]
@@ -45558,18 +45607,198 @@ pub mod timer1 {
         pub type SpmR = crate::BitReader;
         #[doc = "Field `SPM` writer - Single pulse mode"]
         pub type SpmW<'a, REG> = crate::BitWriter<'a, REG>;
+        #[doc = "Direction\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Dir {
+            #[doc = "0: Up"]
+            Up = 0,
+            #[doc = "1: Down"]
+            Down = 1,
+        }
+        impl From<Dir> for bool {
+            #[inline(always)]
+            fn from(variant: Dir) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `DIR` reader - Direction"]
-        pub type DirR = crate::BitReader;
+        pub type DirR = crate::BitReader<Dir>;
+        impl DirR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Dir {
+                match self.bits {
+                    false => Dir::Up,
+                    true => Dir::Down,
+                }
+            }
+            #[doc = "Up"]
+            #[inline(always)]
+            pub fn is_up(&self) -> bool {
+                *self == Dir::Up
+            }
+            #[doc = "Down"]
+            #[inline(always)]
+            pub fn is_down(&self) -> bool {
+                *self == Dir::Down
+            }
+        }
         #[doc = "Field `DIR` writer - Direction"]
-        pub type DirW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type DirW<'a, REG> = crate::BitWriter<'a, REG, Dir>;
+        impl<'a, REG> DirW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Up"]
+            #[inline(always)]
+            pub fn up(self) -> &'a mut crate::W<REG> {
+                self.variant(Dir::Up)
+            }
+            #[doc = "Down"]
+            #[inline(always)]
+            pub fn down(self) -> &'a mut crate::W<REG> {
+                self.variant(Dir::Down)
+            }
+        }
+        #[doc = "Counter aligns mode selection\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Cam {
+            #[doc = "0: Edge"]
+            Edge = 0,
+            #[doc = "1: CenterDown"]
+            CenterDown = 1,
+            #[doc = "2: CenterUp"]
+            CenterUp = 2,
+            #[doc = "3: CenterBoth"]
+            CenterBoth = 3,
+        }
+        impl From<Cam> for u8 {
+            #[inline(always)]
+            fn from(variant: Cam) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Cam {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Cam {}
         #[doc = "Field `CAM` reader - Counter aligns mode selection"]
-        pub type CamR = crate::FieldReader;
+        pub type CamR = crate::FieldReader<Cam>;
+        impl CamR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Cam {
+                match self.bits {
+                    0 => Cam::Edge,
+                    1 => Cam::CenterDown,
+                    2 => Cam::CenterUp,
+                    3 => Cam::CenterBoth,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "Edge"]
+            #[inline(always)]
+            pub fn is_edge(&self) -> bool {
+                *self == Cam::Edge
+            }
+            #[doc = "CenterDown"]
+            #[inline(always)]
+            pub fn is_center_down(&self) -> bool {
+                *self == Cam::CenterDown
+            }
+            #[doc = "CenterUp"]
+            #[inline(always)]
+            pub fn is_center_up(&self) -> bool {
+                *self == Cam::CenterUp
+            }
+            #[doc = "CenterBoth"]
+            #[inline(always)]
+            pub fn is_center_both(&self) -> bool {
+                *self == Cam::CenterBoth
+            }
+        }
         #[doc = "Field `CAM` writer - Counter aligns mode selection"]
-        pub type CamW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub type CamW<'a, REG> = crate::FieldWriter<'a, REG, 2, Cam, crate::Safe>;
+        impl<'a, REG> CamW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "Edge"]
+            #[inline(always)]
+            pub fn edge(self) -> &'a mut crate::W<REG> {
+                self.variant(Cam::Edge)
+            }
+            #[doc = "CenterDown"]
+            #[inline(always)]
+            pub fn center_down(self) -> &'a mut crate::W<REG> {
+                self.variant(Cam::CenterDown)
+            }
+            #[doc = "CenterUp"]
+            #[inline(always)]
+            pub fn center_up(self) -> &'a mut crate::W<REG> {
+                self.variant(Cam::CenterUp)
+            }
+            #[doc = "CenterBoth"]
+            #[inline(always)]
+            pub fn center_both(self) -> &'a mut crate::W<REG> {
+                self.variant(Cam::CenterBoth)
+            }
+        }
+        #[doc = "Auto-reload shadow enable\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Arse {
+            #[doc = "0: Disabled"]
+            Disabled = 0,
+            #[doc = "1: Enabled"]
+            Enabled = 1,
+        }
+        impl From<Arse> for bool {
+            #[inline(always)]
+            fn from(variant: Arse) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `ARSE` reader - Auto-reload shadow enable"]
-        pub type ArseR = crate::BitReader;
+        pub type ArseR = crate::BitReader<Arse>;
+        impl ArseR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Arse {
+                match self.bits {
+                    false => Arse::Disabled,
+                    true => Arse::Enabled,
+                }
+            }
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn is_disabled(&self) -> bool {
+                *self == Arse::Disabled
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn is_enabled(&self) -> bool {
+                *self == Arse::Enabled
+            }
+        }
         #[doc = "Field `ARSE` writer - Auto-reload shadow enable"]
-        pub type ArseW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type ArseW<'a, REG> = crate::BitWriter<'a, REG, Arse>;
+        impl<'a, REG> ArseW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn disabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Arse::Disabled)
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn enabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Arse::Enabled)
+            }
+        }
         #[doc = "Field `CKDIV` reader - Clock division"]
         pub type CkdivR = crate::FieldReader;
         #[doc = "Field `CKDIV` writer - Clock division"]
@@ -47632,10 +47861,59 @@ pub mod timer2 {
         pub type R = crate::R<Ctl0Spec>;
         #[doc = "Register `CTL0` writer"]
         pub type W = crate::W<Ctl0Spec>;
+        #[doc = "Counter enable\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Cen {
+            #[doc = "0: Disabled"]
+            Disabled = 0,
+            #[doc = "1: Enabled"]
+            Enabled = 1,
+        }
+        impl From<Cen> for bool {
+            #[inline(always)]
+            fn from(variant: Cen) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `CEN` reader - Counter enable"]
-        pub type CenR = crate::BitReader;
+        pub type CenR = crate::BitReader<Cen>;
+        impl CenR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Cen {
+                match self.bits {
+                    false => Cen::Disabled,
+                    true => Cen::Enabled,
+                }
+            }
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn is_disabled(&self) -> bool {
+                *self == Cen::Disabled
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn is_enabled(&self) -> bool {
+                *self == Cen::Enabled
+            }
+        }
         #[doc = "Field `CEN` writer - Counter enable"]
-        pub type CenW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type CenW<'a, REG> = crate::BitWriter<'a, REG, Cen>;
+        impl<'a, REG> CenW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn disabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Cen::Disabled)
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn enabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Cen::Enabled)
+            }
+        }
         #[doc = "Field `UPDIS` reader - Update disable"]
         pub type UpdisR = crate::BitReader;
         #[doc = "Field `UPDIS` writer - Update disable"]
@@ -47648,18 +47926,198 @@ pub mod timer2 {
         pub type SpmR = crate::BitReader;
         #[doc = "Field `SPM` writer - One-pulse mode"]
         pub type SpmW<'a, REG> = crate::BitWriter<'a, REG>;
+        #[doc = "Direction\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Dir {
+            #[doc = "0: Up"]
+            Up = 0,
+            #[doc = "1: Down"]
+            Down = 1,
+        }
+        impl From<Dir> for bool {
+            #[inline(always)]
+            fn from(variant: Dir) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `DIR` reader - Direction"]
-        pub type DirR = crate::BitReader;
+        pub type DirR = crate::BitReader<Dir>;
+        impl DirR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Dir {
+                match self.bits {
+                    false => Dir::Up,
+                    true => Dir::Down,
+                }
+            }
+            #[doc = "Up"]
+            #[inline(always)]
+            pub fn is_up(&self) -> bool {
+                *self == Dir::Up
+            }
+            #[doc = "Down"]
+            #[inline(always)]
+            pub fn is_down(&self) -> bool {
+                *self == Dir::Down
+            }
+        }
         #[doc = "Field `DIR` writer - Direction"]
-        pub type DirW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type DirW<'a, REG> = crate::BitWriter<'a, REG, Dir>;
+        impl<'a, REG> DirW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Up"]
+            #[inline(always)]
+            pub fn up(self) -> &'a mut crate::W<REG> {
+                self.variant(Dir::Up)
+            }
+            #[doc = "Down"]
+            #[inline(always)]
+            pub fn down(self) -> &'a mut crate::W<REG> {
+                self.variant(Dir::Down)
+            }
+        }
+        #[doc = "CCounter aligns mode selection\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Cam {
+            #[doc = "0: Edge"]
+            Edge = 0,
+            #[doc = "1: CenterDown"]
+            CenterDown = 1,
+            #[doc = "2: CenterUp"]
+            CenterUp = 2,
+            #[doc = "3: CenterBoth"]
+            CenterBoth = 3,
+        }
+        impl From<Cam> for u8 {
+            #[inline(always)]
+            fn from(variant: Cam) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Cam {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Cam {}
         #[doc = "Field `CAM` reader - CCounter aligns mode selection"]
-        pub type CamR = crate::FieldReader;
+        pub type CamR = crate::FieldReader<Cam>;
+        impl CamR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Cam {
+                match self.bits {
+                    0 => Cam::Edge,
+                    1 => Cam::CenterDown,
+                    2 => Cam::CenterUp,
+                    3 => Cam::CenterBoth,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "Edge"]
+            #[inline(always)]
+            pub fn is_edge(&self) -> bool {
+                *self == Cam::Edge
+            }
+            #[doc = "CenterDown"]
+            #[inline(always)]
+            pub fn is_center_down(&self) -> bool {
+                *self == Cam::CenterDown
+            }
+            #[doc = "CenterUp"]
+            #[inline(always)]
+            pub fn is_center_up(&self) -> bool {
+                *self == Cam::CenterUp
+            }
+            #[doc = "CenterBoth"]
+            #[inline(always)]
+            pub fn is_center_both(&self) -> bool {
+                *self == Cam::CenterBoth
+            }
+        }
         #[doc = "Field `CAM` writer - CCounter aligns mode selection"]
-        pub type CamW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        pub type CamW<'a, REG> = crate::FieldWriter<'a, REG, 2, Cam, crate::Safe>;
+        impl<'a, REG> CamW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "Edge"]
+            #[inline(always)]
+            pub fn edge(self) -> &'a mut crate::W<REG> {
+                self.variant(Cam::Edge)
+            }
+            #[doc = "CenterDown"]
+            #[inline(always)]
+            pub fn center_down(self) -> &'a mut crate::W<REG> {
+                self.variant(Cam::CenterDown)
+            }
+            #[doc = "CenterUp"]
+            #[inline(always)]
+            pub fn center_up(self) -> &'a mut crate::W<REG> {
+                self.variant(Cam::CenterUp)
+            }
+            #[doc = "CenterBoth"]
+            #[inline(always)]
+            pub fn center_both(self) -> &'a mut crate::W<REG> {
+                self.variant(Cam::CenterBoth)
+            }
+        }
+        #[doc = "Auto-reload preload enable\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Arse {
+            #[doc = "0: Disabled"]
+            Disabled = 0,
+            #[doc = "1: Enabled"]
+            Enabled = 1,
+        }
+        impl From<Arse> for bool {
+            #[inline(always)]
+            fn from(variant: Arse) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `ARSE` reader - Auto-reload preload enable"]
-        pub type ArseR = crate::BitReader;
+        pub type ArseR = crate::BitReader<Arse>;
+        impl ArseR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Arse {
+                match self.bits {
+                    false => Arse::Disabled,
+                    true => Arse::Enabled,
+                }
+            }
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn is_disabled(&self) -> bool {
+                *self == Arse::Disabled
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn is_enabled(&self) -> bool {
+                *self == Arse::Enabled
+            }
+        }
         #[doc = "Field `ARSE` writer - Auto-reload preload enable"]
-        pub type ArseW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type ArseW<'a, REG> = crate::BitWriter<'a, REG, Arse>;
+        impl<'a, REG> ArseW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn disabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Arse::Disabled)
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn enabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Arse::Enabled)
+            }
+        }
         #[doc = "Field `CKDIV` reader - Clock division"]
         pub type CkdivR = crate::FieldReader;
         #[doc = "Field `CKDIV` writer - Clock division"]
@@ -49645,10 +50103,59 @@ pub mod timer5 {
         pub type R = crate::R<Ctl0Spec>;
         #[doc = "Register `CTL0` writer"]
         pub type W = crate::W<Ctl0Spec>;
+        #[doc = "Counter enable\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Cen {
+            #[doc = "0: Disabled"]
+            Disabled = 0,
+            #[doc = "1: Enabled"]
+            Enabled = 1,
+        }
+        impl From<Cen> for bool {
+            #[inline(always)]
+            fn from(variant: Cen) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `CEN` reader - Counter enable"]
-        pub type CenR = crate::BitReader;
+        pub type CenR = crate::BitReader<Cen>;
+        impl CenR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Cen {
+                match self.bits {
+                    false => Cen::Disabled,
+                    true => Cen::Enabled,
+                }
+            }
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn is_disabled(&self) -> bool {
+                *self == Cen::Disabled
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn is_enabled(&self) -> bool {
+                *self == Cen::Enabled
+            }
+        }
         #[doc = "Field `CEN` writer - Counter enable"]
-        pub type CenW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type CenW<'a, REG> = crate::BitWriter<'a, REG, Cen>;
+        impl<'a, REG> CenW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn disabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Cen::Disabled)
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn enabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Cen::Enabled)
+            }
+        }
         #[doc = "Field `UPDIS` reader - Update disable"]
         pub type UpdisR = crate::BitReader;
         #[doc = "Field `UPDIS` writer - Update disable"]
@@ -49661,10 +50168,59 @@ pub mod timer5 {
         pub type SpmR = crate::BitReader;
         #[doc = "Field `SPM` writer - One-pulse mode"]
         pub type SpmW<'a, REG> = crate::BitWriter<'a, REG>;
+        #[doc = "Auto-reload preload enable\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Arse {
+            #[doc = "0: Disabled"]
+            Disabled = 0,
+            #[doc = "1: Enabled"]
+            Enabled = 1,
+        }
+        impl From<Arse> for bool {
+            #[inline(always)]
+            fn from(variant: Arse) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `ARSE` reader - Auto-reload preload enable"]
-        pub type ArseR = crate::BitReader;
+        pub type ArseR = crate::BitReader<Arse>;
+        impl ArseR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Arse {
+                match self.bits {
+                    false => Arse::Disabled,
+                    true => Arse::Enabled,
+                }
+            }
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn is_disabled(&self) -> bool {
+                *self == Arse::Disabled
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn is_enabled(&self) -> bool {
+                *self == Arse::Enabled
+            }
+        }
         #[doc = "Field `ARSE` writer - Auto-reload preload enable"]
-        pub type ArseW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type ArseW<'a, REG> = crate::BitWriter<'a, REG, Arse>;
+        impl<'a, REG> ArseW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn disabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Arse::Disabled)
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn enabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Arse::Enabled)
+            }
+        }
         impl R {
             #[doc = "Bit 0 - Counter enable"]
             #[inline(always)]
@@ -50096,10 +50652,59 @@ pub mod timer6 {
         pub type R = crate::R<Ctl0Spec>;
         #[doc = "Register `CTL0` writer"]
         pub type W = crate::W<Ctl0Spec>;
+        #[doc = "Counter enable\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Cen {
+            #[doc = "0: Disabled"]
+            Disabled = 0,
+            #[doc = "1: Enabled"]
+            Enabled = 1,
+        }
+        impl From<Cen> for bool {
+            #[inline(always)]
+            fn from(variant: Cen) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `CEN` reader - Counter enable"]
-        pub type CenR = crate::BitReader;
+        pub type CenR = crate::BitReader<Cen>;
+        impl CenR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Cen {
+                match self.bits {
+                    false => Cen::Disabled,
+                    true => Cen::Enabled,
+                }
+            }
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn is_disabled(&self) -> bool {
+                *self == Cen::Disabled
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn is_enabled(&self) -> bool {
+                *self == Cen::Enabled
+            }
+        }
         #[doc = "Field `CEN` writer - Counter enable"]
-        pub type CenW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type CenW<'a, REG> = crate::BitWriter<'a, REG, Cen>;
+        impl<'a, REG> CenW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn disabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Cen::Disabled)
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn enabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Cen::Enabled)
+            }
+        }
         #[doc = "Field `UPDIS` reader - Update disable"]
         pub type UpdisR = crate::BitReader;
         #[doc = "Field `UPDIS` writer - Update disable"]
@@ -50112,10 +50717,59 @@ pub mod timer6 {
         pub type SpmR = crate::BitReader;
         #[doc = "Field `SPM` writer - One-pulse mode"]
         pub type SpmW<'a, REG> = crate::BitWriter<'a, REG>;
+        #[doc = "Auto-reload preload enable\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Arse {
+            #[doc = "0: Disabled"]
+            Disabled = 0,
+            #[doc = "1: Enabled"]
+            Enabled = 1,
+        }
+        impl From<Arse> for bool {
+            #[inline(always)]
+            fn from(variant: Arse) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `ARSE` reader - Auto-reload preload enable"]
-        pub type ArseR = crate::BitReader;
+        pub type ArseR = crate::BitReader<Arse>;
+        impl ArseR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Arse {
+                match self.bits {
+                    false => Arse::Disabled,
+                    true => Arse::Enabled,
+                }
+            }
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn is_disabled(&self) -> bool {
+                *self == Arse::Disabled
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn is_enabled(&self) -> bool {
+                *self == Arse::Enabled
+            }
+        }
         #[doc = "Field `ARSE` writer - Auto-reload preload enable"]
-        pub type ArseW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type ArseW<'a, REG> = crate::BitWriter<'a, REG, Arse>;
+        impl<'a, REG> ArseW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn disabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Arse::Disabled)
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn enabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Arse::Enabled)
+            }
+        }
         impl R {
             #[doc = "Bit 0 - Counter enable"]
             #[inline(always)]
@@ -50598,10 +51252,59 @@ pub mod timer8 {
         pub type R = crate::R<Ctl0Spec>;
         #[doc = "Register `CTL0` writer"]
         pub type W = crate::W<Ctl0Spec>;
+        #[doc = "Counter enable\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Cen {
+            #[doc = "0: Disabled"]
+            Disabled = 0,
+            #[doc = "1: Enabled"]
+            Enabled = 1,
+        }
+        impl From<Cen> for bool {
+            #[inline(always)]
+            fn from(variant: Cen) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `CEN` reader - Counter enable"]
-        pub type CenR = crate::BitReader;
+        pub type CenR = crate::BitReader<Cen>;
+        impl CenR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Cen {
+                match self.bits {
+                    false => Cen::Disabled,
+                    true => Cen::Enabled,
+                }
+            }
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn is_disabled(&self) -> bool {
+                *self == Cen::Disabled
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn is_enabled(&self) -> bool {
+                *self == Cen::Enabled
+            }
+        }
         #[doc = "Field `CEN` writer - Counter enable"]
-        pub type CenW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type CenW<'a, REG> = crate::BitWriter<'a, REG, Cen>;
+        impl<'a, REG> CenW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn disabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Cen::Disabled)
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn enabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Cen::Enabled)
+            }
+        }
         #[doc = "Field `UPDIS` reader - Update disable"]
         pub type UpdisR = crate::BitReader;
         #[doc = "Field `UPDIS` writer - Update disable"]
@@ -50614,10 +51317,59 @@ pub mod timer8 {
         pub type SpmR = crate::BitReader;
         #[doc = "Field `SPM` writer - Single pulse mode"]
         pub type SpmW<'a, REG> = crate::BitWriter<'a, REG>;
+        #[doc = "Auto-reload shadow enable\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Arse {
+            #[doc = "0: Disabled"]
+            Disabled = 0,
+            #[doc = "1: Enabled"]
+            Enabled = 1,
+        }
+        impl From<Arse> for bool {
+            #[inline(always)]
+            fn from(variant: Arse) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `ARSE` reader - Auto-reload shadow enable"]
-        pub type ArseR = crate::BitReader;
+        pub type ArseR = crate::BitReader<Arse>;
+        impl ArseR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Arse {
+                match self.bits {
+                    false => Arse::Disabled,
+                    true => Arse::Enabled,
+                }
+            }
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn is_disabled(&self) -> bool {
+                *self == Arse::Disabled
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn is_enabled(&self) -> bool {
+                *self == Arse::Enabled
+            }
+        }
         #[doc = "Field `ARSE` writer - Auto-reload shadow enable"]
-        pub type ArseW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type ArseW<'a, REG> = crate::BitWriter<'a, REG, Arse>;
+        impl<'a, REG> ArseW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn disabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Arse::Disabled)
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn enabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Arse::Enabled)
+            }
+        }
         #[doc = "Field `CKDIV` reader - Clock division"]
         pub type CkdivR = crate::FieldReader;
         #[doc = "Field `CKDIV` writer - Clock division"]

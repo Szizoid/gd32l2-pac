@@ -1,0 +1,33 @@
+# GD32L23x User Manual Rev2.6 and Device Firmware Pack 1.0.3.
+"TIMER[12]":
+  CTL0:
+    CEN:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+    ARSE:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+    DIR:
+      Up: [0, "Up"]
+      Down: [1, "Down"]
+    CAM:
+      Edge: [0, "Edge"]
+      CenterDown: [1, "CenterDown"]
+      CenterUp: [2, "CenterUp"]
+      CenterBoth: [3, "CenterBoth"]
+"TIMER[56]":
+  CTL0:
+    CEN:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+    ARSE:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+TIMER8:
+  CTL0:
+    CEN:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+    ARSE:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
