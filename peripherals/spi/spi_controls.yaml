@@ -1,0 +1,47 @@
+# GD32L23x User Manual Rev2.6 and Device Firmware Pack 1.0.3.
+"SPI[01]":
+  CTL0:
+    SPIEN:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+    CRCEN:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+    SWNSSEN:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+    CKPL:
+      IdleLow: [0, "IdleLow"]
+      IdleHigh: [1, "IdleHigh"]
+    CKPH:
+      FirstEdge: [0, "FirstEdge"]
+      SecondEdge: [1, "SecondEdge"]
+    LF:
+      MsbFirst: [0, "MsbFirst"]
+      LsbFirst: [1, "LsbFirst"]
+    MSTMOD:
+      Slave: [0, "Slave"]
+      Master: [1, "Master"]
+    PSC:
+      Div2: [0, "Divide by 2"]
+      Div4: [1, "Divide by 4"]
+      Div8: [2, "Divide by 8"]
+      Div16: [3, "Divide by 16"]
+      Div32: [4, "Divide by 32"]
+      Div64: [5, "Divide by 64"]
+      Div128: [6, "Divide by 128"]
+      Div256: [7, "Divide by 256"]
+  CTL1:
+    DMATEN:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+    DMAREN:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+    NSSDRV:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]
+  I2SCTL:
+    CKPL:
+      IdleLow: [0, "IdleLow"]
+      IdleHigh: [1, "IdleHigh"]
