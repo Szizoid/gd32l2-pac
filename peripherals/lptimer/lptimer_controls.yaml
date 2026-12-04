@@ -1,0 +1,16 @@
+# GD32L23x User Manual Rev2.6 and Device Firmware Pack 1.0.3.
+LPTIMER:
+  CTL0:
+    PSC:
+      Div1: [0, "Divide by 1"]
+      Div2: [1, "Divide by 2"]
+      Div4: [2, "Divide by 4"]
+      Div8: [3, "Divide by 8"]
+      Div16: [4, "Divide by 16"]
+      Div32: [5, "Divide by 32"]
+      Div64: [6, "Divide by 64"]
+      Div128: [7, "Divide by 128"]
+  CTL1:
+    LPTEN:
+      Disabled: [0, "Disabled"]
+      Enabled: [1, "Enabled"]

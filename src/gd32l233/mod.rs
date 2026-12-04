@@ -52953,10 +52953,144 @@ pub mod lptimer {
         pub type TfltR = crate::FieldReader;
         #[doc = "Field `TFLT` writer - Trigger filter"]
         pub type TfltW<'a, REG> = crate::FieldWriter<'a, REG, 2>;
+        #[doc = "Clock prescaler selection\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
+        pub enum Psc {
+            #[doc = "0: Divide by 1"]
+            Div1 = 0,
+            #[doc = "1: Divide by 2"]
+            Div2 = 1,
+            #[doc = "2: Divide by 4"]
+            Div4 = 2,
+            #[doc = "3: Divide by 8"]
+            Div8 = 3,
+            #[doc = "4: Divide by 16"]
+            Div16 = 4,
+            #[doc = "5: Divide by 32"]
+            Div32 = 5,
+            #[doc = "6: Divide by 64"]
+            Div64 = 6,
+            #[doc = "7: Divide by 128"]
+            Div128 = 7,
+        }
+        impl From<Psc> for u8 {
+            #[inline(always)]
+            fn from(variant: Psc) -> Self {
+                variant as _
+            }
+        }
+        impl crate::FieldSpec for Psc {
+            type Ux = u8;
+        }
+        impl crate::IsEnum for Psc {}
         #[doc = "Field `PSC` reader - Clock prescaler selection"]
-        pub type PscR = crate::FieldReader;
+        pub type PscR = crate::FieldReader<Psc>;
+        impl PscR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Psc {
+                match self.bits {
+                    0 => Psc::Div1,
+                    1 => Psc::Div2,
+                    2 => Psc::Div4,
+                    3 => Psc::Div8,
+                    4 => Psc::Div16,
+                    5 => Psc::Div32,
+                    6 => Psc::Div64,
+                    7 => Psc::Div128,
+                    _ => unreachable!(),
+                }
+            }
+            #[doc = "Divide by 1"]
+            #[inline(always)]
+            pub fn is_div1(&self) -> bool {
+                *self == Psc::Div1
+            }
+            #[doc = "Divide by 2"]
+            #[inline(always)]
+            pub fn is_div2(&self) -> bool {
+                *self == Psc::Div2
+            }
+            #[doc = "Divide by 4"]
+            #[inline(always)]
+            pub fn is_div4(&self) -> bool {
+                *self == Psc::Div4
+            }
+            #[doc = "Divide by 8"]
+            #[inline(always)]
+            pub fn is_div8(&self) -> bool {
+                *self == Psc::Div8
+            }
+            #[doc = "Divide by 16"]
+            #[inline(always)]
+            pub fn is_div16(&self) -> bool {
+                *self == Psc::Div16
+            }
+            #[doc = "Divide by 32"]
+            #[inline(always)]
+            pub fn is_div32(&self) -> bool {
+                *self == Psc::Div32
+            }
+            #[doc = "Divide by 64"]
+            #[inline(always)]
+            pub fn is_div64(&self) -> bool {
+                *self == Psc::Div64
+            }
+            #[doc = "Divide by 128"]
+            #[inline(always)]
+            pub fn is_div128(&self) -> bool {
+                *self == Psc::Div128
+            }
+        }
         #[doc = "Field `PSC` writer - Clock prescaler selection"]
-        pub type PscW<'a, REG> = crate::FieldWriter<'a, REG, 3>;
+        pub type PscW<'a, REG> = crate::FieldWriter<'a, REG, 3, Psc, crate::Safe>;
+        impl<'a, REG> PscW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+            REG::Ux: From<u8>,
+        {
+            #[doc = "Divide by 1"]
+            #[inline(always)]
+            pub fn div1(self) -> &'a mut crate::W<REG> {
+                self.variant(Psc::Div1)
+            }
+            #[doc = "Divide by 2"]
+            #[inline(always)]
+            pub fn div2(self) -> &'a mut crate::W<REG> {
+                self.variant(Psc::Div2)
+            }
+            #[doc = "Divide by 4"]
+            #[inline(always)]
+            pub fn div4(self) -> &'a mut crate::W<REG> {
+                self.variant(Psc::Div4)
+            }
+            #[doc = "Divide by 8"]
+            #[inline(always)]
+            pub fn div8(self) -> &'a mut crate::W<REG> {
+                self.variant(Psc::Div8)
+            }
+            #[doc = "Divide by 16"]
+            #[inline(always)]
+            pub fn div16(self) -> &'a mut crate::W<REG> {
+                self.variant(Psc::Div16)
+            }
+            #[doc = "Divide by 32"]
+            #[inline(always)]
+            pub fn div32(self) -> &'a mut crate::W<REG> {
+                self.variant(Psc::Div32)
+            }
+            #[doc = "Divide by 64"]
+            #[inline(always)]
+            pub fn div64(self) -> &'a mut crate::W<REG> {
+                self.variant(Psc::Div64)
+            }
+            #[doc = "Divide by 128"]
+            #[inline(always)]
+            pub fn div128(self) -> &'a mut crate::W<REG> {
+                self.variant(Psc::Div128)
+            }
+        }
         #[doc = "Field `ETSEL` reader - External trigger select"]
         pub type EtselR = crate::FieldReader;
         #[doc = "Field `ETSEL` writer - External trigger select"]
@@ -53160,10 +53294,59 @@ pub mod lptimer {
         pub type R = crate::R<Ctl1Spec>;
         #[doc = "Register `CTL1` writer"]
         pub type W = crate::W<Ctl1Spec>;
+        #[doc = "LPTIMER enable\n\nValue on reset: 0"]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Lpten {
+            #[doc = "0: Disabled"]
+            Disabled = 0,
+            #[doc = "1: Enabled"]
+            Enabled = 1,
+        }
+        impl From<Lpten> for bool {
+            #[inline(always)]
+            fn from(variant: Lpten) -> Self {
+                variant as u8 != 0
+            }
+        }
         #[doc = "Field `LPTEN` reader - LPTIMER enable"]
-        pub type LptenR = crate::BitReader;
+        pub type LptenR = crate::BitReader<Lpten>;
+        impl LptenR {
+            #[doc = "Get enumerated values variant"]
+            #[inline(always)]
+            pub const fn variant(&self) -> Lpten {
+                match self.bits {
+                    false => Lpten::Disabled,
+                    true => Lpten::Enabled,
+                }
+            }
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn is_disabled(&self) -> bool {
+                *self == Lpten::Disabled
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn is_enabled(&self) -> bool {
+                *self == Lpten::Enabled
+            }
+        }
         #[doc = "Field `LPTEN` writer - LPTIMER enable"]
-        pub type LptenW<'a, REG> = crate::BitWriter<'a, REG>;
+        pub type LptenW<'a, REG> = crate::BitWriter<'a, REG, Lpten>;
+        impl<'a, REG> LptenW<'a, REG>
+        where
+            REG: crate::Writable + crate::RegisterSpec,
+        {
+            #[doc = "Disabled"]
+            #[inline(always)]
+            pub fn disabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Lpten::Disabled)
+            }
+            #[doc = "Enabled"]
+            #[inline(always)]
+            pub fn enabled(self) -> &'a mut crate::W<REG> {
+                self.variant(Lpten::Enabled)
+            }
+        }
         #[doc = "Field `SMST` reader - LPTIMER start for single counting mode"]
         pub type SmstR = crate::BitReader;
         #[doc = "Field `SMST` writer - LPTIMER start for single counting mode"]
